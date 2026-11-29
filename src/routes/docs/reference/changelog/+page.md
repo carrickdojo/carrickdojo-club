@@ -10,7 +10,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-11-29'
-revisions: 1
+revisions: 21
 ---
 
 Each entry records what changed, why, and how important it was.

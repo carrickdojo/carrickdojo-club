@@ -12,7 +12,7 @@ tags: [content]
 icon: '📋'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 1
+revisions: 6
 ---
 
 The front matter is the block between the two `---` lines at the top of a docs page. Only `title` is needed. Everything else has a good default. The build checks all of it and reports mistakes.

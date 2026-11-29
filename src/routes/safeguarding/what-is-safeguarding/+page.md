@@ -9,7 +9,7 @@ assisted: true
 icon: '🛡️'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 1
+revisions: 2
 ---
 
 Safeguarding is the actions taken to promote the welfare of children and protect them from harm.

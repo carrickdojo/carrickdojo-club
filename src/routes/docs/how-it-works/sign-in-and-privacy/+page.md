@@ -12,7 +12,7 @@ tags: [sign-in, privacy]
 icon: '🔑'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 1
+revisions: 7
 ---
 
 The club site is for children, so we collect as little as possible. There are no accounts. A ninja signs in with a **code on a slip of paper**, valid for one session.
