@@ -23,7 +23,22 @@
 			<ul>
 				{#each group.items as item (item.slug)}
 					<li>
-						<a href={resolve('/docs/[...slug]', { slug: item.slug })}>{item.title}</a>
+						{#if item.collection && item.name === 'index'}
+							<a href={resolve('/[collection=collection]', { collection: item.collection })}>
+								{item.title}
+							</a>
+						{:else if item.collection && item.name}
+							<a
+								href={resolve('/[collection=collection]/[slug]', {
+									collection: item.collection,
+									slug: item.name
+								})}
+							>
+								{item.title}
+							</a>
+						{:else}
+							<a href={resolve('/docs/[...slug]', { slug: item.slug })}>{item.title}</a>
+						{/if}
 						<span class="text-muted">· {item.detail}</span>
 					</li>
 				{/each}

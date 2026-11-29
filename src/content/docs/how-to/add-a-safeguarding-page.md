@@ -11,10 +11,10 @@ tags: [content, privacy]
 icon: '🛡️'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 2
+revisions: 3
 ---
 
-Safeguarding pages are public pages for parents and mentors at `/safeguarding`. They are kept apart from the docs, but they use the same front matter, the same review log and the same badges.
+Safeguarding pages are public pages for parents and mentors at `/safeguarding`. They are a [content collection](/docs/how-it-works/content-collections): kept apart from the docs, but with the same front matter, review log and badges.
 
 ## Where they live
 

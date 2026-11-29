@@ -1,4 +1,5 @@
-import { docs } from '#lib/docs.ts';
+import { collectionPages, docs } from '#lib/docs.ts';
+import { collections } from '../../../content/collections';
 import type { PageServerLoad } from './$types';
 
 // Built once into plain HTML, like the other docs pages
@@ -30,7 +31,23 @@ for (const doc of docs) {
 }
 
 export const load: PageServerLoad = () => {
-	const item = (slug: string, title: string, detail: string) => ({ slug, title, detail });
+	// The pages of every collection are checked too, but only the docs can be orphaned
+	const everything = [
+		...docs,
+		...collections.filter((c) => c.kind === 'pages').flatMap((c) => collectionPages(c.slug))
+	];
+
+	// For a collection's page, `collection` and `name` give its address
+	const item = (page: { slug: string; title: string; section: string }, detail: string) => {
+		const collection = collections.find((c) => c.slug === page.section);
+		return {
+			slug: page.slug,
+			title: page.title,
+			detail,
+			collection: collection?.slug,
+			name: collection ? page.slug.slice(collection.slug.length + 1) : undefined
+		};
+	};
 
 	const groups = [
 		{
@@ -38,21 +55,20 @@ export const load: PageServerLoad = () => {
 			icon: '🥀',
 			title: 'Overdue for review',
 			blurb: 'A mentor reviewed these, but the review has run out.',
-			items: docs
+			items: everything
 				.filter((doc) => doc.overdue && doc.dueOn)
-				.map((doc) => item(doc.slug, doc.title, `was due ${day(doc.dueOn ?? '')}`))
+				.map((doc) => item(doc, `was due ${day(doc.dueOn ?? '')}`))
 		},
 		{
 			key: 'drifted',
 			icon: '🧭',
 			title: 'Drifted',
 			blurb: 'The tool has moved on since the page was written.',
-			items: docs
+			items: everything
 				.filter((doc) => doc.versionDrift)
 				.map((doc) =>
 					item(
-						doc.slug,
-						doc.title,
+						doc,
 						`${doc.versionDrift?.name} ${doc.versionDrift?.wrote}, now ${doc.versionDrift?.now}`
 					)
 				)
@@ -62,9 +78,9 @@ export const load: PageServerLoad = () => {
 			icon: '👀',
 			title: 'Not reviewed yet',
 			blurb: 'No mentor has checked these.',
-			items: docs
+			items: everything
 				.filter((doc) => doc.status === 'draft' || doc.status === 'needs-review')
-				.map((doc) => item(doc.slug, doc.title, doc.status))
+				.map((doc) => item(doc, doc.status))
 		},
 		{
 			key: 'orphaned',
@@ -73,9 +89,9 @@ export const load: PageServerLoad = () => {
 			blurb: 'No other page links to these, so readers only find them in the sidebar.',
 			items: docs
 				.filter((doc) => !linked.has(doc.slug))
-				.map((doc) => item(doc.slug, doc.title, 'nothing links here'))
+				.map((doc) => item(doc, 'nothing links here'))
 		}
 	];
 
-	return { groups, total: docs.length };
+	return { groups, total: everything.length };
 };

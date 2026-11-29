@@ -1,6 +1,8 @@
+import { collections } from '../content/collections';
 import { sections } from '../content/docs/sections';
 import { tags } from '../content/docs/tags';
 import { tracks } from '../content/docs/tracks';
+import { collectionMetadata } from '#lib/collections.ts';
 import { buildInfo } from '#lib/build-info.ts';
 
 const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
@@ -263,13 +265,6 @@ const metadata = import.meta.glob<unknown>('/src/content/docs/**/*.md', {
 	import: 'metadata'
 });
 
-// Safeguarding pages live outside the docs, at /safeguarding, but are checked the same way
-const safeguardingMetadata = import.meta.glob<unknown>('/src/content/safeguarding/**/*.md', {
-	eager: true,
-	query: '?metadata',
-	import: 'metadata'
-});
-
 const reviewFile = import.meta.glob<unknown>('/src/content/reviews.md', {
 	eager: true,
 	query: '?metadata',
@@ -303,13 +298,18 @@ const docsParsed = Object.entries(metadata).map(([path, meta]) => {
 	return { ...parseDoc(slug, meta), slug, section };
 });
 
-// e.g. '/src/content/safeguarding/reporting.md' becomes slug 'safeguarding/reporting'
-const safeguardingParsed = Object.entries(safeguardingMetadata).map(([path, meta]) => {
+// Pages in a collection are checked like docs. e.g. '/src/content/charter/index.md' becomes
+// slug 'charter/index', and its section is the collection, 'charter'.
+const collectionParsed = Object.entries(collectionMetadata).map(([path, meta]) => {
 	const slug = path.replace('/src/content/', '').replace(/\.md$/, '');
-	return { ...parseDoc(slug, meta), slug, section: 'safeguarding' };
+	const section = slug.split('/')[0];
+	if (!collections.some((c) => c.slug === section)) {
+		fail(slug, `the folder "${section}" is not listed in src/content/collections.ts`);
+	}
+	return { ...parseDoc(slug, meta), slug, section };
 });
 
-const parsed = [...docsParsed, ...safeguardingParsed];
+const parsed = [...docsParsed, ...collectionParsed];
 
 const slugs = new Set(parsed.map((doc) => doc.slug));
 
@@ -380,12 +380,16 @@ const everyPage = parsed
 	})
 	.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
-// The docs, and the safeguarding pages kept apart from them
-export const docs = everyPage.filter((page) => page.section !== 'safeguarding');
-// A draft safeguarding page is only shown in `npm run dev`, never on the live site
-export const safeguarding = everyPage.filter(
-	(page) => page.section === 'safeguarding' && (import.meta.env.DEV || page.status !== 'draft')
-);
+// The docs, and the collections' pages kept apart from them
+const collectionSlugs: readonly string[] = collections.map((collection) => collection.slug);
+export const docs = everyPage.filter((page) => !collectionSlugs.includes(page.section));
+
+// The pages of one collection. A draft is only shown in `npm run dev`, never on the live site.
+export function collectionPages(collection: string) {
+	return everyPage.filter(
+		(page) => page.section === collection && (import.meta.env.DEV || page.status !== 'draft')
+	);
+}
 
 // The log, without entries for pages that don't exist (renamed or deleted)
 export const reviews: Review[] = parsedReviews.filter((review) => {

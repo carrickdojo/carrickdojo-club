@@ -9,7 +9,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-11-29'
-revisions: 15
+revisions: 18
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -18,6 +18,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-11-29
 
+- **Medium:** Content collections: any folder of Markdown in `src/content/` can become public pages (`/safeguarding`, `/charter`) or front page sections, with one loader, menu and review process. Safeguarding moved onto it, the charter has its own collection (no pages yet), and the health page covers every collection. _Why:_ one general solution instead of a copy for each part of the site.
 - **Low:** Tidier badges, matching docs and safeguarding menus with a highlighted current page, and cards on the safeguarding landing page. _Why:_ easier to read and to find your way around.
 - **Medium:** Safeguarding pages at `/safeguarding`, kept apart from the docs but checked and reviewed the same way. Three pages (what it is, volunteer requirements, email and social media) are moved from the main site and wait for the Safeguarding Officer's review. "Reporting a concern" is a draft with placeholders. There is no header link yet. _Why:_ safeguarding moves to the club site as short public pages.
 - **Low:** `npm run verify` runs the docs dates, lint, check and build in one go. _Why:_ one command before a merge, and the dates are never forgotten.

@@ -1,5 +1,8 @@
 <script lang="ts">
 	import roundel from '#lib/assets/coderdojo-roundel.svg';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -10,21 +13,29 @@
 	/>
 </svelte:head>
 
-<main class="grid min-h-dvh place-items-center p-6 text-center">
-	<div class="max-w-md space-y-6">
-		<img src={roundel} alt="" width="120" height="120" class="mx-auto" />
-		<h1 class="text-4xl font-bold">CarrickDojo Club</h1>
-		<p class="text-lg text-muted">
-			We're building something new for our ninjas and mentors. Check back soon!
-		</p>
-		<p>
-			In the meantime, visit
-			<a
-				href="https://carrickdojo.com"
-				class="font-semibold text-accent underline underline-offset-4"
-			>
-				carrickdojo.com
-			</a>
-		</p>
-	</div>
-</main>
+{#if data.blocks.length > 0}
+	{#each data.blocks as item (item.block.slug)}
+		<section class="mx-auto prose w-full p-6">
+			<item.content />
+		</section>
+	{/each}
+{:else}
+	<main class="grid min-h-dvh place-items-center p-6 text-center">
+		<div class="max-w-md space-y-6">
+			<img src={roundel} alt="" width="120" height="120" class="mx-auto" />
+			<h1 class="text-4xl font-bold">CarrickDojo Club</h1>
+			<p class="text-lg text-muted">
+				We're building something new for our ninjas and mentors. Check back soon!
+			</p>
+			<p>
+				In the meantime, visit
+				<a
+					href="https://carrickdojo.com"
+					class="font-semibold text-accent underline underline-offset-4"
+				>
+					carrickdojo.com
+				</a>
+			</p>
+		</div>
+	</main>
+{/if}

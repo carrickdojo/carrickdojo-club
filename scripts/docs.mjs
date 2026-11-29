@@ -6,7 +6,15 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DOCS = 'src/content/docs';
-const SAFEGUARDING = 'src/content/safeguarding';
+const COLLECTIONS = 'src/content/collections.ts';
+
+// The folders of the collections, read from the list in src/content/collections.ts
+function collectionFolders() {
+	if (!existsSync(COLLECTIONS)) return [];
+	return [...readFileSync(COLLECTIONS, 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)]
+		.map((match) => join('src/content', match[1]))
+		.filter((folder) => existsSync(folder));
+}
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date());
 
 function git(...args) {
@@ -74,8 +82,8 @@ function dates() {
 
 	let changed = 0;
 
-	const safeguarding = existsSync(SAFEGUARDING) ? pages(SAFEGUARDING) : [];
-	for (const file of [...pages(), ...safeguarding]) {
+	const collected = collectionFolders().flatMap((folder) => pages(folder));
+	for (const file of [...pages(), ...collected]) {
 		const parts = split(readFileSync(file, 'utf8'));
 		if (!parts) {
 			console.warn(`${file}: no front matter, skipped`);
