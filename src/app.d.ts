@@ -12,7 +12,7 @@ declare global {
 			token?: string;
 		}
 	}
-	const __BUILD_INFO__: import('$lib/build-info').BuildInfo;
+	const __BUILD_INFO__: import('#lib/build-info.ts').BuildInfo;
 }
 
 export {};
