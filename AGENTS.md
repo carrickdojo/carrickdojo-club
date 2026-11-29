@@ -19,6 +19,7 @@ The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), liv
 - Optional extras are suggestions, never required steps.
 - Instructions assume Linux and Firefox. Prefer open source.
 - **Comment for beginners.** Many of our contributors are just starting to code. Every file starts with a short comment saying what it is for and where it fits. Every function, exported value and non-obvious block has a comment saying what it does and why, in plain words, with any jargon explained. Explain regular expressions (with an example of what matches), config options and workarounds. Don't comment what is already obvious. Update the comment when you change the code. See the docs page "Code standards".
+- **Never commit secrets** (passwords, keys, tokens, the polling secret). They go in `.env`, which git ignores. gitleaks scans every push and, with `npm run hooks:install`, every commit. See the docs page "Secrets scanning".
 - **Agents may read this repo but must not commit.** Webmaster makes all commits.
 
 ## Commands

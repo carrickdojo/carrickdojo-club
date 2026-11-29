@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs automatically before every `git commit` once the hooks are switched on
+# (npm run hooks:install). It scans the changes you are about to commit for secrets such as
+# passwords, keys and tokens, using gitleaks and the settings in .gitleaks.toml.
+# If it finds one, the commit is stopped and the match is shown with the secret hidden.
+# It only looks at the staged changes, so it is quick.
+
+# gitleaks is a separate program. If it is missing we say so and let the commit through, because
+# the GitHub scan (.github/workflows/gitleaks.yml) will still catch a secret after you push.
+if ! command -v gitleaks >/dev/null 2>&1; then
+	echo "gitleaks is not installed, so this commit was not scanned for secrets."
+	echo "See the docs page 'Secrets scanning' (/docs/standards/secrets-scanning) to install it."
+	exit 0
+fi
+
+# --pre-commit --staged: look at what is staged. --verbose: show the file, line and rule that matched.
+# --redact: never print the secret itself.
+# The exit code (0 fine, 1 leak found) is passed back to git, which stops the commit on 1.
+gitleaks git --pre-commit --staged --verbose --redact --no-banner --config .gitleaks.toml

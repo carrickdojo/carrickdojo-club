@@ -22,7 +22,8 @@
 		"docs:new": "node scripts/docs.mjs new",
 		"verify": "npm run docs:dates && npm run check && npm run lint && npm run build",
 		"check:content": "node scripts/check-content.mjs",
-		"check:build": "node scripts/check-build.mjs"
+		"check:build": "node scripts/check-build.mjs",
+		"hooks:install": "git config core.hooksPath scripts/hooks"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
