@@ -11,7 +11,7 @@ tags: [content, privacy]
 icon: '🛡️'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 1
+revisions: 2
 ---
 
 Safeguarding pages are public pages for parents and mentors at `/safeguarding`. They are kept apart from the docs, but they use the same front matter, the same review log and the same badges.
@@ -19,6 +19,10 @@ Safeguarding pages are public pages for parents and mentors at `/safeguarding`. 
 ## Where they live
 
 Each page is a Markdown file in `src/content/safeguarding/`. The file name is the address: `reporting.md` is `/safeguarding/reporting`. The landing page at `/safeguarding` lists them by their `order`.
+
+## Drafts
+
+A page with `status: draft` is only shown when you run `npm run dev`. The live site leaves it out of the menu and the landing page, and the address returns "not found". Use `draft` for a page that is still being written. Change it to `needs-review` when it is ready for the Safeguarding Officer.
 
 ## Writing one
 

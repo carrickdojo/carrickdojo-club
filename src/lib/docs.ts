@@ -382,7 +382,10 @@ const everyPage = parsed
 
 // The docs, and the safeguarding pages kept apart from them
 export const docs = everyPage.filter((page) => page.section !== 'safeguarding');
-export const safeguarding = everyPage.filter((page) => page.section === 'safeguarding');
+// A draft safeguarding page is only shown in `npm run dev`, never on the live site
+export const safeguarding = everyPage.filter(
+	(page) => page.section === 'safeguarding' && (import.meta.env.DEV || page.status !== 'draft')
+);
 
 // The log, without entries for pages that don't exist (renamed or deleted)
 export const reviews: Review[] = parsedReviews.filter((review) => {

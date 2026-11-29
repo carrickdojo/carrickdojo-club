@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import DocBadges from '#lib/components/DocBadges.svelte';
 	import type { PageProps } from './$types';
 
@@ -26,9 +25,6 @@
 </svelte:head>
 
 <article class="mx-auto prose w-full p-6">
-	<p class="mb-0 text-sm">
-		<a href={resolve('/safeguarding')}>← Safeguarding</a>
-	</p>
 	<h1 class="mb-4 text-3xl font-bold">{data.page.title}</h1>
 	<DocBadges doc={data.page} />
 	<data.content />
