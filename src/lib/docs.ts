@@ -36,7 +36,7 @@ export interface DocMeta {
 	// Defaults: volatility 'medium', status 'needs-review'
 	volatility: (typeof VOLATILITIES)[number];
 	status: (typeof STATUSES)[number];
-	// Dates as 'YYYY-MM-DD'. Fill them in with `npm run docs:dates`.
+	// Dates as 'YYYY-MM-DD', from git history. A date in the front matter is the fallback.
 	created?: string;
 	updated?: string;
 	tags?: string[];
@@ -115,17 +115,18 @@ function parseDoc(slug: string, meta: unknown): DocMeta {
 
 	const level = record.level === undefined ? undefined : oneOf(slug, 'level', record.level, LEVELS);
 
-	// Dates never stop the build: a bad or missing one is reported and left out
-	const date = (name: 'created' | 'updated'): string | undefined => {
-		const value = record[name];
-		if (typeof value === 'string' && DATE.test(value) && !Number.isNaN(Date.parse(value))) {
-			return value;
-		}
-		warn(`"${slug}" has no ${name} date (run: npm run docs:dates)`);
-		return undefined;
-	};
-	const created = date('created');
-	const updated = date('updated');
+	// Dates never stop the build. Creation never changes, so a created date in the front matter
+	// wins. Updated comes from git, so it is always right. The front matter is the fallback.
+	const valid = (value: unknown): string | undefined =>
+		typeof value === 'string' && DATE.test(value) && !Number.isNaN(Date.parse(value))
+			? value
+			: undefined;
+	const fromGit = __DOC_DATES__[`src/content/docs/${slug}.md`];
+	const created = valid(record.created) ?? fromGit?.created;
+	const updated = fromGit?.updated ?? valid(record.updated);
+	if (!created || !updated) {
+		warn(`"${slug}" has no ${created ? 'updated' : 'created'} date: git history wasn't available`);
+	}
 	if (created && updated && updated < created) {
 		warn(`"${slug}" says it was updated before it was created`);
 	}
