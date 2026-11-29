@@ -1,0 +1,76 @@
+# AGENTS.md
+
+Guidance for AI coding agents (and a handy summary for people) working on the CarrickDojo club site.
+
+## What this is
+
+The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), live at club.carrickdojo.com. **The site is for children: privacy and attention to detail come first.**
+
+## Working rules
+
+- **Package manager: npm.** The lockfile is `package-lock.json`. Never use pnpm or yarn commands.
+- **One step at a time.** Make one small change, then check it works. No big scripts.
+- Always say which folder a command runs in, with a one-line description of what it does.
+- Code must be Prettier-stable and pass `npm run check` and `npm run lint`.
+- Don't assume tools or versions: check the docs for the versions in use.
+- Keep defaults (names, labels, conventions) unless there is a reason to change them.
+- Look at the evidence (the failing output, the log) before diagnosing, and say how confident you are.
+- Follow how things are already done here before proposing a new approach.
+- Optional extras are suggestions, never required steps.
+- Instructions assume Linux and Firefox. Prefer open source.
+- **Agents may read this repo but must not commit.** Webmaster makes all commits.
+
+## Commands
+
+Run all of these in the project folder.
+
+| Command             | What it does                                            |
+| ------------------- | ------------------------------------------------------- |
+| `npm run dev`       | Starts the dev server on http://localhost:5173          |
+| `npm run check`     | Syncs SvelteKit types, then type-checks with svelte-check |
+| `npm run lint`      | Prettier check, then ESLint                             |
+| `npm run format`    | Rewrites files with Prettier                            |
+| `npm run build`     | Production build (also checks content files)            |
+
+## Stack
+
+SvelteKit 3, Svelte 5 (runes), Tailwind 4 with the typography plugin, mdsvex 1.0, TypeScript, deployed to Vercel with `adapter-vercel`. The CMS is WordPress at cms.carrickdojo.com (REST prefix `/json`) and the polling plugin lives in the separate `blobiddy/carrickdojo-polls` repo.
+
+## Branches and deploys
+
+Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/main.yml`) copies `main` to `prod`.
+
+## SvelteKit 3 gotchas
+
+- Use `$app/env` (not `$app/environment`) and `$app/env/private` for environment variables, which are defined with `defineEnvVars` in `src/env.ts`.
+- `Handle` comes from `@sveltejs/kit/hooks`.
+- Imports use `#lib/...` and include the `.ts` extension.
+- Pages use `PageProps` / `LayoutProps` from `./$types`, or ESLint can't resolve the types.
+- Internal links must use `resolve()` from `$app/paths` with real route IDs, e.g. `resolve('/docs/[...slug]', { slug })`.
+- If the editor shows errors but `npm run check` and `npm run lint` pass, restart the ESLint and Svelte language servers.
+
+## Content (Markdown with mdsvex)
+
+- Docs: `src/content/docs/<section>/<page>.md`, with front matter `title`, `description`, `order`, `level`. Sections are listed in `src/content/docs/sections.ts`.
+- Session schedule: `src/content/sessions.md`.
+- Polls: `src/content/polls/<slug>.md`. Each file is a questionnaire. Poll IDs must be unique across all files.
+- Front matter must use **block style**, not inline `{ ... }` objects.
+- Dates and times in front matter must be quoted, e.g. `'19:00'`, `'2026-12-01'`.
+- Content files are checked at build time. A mistake stops the build rather than breaking the live site.
+
+## Sessions and testing
+
+- The club meets on Tuesdays 19:00-20:00, except during breaks. `src/lib/server/sessions.ts` reads the schedule.
+- In `npm run dev`, every date counts as a session, so the team can test at home. A production build only accepts real session days, so never commit a test date.
+- Sign-in codes are made in WordPress (Polls admin page) for one date. They work only on that day and are deleted the day after.
+
+## Privacy rules (never break these)
+
+- Votes carry no code. Never log a sign-in code.
+- The sign-in cookie (`dojo_signin`) is HttpOnly, with a 10-minute idle timeout. Personal pages are sent with `Cache-Control: private, no-store`.
+- Personas use generic words only, never real names or franchise names.
+- While a poll is open only totals are shown. With fewer than 5 votes after closing, only the total is shown.
+
+## Documentation
+
+Nothing ships without documentation. Every new feature needs a docs page (or an update to one) and a changelog entry in `src/content/docs/reference/changelog.md`. See the docs in `src/content/docs/` for how pages are written.

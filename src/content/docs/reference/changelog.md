@@ -9,8 +9,19 @@ Each entry records what changed, why, and how important it was.
 
 Impact levels: **Critical** (security or site down) · **High** (broken feature) · **Medium** (new feature or improvement) · **Low** (cosmetic, tidy-up)
 
+## 2026-11-24
+
+- **Medium:** Projector screen at `/screen/polls`, for the screen and mentor codes: a live turnout bar, a countdown ring, results that appear when a poll closes, and updates every 30 seconds. _Why:_ the whole room can follow the polls, and only totals are shown while a poll is open.
+- **Low:** Shared `PollResults` component, used by the questionnaire page and the projector screen. _Why:_ one place to change how results look.
+- **Medium:** Polling client brought in line with polling plugin v0.4.0: member, mentor and screen codes, and the `X-Polling-Secret` header. _Why:_ the site and plugin must speak the same API.
+- **Medium:** Questionnaire page `/polls/[slug]`: voting with a sign-in token, results after closing, and only the total shown when there are fewer than 5 votes. _Why:_ protects children's privacy.
+
 ## 2026-11-23
 
+- **High:** Sign-in at `/signin` with the code from a slip. The `dojo_signin` cookie is HttpOnly and ends after 10 minutes idle, and personal pages are sent with `Cache-Control: private, no-store`. _Why:_ club laptops are shared, so one child's sign-in must never be seen by another.
+- **Medium:** Polls dashboard at `/polls`, listing today's questionnaires with "Voted ✓" and an **I'm finished** sign-out button. _Why:_ simple for children to use.
+- **Medium:** Session schedule in `src/content/sessions.md` (Tuesday 19:00-20:00, plus breaks), read by `src/lib/server/sessions.ts`. In local development every date counts as a session. _Why:_ the site knows when a session is on, and the team can test at home.
+- **Medium:** Poll questionnaires as Markdown in `src/content/polls/`, checked when the site is built. _Why:_ a mistake stops the build instead of breaking the live site.
 - **Medium:** Fresh SvelteKit 3 scaffold (TypeScript, Tailwind 4, ESLint, Prettier, Vercel adapter), replacing the test build. _Why:_ start clean on current best practice.
 - **Low:** Holding page with day/night theme that follows the OS setting. _Why:_ the site is live, so it needs an acceptable landing page while we build.
 - **Medium:** Server-only CMS module (`src/lib/server/cms.ts`) with the URL set in `src/env.ts`. _Why:_ one place for WordPress calls, consistent errors, and nothing CMS-related sent to the browser.
