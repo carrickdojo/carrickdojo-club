@@ -5,11 +5,11 @@ order: 4
 level: intermediate
 volatility: medium
 status: needs-review
-tags: [polls]
+tags: [polls, content]
 icon: '💡'
 created: '2026-11-24'
 updated: '2026-11-29'
-revisions: 7
+revisions: 8
 ---
 
 ## Proposal: quiz support for polls
@@ -42,3 +42,47 @@ once a questionnaire has more than a few polls.
 - Stepping through questions under mentor control (needs shared state the
   plugin doesn't have).
 - Multiple correct answers.
+
+## Proposal: rename "docs" to "content" in the code
+
+### Problem
+
+`src/lib/docs.ts` started as the docs loader. It now also loads every content
+collection (safeguarding, the charter, front page sections) and the review log.
+The name, the `DocMeta` type and `DocBadges.svelte` all say "docs" for things
+that are not docs, which will confuse the next person who reads the code.
+
+### Proposed change
+
+A rename only. No page, address or behaviour changes.
+
+1. Rename `src/lib/docs.ts` to `src/lib/content.ts`, `DocMeta` to
+   `ContentMeta`, and `DocBadges.svelte` to `ContentBadges.svelte`.
+2. Update the ten files that import `#lib/docs.ts` (the docs, tag and health
+   routes, the collection routes, the front page, and the badges component).
+3. Keep everything the readers see:
+   - `/docs` stays the address of the docs.
+   - `src/content/docs/` stays where the docs live.
+   - The `docs` export stays. It means "the docs only", next to
+     `collectionPages()`, which means one collection's pages.
+   - The `docs:dates` and `docs:new` scripts keep their names.
+4. Document it: "Content collections" and the code standards mention the new
+   file name, and the changelog gets a **Low** entry.
+5. Check with `npm run verify`. Nothing should look different on the site.
+
+### Optional follow-ups
+
+These are suggestions, not part of the rename:
+
+- One list of collections instead of registering each in three places
+  (`collections.ts` and the two globs in `src/lib/collections.ts`).
+- Replace the `[collection=collection]` param matcher with a plain
+  `[collection]` route that returns "not found" for unknown names. Fixed
+  routes such as `/docs` already win, so the matcher protects nothing.
+- Move the docs onto the same collection system. This is not planned, and the
+  docs would keep their sections and the `/docs` address.
+
+### Not included
+
+- Moving or renaming `src/content/docs/`.
+- Changing any front matter, review log entry or URL.
