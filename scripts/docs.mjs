@@ -49,10 +49,18 @@ function setValue(lines, key, value) {
 }
 
 /**
- * created: kept if set, else the date of the file's first commit, else today.
- * updated: today if the file has uncommitted changes (or is new), else kept, else the last commit.
+ * Both dates come from git, so they are always right and a wrong one is corrected on the next run.
+ * created: the date of the file's first commit (today if it has never been committed).
+ * updated: today if the file has uncommitted changes, otherwise the date of its last commit.
+ * The dates are saved in each page's front matter, so the site build never needs git.
  */
 function dates() {
+	// A shallow clone only knows the last few commits, which would give wrong dates
+	if (git('rev-parse', '--is-shallow-repository') === 'true') {
+		console.error('This is a shallow clone, so git dates would be wrong. Run: git fetch --unshallow');
+		process.exit(1);
+	}
+
 	let changed = 0;
 
 	for (const file of pages()) {
@@ -76,12 +84,13 @@ function dates() {
 			.at(-1);
 		const lastCommit = git('log', '-1', '--format=%cd', '--date=short', '--', file);
 
-		const created = getValue(parts.lines, 'created') ?? (firstCommit || today);
-		const updated = edited ? today : (getValue(parts.lines, 'updated') ?? (lastCommit || created));
+		const created = firstCommit || getValue(parts.lines, 'created') || today;
+		let updated = edited ? today : lastCommit || getValue(parts.lines, 'updated') || created;
+		if (updated < created) updated = created;
 
 		const before = parts.lines.join('\n');
 		setValue(parts.lines, 'created', created);
-		setValue(parts.lines, 'updated', updated < created ? created : updated);
+		setValue(parts.lines, 'updated', updated);
 
 		if (parts.lines.join('\n') !== before) {
 			writeFileSync(file, `---\n${parts.lines.join('\n')}\n---\n${parts.rest}`);
