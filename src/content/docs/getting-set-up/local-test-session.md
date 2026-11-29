@@ -11,6 +11,7 @@ tags: [testing, polls, sessions, sign-in]
 icon: '🧪'
 created: '2026-11-29'
 updated: '2026-11-29'
+revisions: 4
 ---
 
 Polls only work during a session, and sign-in codes only work on their own day. To test on a day with no club session, you need two things: the site must treat today as a session, and WordPress must have codes for today.

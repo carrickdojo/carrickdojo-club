@@ -28,6 +28,7 @@ const KEYS = [
 	'tracks',
 	'created',
 	'updated',
+	'revisions',
 	'appliesTo',
 	'assisted',
 	'related',
@@ -45,6 +46,8 @@ export interface DocMeta {
 	// Dates as 'YYYY-MM-DD'. Fill them in with `npm run docs:dates`.
 	created?: string;
 	updated?: string;
+	// How many times the page has been changed. Fill it in with `npm run docs:dates`.
+	revisions?: number;
 	tags?: string[];
 	icon?: string;
 	// The tool this page is written against, e.g. 'sveltekit', and its version as 'major.minor'
@@ -178,6 +181,16 @@ function parseDoc(slug: string, meta: unknown): DocMeta {
 		warn(`"${slug}" says it was updated before it was created`);
 	}
 
+	// Like the dates, a bad revisions count never stops the build
+	let revisions: number | undefined;
+	if (record.revisions !== undefined) {
+		if (Number.isInteger(record.revisions) && (record.revisions as number) > 0) {
+			revisions = record.revisions as number;
+		} else {
+			warn(`"${slug}" has a bad revisions count (run: npm run docs:dates)`);
+		}
+	}
+
 	return {
 		title,
 		description: text(slug, 'description', record.description),
@@ -191,6 +204,7 @@ function parseDoc(slug: string, meta: unknown): DocMeta {
 			record.status === undefined ? 'needs-review' : oneOf(slug, 'status', record.status, STATUSES),
 		created,
 		updated,
+		revisions,
 		tags: pageTags,
 		icon: text(slug, 'icon', record.icon),
 		tracks: track,

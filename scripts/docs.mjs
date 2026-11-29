@@ -1,5 +1,5 @@
 // Docs helper. Run it from the project folder with npm:
-//   npm run docs:dates                                    fills in and updates created/updated dates
+//   npm run docs:dates                                    fills in created, updated and revisions
 //   npm run docs:new -- how-to/my-guide "My guide"        makes a new page with good defaults
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -48,11 +48,19 @@ function setValue(lines, key, value) {
 	else lines[index] = line;
 }
 
+function setNumber(lines, key, value) {
+	const line = `${key}: ${value}`;
+	const index = lines.findIndex((item) => item.startsWith(`${key}:`));
+	if (index === -1) lines.push(line);
+	else lines[index] = line;
+}
+
 /**
  * Both dates come from git, so they are always right and a wrong one is corrected on the next run.
  * created: the date of the file's first commit (today if it has never been committed).
  * updated: today if the file has uncommitted changes, otherwise the date of its last commit.
- * The dates are saved in each page's front matter, so the site build never needs git.
+ * revisions: how many commits changed the file, plus one if it has uncommitted changes.
+ * These are saved in each page's front matter, so the site build never needs git.
  */
 function dates() {
 	// A shallow clone only knows the last few commits, which would give wrong dates
@@ -84,6 +92,9 @@ function dates() {
 		)
 			.split('\n')
 			.at(-1);
+		const commits = git('log', '--follow', '--format=%h', '--', file)
+			.split('\n')
+			.filter(Boolean).length;
 		const lastCommit = git('log', '-1', '--format=%cd', '--date=short', '--', file);
 
 		const created = firstCommit || getValue(parts.lines, 'created') || today;
@@ -93,10 +104,11 @@ function dates() {
 		const before = parts.lines.join('\n');
 		setValue(parts.lines, 'created', created);
 		setValue(parts.lines, 'updated', updated);
+		setNumber(parts.lines, 'revisions', commits + (edited ? 1 : 0));
 
 		if (parts.lines.join('\n') !== before) {
 			writeFileSync(file, `---\n${parts.lines.join('\n')}\n---\n${parts.rest}`);
-			console.log(`${file}: created ${created}, updated ${updated}`);
+			console.log(`${file}: created ${created}, updated ${updated}, revisions saved`);
 			changed++;
 		}
 	}

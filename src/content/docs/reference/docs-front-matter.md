@@ -11,6 +11,7 @@ tags: [content]
 icon: '📋'
 created: '2026-11-29'
 updated: '2026-11-29'
+revisions: 2
 ---
 
 The front matter is the block between the two `---` lines at the top of a docs page. Only `title` is needed. Everything else has a good default. The build checks all of it and reports mistakes.
@@ -34,10 +35,11 @@ The front matter is the block between the two `---` lines at the top of a docs p
 | `replacedBy`  | For a `deprecated` page: the slug of the page that replaces it         | none           |
 | `created`     | The date the page was created. Filled in for you                       | from git       |
 | `updated`     | The date the page last changed. Filled in for you                      | from git       |
+| `revisions`   | How many times the page has changed. Filled in for you                 | from git       |
 
 ## Dates
 
-Never type `created` or `updated`. Run `npm run docs:dates` before you commit and it works them out from git. See [Add a docs page](/docs/how-to/add-a-docs-page).
+Never type `created`, `updated` or `revisions`. Run `npm run docs:dates` before you commit and it works them out from git. `revisions` counts the commits that changed the page, plus one for changes you haven't committed yet. See [Add a docs page](/docs/how-to/add-a-docs-page).
 
 ## Status
 

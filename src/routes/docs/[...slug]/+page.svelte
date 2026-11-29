@@ -36,6 +36,9 @@
 		{#if data.doc.updated && data.doc.updated !== data.doc.created}
 			<span>Updated <time datetime={data.doc.updated}>{day(data.doc.updated)}</time></span>
 		{/if}
+		{#if data.doc.revisions}
+			<span>Revisions {data.doc.revisions}</span>
+		{/if}
 	</p>
 	<p class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
 		<a href="{REPO}/commits/main/{file}" class="hover:text-accent">View history</a>

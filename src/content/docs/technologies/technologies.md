@@ -12,6 +12,7 @@ tags: [tooling]
 icon: '🧰'
 created: '2026-11-29'
 updated: '2026-11-29'
+revisions: 4
 ---
 
 These are the main tools. The exact versions in the current build are on the [Site information](/docs/reference/site-information) page.

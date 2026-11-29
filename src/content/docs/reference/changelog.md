@@ -9,6 +9,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-11-29'
+revisions: 9
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -17,6 +18,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-11-29
 
+- **Low:** Docs pages show a Revisions count in the footer, filled in by `npm run docs:dates`. _Why:_ readers can see how much a page has been worked on.
 - **Medium:** Docs for how the site works (architecture, deploys, Markdown content, sessions, polls, sign-in and privacy, the projector screen), getting set up, testing polls at home, how-to guides, standards and technologies. _Why:_ nothing should be without documentation, and new team members need to find their way around.
 - **Low:** `AGENTS.md` for AI agents, a one-line `CLAUDE.md`, and a full README. _Why:_ one place that says how we work.
 - **Low:** Troubleshooting entries for build date errors, rejected sign-in codes, a dev server clash on port 5173 and an `app.d.ts` lint error. _Why:_ we hit these ourselves.
