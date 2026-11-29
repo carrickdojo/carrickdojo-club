@@ -18,6 +18,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-11-29
 
+- **Low:** Tidier badges, matching docs and safeguarding menus with a highlighted current page, and cards on the safeguarding landing page. _Why:_ easier to read and to find your way around.
 - **Low:** Three draft safeguarding pages (what it is, volunteer requirements, email and social media), moved from the main site and waiting for the Safeguarding Officer's review. "Reporting a concern" is not written yet. _Why:_ safeguarding moves to the club site.
 - **Medium:** Safeguarding pages at `/safeguarding`, kept apart from the docs but checked and reviewed the same way. No content or header link yet. _Why:_ safeguarding moves to the club site as short public pages.
 - **Low:** `npm run verify` runs the docs dates, lint, check and build in one go. _Why:_ one command before a merge, and the dates are never forgotten.

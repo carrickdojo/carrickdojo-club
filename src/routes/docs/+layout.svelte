@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { docs, docsNav } from '#lib/docs.ts';
+	import { menuHeading, menuLink } from '#lib/ui.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -17,16 +18,14 @@
 	<aside class="border-b border-muted/30 p-6 md:w-60 md:shrink-0 md:border-r md:border-b-0">
 		<nav aria-label="Docs">
 			{#each docsNav as s (s.slug)}
-				<h2 class="mt-4 mb-1 text-sm font-semibold tracking-wide text-muted uppercase first:mt-0">
-					{s.title}
-				</h2>
-				<ul class="space-y-1">
+				<h2 class={menuHeading}>{s.title}</h2>
+				<ul class="space-y-0.5">
 					{#each s.pages as doc (doc.slug)}
 						<li>
 							<a
 								href={resolve('/docs/[...slug]', { slug: doc.slug })}
 								aria-current={doc.slug === current?.slug ? 'page' : undefined}
-								class="hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+								class={menuLink}
 							>
 								{doc.title}
 							</a>
@@ -34,13 +33,13 @@
 					{/each}
 				</ul>
 			{/each}
-			<h2 class="mt-4 mb-1 text-sm font-semibold tracking-wide text-muted uppercase">More</h2>
-			<ul>
+			<h2 class={menuHeading}>More</h2>
+			<ul class="space-y-0.5">
 				<li>
 					<a
 						href={resolve('/docs/health')}
 						aria-current={page.url.pathname === '/docs/health' ? 'page' : undefined}
-						class="hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+						class={menuLink}
 					>
 						🩺 Docs health
 					</a>
@@ -49,7 +48,7 @@
 					<a
 						href={resolve('/docs/tags')}
 						aria-current={page.url.pathname === '/docs/tags' ? 'page' : undefined}
-						class="hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+						class={menuLink}
 					>
 						🏷️ Tags
 					</a>

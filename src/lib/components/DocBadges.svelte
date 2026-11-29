@@ -5,10 +5,10 @@
 
 	let { doc }: { doc: (typeof docs)[number] } = $props();
 
-	const base = 'rounded-full border px-2 py-0.5 text-xs';
-	const quiet = `${base} border-muted/40 text-muted`;
-	const strong = `${base} border-fg/60 font-semibold text-fg`;
-	const warning = `${base} border-accent font-semibold text-accent`;
+	const base = 'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs';
+	const quiet = `${base} bg-muted/10 text-muted`;
+	const strong = `${base} bg-fg/10 font-semibold text-fg`;
+	const warning = `${base} bg-accent/15 font-semibold text-accent ring-1 ring-accent/40 ring-inset`;
 
 	const STATUS = {
 		draft: { icon: '✏️', label: 'Draft', style: warning },
