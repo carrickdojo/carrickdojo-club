@@ -322,6 +322,12 @@ export const docs = parsed
 						.slice(0, 10);
 
 		const overdue = status === 'reviewed' && dueOn !== null && dueOn < today;
+		// Not overdue yet, but due within the next 30 days
+		const dueSoon =
+			status === 'reviewed' &&
+			dueOn !== null &&
+			!overdue &&
+			Date.parse(dueOn) - Date.parse(today) <= 30 * DAY_MS;
 		if (overdue) warn(`"${doc.slug}" is due for review (last reviewed ${reviewedOn})`);
 
 		// Has the tool this page is written against moved on since? Compared as 'major.minor'.
@@ -353,6 +359,7 @@ export const docs = parsed
 			reviewedOn,
 			dueOn,
 			overdue,
+			dueSoon,
 			lastReview: own.at(-1) ?? null
 		};
 	})

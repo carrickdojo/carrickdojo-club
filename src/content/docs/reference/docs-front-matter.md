@@ -50,9 +50,11 @@ Never type `created`, `updated` or `revisions`. Run `npm run docs:dates` before 
 
 ## Badges
 
-Every page shows badges under its title: its status, its volatility, and its tags. Three more appear only when they apply:
+Every page shows badges under its title: its status and its tags. More appear when they apply:
 
-- **Review overdue**: a mentor's last review is older than the volatility allows.
+- **Trusted by a mentor**: a mentor's review passed. It shows the date of that review, never a name.
+- **Freshness**: 🌱 fresh, 🍂 due for review within 30 days, or 🥀 overdue. How long a review stays fresh depends on `volatility`, so a page about something that changes often goes stale sooner.
+- **Checked by a ninja**: the latest review in the log was by a ninja.
 - **Written for a tool version**: the tool in use has moved to a different `major.minor` from `appliesTo`.
 - **AI helped write this**: `assisted` is `true`.
 

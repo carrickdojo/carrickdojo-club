@@ -6,27 +6,56 @@
 
 	const base = 'rounded-full border px-2 py-0.5 text-xs';
 	const quiet = `${base} border-muted/40 text-muted`;
+	const strong = `${base} border-fg/60 font-semibold text-fg`;
 	const warning = `${base} border-accent font-semibold text-accent`;
 
-	const tagTitle = (slug: string) => tags.find((tag) => tag.slug === slug)?.title ?? slug;
+	const STATUS = {
+		draft: { icon: '✏️', label: 'Draft', style: warning },
+		'needs-review': { icon: '👀', label: 'Needs review', style: warning },
+		reviewed: { icon: '✅', label: 'Reviewed', style: strong },
+		deprecated: { icon: '🗑️', label: 'Deprecated', style: warning }
+	} as const;
+	const status = $derived(STATUS[doc.status]);
+
+	const day = (date: string) =>
+		new Date(`${date}T12:00:00Z`).toLocaleDateString('en-IE', {
+			day: 'numeric',
+			month: 'short',
+			year: 'numeric',
+			timeZone: 'UTC'
+		});
+
+	const ninjaChecked = $derived(doc.lastReview?.role === 'ninja');
+
+	const tagInfo = (slug: string) => tags.find((tag) => tag.slug === slug);
 </script>
 
 <ul class="not-prose mb-6 flex flex-wrap gap-2">
-	<li class={doc.status === 'reviewed' ? quiet : warning}>{doc.status}</li>
-	<li class={quiet}>{doc.volatility} volatility</li>
-	{#if doc.overdue}
-		<li class={warning}>Review overdue since {doc.dueOn}</li>
+	<li class={status.style}>{status.icon} {status.label}</li>
+	<!-- Freshness only means something once a mentor has reviewed the page -->
+	{#if doc.status === 'reviewed' && doc.reviewedOn && doc.dueOn}
+		<li class={strong}>🛡️ Trusted by a mentor · {day(doc.reviewedOn)}</li>
+		{#if doc.overdue}
+			<li class={warning}>🥀 Overdue for review since {day(doc.dueOn)}</li>
+		{:else if doc.dueSoon}
+			<li class={warning}>🍂 Review due {day(doc.dueOn)}</li>
+		{:else}
+			<li class={quiet}>🌱 Fresh</li>
+		{/if}
+	{/if}
+	{#if ninjaChecked}
+		<li class={quiet}>🥷 Checked by a ninja</li>
 	{/if}
 	{#if doc.versionDrift}
 		<li class={warning}>
-			Written for {doc.versionDrift.name}
+			🧭 Written for {doc.versionDrift.name}
 			{doc.versionDrift.wrote}, now {doc.versionDrift.now}
 		</li>
 	{/if}
 	{#if doc.assisted}
-		<li class={quiet}>AI helped write this</li>
+		<li class={quiet}>🤖 AI helped write this</li>
 	{/if}
-	{#each doc.tags ?? [] as tag (tag)}
-		<li class={quiet}>{tagTitle(tag)}</li>
+	{#each doc.tags ?? [] as slug (slug)}
+		<li class={quiet}>{tagInfo(slug)?.icon ?? '🏷️'} {tagInfo(slug)?.title ?? slug}</li>
 	{/each}
 </ul>
