@@ -55,7 +55,7 @@ function unpublishedPages(): Plugin {
 			// Only a whole page file, not a query such as ?metadata or ?raw
 			if (id.includes('?') || !id.endsWith('.md')) return null;
 			const path = id.replaceAll('\\', '/');
-			if (!/\/src\/routes\/.+\/\+page\.md$|\/src\/content\/home\/.+\.md$/.test(path)) return null;
+			if (!/\/src\/content\/(?!polls\/)[^/]+\/.+\.md$/.test(path)) return null;
 
 			const front = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(code);
 			if (!front) return null;

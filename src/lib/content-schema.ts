@@ -37,12 +37,12 @@ export interface SectionConfig {
 }
 
 export interface PageInfo {
-	// The folder the page belongs to, e.g. 'docs' or 'safeguarding'
+	// The folder in src/content the page belongs to, e.g. 'docs' or 'safeguarding'
 	area: string;
 	// The name used by `related`, `replacedBy` and the review log. Docs leave out the 'docs/' part.
 	slug: string;
-	// The address of the page, or '' for a block that has none
-	route: string;
+	// The name in the address: 'reporting' for /safeguarding/reporting. Docs use the slug.
+	name: string;
 	// The file, from the project folder
 	file: string;
 }
@@ -50,33 +50,21 @@ export interface PageInfo {
 /**
  * Works out what a content file is from its path, or returns null if it is not in a valid place.
  *
- * /src/routes/docs/how-to/add-a-poll/+page.md      docs, slug 'how-to/add-a-poll'
- * /src/routes/safeguarding/reporting/+page.md      slug 'safeguarding/reporting'
- * /src/routes/safeguarding/+page.md                slug 'safeguarding/index', the landing page
- * /src/content/home/welcome.md                     a front page block, slug 'home/welcome'
+ * /src/content/docs/how-to/add-a-poll.md        docs, slug 'how-to/add-a-poll'
+ * /src/content/safeguarding/reporting.md        slug 'safeguarding/reporting', name 'reporting'
+ * /src/content/home/welcome-message.md          slug 'home/welcome-message'
+ *
+ * The docs have a section folder inside. Every other area keeps its files straight in its folder.
  */
 export function pageInfo(path: string): PageInfo | null {
 	const file = path.replace(/^\//, '');
 
-	const block = /^\/src\/content\/([^/]+)\/(.+)\.md$/.exec(path);
-	if (block) return { area: block[1], slug: `${block[1]}/${block[2]}`, route: '', file };
+	const docs = /^\/src\/content\/docs\/([^/]+\/[^/]+)\.md$/.exec(path);
+	if (docs) return { area: 'docs', slug: docs[1], name: docs[1], file };
 
-	const landing = /^\/src\/routes\/([^/]+)\/\+page\.md$/.exec(path);
-	if (landing) {
-		// The docs have no landing page: /docs sends readers to the welcome page
-		if (landing[1] === 'docs') return null;
-		return { area: landing[1], slug: `${landing[1]}/index`, route: `/${landing[1]}`, file };
-	}
-
-	const page = /^\/src\/routes\/([^/]+)\/(.+)\/\+page\.md$/.exec(path);
-	if (page) {
-		const [, area, rest] = page;
-		return {
-			area,
-			slug: area === 'docs' ? rest : `${area}/${rest}`,
-			route: `/${area}/${rest}`,
-			file
-		};
+	const page = /^\/src\/content\/([^/]+)\/([^/]+)\.md$/.exec(path);
+	if (page && page[1] !== 'docs') {
+		return { area: page[1], slug: `${page[1]}/${page[2]}`, name: page[2], file };
 	}
 
 	return null;
@@ -84,5 +72,14 @@ export function pageInfo(path: string): PageInfo | null {
 
 // The area that a section.ts file belongs to, or null if it is somewhere else
 export function sectionArea(path: string): string | null {
-	return /^\/src\/(?:routes|content)\/([^/]+)\/section\.ts$/.exec(path)?.[1] ?? null;
+	return /^\/src\/content\/([^/]+)\/section\.ts$/.exec(path)?.[1] ?? null;
+}
+
+/**
+ * The address of a picture named in a page's front matter, such as './welcome.svg', worked out
+ * from the page's own file. Pictures sit beside the Markdown file, in the same folder.
+ */
+export function imagePath(file: string, image: string): string {
+	const folder = file.replace(/[^/]+$/, '');
+	return `/${folder}${image.replace(/^\.\//, '')}`;
 }

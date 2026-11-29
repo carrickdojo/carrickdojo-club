@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { AUDIENCE_LABELS } from '#lib/content-schema.ts';
 	import type { Page } from '#lib/content.ts';
-	import { tags } from '../../routes/docs/tags';
+	import { tags } from '../../content/docs/tags';
 
 	let { doc }: { doc: Page } = $props();
 

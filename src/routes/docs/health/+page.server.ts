@@ -5,7 +5,7 @@ import type { PageServerLoad } from './$types';
 export const prerender = true;
 
 // The page text, read here so it never reaches the browser
-const text = import.meta.glob<string>('/src/routes/docs/**/+page.md', {
+const text = import.meta.glob<string>('/src/content/docs/**/*.md', {
 	eager: true,
 	query: '?raw',
 	import: 'default'
@@ -22,7 +22,7 @@ const day = (date: string) =>
 // Which pages link to which: `related` lists, plus links like (/docs/how-to/add-a-poll) in the text
 const linked = new Set<string>();
 for (const doc of docs) {
-	const body = text[`/src/routes/docs/${doc.slug}/+page.md`] ?? '';
+	const body = text[`/src/content/docs/${doc.slug}.md`] ?? '';
 	const found = [...body.matchAll(/\]\(\/docs\/([a-z0-9/-]+)(?:#[^)]*)?\)/g)].map((m) => m[1]);
 	for (const slug of [...found, ...doc.related]) {
 		if (slug !== doc.slug) linked.add(slug);
@@ -34,10 +34,14 @@ export const load: PageServerLoad = () => {
 	// Pages that aren't published are only listed when you run `npm run dev`.
 	const everything = allPages.filter(isVisible);
 
-	const item = (page: { slug: string; title: string; route: string }, detail: string) => ({
+	const item = (
+		page: { slug: string; name: string; area: string; title: string },
+		detail: string
+	) => ({
 		slug: page.slug,
 		title: page.title,
-		route: page.route,
+		name: page.name,
+		area: page.area,
 		detail
 	});
 

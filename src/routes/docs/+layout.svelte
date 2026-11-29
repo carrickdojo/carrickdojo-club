@@ -1,15 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import ContentPage from '#lib/components/ContentPage.svelte';
-	import { docsNav, pageForRoute } from '#lib/content.ts';
+	import { docsNav, pageBySlug } from '#lib/content.ts';
 	import { menuHeading, menuLink } from '#lib/ui.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
-	// The doc and section we're on, worked out from the route
-	const current = $derived(pageForRoute(page.route.id));
+	// The doc and section we're on, worked out from the address
+	const current = $derived(pageBySlug(page.params.slug));
 	const section = $derived(docsNav.find((s) => s.slug === current?.section));
 
 	const crumb = "before:mr-2 before:content-['/']";
@@ -24,7 +23,7 @@
 					{#each s.pages as doc (doc.slug)}
 						<li>
 							<a
-								href={resolve(doc.route as '/')}
+								href={resolve('/docs/[...slug]', { slug: doc.slug })}
 								aria-current={doc.slug === current?.slug ? 'page' : undefined}
 								class={menuLink}
 							>
@@ -63,7 +62,12 @@
 			<nav aria-label="Breadcrumb" class="px-6 pt-6 text-sm text-muted">
 				<ol class="flex flex-wrap gap-2">
 					<li>
-						<a href={resolve('/docs/start-here/welcome')} class="hover:text-accent"> Docs </a>
+						<a
+							href={resolve('/docs/[...slug]', { slug: 'start-here/welcome' })}
+							class="hover:text-accent"
+						>
+							Docs
+						</a>
 					</li>
 					<li class={crumb}>{section.title}</li>
 					<li class="{crumb} text-fg" aria-current="page">{current.title}</li>
@@ -71,12 +75,6 @@
 			</nav>
 		{/if}
 
-		{#if current}
-			<ContentPage page={current} sectionTitle="Docs">
-				{@render children()}
-			</ContentPage>
-		{:else}
-			{@render children()}
-		{/if}
+		{@render children()}
 	</div>
 </div>

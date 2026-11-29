@@ -1,10 +1,10 @@
 // Finds the content pages and reads their front matter. Shared by docs.mjs, check-content.mjs and
-// check-build.mjs. Every +page.md in src/routes is a page, and so is every file in src/content/home.
+// check-build.mjs. Every .md file in a folder of src/content is a page, except the polls, which are
+// data. The review log and the session schedule sit straight in src/content, so they are not pages.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROUTES = 'src/routes';
-const HOME = 'src/content/home';
+const CONTENT = 'src/content';
 
 function walk(dir, wanted) {
 	if (!existsSync(dir)) return [];
@@ -17,10 +17,11 @@ function walk(dir, wanted) {
 
 // Every content page, as a path from the project folder
 export function contentFiles() {
-	return [
-		...walk(ROUTES, (name) => name === '+page.md'),
-		...walk(HOME, (name) => name.endsWith('.md'))
-	].sort();
+	if (!existsSync(CONTENT)) return [];
+	return readdirSync(CONTENT, { withFileTypes: true })
+		.filter((entry) => entry.isDirectory() && entry.name !== 'polls')
+		.flatMap((entry) => walk(join(CONTENT, entry.name), (name) => name.endsWith('.md')))
+		.sort();
 }
 
 // Front matter is the lines between the first two --- lines

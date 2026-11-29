@@ -1,6 +1,6 @@
-import { sections as docSections } from '../routes/docs/sections';
-import { tags } from '../routes/docs/tags';
-import { tracks } from '../routes/docs/tracks';
+import { sections as docSections } from '../content/docs/sections';
+import { tags } from '../content/docs/tags';
+import { tracks } from '../content/docs/tracks';
 import { buildInfo } from '#lib/build-info.ts';
 import {
 	APPROVERS,
@@ -8,6 +8,7 @@ import {
 	LEVELS,
 	OUTCOMES,
 	pageInfo,
+	imagePath,
 	ROLES,
 	sectionArea,
 	STATUSES,
@@ -325,22 +326,20 @@ function parseReview(position: number, entry: unknown): Review | null {
 	};
 }
 
-// Front matter only. A page's text is its own route (a +page.md), so it is never loaded here.
-// Every +page.md in src/routes is a content page, and so is every file in src/content/home.
-const metadata = import.meta.glob<unknown>(
-	['/src/routes/**/+page.md', '/src/content/home/**/*.md'],
-	{
-		eager: true,
-		query: '?metadata',
-		import: 'metadata'
-	}
-);
+// Front matter only. A page's text is loaded separately, one page at a time, by its route.
+// Every Markdown file in a folder of src/content is a page, except the polls and the files that
+// sit straight in src/content (the review log and the session schedule), which are data.
+const metadata = import.meta.glob<unknown>(['/src/content/*/**/*.md', '!/src/content/polls/**'], {
+	eager: true,
+	query: '?metadata',
+	import: 'metadata'
+});
 
 // The defaults of each area, from the section.ts file in its folder
-const sectionFiles = import.meta.glob<SectionConfig>(
-	['/src/routes/*/section.ts', '/src/content/*/section.ts'],
-	{ eager: true, import: 'section' }
-);
+const sectionFiles = import.meta.glob<SectionConfig>('/src/content/*/section.ts', {
+	eager: true,
+	import: 'section'
+});
 const areas = new Map<string, SectionConfig>();
 for (const [path, config] of Object.entries(sectionFiles)) {
 	const area = sectionArea(path);
@@ -375,14 +374,11 @@ const parsedReviews: Review[] = reviewList
 
 const today = new Date().toISOString().slice(0, 10);
 
-// e.g. '/src/routes/docs/reference/changelog/+page.md' becomes slug 'reference/changelog'
+// e.g. '/src/content/docs/reference/changelog.md' becomes slug 'reference/changelog'
 const parsed = Object.entries(metadata).map(([path, meta]) => {
 	const info = pageInfo(path);
 	if (!info) {
-		fail(
-			path,
-			'a content page is a +page.md inside a section folder, such as src/routes/safeguarding'
-		);
+		fail(path, 'a content page is a .md file in a folder of src/content, such as src/content/home');
 	}
 	const config = areas.get(info.area);
 	if (!config) fail(info.slug, `the folder "${info.area}" needs a section.ts file`);
@@ -493,14 +489,25 @@ export function sectionPages(area: string): Page[] {
 }
 
 /**
- * The page at a route id, such as '/docs/how-to/add-a-poll' (page.route.id), published or not.
- * The layout decides what to show for one that isn't published.
- *
- * resolve() only knows the fixed addresses, so links to a page in a template are written
- * resolve(page.route as '/'). The cast is only for the type checker.
+ * The page with this slug, published or not. The route decides what to show for one that isn't
+ * published (a 404 on the live site). Slugs: 'safeguarding/reporting', 'docs' ones leave out
+ * 'docs/', such as 'how-to/add-a-poll'.
  */
-export function pageForRoute(routeId: string | null | undefined): Page | undefined {
-	return routeId ? everyPage.find((page) => page.route === routeId) : undefined;
+export function pageBySlug(slug: string | null | undefined): Page | undefined {
+	return slug ? everyPage.find((page) => page.slug === slug) : undefined;
+}
+
+// Pictures beside the Markdown files. Only the address is used, the file is not read.
+const pictures = import.meta.glob<string>('/src/content/*/*.{svg,png,jpg,jpeg,webp,avif,gif}', {
+	eager: true,
+	query: '?url',
+	import: 'default'
+});
+
+/** The address of a page's picture (its `image` front matter), or undefined if it has none */
+export function imageFor(page: Page): string | undefined {
+	if (!page.image) return undefined;
+	return pictures[imagePath(page.file, page.image)];
 }
 
 // The log, without entries for pages that don't exist (renamed or deleted)

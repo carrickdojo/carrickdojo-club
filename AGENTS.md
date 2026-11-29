@@ -50,12 +50,12 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 - `Handle` comes from `@sveltejs/kit/hooks`.
 - Imports use `#lib/...` and include the `.ts` extension.
 - Pages use `PageProps` / `LayoutProps` from `./$types`, or ESLint can't resolve the types.
-- Internal links must use `resolve()` from `$app/paths` with real route IDs, e.g. `resolve('/docs/tags/[tag]', { tag })`. A link to a content page uses its `route`: `resolve(page.route as '/')` (the cast is only for the type checker).
+- Internal links must use `resolve()` from `$app/paths` with real route IDs, e.g. `resolve('/docs/tags/[tag]', { tag })`. A link to a content page uses its area's route, e.g. `resolve('/docs/[...slug]', { slug: page.slug })` or `resolve('/safeguarding/[slug]', { slug: page.name })`.
 - If the editor shows errors but `npm run check` and `npm run lint` pass, restart the ESLint and Svelte language servers.
 
 ## Content (Markdown with mdsvex)
 
-- Every page is a folder with a `+page.md` in it, and its pictures beside it. Docs: `src/routes/docs/<section>/<page>/+page.md`, with front matter `title`, `description`, `order`, `level`. Sections are listed in `src/routes/docs/sections.ts`. Safeguarding: `src/routes/safeguarding/<page>/+page.md`. Each area has a `section.ts` with its defaults. Front page sections: `src/content/home/*.md`.
+- All content is in `src/content/<area>/`, one Markdown file per page, with its picture beside it (`image` and `imageAlt` in the front matter). Docs: `src/content/docs/<section>/<page>.md`, with front matter `title`, `description`, `order`, `level`; sections are listed in `src/content/docs/sections.ts`. Safeguarding: `src/content/safeguarding/<page>.md`. Front page: `src/content/home/welcome-message.md`. Charter: `src/content/charter/club-charter.md`. Each area has a `section.ts` with its defaults. Routes are made by hand in `src/routes/`, only for the areas in use, and each shows its Markdown. No content goes in `src/routes`.
 - **Pages are unpublished unless they say `published: true`.** Only a published page is on the live site, and a section can require a review first. Never publish a page for the user. The repository is public, so `published` is not privacy.
 - Session schedule: `src/content/sessions.md`.
 - Polls: `src/content/polls/<slug>.md`. Each file is a questionnaire. Poll IDs must be unique across all files.
@@ -78,6 +78,6 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 
 ## Documentation
 
-Nothing ships without documentation. Every new feature needs a docs page (or an update to one) and a changelog entry in `src/routes/docs/reference/changelog/+page.md`. See the docs in `src/routes/docs/` for how pages are written.
+Nothing ships without documentation. Every new feature needs a docs page (or an update to one) and a changelog entry in `src/content/docs/reference/changelog.md`. See the docs in `src/content/docs/` for how pages are written.
 
 Every docs page has `created` and `updated` dates. After editing any docs page, run `npm run docs:dates` so `updated` is today. Make new pages with `npm run docs:new`.

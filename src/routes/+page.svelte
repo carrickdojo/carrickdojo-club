@@ -1,5 +1,6 @@
 <script lang="ts">
 	import roundel from '#lib/assets/coderdojo-roundel.svg';
+	import ContentPage from '#lib/components/ContentPage.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -13,12 +14,10 @@
 	/>
 </svelte:head>
 
-{#if data.blocks.length > 0}
-	{#each data.blocks as item (item.block.slug)}
-		<section class="mx-auto prose w-full p-6">
-			<item.content />
-		</section>
-	{/each}
+{#if data.page}
+	<ContentPage page={data.page} sectionTitle="Welcome" image={data.image}>
+		<data.content />
+	</ContentPage>
 {:else}
 	<main class="grid min-h-dvh place-items-center p-6 text-center">
 		<div class="max-w-md space-y-6">

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { docs } from '#lib/content.ts';
-import { tags } from '../../tags';
+import { tags } from '../../../../content/docs/tags';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const prerender = true;

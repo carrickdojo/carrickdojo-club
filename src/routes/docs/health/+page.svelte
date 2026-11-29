@@ -3,6 +3,14 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	// Each area has its own address for a page
+	const link = (item: { area: string; slug: string; name: string }) => {
+		if (item.area === 'docs') return resolve('/docs/[...slug]', { slug: item.slug });
+		if (item.area === 'safeguarding') return resolve('/safeguarding/[slug]', { slug: item.name });
+		if (item.area === 'charter') return resolve('/charter');
+		return resolve('/');
+	};
 </script>
 
 <svelte:head>
@@ -23,7 +31,7 @@
 			<ul>
 				{#each group.items as item (item.slug)}
 					<li>
-						<a href={resolve(item.route as '/')}>{item.title}</a>
+						<a href={link(item)}>{item.title}</a>
 						<span class="text-muted">· {item.detail}</span>
 					</li>
 				{/each}

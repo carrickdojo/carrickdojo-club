@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { contentFiles, getValue, readPage } from './content-files.mjs';
 
-const DOCS = 'src/routes/docs';
+const DOCS = 'src/content/docs';
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date());
 
 function git(...args) {
@@ -105,15 +105,14 @@ function newPage(slug, title) {
 		process.exit(1);
 	}
 
-	const folder = join(DOCS, slug);
-	const file = join(folder, '+page.md');
+	const file = join(DOCS, `${slug}.md`);
 	if (existsSync(file)) {
 		console.error(`${file} already exists.`);
 		process.exit(1);
 	}
 
 	const quoted = /[:#'"]/.test(title) ? JSON.stringify(title) : title;
-	mkdirSync(folder, { recursive: true });
+	mkdirSync(join(DOCS, section), { recursive: true });
 	writeFileSync(
 		file,
 		`---
