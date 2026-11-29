@@ -1,0 +1,11 @@
+# Settings for gitleaks, the tool that scans our code for secrets such as passwords, keys and
+# tokens before they can reach GitHub. It runs in GitHub (see .github/workflows/gitleaks.yml).
+
+title = "CarrickDojo club site"
+
+# Start from gitleaks's built-in rules, which know hundreds of kinds of secret
+[extend]
+useDefault = true
+
+# To add our own rules, or to allow something that is flagged by mistake, add them below.
+# Docs: https://github.com/gitleaks/gitleaks#configuration

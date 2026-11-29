@@ -1,0 +1,32 @@
+# Scans every push and pull request for secrets (passwords, keys, tokens) with gitleaks. It runs on
+# `dev` and `main`, so a secret is caught before anything goes live. The settings are in
+# .gitleaks.toml. Organisation repos need a free licence key, saved as the GITLEAKS_LICENSE secret.
+name: Gitleaks
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+  workflow_dispatch:
+
+# The scan only reads the code. It may comment on a pull request if it finds something.
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      # Full history, so every commit in the push is scanned and not only the newest
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+          # Say where our settings are, in case the action looks for a different file name
+          GITLEAKS_CONFIG: .gitleaks.toml
