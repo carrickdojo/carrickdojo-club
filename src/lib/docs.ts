@@ -263,6 +263,13 @@ const metadata = import.meta.glob<unknown>('/src/content/docs/**/*.md', {
 	import: 'metadata'
 });
 
+// Safeguarding pages live outside the docs, at /safeguarding, but are checked the same way
+const safeguardingMetadata = import.meta.glob<unknown>('/src/content/safeguarding/**/*.md', {
+	eager: true,
+	query: '?metadata',
+	import: 'metadata'
+});
+
 const reviewFile = import.meta.glob<unknown>('/src/content/reviews.md', {
 	eager: true,
 	query: '?metadata',
@@ -287,7 +294,7 @@ const parsedReviews: Review[] = reviewList
 const today = new Date().toISOString().slice(0, 10);
 
 // e.g. '/src/content/docs/reference/changelog.md' becomes slug 'reference/changelog'
-const parsed = Object.entries(metadata).map(([path, meta]) => {
+const docsParsed = Object.entries(metadata).map(([path, meta]) => {
 	const slug = path.replace('/src/content/docs/', '').replace(/\.md$/, '');
 	const section = slug.split('/')[0];
 	if (!sections.some((s) => s.slug === section)) {
@@ -296,9 +303,17 @@ const parsed = Object.entries(metadata).map(([path, meta]) => {
 	return { ...parseDoc(slug, meta), slug, section };
 });
 
+// e.g. '/src/content/safeguarding/reporting.md' becomes slug 'safeguarding/reporting'
+const safeguardingParsed = Object.entries(safeguardingMetadata).map(([path, meta]) => {
+	const slug = path.replace('/src/content/', '').replace(/\.md$/, '');
+	return { ...parseDoc(slug, meta), slug, section: 'safeguarding' };
+});
+
+const parsed = [...docsParsed, ...safeguardingParsed];
+
 const slugs = new Set(parsed.map((doc) => doc.slug));
 
-export const docs = parsed
+const everyPage = parsed
 	.map((doc) => {
 		const own = parsedReviews.filter((review) => review.page === doc.slug);
 		// Only a mentor's review that found nothing wrong, or fixed it, makes a page reviewed
@@ -365,9 +380,13 @@ export const docs = parsed
 	})
 	.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
+// The docs, and the safeguarding pages kept apart from them
+export const docs = everyPage.filter((page) => page.section !== 'safeguarding');
+export const safeguarding = everyPage.filter((page) => page.section === 'safeguarding');
+
 // The log, without entries for pages that don't exist (renamed or deleted)
 export const reviews: Review[] = parsedReviews.filter((review) => {
-	const exists = docs.some((doc) => doc.slug === review.page);
+	const exists = everyPage.some((page) => page.slug === review.page);
 	if (!exists) warn(`reviews.md: "${review.page}" is not a docs page, so it was ignored`);
 	return exists;
 });

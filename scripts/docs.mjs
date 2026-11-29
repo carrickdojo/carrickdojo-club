@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DOCS = 'src/content/docs';
+const SAFEGUARDING = 'src/content/safeguarding';
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date());
 
 function git(...args) {
@@ -73,7 +74,8 @@ function dates() {
 
 	let changed = 0;
 
-	for (const file of pages()) {
+	const safeguarding = existsSync(SAFEGUARDING) ? pages(SAFEGUARDING) : [];
+	for (const file of [...pages(), ...safeguarding]) {
 		const parts = split(readFileSync(file, 'utf8'));
 		if (!parts) {
 			console.warn(`${file}: no front matter, skipped`);

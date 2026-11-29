@@ -9,7 +9,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-11-29'
-revisions: 12
+revisions: 14
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -18,6 +18,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-11-29
 
+- **Medium:** Safeguarding pages at `/safeguarding`, kept apart from the docs but checked and reviewed the same way. No content or header link yet. _Why:_ safeguarding moves to the club site as short public pages.
 - **Low:** `npm run verify` runs the docs dates, lint, check and build in one go. _Why:_ one command before a merge, and the dates are never forgotten.
 - **Medium:** Tag pages at `/docs/tags/[tag]` and a tag index at `/docs/tags`. Tag badges link to them. _Why:_ readers can find pages by topic across sections.
 - **Medium:** Docs health page at `/docs/health`, listing pages that are overdue, drifted, not reviewed or orphaned. _Why:_ mentors can see what needs attention without opening every page.
