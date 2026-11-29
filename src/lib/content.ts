@@ -37,7 +37,7 @@ const KEYS = [
 	'replacedBy'
 ];
 
-export interface DocMeta {
+export interface ContentMeta {
 	title: string;
 	description?: string;
 	order?: number;
@@ -102,7 +102,7 @@ function oneOf<T extends string>(
 /**
  * Checks a page's front matter. A mistake stops the build, rather than breaking the live site.
  */
-function parseDoc(slug: string, meta: unknown): DocMeta {
+function parseDoc(slug: string, meta: unknown): ContentMeta {
 	if (typeof meta !== 'object' || meta === null || Array.isArray(meta)) {
 		fail(slug, 'missing front matter');
 	}

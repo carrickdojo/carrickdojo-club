@@ -9,7 +9,7 @@ tags: [polls, content]
 icon: '💡'
 created: '2026-11-24'
 updated: '2026-11-29'
-revisions: 8
+revisions: 9
 ---
 
 ## Proposal: quiz support for polls
@@ -44,6 +44,8 @@ once a questionnaire has more than a few polls.
 - Multiple correct answers.
 
 ## Proposal: rename "docs" to "content" in the code
+
+**Status: done on 2026-11-29.** The text below is kept as the record of the plan.
 
 ### Problem
 

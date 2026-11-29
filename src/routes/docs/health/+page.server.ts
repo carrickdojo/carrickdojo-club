@@ -1,4 +1,4 @@
-import { collectionPages, docs } from '#lib/docs.ts';
+import { collectionPages, docs } from '#lib/content.ts';
 import { collections } from '../../../content/collections';
 import type { PageServerLoad } from './$types';
 

@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { docs } from '#lib/docs.ts';
+import { docs } from '#lib/content.ts';
 import { tags } from '../../../../content/docs/tags';
 import type { EntryGenerator, PageLoad } from './$types';
 

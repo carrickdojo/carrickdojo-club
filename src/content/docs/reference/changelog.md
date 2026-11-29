@@ -9,7 +9,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-11-29'
-revisions: 19
+revisions: 20
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -18,6 +18,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-11-29
 
+- **Low:** The "docs" code is renamed to "content": `src/lib/docs.ts` is now `src/lib/content.ts`, `DocMeta` is `ContentMeta` and `DocBadges.svelte` is `ContentBadges.svelte`. Nothing changes on the site, and `/docs` stays as it is. _Why:_ the loader serves all site content, so the old name was misleading.
 - **Low:** A written plan to rename the "docs" code to "content" (`docs.ts` to `content.ts`), with `/docs` staying as it is, on the Change proposals page. Nothing is renamed yet. _Why:_ the loader now serves all site content, so its name is misleading.
 - **Medium:** Content collections: any folder of Markdown in `src/content/` can become public pages (`/safeguarding`, `/charter`) or front page sections, with one loader, menu and review process. Safeguarding moved onto it, the charter has its own collection (no pages yet), and the health page covers every collection. _Why:_ one general solution instead of a copy for each part of the site.
 - **Low:** Tidier badges, matching docs and safeguarding menus with a highlighted current page, and cards on the safeguarding landing page. _Why:_ easier to read and to find your way around.

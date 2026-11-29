@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import DocBadges from '#lib/components/DocBadges.svelte';
+	import ContentBadges from '#lib/components/ContentBadges.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -18,7 +18,7 @@
 <article class="mx-auto prose w-full p-6">
 	<h1 class="mb-4 text-3xl font-bold">{data.index?.title ?? data.config.title}</h1>
 	{#if data.index && data.content}
-		<DocBadges doc={data.index} />
+		<ContentBadges doc={data.index} />
 		<data.content />
 	{:else}
 		<p>{data.config.description}</p>

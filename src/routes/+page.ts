@@ -1,5 +1,5 @@
 import { collectionBodies } from '#lib/collections.ts';
-import { collectionPages } from '#lib/docs.ts';
+import { collectionPages } from '#lib/content.ts';
 import type { PageLoad } from './$types';
 
 // The front page is built from the Markdown files in src/content/home, in order

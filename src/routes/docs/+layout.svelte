@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { docs, docsNav } from '#lib/docs.ts';
+	import { docs, docsNav } from '#lib/content.ts';
 	import { menuHeading, menuLink } from '#lib/ui.ts';
 	import type { LayoutProps } from './$types';
 

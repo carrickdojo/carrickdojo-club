@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import type { docs } from '#lib/docs.ts';
+	import type { docs } from '#lib/content.ts';
 	import { tags } from '../../content/docs/tags';
 
 	let { doc }: { doc: (typeof docs)[number] } = $props();

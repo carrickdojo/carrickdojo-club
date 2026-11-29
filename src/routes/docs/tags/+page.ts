@@ -1,4 +1,4 @@
-import { docs } from '#lib/docs.ts';
+import { docs } from '#lib/content.ts';
 import { tags } from '../../../content/docs/tags';
 import type { PageLoad } from './$types';
 

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { collectionBodies } from '#lib/collections.ts';
-import { collectionPages } from '#lib/docs.ts';
+import { collectionPages } from '#lib/content.ts';
 import { collections } from '../../content/collections';
 import type { EntryGenerator, PageLoad } from './$types';
 

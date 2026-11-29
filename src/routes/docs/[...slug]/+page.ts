@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { Component } from 'svelte';
-import { docs } from '#lib/docs.ts';
+import { docs } from '#lib/content.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 
 // Docs are built once into plain HTML: fast, and they need no server
