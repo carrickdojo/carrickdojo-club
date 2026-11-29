@@ -1,3 +1,10 @@
+---
+title: Change proposals
+description: One line on what this page is for.
+order: 4
+level: intermediate
+---
+
 ## Proposal: quiz support for polls
 
 ### Problem

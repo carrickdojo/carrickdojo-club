@@ -24,13 +24,13 @@ The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), liv
 
 Run all of these in the project folder.
 
-| Command             | What it does                                            |
-| ------------------- | ------------------------------------------------------- |
-| `npm run dev`       | Starts the dev server on http://localhost:5173          |
-| `npm run check`     | Syncs SvelteKit types, then type-checks with svelte-check |
-| `npm run lint`      | Prettier check, then ESLint                             |
-| `npm run format`    | Rewrites files with Prettier                            |
-| `npm run build`     | Production build (also checks content files)            |
+| Command          | What it does                                              |
+| ---------------- | --------------------------------------------------------- |
+| `npm run dev`    | Starts the dev server on http://localhost:5173            |
+| `npm run check`  | Syncs SvelteKit types, then type-checks with svelte-check |
+| `npm run lint`   | Prettier check, then ESLint                               |
+| `npm run format` | Rewrites files with Prettier                              |
+| `npm run build`  | Production build (also checks content files)              |
 
 ## Stack
 

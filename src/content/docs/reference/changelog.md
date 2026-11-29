@@ -9,6 +9,13 @@ Each entry records what changed, why, and how important it was.
 
 Impact levels: **Critical** (security or site down) · **High** (broken feature) · **Medium** (new feature or improvement) · **Low** (cosmetic, tidy-up)
 
+## 2026-11-29
+
+- **Medium:** Docs for how the site works (architecture, deploys, Markdown content, sessions, polls, sign-in and privacy, the projector screen), getting set up, testing polls at home, how-to guides, standards and technologies. _Why:_ nothing should be without documentation, and new team members need to find their way around.
+- **Low:** `AGENTS.md` for AI agents, a one-line `CLAUDE.md`, and a full README. _Why:_ one place that says how we work.
+- **Low:** Troubleshooting entries for build date errors, rejected sign-in codes, a dev server clash on port 5173 and an `app.d.ts` lint error. _Why:_ we hit these ourselves.
+- **Low:** Docs and README point to the official plugin repo, `carrickdojo/carrickdojo-headless-wordpress-plugin`. _Why:_ all official repos are in the carrickdojo organisation.
+
 ## 2026-11-24
 
 - **Medium:** Projector screen at `/screen/polls`, for the screen and mentor codes: a live turnout bar, a countdown ring, results that appear when a poll closes, and updates every 30 seconds. _Why:_ the whole room can follow the polls, and only totals are shown while a poll is open.
