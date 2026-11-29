@@ -1,5 +1,5 @@
-# Whenever `main` changes, copy it to the `prod` branch. Vercel's production site is built from
-# `prod`, so nothing goes live until it has been merged into `main`.
+# Whenever `main` changes, move the `prod` branch to the same commit. Vercel's production site is
+# built from `prod`, so nothing goes live until it has been merged into `main`.
 name: Push commit
 on:
   push:
@@ -12,11 +12,11 @@ jobs:
   report:
     runs-on: ubuntu-latest
     steps:
+      # Full history, so git can tell whether `prod` can simply move forward to this commit
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref }}
+          fetch-depth: 0
 
-      - uses: stefanzweifel/git-auto-commit-action@v7
-        with:
-          commit_message: Recommit
-          branch: prod
+      # Moves `prod` to this commit, and creates it if it doesn't exist. There is no force: git
+      # refuses if `prod` has commits that `main` doesn't, so nothing on `prod` is overwritten.
+      - run: git push origin HEAD:refs/heads/prod
