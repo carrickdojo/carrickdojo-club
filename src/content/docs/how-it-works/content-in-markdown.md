@@ -3,6 +3,10 @@ title: Content in Markdown
 description: How docs, polls and the session schedule are written as Markdown files, and how they are checked.
 order: 3
 level: beginner
+volatility: medium
+status: needs-review
+tags: [content]
+icon: '📝'
 ---
 
 Most of our content is Markdown (`.md`) files in `src/content/`. The web team edits them like any other file, and the site reads them. This is done with [mdsvex](https://mdsvex.pages.dev/).

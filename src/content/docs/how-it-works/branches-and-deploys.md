@@ -3,6 +3,10 @@ title: Branches and deploys
 description: How a change gets from your laptop to the live site.
 order: 2
 level: beginner
+volatility: high
+status: needs-review
+tags: [deploys, tooling]
+icon: '🚀'
 ---
 
 ## The branches

@@ -3,6 +3,10 @@ title: The technologies
 description: The tools the club site is built with, and where to learn more about each.
 order: 1
 level: beginner
+volatility: high
+status: needs-review
+tags: [tooling]
+icon: '🧰'
 ---
 
 These are the main tools. The exact versions in the current build are on the [Site information](/docs/reference/site-information) page.

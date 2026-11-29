@@ -3,6 +3,9 @@ title: Changelog
 description: What changed on the site, why, and how important it was.
 order: 2
 level: beginner
+volatility: low
+status: needs-review
+icon: '📜'
 ---
 
 Each entry records what changed, why, and how important it was.

@@ -3,6 +3,10 @@ title: Architecture overview
 description: The big picture, which parts of the system do what, and where the code lives.
 order: 1
 level: beginner
+volatility: medium
+status: needs-review
+tags: [content, wordpress]
+icon: '🏗️'
 ---
 
 The club site has three parts that work together.

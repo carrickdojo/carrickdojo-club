@@ -3,6 +3,10 @@ title: Sign-in and privacy
 description: How ninjas and mentors sign in with a code, and the privacy rules the site follows.
 order: 6
 level: intermediate
+volatility: medium
+status: needs-review
+tags: [sign-in, privacy]
+icon: '🔑'
 ---
 
 The club site is for children, so we collect as little as possible. There are no accounts. A ninja signs in with a **code on a slip of paper**, valid for one session.

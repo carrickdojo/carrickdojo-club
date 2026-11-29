@@ -3,6 +3,10 @@ title: Testing polls at home
 description: How to run a test session on your own computer when there is no real session.
 order: 2
 level: intermediate
+volatility: medium
+status: needs-review
+tags: [testing, polls, sessions, sign-in]
+icon: '🧪'
 ---
 
 Polls only work during a session, and sign-in codes only work on their own day. To test on a day with no club session, you need two things: the site must treat today as a session, and WordPress must have codes for today.

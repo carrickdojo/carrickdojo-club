@@ -3,6 +3,10 @@ title: Laptop setup
 description: Get the club site running on your own computer.
 order: 1
 level: beginner
+volatility: high
+status: needs-review
+tags: [setup, tooling]
+icon: '💻'
 ---
 
 These steps assume Linux. Run each command in the folder shown.

@@ -3,6 +3,10 @@ title: Troubleshooting
 description: Common errors and how to fix them.
 order: 1
 level: intermediate
+volatility: high
+status: needs-review
+tags: [troubleshooting, tooling]
+icon: '🩹'
 ---
 
 ## `Module '"$app/env/private"' has no exported member 'X'`

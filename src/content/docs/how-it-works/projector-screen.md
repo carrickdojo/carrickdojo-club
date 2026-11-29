@@ -3,6 +3,10 @@ title: The projector screen
 description: What the screen at /screen/polls shows, and how it works.
 order: 7
 level: intermediate
+volatility: medium
+status: needs-review
+tags: [polls, sessions]
+icon: '📽️'
 ---
 
 The projector screen, at `/screen/polls`, shows the polls to the whole room. It is opened by signing in with the **screen code** (or a mentor code) on the projector's computer. Member codes are sent to `/polls` instead.

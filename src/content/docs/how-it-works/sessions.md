@@ -3,6 +3,10 @@ title: Sessions
 description: How the site knows when a club session is on, and how to change the schedule.
 order: 4
 level: beginner
+volatility: medium
+status: needs-review
+tags: [sessions, content]
+icon: '📅'
 ---
 
 A **session** is one club evening. Its ID is its date, such as `2026-12-01`. Polls belong to a session, and so do sign-in codes.

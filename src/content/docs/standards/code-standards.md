@@ -3,6 +3,10 @@ title: Code standards
 description: The rules our code follows, and the checks that enforce them.
 order: 1
 level: intermediate
+volatility: medium
+status: needs-review
+tags: [tooling, accessibility]
+icon: '✅'
 ---
 
 ## The checks

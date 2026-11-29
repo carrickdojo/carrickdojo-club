@@ -3,6 +3,10 @@ title: Add a docs page
 description: How to add a page to these docs, or a whole new section.
 order: 2
 level: beginner
+volatility: medium
+status: needs-review
+tags: [content]
+icon: '📄'
 ---
 
 Docs pages are Markdown files. Adding one needs no code.

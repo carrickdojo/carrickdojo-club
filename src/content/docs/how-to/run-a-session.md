@@ -3,6 +3,10 @@ title: Run a polling session
 description: What a mentor does before, during and after a club session that uses polls.
 order: 3
 level: beginner
+volatility: medium
+status: needs-review
+tags: [polls, sessions, sign-in]
+icon: '🎬'
 ---
 
 ## Before the session

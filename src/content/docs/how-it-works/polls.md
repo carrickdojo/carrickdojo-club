@@ -3,6 +3,10 @@ title: Polls
 description: How questionnaires and polls are written, how voting works, and how results are shown.
 order: 5
 level: intermediate
+volatility: medium
+status: needs-review
+tags: [polls, content]
+icon: '🗳️'
 ---
 
 A **poll** is one question. A **questionnaire** is a file with one or more polls for one session. Each file in `src/content/polls/` is a questionnaire.

@@ -3,6 +3,10 @@ title: Add a poll
 description: Step by step, how to add a questionnaire for a session.
 order: 1
 level: beginner
+volatility: medium
+status: needs-review
+tags: [polls, content]
+icon: '➕'
 ---
 
 For what each setting means, see [Polls](/docs/how-it-works/polls). This page is the checklist.

@@ -3,6 +3,10 @@ title: Privacy for kids
 description: The privacy rules for a site used by children, and how the code follows them.
 order: 2
 level: beginner
+volatility: low
+status: needs-review
+tags: [privacy]
+icon: '🔒'
 ---
 
 Our members are children. Privacy comes before every feature. If a feature can't be built safely, we don't build it.
