@@ -1,3 +1,5 @@
+// Facts about the build, shown on the site information page: when it was built, which commit and
+// branch, and the versions of our main tools. They are worked out in vite.config.ts.
 export interface BuildInfo {
 	built: string;
 	commit: string;

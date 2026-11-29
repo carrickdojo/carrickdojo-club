@@ -13,7 +13,7 @@ tags: [content]
 icon: '🗂️'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 1
+revisions: 3
 ---
 
 All the content lives in `src/content/`, in a folder for each area. Each page is a Markdown file, and its picture sits beside it. The routes are made by hand, only for the areas the site uses, and each one shows its Markdown. The docs, the safeguarding pages, the welcome message and the charter share the same front matter, review log, badges and dates.
@@ -35,6 +35,8 @@ A picture is named in the page's front matter, `image: ./welcome.svg` with `imag
 ## Publishing
 
 A page is only on the live site when it says `published: true`. It is checked at build time, and the text of a page that isn't published is never sent to readers. `npm run dev` shows every page. See [Docs front matter](/docs/reference/docs-front-matter).
+
+A picture that belongs to an unpublished page is still copied into the build, because pictures are not checked the way text is. Don't put anything private in a picture.
 
 Because the repository is public, anyone can read an unpublished page on GitHub. `published` keeps unfinished pages off the live site. It does not make them private.
 

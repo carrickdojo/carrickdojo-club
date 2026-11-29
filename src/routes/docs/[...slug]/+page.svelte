@@ -1,4 +1,5 @@
 <script lang="ts">
+	// Shows one docs page. The text is chosen by +page.ts from the address.
 	import ContentPage from '#lib/components/ContentPage.svelte';
 	import type { PageProps } from './$types';
 

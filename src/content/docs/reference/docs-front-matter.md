@@ -12,7 +12,7 @@ tags: [content]
 icon: '📋'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 7
+revisions: 9
 ---
 
 The front matter is the block between the two `---` lines at the top of a docs page. Only `title` is needed. Everything else has a good default. The build checks all of it and reports mistakes.
@@ -58,7 +58,7 @@ Never type `created`, `updated` or `revisions`. Run `npm run docs:dates` before 
 
 ## Published
 
-A page is only shown on the live site if it says `published: true`. A page that says nothing is not published. This protects pages that aren't ready: `npm run dev` shows everything, with a "Not published" badge, and the live site shows a notice instead of the page and never sends its text. Docs pages are published unless you say otherwise, once you set it.
+A page is only shown on the live site if it says `published: true`. A page that says nothing is not published. This protects pages that aren't ready: `npm run dev` shows everything, with a "Not published" badge, and the live site shows "not found" for its address and never sends its text. Our docs pages all say `published: true`.
 
 Some sections also need a review first. A safeguarding page can't be published until its approver, the Safeguarding Officer, has reviewed it, and the build stops if it is. A published page also can't still have placeholders such as `TODO` or `TO BE COMPLETED`, and every picture needs a description. Run `npm run check:content` to see any problems.
 

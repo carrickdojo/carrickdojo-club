@@ -1,4 +1,6 @@
 <script lang="ts">
+	// A ninja's list of today's polls, with each one's state (upcoming, open or closed) and whether
+	// they have already voted. The data comes from +page.server.ts.
 	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 

@@ -1,3 +1,5 @@
+// Loads one safeguarding page for the address, such as /safeguarding/reporting. Only published
+// pages are built into the live site. An unpublished page shows "not found" there.
 import { error } from '@sveltejs/kit';
 import type { Component } from 'svelte';
 import { imageFor, isVisible, pageBySlug, sectionPages } from '#lib/content.ts';

@@ -1,3 +1,5 @@
+// The mentor page: live counts, closing a poll early, and signing everyone out. Only a mentor's
+// code can use it, and every action checks that again on the server.
 import { fail, redirect } from '@sveltejs/kit';
 import { questionnaires, status } from '#lib/server/polls.ts';
 import {
@@ -32,9 +34,11 @@ async function mentor(
 	return { token, info };
 }
 
+// Logs what failed without any personal detail. Never log codes, tokens or answers.
 const logError = (what: string, err: unknown) =>
 	console.error(`${what} failed:`, err instanceof Error ? err.message : 'unknown error');
 
+// Runs before the page is shown: finds today's questionnaires and asks for live totals
 export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
 	const { token, info } = await mentor(fetch, locals.token, () =>
 		cookies.delete(SIGNIN_COOKIE, { path: '/' })
@@ -75,6 +79,7 @@ export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
 	};
 };
 
+// The buttons on the page. Each one checks the person is a mentor before doing anything.
 export const actions = {
 	close: async ({ request, locals, cookies, fetch }) => {
 		const { info } = await mentor(fetch, locals.token, () =>

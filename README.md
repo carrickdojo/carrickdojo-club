@@ -17,12 +17,15 @@ npm install     # install the packages
 npm run dev     # start the dev server at http://localhost:5173
 ```
 
-| Command          | What it does                           |
-| ---------------- | -------------------------------------- |
-| `npm run check`  | Type-check the project                 |
-| `npm run lint`   | Check formatting (Prettier) and ESLint |
-| `npm run format` | Fix formatting                         |
-| `npm run build`  | Production build                       |
+| Command                                        | What it does                                  |
+| ---------------------------------------------- | --------------------------------------------- |
+| `npm run check`                                | Type-check the project                        |
+| `npm run lint`                                 | Check formatting (Prettier) and ESLint        |
+| `npm run format`                               | Fix formatting                                |
+| `npm run build`                                | Production build                              |
+| `npm run verify`                               | Dates, check, lint and build in one go        |
+| `npm run docs:dates`                           | Fills in each docs page's dates and revisions |
+| `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page                         |
 
 Polls need a secret. Set `DOJO_POLLING_SECRET` (it must match the one on the Polls page in WordPress) in a `.env` file. Sign-in refuses to run without it.
 

@@ -1,4 +1,6 @@
 <script lang="ts">
+	// The frame around every page: the skip link, the header menu, and the main area. The skip link
+	// lets keyboard and screen reader users jump past the menu, and only shows when focused.
 	import './layout.css';
 	import favicon from '#lib/assets/coderdojo-roundel.svg';
 	import Header from '#lib/components/Header.svelte';

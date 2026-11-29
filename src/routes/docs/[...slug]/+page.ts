@@ -1,3 +1,5 @@
+// Loads one docs page for the address, such as /docs/how-to/add-a-poll. Only published pages are
+// built into the live site. An unpublished page shows "not found" there.
 import { error, redirect } from '@sveltejs/kit';
 import type { Component } from 'svelte';
 import { docs, imageFor, isVisible, pageBySlug } from '#lib/content.ts';

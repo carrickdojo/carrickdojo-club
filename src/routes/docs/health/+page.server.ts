@@ -1,3 +1,5 @@
+// Builds the "Docs health" report: which pages are overdue, drifted, unreviewed, unpublished or
+// orphaned. It runs on the server so the page text is read here and never sent to the browser.
 import { allPages, docs, isVisible } from '#lib/content.ts';
 import type { PageServerLoad } from './$types';
 
@@ -11,6 +13,7 @@ const text = import.meta.glob<string>('/src/content/docs/**/*.md', {
 	import: 'default'
 });
 
+// A date such as '2026-11-29' written as '29 Nov 2026'
 const day = (date: string) =>
 	new Date(`${date}T12:00:00Z`).toLocaleDateString('en-IE', {
 		day: 'numeric',
@@ -29,6 +32,7 @@ for (const doc of docs) {
 	}
 }
 
+// Sorts every page into the groups shown on the health page
 export const load: PageServerLoad = () => {
 	// The pages of every area are checked too, but only the docs can be orphaned.
 	// Pages that aren't published are only listed when you run `npm run dev`.

@@ -1,6 +1,10 @@
+// Talks to the CarrickDojo polls plugin in WordPress: signing in, voting, live totals and results.
+// The plugin keeps the votes. This site only asks it questions. Server only, because the shared
+// secret must never reach the browser.
 import { CMS_URL, DOJO_POLLING_SECRET } from '$app/env/private';
 import { status, type Questionnaire, type Status } from '#lib/server/polls.ts';
 
+// An error with an HTTP status code, so pages can show the right message to the child
 export class PollsError extends Error {
 	status: number;
 
@@ -40,6 +44,7 @@ async function call<T>(fetch: typeof globalThis.fetch, path: string, body: objec
 	return data as T;
 }
 
+// What kind of sign-in code someone used: a ninja ('member'), a mentor, or the projector screen
 export type CodeKind = 'member' | 'mentor' | 'screen';
 
 export interface Me {
@@ -50,6 +55,7 @@ export interface Me {
 	persona: string | null;
 }
 
+// Signs a code in for a session. The plugin replies with a token, which we keep in the cookie.
 export const signin = (
 	fetch: typeof globalThis.fetch,
 	session: string,
@@ -62,6 +68,7 @@ export const signin = (
 		expires: expires.toISOString()
 	});
 
+// Signs one person out
 export const signout = (fetch: typeof globalThis.fetch, token: string) =>
 	call<{ signed_out: boolean }>(fetch, '/signout', { token });
 
@@ -69,9 +76,11 @@ export const signout = (fetch: typeof globalThis.fetch, token: string) =>
 export const signoutAll = (fetch: typeof globalThis.fetch, token: string) =>
 	call<{ signed_out: number }>(fetch, '/signout-all', { token });
 
+// Who is this token? Their session, code, kind and which polls they have voted in.
 export const me = (fetch: typeof globalThis.fetch, token: string) =>
 	call<Me>(fetch, '/me', { token });
 
+// Sends a child's answers. `answers` maps each poll's id to the answer chosen.
 export const vote = (
 	fetch: typeof globalThis.fetch,
 	token: string,
@@ -86,9 +95,11 @@ export interface Live {
 	polls: Record<string, { votes: number; finalised: boolean }>;
 }
 
+// Live totals for the projector screen and mentors
 export const live = (fetch: typeof globalThis.fetch, token: string, polls: string[]) =>
 	call<Live>(fetch, '/live', { token, polls });
 
+// The saved result of a finished poll. Small groups are not broken down, to protect privacy.
 export interface PollResult {
 	poll: string;
 	total: number;

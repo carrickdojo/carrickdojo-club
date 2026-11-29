@@ -1,4 +1,6 @@
 <script lang="ts">
+	// The front page. It shows the welcome message once that is published, and a "coming soon"
+	// notice until then. The welcome message is src/content/home/welcome-message.md.
 	import roundel from '#lib/assets/coderdojo-roundel.svg';
 	import ContentPage from '#lib/components/ContentPage.svelte';
 	import type { PageProps } from './$types';

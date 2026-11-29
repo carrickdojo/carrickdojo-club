@@ -1,3 +1,7 @@
+// The content loader. It reads the front matter of every page in src/content, checks it, fills in
+// defaults, joins each page to its reviews, and works out its status and freshness. A mistake in
+// a page's front matter stops the build, so it can never reach the live site. Routes and
+// components use the functions exported near the bottom of this file.
 import { sections as docSections } from '../content/docs/sections';
 import { tags } from '../content/docs/tags';
 import { tracks } from '../content/docs/tracks';

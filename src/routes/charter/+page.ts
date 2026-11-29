@@ -1,3 +1,4 @@
+// Loads the charter page, but only if it is visible (published, or in dev).
 import { error } from '@sveltejs/kit';
 import { imageFor, isVisible, pageBySlug } from '#lib/content.ts';
 import Charter from '../../content/charter/club-charter.md';

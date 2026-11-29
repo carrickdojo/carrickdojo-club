@@ -1,3 +1,6 @@
+// Vite's settings: how the site is built and which plugins it uses. Vite is the tool that
+// bundles our code for the browser. Most of the imports below are mdsvex plugins, which add
+// features to the Markdown pages (callouts, tabs, diagrams and so on).
 import { link_check } from '@mdsvex/plugin-link-check';
 import { page_data } from '@mdsvex/plugin-page-data';
 import { numbering } from '@mdsvex/plugin-numbering';
@@ -22,11 +25,14 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { readFileSync } from 'node:fs';
 
-// Installed version of a package, read from node_modules at build time
+// Installed version of a package, read from node_modules at build time. We show these on the
+// site information page and use them to spot docs written for an older version of a tool.
 const installed = (name: string): string =>
 	(JSON.parse(readFileSync(`node_modules/${name}/package.json`, 'utf8')) as { version: string })
 		.version;
 
+// The facts about this build. `define` below makes them available to the site as __BUILD_INFO__.
+// On Vercel the commit and branch come from its environment variables; locally they say 'local'.
 const buildInfo = {
 	built: new Date().toISOString(),
 	commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? 'local',
@@ -52,11 +58,16 @@ function unpublishedPages(): Plugin {
 		enforce: 'pre',
 		apply: 'build',
 		transform(code, id) {
-			// Only a whole page file, not a query such as ?metadata or ?raw
+			// Only a whole page file, not a query such as ?metadata or ?raw. Those queries read just
+			// the front matter or the raw text and must be left alone.
 			if (id.includes('?') || !id.endsWith('.md')) return null;
 			const path = id.replaceAll('\\', '/');
+			// Only Markdown inside an area folder of src/content counts as a page. The polls and the
+			// files straight in src/content (reviews.md, sessions.md) are data and are left alone.
+			// The (?!polls\/) part means 'not followed by polls/'.
 			if (!/\/src\/content\/(?!polls\/)[^/]+\/.+\.md$/.test(path)) return null;
 
+			// The front matter is the part between the two --- lines at the top. Keep it, drop the rest.
 			const front = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(code);
 			if (!front) return null;
 			if (/^published:\s*true\s*$/m.test(front[0])) return null;
@@ -65,12 +76,15 @@ function unpublishedPages(): Plugin {
 	};
 }
 
+// The build settings. `plugins` run in order: ours first, then mdsvex (turns Markdown into
+// Svelte pages), Tailwind (styles) and SvelteKit itself.
 export default defineConfig({
 	define: {
 		__BUILD_INFO__: JSON.stringify(buildInfo)
 	},
 	plugins: [
 		unpublishedPages(),
+		// The mdsvex plugins add features to Markdown pages, such as callouts and tabs
 		mdsvex({
 			extensions: ['.md'],
 			heading_ids: true,
@@ -97,6 +111,7 @@ export default defineConfig({
 		}),
 		tailwindcss(),
 		sveltekit({
+			// Let .md files be pages as well as .svelte files
 			extensions: ['.svelte', '.md'],
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.

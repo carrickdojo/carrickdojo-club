@@ -1,15 +1,23 @@
 <script lang="ts">
+	// A circle that empties as time runs out, with the time left in the middle. Used on the
+	// projector screen for the poll countdown. `remaining` and `total` are in milliseconds, and
+	// `warn` changes the colour when time is nearly up.
 	let {
 		remaining,
 		total,
 		warn = false
 	}: { remaining: number; total: number; warn?: boolean } = $props();
 
+	// The ring is a circle drawn in SVG. Its length is 2 x pi x radius, and we show a fraction of it
+	// by hiding the rest with a dash offset.
 	const RADIUS = 54;
 	const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
+	// How much time is left, from 0 to 1, kept within those limits
 	const fraction = $derived(total > 0 ? Math.min(1, Math.max(0, remaining / total)) : 0);
+	// Whole seconds left, rounded up so the clock shows 0:01 until the very end
 	const seconds = $derived(Math.max(0, Math.ceil(remaining / 1000)));
+	// The text in the middle, such as 3:05. padStart adds a leading zero to the seconds.
 	const label = $derived(`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
 </script>
 

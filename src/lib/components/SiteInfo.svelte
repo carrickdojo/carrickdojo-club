@@ -1,6 +1,9 @@
 <script lang="ts">
+	// Shows facts about the current build (when, which commit, tool versions). It is used in the
+	// docs page "Site information". The values come from vite.config.ts at build time.
 	import { buildInfo as info } from '#lib/build-info.ts';
 
+	// The build time written for people, in Irish time
 	const built = new Date(info.built).toLocaleString('en-IE', {
 		dateStyle: 'long',
 		timeStyle: 'short',

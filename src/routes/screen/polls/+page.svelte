@@ -1,4 +1,6 @@
 <script lang="ts">
+	// The projector screen's page. It counts down to closing, shows the QR code and live totals,
+	// and then the results. It refreshes itself, so nobody has to touch the projector's computer.
 	import { invalidateAll } from '$app/navigation';
 	import CountdownRing from '#lib/components/CountdownRing.svelte';
 	import PollResults from '#lib/components/PollResults.svelte';
@@ -6,6 +8,7 @@
 
 	let { data }: PageProps = $props();
 
+	// How often to ask the server for new numbers, and how long before closing to show "last call"
 	const REFRESH_MS = 30_000;
 	const LAST_CALL_MS = 2 * 60_000;
 
@@ -13,6 +16,8 @@
 	const offset = $derived(data.serverNow - Date.now());
 	let now = $state(Date.now());
 
+	// Two timers: one moves the clock every second, one reloads the data. Both are stopped when
+	// the page is left.
 	$effect(() => {
 		const tick = setInterval(() => (now = Date.now()), 1000);
 		const refresh = setInterval(() => void invalidateAll(), REFRESH_MS);

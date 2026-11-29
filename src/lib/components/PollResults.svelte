@@ -1,4 +1,7 @@
 <script lang="ts">
+	// The results of one finished poll, as a bar for each option. `large` is for the projector
+	// screen, `reveal` animates the bars growing, and `delay` staggers them. With fewer than 5
+	// votes only the total is shown, so a small group can't be worked out.
 	import type { Poll } from '#lib/server/polls.ts';
 	import type { PollResult } from '#lib/server/polls-api.ts';
 
@@ -26,6 +29,7 @@
 			: poll.options.map((option) => [option, option])
 	);
 
+	// What share of the votes an option got, as a whole number, with no divide-by-zero
 	const percent = (count: number, total: number) =>
 		total === 0 ? 0 : Math.round((count / total) * 100);
 </script>
@@ -68,6 +72,7 @@
 	{/if}
 </section>
 
+<!-- The bars grow from the left. People who ask for less motion get no animation. -->
 <style>
 	.grow {
 		transform-origin: left;

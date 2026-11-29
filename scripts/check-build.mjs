@@ -17,6 +17,8 @@ const TEXT_FILE = /\.(js|mjs|html|json|css|txt|xml)$/;
 // At least 30 letters and spaces in a row, such as a sentence of plain words
 const RUN = /[A-Za-z][A-Za-z ,]{29,}/g;
 
+// Lists the text files under a folder, including folders inside it. Images and fonts are skipped,
+// because only text can contain a page's words.
 function files(dir) {
 	return readdirSync(dir).flatMap((name) => {
 		const path = join(dir, name);
@@ -30,7 +32,8 @@ if (folders.length === 0) {
 	process.exit(1);
 }
 
-// A few markers for each unpublished page
+// A few markers for each unpublished page: short runs of its own words to search for.
+// Pages that are published, or have no front matter, give no markers.
 const markers = contentFiles().flatMap((file) => {
 	const page = readPage(file);
 	if (page.missing || getValue(page.lines, 'published') === 'true') return [];
@@ -40,6 +43,7 @@ const markers = contentFiles().flatMap((file) => {
 	return runs.map((run) => ({ file, words: run[0].trim() }));
 });
 
+// Look in every built text file for every marker. A match means that page's text leaked.
 const leaks = [];
 for (const path of folders.flatMap(files)) {
 	const text = readFileSync(path, 'utf8');
@@ -48,6 +52,7 @@ for (const path of folders.flatMap(files)) {
 	}
 }
 
+// A leak stops the build with an error, so it can't be deployed by mistake
 if (leaks.length > 0) {
 	console.error('Build check: text from a page that is not published is in the build output:');
 	for (const leak of leaks) console.error(`  ${leak}`);

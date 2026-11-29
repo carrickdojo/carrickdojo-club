@@ -1,3 +1,5 @@
+// Reads the questionnaires in src/content/polls and checks them while the site is built, so a
+// mistake stops the build instead of breaking the page children use.
 import { dublinTime, isRecord } from '#lib/server/helpers.ts';
 import { sessionOn } from '#lib/server/sessions.ts';
 
@@ -16,8 +18,11 @@ export interface Questionnaire {
 	polls: Poll[];
 }
 
+// Where a questionnaire is in its life: not open yet, open for votes, or finished
 export type Status = 'upcoming' | 'open' | 'closed';
 
+// Patterns that file names, ids, dates and times must match. ^ and $ mean the whole text must
+// match, [a-z0-9-] means lowercase letters, numbers and dashes, and \d means a digit.
 const SLUG = /^[a-z0-9-]{1,100}$/;
 // Poll IDs need at least one letter (the WordPress plugin can't store all-number IDs)
 const POLL_ID = /^[a-z0-9-]*[a-z][a-z0-9-]*$/;
@@ -25,10 +30,12 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const LOCAL_TIME = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
 const MINUTE = 60_000;
 
+// Stops the build with a message that names the poll file that has the problem
 function fail(slug: string, message: string): never {
 	throw new Error(`Poll file "${slug}": ${message}`);
 }
 
+// Reads a time such as '2026-11-24 19:00' as Irish time, and stops the build if it is malformed
 function localTime(slug: string, value: unknown, name: string): Date {
 	if (typeof value !== 'string' || !LOCAL_TIME.test(value)) {
 		fail(slug, `${name} must be a quoted Irish time like '2026-11-24 19:00'`);
@@ -36,6 +43,7 @@ function localTime(slug: string, value: unknown, name: string): Date {
 	return dublinTime(value);
 }
 
+// Checks one question inside a questionnaire and returns it in a safe, known shape
 function parsePoll(slug: string, value: unknown): Poll {
 	if (!isRecord(value)) fail(slug, 'each poll needs an id, type and text');
 
@@ -96,12 +104,14 @@ function parseQuestionnaire(slug: string, meta: unknown): Questionnaire {
 	return { slug, title, session, opens: opensAt, closes: closesAt, polls: parsed };
 }
 
+// Load the front matter of every questionnaire file while the site is built
 const metadata = import.meta.glob<unknown>('/src/content/polls/*.md', {
 	eager: true,
 	query: '?metadata',
 	import: 'metadata'
 });
 
+// Every questionnaire, checked. The file name (without .md) becomes its slug, which is its address.
 export const questionnaires: Questionnaire[] = Object.entries(metadata).map(([path, meta]) =>
 	parseQuestionnaire(path.replace('/src/content/polls/', '').replace(/\.md$/, ''), meta)
 );
@@ -113,6 +123,7 @@ if (duplicates.length > 0) {
 	throw new Error(`Poll ids must be unique across all poll files: ${duplicates.join(', ')}`);
 }
 
+// Is the questionnaire open right now? `now` can be passed in to test other times.
 export function status(questionnaire: Questionnaire, now = new Date()): Status {
 	if (now < questionnaire.opens) return 'upcoming';
 	if (now < questionnaire.closes) return 'open';

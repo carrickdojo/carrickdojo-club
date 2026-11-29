@@ -1,4 +1,5 @@
 <script lang="ts">
+	// The menu down the side of every safeguarding page, with the page content beside it.
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { sectionConfig, sectionPages } from '#lib/content.ts';
@@ -8,6 +9,7 @@
 	let { children }: LayoutProps = $props();
 
 	const title = sectionConfig('safeguarding')?.title ?? 'Safeguarding';
+	// Only visible pages appear in the menu: published ones on the live site, all in `npm run dev`
 	const items = sectionPages('safeguarding');
 </script>
 

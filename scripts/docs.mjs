@@ -6,9 +6,13 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { contentFiles, getValue, readPage } from './content-files.mjs';
 
+// Where the docs pages live. `docs:new` makes new pages here.
 const DOCS = 'src/content/docs';
+// Today's date as YYYY-MM-DD, in Dublin time, so a late-night run still gets the right day
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date());
 
+// Runs a git command and gives back what it printed. If git fails (for example the file has no
+// history yet) it gives back an empty string instead of stopping.
 function git(...args) {
 	try {
 		return execFileSync('git', args, { encoding: 'utf8' }).trim();
@@ -17,6 +21,8 @@ function git(...args) {
 	}
 }
 
+// Sets a text setting in the front matter lines, such as created: '2026-11-29'.
+// It replaces the line if the setting exists, otherwise adds it at the end.
 function setValue(lines, key, value) {
 	const line = `${key}: '${value}'`;
 	const index = lines.findIndex((item) => item.startsWith(`${key}:`));
@@ -24,6 +30,7 @@ function setValue(lines, key, value) {
 	else lines[index] = line;
 }
 
+// The same as setValue, but for a number, which is written without quotes
 function setNumber(lines, key, value) {
 	const line = `${key}: ${value}`;
 	const index = lines.findIndex((item) => item.startsWith(`${key}:`));
@@ -92,6 +99,9 @@ function dates() {
 	console.log(changed === 0 ? 'All dates are up to date.' : `${changed} page(s) updated.`);
 }
 
+// Makes a new, unpublished docs page. `slug` is '<section>/<page-name>', for example
+// 'how-to/my-guide'. It stops if the slug is badly formed, the section doesn't exist, or the
+// file already exists, so it can never overwrite a page.
 function newPage(slug, title) {
 	if (!slug || !title || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(slug)) {
 		console.error('Usage: npm run docs:new -- <section>/<page-name> "Page title"');
@@ -133,6 +143,7 @@ Write the page here.
 	console.log(`Created ${file}`);
 }
 
+// Which command was asked for: `npm run docs:dates` or `npm run docs:new -- ...`
 const [command, ...args] = process.argv.slice(2);
 
 if (command === 'dates') dates();

@@ -1,12 +1,16 @@
 <script lang="ts">
+	// One questionnaire: its intro, the vote form while it is open, and the results once it closes.
+	// `data` is what the server loaded and `form` is what came back after a vote was sent.
 	import { resolve } from '$app/paths';
 	import PollResults from '#lib/components/PollResults.svelte';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
 
+	// The type of one poll inside the questionnaire, taken from the loaded data
 	type PollDefinition = (typeof data.questionnaire.polls)[number];
 
+	// A date and time such as "Tuesday 24 November, 19:00", in Irish time
 	const when = (date: Date) =>
 		date.toLocaleString('en-IE', {
 			timeZone: 'Europe/Dublin',

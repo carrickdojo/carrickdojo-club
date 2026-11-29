@@ -1,7 +1,10 @@
 <script lang="ts">
+	// The menu bar across the top of every page. The current section is marked with
+	// aria-current, which highlights it and tells screen readers where the reader is.
 	import { page } from '$app/state';
 	import roundel from '#lib/assets/coderdojo-roundel.svg';
 	import { resolve } from '$app/paths';
+	// Tailwind classes for the menu links. aria-[current=page] styles the link for the current page.
 	const linkClass =
 		'hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent';
 

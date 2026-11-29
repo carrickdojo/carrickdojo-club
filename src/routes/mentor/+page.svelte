@@ -1,15 +1,20 @@
 <script lang="ts">
+	// The mentor page: today's polls with buttons to close one early or sign everyone out. The
+	// numbers come from +page.server.ts and refresh by themselves every 30 seconds.
 	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
 
+	// Reload the page's data every 30 seconds. The function returned from $effect runs when the
+	// page is left, and stops the timer so it doesn't keep running.
 	$effect(() => {
 		const refresh = setInterval(() => void invalidateAll(), 30_000);
 		return () => clearInterval(refresh);
 	});
 
+	// A time such as 19:00, in Irish time
 	const time = (date: Date) =>
 		date.toLocaleTimeString('en-IE', {
 			timeZone: 'Europe/Dublin',
@@ -17,6 +22,7 @@
 			minute: '2-digit'
 		});
 
+	// Tailwind classes shared by the buttons on this page
 	const buttonClass = 'rounded bg-accent px-4 py-1 font-semibold text-bg hover:opacity-90';
 </script>
 

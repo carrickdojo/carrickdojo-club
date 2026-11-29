@@ -12,7 +12,7 @@ tags: [content, privacy]
 icon: '🛡️'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 5
+revisions: 2
 ---
 
 Safeguarding pages are public pages for parents and mentors at `/safeguarding`. They are [content pages](/docs/how-it-works/content-pages): kept apart from the docs, but with the same front matter, review log and badges.

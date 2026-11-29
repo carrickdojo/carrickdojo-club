@@ -1,6 +1,9 @@
+// The club's session schedule, read from src/content/sessions.md: which day of the week the Dojo
+// meets, its times, and the breaks. Used to decide when a poll is allowed to open.
 import { dev } from '$app/env';
 import { dublinTime, isRecord, todayInDublin } from '#lib/server/helpers.ts';
 
+// One club session on one date, with its exact start and end moments
 export interface Session {
 	id: string; // the date, e.g. '2026-11-24'
 	start: Date;
@@ -11,6 +14,7 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const TIME = /^\d{2}:\d{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+// Stops the build with a clear message about what is wrong in sessions.md
 function fail(message: string): never {
 	throw new Error(`sessions.md: ${message}`);
 }
@@ -49,12 +53,15 @@ function parseSchedule(meta: unknown) {
 	return { day: dayIndex, start, end, breaks: parsed };
 }
 
+// Read the front matter of sessions.md while the site is built. `eager` means it is loaded
+// straight away, and `?metadata` means only the front matter is read, not the page text.
 const metadata = import.meta.glob<unknown>('/src/content/sessions.md', {
 	eager: true,
 	query: '?metadata',
 	import: 'metadata'
 });
 
+// The checked schedule. If sessions.md is wrong, the build stops here.
 const schedule = parseSchedule(Object.values(metadata)[0]);
 
 /**
@@ -76,6 +83,7 @@ export function sessionOn(date: string): Session | null {
 	};
 }
 
+// Today's session, or null if the club isn't meeting today
 export function todaysSession(): Session | null {
 	return sessionOn(todayInDublin());
 }

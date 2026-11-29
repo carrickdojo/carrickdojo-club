@@ -18,6 +18,7 @@ The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), liv
 - Follow how things are already done here before proposing a new approach.
 - Optional extras are suggestions, never required steps.
 - Instructions assume Linux and Firefox. Prefer open source.
+- **Comment for beginners.** Many of our contributors are just starting to code. Every file starts with a short comment saying what it is for and where it fits. Every function, exported value and non-obvious block has a comment saying what it does and why, in plain words, with any jargon explained. Explain regular expressions (with an example of what matches), config options and workarounds. Don't comment what is already obvious. Update the comment when you change the code. See the docs page "Code standards".
 - **Agents may read this repo but must not commit.** Webmaster makes all commits.
 
 ## Commands
@@ -34,7 +35,8 @@ Run all of these in the project folder.
 | `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page with good defaults                     |
 | `npm run check:content`                        | Checks published pages for placeholders and missing alt text |
 | `npm run build`                                | Production build (also checks content files)                 |
-| `npm run verify`                               | Dates, lint, check and build in one go, before a merge       |
+| `npm run check:build`                          | After a build: checks no unpublished text is in the output   |
+| `npm run verify`                               | Dates, check, lint and build in one go, before a merge       |
 
 ## Stack
 

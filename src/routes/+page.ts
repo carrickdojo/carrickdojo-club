@@ -1,3 +1,4 @@
+// Loads the front page's welcome message, but only if it is visible (published, or in dev).
 import { imageFor, isVisible, pageBySlug } from '#lib/content.ts';
 import Welcome from '../content/home/welcome-message.md';
 import type { PageLoad } from './$types';

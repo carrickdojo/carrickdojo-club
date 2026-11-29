@@ -1,9 +1,12 @@
+// The polls list for a signed-in ninja: today's questionnaires and which they have finished.
+// Mentors and the projector screen are sent to their own pages.
 import { redirect } from '@sveltejs/kit';
 import { currentStatus, me, PollsError, signout } from '#lib/server/polls-api.ts';
 import { SIGNIN_COOKIE } from '#lib/server/signin.ts';
 import { questionnaires } from '#lib/server/polls.ts';
 import type { Actions, PageServerLoad } from './$types';
 
+// Runs on the server before the page is shown. Anyone not signed in goes to the sign-in page.
 export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
 	if (!locals.token) redirect(303, '/signin');
 
@@ -34,6 +37,7 @@ export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
 	}
 };
 
+// The form actions: what happens when the "Sign out" button is pressed
 export const actions = {
 	signout: async ({ locals, cookies, fetch }) => {
 		if (locals.token) await signout(fetch, locals.token).catch(() => undefined);

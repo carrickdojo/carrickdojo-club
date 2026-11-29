@@ -1,4 +1,7 @@
 <script lang="ts">
+	// The frame around any content page: title, badges, picture, the page's text (the `children`)
+	// and a footer with its dates and links to its history on GitHub. Docs, safeguarding, the
+	// welcome message and the charter all use it so they look and behave the same.
 	import ContentBadges from '#lib/components/ContentBadges.svelte';
 	import type { Page } from '#lib/content.ts';
 	import type { Snippet } from 'svelte';
@@ -13,6 +16,7 @@
 	// The club site's public repository, for the history and edit links
 	const REPO = 'https://github.com/carrickdojo/carrickdojo-club';
 
+	// A date such as '2026-11-29' written as '29 November 2026', in Irish style
 	const day = (date: string) =>
 		new Date(`${date}T12:00:00Z`).toLocaleDateString('en-IE', {
 			day: 'numeric',

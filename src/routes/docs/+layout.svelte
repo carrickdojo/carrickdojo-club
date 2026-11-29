@@ -1,4 +1,6 @@
 <script lang="ts">
+	// The frame around the docs: a menu of sections and pages down the side, and breadcrumbs above
+	// the page. The page itself is shown by [...slug]/+page.svelte.
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { docsNav, pageBySlug } from '#lib/content.ts';
@@ -11,6 +13,7 @@
 	const current = $derived(pageBySlug(page.params.slug));
 	const section = $derived(docsNav.find((s) => s.slug === current?.section));
 
+	// Tailwind classes that put a '/' before each breadcrumb after the first
 	const crumb = "before:mr-2 before:content-['/']";
 </script>
 

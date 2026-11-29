@@ -24,7 +24,8 @@ export const AUDIENCE_LABELS: Record<(typeof AUDIENCES)[number], string> = {
 export type Audience = (typeof AUDIENCES)[number];
 export type Approver = (typeof APPROVERS)[number];
 
-// A section.ts file in each area (a folder in src/routes, or src/content/home) sets its defaults
+// The section.ts file in each area's folder in src/content (such as src/content/safeguarding)
+// sets the defaults for that area's pages. A page can override any of them in its front matter.
 export interface SectionConfig {
 	title: string;
 	description: string;

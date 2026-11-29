@@ -11,7 +11,7 @@ tags: [content]
 icon: '📝'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 8
+revisions: 10
 ---
 
 Most of our content is Markdown (`.md`) files. The web team edits them like any other file, and the site reads them. This is done with [mdsvex](https://mdsvex.pages.dev/).
@@ -64,4 +64,4 @@ level: beginner
 ---
 ```
 
-`level` is `beginner`, `intermediate` or `advanced`. `order` sorts pages inside their section. The section is the folder the file is in, and the section list and order are in `src/routes/docs/sections.ts`. A section with no pages is hidden.
+`level` is `beginner`, `intermediate` or `advanced`. `order` sorts pages inside their section. The section is the folder the file is in, and the section list and order are in `src/content/docs/sections.ts`. A section with no pages is hidden.

@@ -13,7 +13,7 @@ tags: [tooling, accessibility]
 icon: '✅'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 10
+revisions: 12
 ---
 
 ## The checks
@@ -47,11 +47,29 @@ Prettier decides. The settings are in `prettier.config.js`: tabs for indenting, 
 
 ## Writing code
 
-- Write for the next person. Comment **why**, not what.
+- Write for the next person, and assume they are just starting to code. See [Comments](#comments) below.
 - Check values from outside the site, such as front matter and form data, before using them. Never trust them.
 - Write error messages a young ninja can understand, and tell them what to do.
 - Never log a code, a token, an answer or the secret.
 - Keep defaults, such as names and settings, unless there is a reason to change them.
+
+## Comments
+
+Many of our contributors are young or new to programming, so comments are part of the code, not an extra.
+
+- **Every file starts with a short comment** saying what the file is for and where it fits in the site. Two to four lines is enough.
+- **Every function, exported value and tricky block gets a comment** saying what it does and why, in plain words. If it uses a technical word, explain it the first time.
+- **Explain anything that looks like magic.** For a regular expression, say what it matches and give an example. For a config option or a workaround, say why it is there.
+- **Don't comment the obvious.** `// add one` above `count + 1` helps nobody. Say why instead of repeating the code.
+- **Keep comments true.** When you change code, change its comment in the same commit.
+- Svelte files put the file comment at the top of the `<script>` block. Markdown pages explain themselves in their text.
+
+```ts
+// Turns "Add a Poll" into "add-a-poll", the form used in web addresses.
+// The regular expression replaces every run of characters that aren't letters or numbers
+// with one dash, for example "a  b!" becomes "a-b-".
+const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+```
 
 ## Accessibility
 
@@ -68,4 +86,4 @@ Prettier decides. The settings are in `prettier.config.js`: tabs for indenting, 
 2. `npm run build` passes if you changed content files or anything the build uses.
 3. The docs are updated, and there is a [changelog](/docs/reference/changelog) entry.
 
-`npm run verify` does the dates, `lint`, `check` and `build` in one go, and stops at the first failure. It can rewrite docs front matter, so commit or stage your work first.
+`npm run verify` does the dates, `check`, `lint` and `build` in one go, and stops at the first failure. It can rewrite docs front matter, so commit or stage your work first.

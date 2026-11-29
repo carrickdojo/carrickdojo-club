@@ -12,7 +12,7 @@ tags: [polls, sessions, sign-in]
 icon: '🎬'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 8
+revisions: 9
 ---
 
 ## Before the session

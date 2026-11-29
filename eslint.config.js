@@ -1,3 +1,5 @@
+// ESLint finds mistakes and unsafe code. `npm run lint` runs it. The settings below are the
+// SvelteKit defaults plus type-aware rules, which use TypeScript's knowledge of our types.
 import prettier from 'eslint-config-prettier';
 import path from 'node:path';
 import js from '@eslint/js';
@@ -6,9 +8,11 @@ import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
 import ts from 'typescript-eslint';
 
+// Files in .gitignore (such as build output) are not linted
 const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
+	// The helper scripts are plain JavaScript and are checked by running them
 	{ ignores: ['scripts/**'] },
 	includeIgnoreFile(gitignorePath),
 	js.configs.recommended,

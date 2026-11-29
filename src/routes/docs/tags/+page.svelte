@@ -1,4 +1,5 @@
 <script lang="ts">
+	// The list of all tags, each with the number of docs pages that have it.
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 

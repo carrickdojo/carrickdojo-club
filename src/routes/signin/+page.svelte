@@ -1,4 +1,5 @@
 <script lang="ts">
+	// The sign-in form. `form` holds the error message if the last attempt failed.
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();

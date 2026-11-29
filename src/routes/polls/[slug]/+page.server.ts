@@ -1,3 +1,4 @@
+// One questionnaire: shows it, checks and sends a child's answers, and shows results when it closes.
 import { error, fail, redirect } from '@sveltejs/kit';
 import { questionnaires, type Poll } from '#lib/server/polls.ts';
 import {
@@ -11,12 +12,14 @@ import {
 import { SIGNIN_COOKIE } from '#lib/server/signin.ts';
 import type { Actions, PageServerLoad } from './$types';
 
+// Finds a questionnaire by its address, or shows a "not found" page
 function findQuestionnaire(slug: string) {
 	const questionnaire = questionnaires.find((q) => q.slug === slug);
 	if (!questionnaire) error(404, 'Poll not found');
 	return questionnaire;
 }
 
+// Runs before the page is shown: the poll's state, whether this child can vote, and any results
 export const load: PageServerLoad = async ({ params, locals, cookies, fetch }) => {
 	const questionnaire = findQuestionnaire(params.slug);
 	const state = await currentStatus(fetch, questionnaire);
@@ -81,6 +84,8 @@ function readAnswer(poll: Poll, values: string[]): string | string[] | null {
 	return values.length === 1 ? values[0] : null;
 }
 
+// The form action: runs when a child submits their answers. We check every answer again here,
+// because the browser's checks can be skipped. Votes are never logged, so they stay anonymous.
 export const actions = {
 	default: async ({ params, request, locals, cookies, fetch }) => {
 		const questionnaire = findQuestionnaire(params.slug);

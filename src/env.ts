@@ -1,3 +1,6 @@
+// The environment variables the site reads, with a description and a safe default for each.
+// SvelteKit 3 checks them when the site starts, so a bad value is caught early. Read them in code
+// with `$app/env/private`. Real values go in .env (never committed) or in Vercel's settings.
 import { defineEnvVars } from '@sveltejs/kit/env';
 
 export const variables = defineEnvVars({

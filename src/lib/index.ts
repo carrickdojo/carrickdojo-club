@@ -1,1 +1,2 @@
-// place files you want to import through the `#lib` alias in this folder.
+// Nothing is exported from here. Our shared code is imported by its file name instead,
+// for example `import { docs } from '#lib/content.ts'`.

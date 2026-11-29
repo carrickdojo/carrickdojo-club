@@ -1,3 +1,5 @@
+// Finds one tag from the address and the docs pages that have it. An unknown tag shows "not
+// found".
 import { error } from '@sveltejs/kit';
 import { docs } from '#lib/content.ts';
 import { tags } from '../../../../content/docs/tags';

@@ -1,14 +1,19 @@
+// The sign-in page. A child types the code from their slip. If the polls plugin accepts it, we
+// keep the token in a cookie and send them to the right page for their kind of code.
 import { fail, redirect } from '@sveltejs/kit';
 import { todaysSession } from '#lib/server/sessions.ts';
 import { PollsError, signin, type CodeKind } from '#lib/server/polls-api.ts';
 import { SIGNIN_COOKIE, cookieOptions } from '#lib/server/signin.ts';
 import type { Actions, PageServerLoad } from './$types';
 
+// If already signed in, go straight to the polls. Otherwise say whether there is a session today.
 export const load: PageServerLoad = ({ locals }) => {
 	if (locals.token) redirect(303, '/polls');
 	return { sessionToday: todaysSession() !== null };
 };
 
+// The form action: runs when the code is submitted. `fail` sends the child back to the form with
+// a friendly message, while `redirect` moves them on after a successful sign-in.
 export const actions = {
 	default: async ({ request, cookies, fetch }) => {
 		const value = (await request.formData()).get('code');

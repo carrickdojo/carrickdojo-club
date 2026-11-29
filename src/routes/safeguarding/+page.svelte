@@ -2,7 +2,8 @@
 	import { resolve } from '$app/paths';
 	import { sectionConfig, sectionPages } from '#lib/content.ts';
 
-	// The landing page: a card for each page in src/content/safeguarding
+	// The landing page: a card for each page in src/content/safeguarding.
+	// Only visible pages are listed. Unpublished ones appear only in `npm run dev`.
 	const config = sectionConfig('safeguarding');
 	const items = sectionPages('safeguarding');
 

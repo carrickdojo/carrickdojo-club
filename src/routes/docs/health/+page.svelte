@@ -1,4 +1,5 @@
 <script lang="ts">
+	// The docs health page: lists of pages that need a person's attention, from +page.server.ts.
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 

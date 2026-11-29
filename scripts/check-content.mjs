@@ -12,9 +12,11 @@ const PLACEHOLDER = /\bTODO\b|\bXXX\b|\[PLACEHOLDER\]|TO BE COMPLETED/;
 // ![alt](address), including an empty alt
 const PICTURE = /!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g;
 
+// Problems are collected and shown together at the end, so you can fix them in one go
 const problems = [];
 const problem = (file, message) => problems.push(`${file}: ${message}`);
 
+// Check every content page in turn
 for (const file of contentFiles()) {
 	const page = readPage(file);
 	if (page.missing) {
@@ -35,7 +37,8 @@ for (const file of contentFiles()) {
 		problem(file, `image "${image}" is not in the page's folder`);
 	}
 
-	// Code, in blocks or inline, is allowed to mention the words
+	// Code, in blocks or inline, is allowed to mention the words, so remove it before looking
+	// for placeholders. The first expression removes ``` blocks, the second removes `inline code`.
 	const text = page.rest.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
 
 	if (published) {
@@ -48,6 +51,7 @@ for (const file of contentFiles()) {
 	}
 }
 
+// Any problem stops the build (exit code 1 tells npm that the check failed)
 if (problems.length > 0) {
 	console.error(`Content check found ${problems.length} problem(s):`);
 	for (const message of problems) console.error(`  ${message}`);

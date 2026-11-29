@@ -1,4 +1,5 @@
 <script lang="ts">
+	// The docs pages that have one tag, such as /docs/tags/content.
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
