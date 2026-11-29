@@ -66,3 +66,5 @@ Prettier decides. The settings are in `prettier.config.js`: tabs for indenting, 
 1. `npm run check` and `npm run lint` pass.
 2. `npm run build` passes if you changed content files or anything the build uses.
 3. The docs are updated, and there is a [changelog](/docs/reference/changelog) entry.
+
+`npm run verify` does the dates, `lint`, `check` and `build` in one go, and stops at the first failure. It can rewrite docs front matter, so commit or stage your work first.

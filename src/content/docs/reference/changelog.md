@@ -18,6 +18,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-11-29
 
+- **Low:** `npm run verify` runs the docs dates, lint, check and build in one go. _Why:_ one command before a merge, and the dates are never forgotten.
 - **Medium:** Tag pages at `/docs/tags/[tag]` and a tag index at `/docs/tags`. Tag badges link to them. _Why:_ readers can find pages by topic across sections.
 - **Medium:** Docs health page at `/docs/health`, listing pages that are overdue, drifted, not reviewed or orphaned. _Why:_ mentors can see what needs attention without opening every page.
 - **Low:** Docs badges now use icons, show freshness instead of volatility, and show "Trusted by a mentor" with the review date. _Why:_ readers can see at a glance how far to trust a page, and "volatility" meant little to them.

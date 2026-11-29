@@ -33,6 +33,7 @@ Run all of these in the project folder.
 | `npm run docs:dates`                           | Fills in `created`/`updated` dates on docs pages          |
 | `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page with good defaults                  |
 | `npm run build`                                | Production build (also checks content files)              |
+| `npm run verify`                               | Dates, lint, check and build in one go, before a merge    |
 
 ## Stack
 
