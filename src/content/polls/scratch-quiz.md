@@ -1,6 +1,6 @@
 ---
 title: Scratch Quiz
-session: '2026-11-24'
+session: '2026-12-01'
 polls:
   - id: scratch-quiz-move
     type: choice

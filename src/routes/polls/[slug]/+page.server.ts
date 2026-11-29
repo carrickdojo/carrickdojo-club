@@ -1,6 +1,13 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { questionnaires, status, type Poll } from '#lib/server/polls.ts';
-import { me, PollsError, resultFor, vote, type PollResult } from '#lib/server/polls-api.ts';
+import { questionnaires, type Poll } from '#lib/server/polls.ts';
+import {
+	currentStatus,
+	me,
+	PollsError,
+	resultFor,
+	vote,
+	type PollResult
+} from '#lib/server/polls-api.ts';
 import { SIGNIN_COOKIE } from '#lib/server/signin.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -12,6 +19,7 @@ function findQuestionnaire(slug: string) {
 
 export const load: PageServerLoad = async ({ params, locals, cookies, fetch }) => {
 	const questionnaire = findQuestionnaire(params.slug);
+	const state = await currentStatus(fetch, questionnaire);
 
 	let signedIn = false;
 	let sameSession = false;
@@ -30,11 +38,11 @@ export const load: PageServerLoad = async ({ params, locals, cookies, fetch }) =
 		}
 	}
 
-	// Closed: fetch the results, finalising each poll the first time
+	// Closed (on time or early): fetch the results, finalising each poll the first time
 	let results: Record<string, PollResult> | null = null;
 	let resultsError = false;
 
-	if (status(questionnaire) === 'closed') {
+	if (state === 'closed') {
 		try {
 			const list = await Promise.all(questionnaire.polls.map((poll) => resultFor(fetch, poll.id)));
 			results = Object.fromEntries(list.map((result) => [result.poll, result]));
@@ -49,7 +57,7 @@ export const load: PageServerLoad = async ({ params, locals, cookies, fetch }) =
 
 	return {
 		questionnaire,
-		status: status(questionnaire),
+		status: state,
 		signedIn,
 		sameSession,
 		voted,
@@ -99,7 +107,9 @@ export const actions = {
 		const failWith = (code: number, fieldErrors: Record<string, string>, formError?: string) =>
 			fail(code, { values, errors: fieldErrors, formError });
 
-		if (status(questionnaire) !== 'open') return failWith(409, {}, 'This poll is not open.');
+		if ((await currentStatus(fetch, questionnaire)) !== 'open') {
+			return failWith(409, {}, 'This poll is not open.');
+		}
 		if (Object.keys(errors).length > 0) return failWith(400, errors);
 
 		// Never log the answers: votes must stay anonymous

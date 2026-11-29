@@ -1,25 +1,27 @@
 import { redirect } from '@sveltejs/kit';
-import { me, PollsError, signout } from '#lib/server/polls-api.ts';
+import { currentStatus, me, PollsError, signout } from '#lib/server/polls-api.ts';
 import { SIGNIN_COOKIE } from '#lib/server/signin.ts';
+import { questionnaires } from '#lib/server/polls.ts';
 import type { Actions, PageServerLoad } from './$types';
-import { questionnaires, status } from '#lib/server/polls.ts';
 
 export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
 	if (!locals.token) redirect(303, '/signin');
 
 	try {
 		const { code, kind, session, voted } = await me(fetch, locals.token);
-		console.log('me kind:', kind);
-		if (kind === 'screen' || kind === 'mentor') redirect(303, '/screen/polls');
+		if (kind === 'mentor') redirect(303, '/mentor');
+		if (kind === 'screen') redirect(303, '/screen/polls');
 
-		const polls = questionnaires
-			.filter((q) => q.session === session)
-			.map((q) => ({
-				slug: q.slug,
-				title: q.title,
-				status: status(q),
-				voted: q.polls.every((poll) => voted.includes(poll.id))
-			}));
+		const polls = await Promise.all(
+			questionnaires
+				.filter((q) => q.session === session)
+				.map(async (q) => ({
+					slug: q.slug,
+					title: q.title,
+					status: await currentStatus(fetch, q),
+					voted: q.polls.every((poll) => voted.includes(poll.id))
+				}))
+		);
 
 		return { code, polls };
 	} catch (err) {

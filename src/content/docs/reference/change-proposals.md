@@ -1,12 +1,14 @@
 ## Proposal: quiz support for polls
 
 ### Problem
+
 The polls system collects votes but can't run a quiz. The projector screen
 doesn't show the questions while voting is open, and the results page can't
 show which answer was correct. The results grid also doesn't fit on one screen
 once a questionnaire has more than a few polls.
 
 ### Proposed change
+
 1. **Correct answers:** a poll can have an optional `answer` in the `.md`
    front matter. It must match one of the options (or `yes`/`no`). The build
    fails if it doesn't, like the other front matter checks. Single-answer
@@ -21,8 +23,8 @@ once a questionnaire has more than a few polls.
 5. **Layout:** make the closing results fit the screen (see open question).
 
 ### Not included
+
 - Per-person scores (the plugin deliberately never records how anyone voted).
 - Stepping through questions under mentor control (needs shared state the
   plugin doesn't have).
 - Multiple correct answers.
-

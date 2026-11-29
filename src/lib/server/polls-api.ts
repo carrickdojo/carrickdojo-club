@@ -1,4 +1,5 @@
 import { CMS_URL, DOJO_POLLING_SECRET } from '$app/env/private';
+import { status, type Questionnaire, type Status } from '#lib/server/polls.ts';
 
 export class PollsError extends Error {
 	status: number;
@@ -64,6 +65,10 @@ export const signin = (
 export const signout = (fetch: typeof globalThis.fetch, token: string) =>
 	call<{ signed_out: boolean }>(fetch, '/signout', { token });
 
+/** Mentor codes only. Signs out every member code in the session. */
+export const signoutAll = (fetch: typeof globalThis.fetch, token: string) =>
+	call<{ signed_out: number }>(fetch, '/signout-all', { token });
+
 export const me = (fetch: typeof globalThis.fetch, token: string) =>
 	call<Me>(fetch, '/me', { token });
 
@@ -102,10 +107,32 @@ async function getResult(fetch: typeof globalThis.fetch, poll: string): Promise<
 }
 
 /** Tallies the votes, saves the result and deletes the votes. Safe to call more than once. */
-const finalise = (fetch: typeof globalThis.fetch, poll: string) =>
+export const finalise = (fetch: typeof globalThis.fetch, poll: string) =>
 	call<PollResult>(fetch, `/${poll}/finalise`, {});
 
 /** The result of a closed poll, finalising it the first time it's asked for. */
 export async function resultFor(fetch: typeof globalThis.fetch, poll: string): Promise<PollResult> {
 	return (await getResult(fetch, poll)) ?? (await finalise(fetch, poll));
+}
+
+/**
+ * Like status(), but also closed once a mentor has closed it early (every poll finalised).
+ * Uses the public results, so no token is needed. If WordPress can't be reached, falls back
+ * to the .md times: the plugin still refuses votes on finalised polls.
+ */
+export async function currentStatus(
+	fetch: typeof globalThis.fetch,
+	questionnaire: Questionnaire,
+	now = new Date()
+): Promise<Status> {
+	const byTime = status(questionnaire, now);
+	if (byTime !== 'open') return byTime;
+
+	const finalised = await Promise.all(
+		questionnaire.polls.map((poll) => getResult(fetch, poll.id))
+	).then(
+		(results) => results.every((result) => result !== null),
+		() => false
+	);
+	return finalised ? 'closed' : 'open';
 }

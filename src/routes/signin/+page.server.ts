@@ -35,6 +35,6 @@ export const actions = {
 		}
 
 		cookies.set(SIGNIN_COOKIE, token, cookieOptions());
-		redirect(303, kind === 'member' ? '/polls' : '/screen/polls');
+		redirect(303, kind === 'mentor' ? '/mentor' : kind === 'screen' ? '/screen/polls' : '/polls');
 	}
 } satisfies Actions;

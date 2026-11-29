@@ -18,7 +18,6 @@ The types for `$app/env/private` are generated from `src/env.ts`. After adding o
 
 TypeScript needs `src/md.d.ts`, which declares `.md` imports as Svelte components. Restart the Svelte language server after adding it.
 
-
 ## The editor and the command line disagree about errors
 
 `npm run check` and `npm run lint` are the source of truth. If the editor still shows errors after they pass, restart the editor's servers: **ESLint: Restart ESLint Server** and **Svelte: Restart Language Server** from the command palette (`Ctrl+Shift+P`).

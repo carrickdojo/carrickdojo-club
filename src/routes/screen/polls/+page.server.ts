@@ -7,6 +7,7 @@ import {
 	PollsError,
 	resultFor,
 	signout,
+	currentStatus,
 	type Live,
 	type PollResult
 } from '#lib/server/polls-api.ts';
@@ -57,7 +58,7 @@ export const load: PageServerLoad = async ({ locals, cookies, fetch, url }) => {
 		questionnaires.filter((q) => q.session === info.session),
 		now
 	);
-	const state = questionnaire ? status(questionnaire, now) : null;
+	const state = questionnaire ? await currentStatus(fetch, questionnaire, now) : null;
 
 	// Totals only. If WordPress is slow, keep the screen up and try again on the next refresh
 	let counts: Live | null = null;
