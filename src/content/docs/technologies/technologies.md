@@ -5,6 +5,9 @@ order: 1
 level: beginner
 volatility: high
 status: needs-review
+assisted: true
+tracks: sveltekit
+appliesTo: '3.4'
 tags: [tooling]
 icon: '🧰'
 created: '2026-11-29'

@@ -5,6 +5,7 @@ order: 1
 level: beginner
 volatility: high
 status: needs-review
+assisted: true
 tags: [setup, tooling]
 icon: '💻'
 created: '2026-11-29'

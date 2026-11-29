@@ -5,6 +5,14 @@ order: 5
 level: intermediate
 volatility: medium
 status: needs-review
+assisted: true
+related:
+  [
+    how-it-works/sessions,
+    how-it-works/sign-in-and-privacy,
+    how-it-works/projector-screen,
+    how-to/add-a-poll
+  ]
 tags: [polls, content]
 icon: '🗳️'
 created: '2026-11-29'

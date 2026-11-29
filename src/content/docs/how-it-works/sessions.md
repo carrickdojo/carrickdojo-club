@@ -5,6 +5,8 @@ order: 4
 level: beginner
 volatility: medium
 status: needs-review
+assisted: true
+related: [how-it-works/polls, getting-set-up/local-test-session]
 tags: [sessions, content]
 icon: '📅'
 created: '2026-11-29'

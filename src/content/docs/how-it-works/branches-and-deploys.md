@@ -5,6 +5,7 @@ order: 2
 level: beginner
 volatility: high
 status: needs-review
+assisted: true
 tags: [deploys, tooling]
 icon: '🚀'
 created: '2026-11-29'

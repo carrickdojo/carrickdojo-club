@@ -5,6 +5,7 @@ order: 2
 level: beginner
 volatility: low
 status: needs-review
+assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-11-29'

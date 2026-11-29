@@ -5,6 +5,9 @@ order: 1
 level: intermediate
 volatility: high
 status: needs-review
+assisted: true
+tracks: sveltekit
+appliesTo: '3.4'
 tags: [troubleshooting, tooling]
 icon: '🩹'
 created: '2026-11-23'

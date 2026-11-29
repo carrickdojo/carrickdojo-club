@@ -5,6 +5,8 @@ order: 1
 level: beginner
 volatility: medium
 status: needs-review
+assisted: true
+related: [how-it-works/polls, how-it-works/sessions]
 tags: [polls, content]
 icon: '➕'
 created: '2026-11-29'

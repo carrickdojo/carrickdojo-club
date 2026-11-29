@@ -5,6 +5,8 @@ order: 2
 level: beginner
 volatility: medium
 status: needs-review
+assisted: true
+related: [how-to/review-a-docs-page, reference/docs-front-matter]
 tags: [content]
 icon: '📄'
 created: '2026-11-29'

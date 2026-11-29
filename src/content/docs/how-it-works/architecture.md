@@ -5,6 +5,7 @@ order: 1
 level: beginner
 volatility: medium
 status: needs-review
+assisted: true
 tags: [content, wordpress]
 icon: '🏗️'
 created: '2026-11-29'

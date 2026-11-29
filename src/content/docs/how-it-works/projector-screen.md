@@ -5,6 +5,7 @@ order: 7
 level: intermediate
 volatility: medium
 status: needs-review
+assisted: true
 tags: [polls, sessions]
 icon: '📽️'
 created: '2026-11-29'

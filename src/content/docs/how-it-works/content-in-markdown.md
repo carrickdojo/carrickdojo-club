@@ -5,6 +5,7 @@ order: 3
 level: beginner
 volatility: medium
 status: needs-review
+assisted: true
 tags: [content]
 icon: '📝'
 created: '2026-11-29'

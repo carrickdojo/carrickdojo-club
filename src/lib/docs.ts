@@ -1,11 +1,13 @@
 import { sections } from '../content/docs/sections';
 import { tags } from '../content/docs/tags';
+import { tracks } from '../content/docs/tracks';
+import { buildInfo } from '#lib/build-info.ts';
 
 const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
 // How quickly a page goes out of date: CSS basics hardly ever, SvelteKit often
 const VOLATILITIES = ['low', 'medium', 'high'] as const;
 // Only a person can make a page 'reviewed', by adding a review to src/content/reviews.md
-const STATUSES = ['draft', 'needs-review', 'reviewed'] as const;
+const STATUSES = ['draft', 'needs-review', 'reviewed', 'deprecated'] as const;
 const OUTCOMES = ['ok', 'updated', 'needs-work'] as const;
 const ROLES = ['mentor', 'ninja'] as const;
 
@@ -25,7 +27,11 @@ const KEYS = [
 	'icon',
 	'tracks',
 	'created',
-	'updated'
+	'updated',
+	'appliesTo',
+	'assisted',
+	'related',
+	'replacedBy'
 ];
 
 export interface DocMeta {
@@ -41,8 +47,16 @@ export interface DocMeta {
 	updated?: string;
 	tags?: string[];
 	icon?: string;
-	// The package this page describes, e.g. 'sveltekit'. Used to flag the page when it changes.
+	// The tool this page is written against, e.g. 'sveltekit', and its version as 'major.minor'
+	// e.g. '3.2'. The page is flagged when the version in use moves on.
 	tracks?: string;
+	appliesTo?: string;
+	// True if AI helped write the page
+	assisted?: boolean;
+	// Other pages to link to, as slugs like 'how-it-works/polls'
+	related?: string[];
+	// For a deprecated page: the slug of the page that replaces it
+	replacedBy?: string;
 }
 
 export interface Review {
@@ -113,6 +127,40 @@ function parseDoc(slug: string, meta: unknown): DocMeta {
 		if (new Set(pageTags).size !== pageTags.length) fail(slug, 'a tag is listed twice');
 	}
 
+	let track: string | undefined;
+	if (record.tracks !== undefined) {
+		const found = tracks.find((item) => item.slug === record.tracks);
+		if (!found) {
+			fail(slug, `tracks must be one of: ${tracks.map((item) => item.slug).join(', ')}`);
+		}
+		track = found.slug;
+	}
+
+	let appliesTo: string | undefined;
+	if (record.appliesTo !== undefined) {
+		if (typeof record.appliesTo === 'string' && /^\d+\.\d+$/.test(record.appliesTo)) {
+			appliesTo = record.appliesTo;
+		} else {
+			warn(`"${slug}" appliesTo must be a quoted version like '3.2', so it was ignored`);
+		}
+	}
+	if (track && !appliesTo) warn(`"${slug}" has tracks but no appliesTo version`);
+	if (appliesTo && !track) warn(`"${slug}" has appliesTo but no tracks`);
+
+	if (record.assisted !== undefined && typeof record.assisted !== 'boolean') {
+		fail(slug, 'assisted must be true or false');
+	}
+
+	let related: string[] | undefined;
+	if (record.related !== undefined) {
+		const list = record.related;
+		if (!Array.isArray(list)) fail(slug, 'related must be a list of page slugs');
+		related = list.map((item: unknown) => {
+			if (typeof item !== 'string' || item === '') fail(slug, 'related must be page slugs');
+			return item;
+		});
+	}
+
 	const level = record.level === undefined ? undefined : oneOf(slug, 'level', record.level, LEVELS);
 
 	// Dates never stop the build: a bad or missing one is reported and left out
@@ -145,7 +193,11 @@ function parseDoc(slug: string, meta: unknown): DocMeta {
 		updated,
 		tags: pageTags,
 		icon: text(slug, 'icon', record.icon),
-		tracks: text(slug, 'tracks', record.tracks)
+		tracks: track,
+		appliesTo,
+		assisted: record.assisted,
+		related,
+		replacedBy: text(slug, 'replacedBy', record.replacedBy)
 	};
 }
 
@@ -221,15 +273,18 @@ const parsedReviews: Review[] = reviewList
 const today = new Date().toISOString().slice(0, 10);
 
 // e.g. '/src/content/docs/reference/changelog.md' becomes slug 'reference/changelog'
-export const docs = Object.entries(metadata)
-	.map(([path, meta]) => {
-		const slug = path.replace('/src/content/docs/', '').replace(/\.md$/, '');
-		const section = slug.split('/')[0];
-		if (!sections.some((s) => s.slug === section)) {
-			fail(slug, `the folder "${section}" is not listed in sections.ts`);
-		}
-		return { ...parseDoc(slug, meta), slug, section };
-	})
+const parsed = Object.entries(metadata).map(([path, meta]) => {
+	const slug = path.replace('/src/content/docs/', '').replace(/\.md$/, '');
+	const section = slug.split('/')[0];
+	if (!sections.some((s) => s.slug === section)) {
+		fail(slug, `the folder "${section}" is not listed in sections.ts`);
+	}
+	return { ...parseDoc(slug, meta), slug, section };
+});
+
+const slugs = new Set(parsed.map((doc) => doc.slug));
+
+export const docs = parsed
 	.map((doc) => {
 		const own = parsedReviews.filter((review) => review.page === doc.slug);
 		// Only a mentor's review that found nothing wrong, or fixed it, makes a page reviewed
@@ -255,7 +310,37 @@ export const docs = Object.entries(metadata)
 		const overdue = status === 'reviewed' && dueOn !== null && dueOn < today;
 		if (overdue) warn(`"${doc.slug}" is due for review (last reviewed ${reviewedOn})`);
 
-		return { ...doc, status, reviewedOn, dueOn, overdue, lastReview: own.at(-1) ?? null };
+		// Has the tool this page is written against moved on since? Compared as 'major.minor'.
+		let versionDrift: { name: string; wrote: string; now: string } | null = null;
+		const track = tracks.find((item) => item.slug === doc.tracks);
+		const now = track ? buildInfo.packages[track.package]?.split('.').slice(0, 2).join('.') : null;
+		if (track && doc.appliesTo && now && now !== doc.appliesTo) {
+			versionDrift = { name: track.title, wrote: doc.appliesTo, now };
+			warn(
+				`"${doc.slug}" is written for ${track.title} ${doc.appliesTo}, but this build uses ${now}`
+			);
+		}
+
+		// Links to pages that don't exist are dropped, not fatal
+		const existing = (field: string, slug: string | undefined) => {
+			if (slug === undefined || slugs.has(slug)) return slug;
+			warn(`"${doc.slug}" ${field} "${slug}" is not a docs page, so it was ignored`);
+			return undefined;
+		};
+		const related = (doc.related ?? []).flatMap((slug) => existing('related', slug) ?? []);
+		const replacedBy = existing('replacedBy', doc.replacedBy);
+
+		return {
+			...doc,
+			status,
+			related,
+			replacedBy,
+			versionDrift,
+			reviewedOn,
+			dueOn,
+			overdue,
+			lastReview: own.at(-1) ?? null
+		};
 	})
 	.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 

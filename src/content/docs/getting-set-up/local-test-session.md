@@ -5,6 +5,8 @@ order: 2
 level: intermediate
 volatility: medium
 status: needs-review
+assisted: true
+related: [how-it-works/sessions, how-to/run-a-session]
 tags: [testing, polls, sessions, sign-in]
 icon: '🧪'
 created: '2026-11-29'

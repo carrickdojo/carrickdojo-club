@@ -5,6 +5,8 @@ order: 2
 level: beginner
 volatility: low
 status: needs-review
+assisted: true
+related: [how-it-works/sign-in-and-privacy, standards/code-standards]
 tags: [privacy]
 icon: '🔒'
 created: '2026-11-29'

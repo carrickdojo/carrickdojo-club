@@ -5,6 +5,8 @@ order: 6
 level: intermediate
 volatility: medium
 status: needs-review
+assisted: true
+related: [standards/privacy-for-kids, how-it-works/polls]
 tags: [sign-in, privacy]
 icon: '🔑'
 created: '2026-11-29'

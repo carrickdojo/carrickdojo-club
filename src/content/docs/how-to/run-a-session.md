@@ -5,6 +5,8 @@ order: 3
 level: beginner
 volatility: medium
 status: needs-review
+assisted: true
+related: [how-it-works/projector-screen, how-it-works/sign-in-and-privacy]
 tags: [polls, sessions, sign-in]
 icon: '🎬'
 created: '2026-11-29'
