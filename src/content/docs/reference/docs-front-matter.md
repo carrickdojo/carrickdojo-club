@@ -11,7 +11,7 @@ tags: [content]
 icon: '📋'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 2
+revisions: 5
 ---
 
 The front matter is the block between the two `---` lines at the top of a docs page. Only `title` is needed. Everything else has a good default. The build checks all of it and reports mistakes.
@@ -50,7 +50,7 @@ Never type `created`, `updated` or `revisions`. Run `npm run docs:dates` before 
 
 ## Badges
 
-Every page shows badges under its title: its status and its tags. More appear when they apply:
+Every page shows badges under its title: its status and its tags. A tag badge links to a page that lists every page with that tag. All the tags are at [Tags](/docs/tags). More appear when they apply:
 
 - **Trusted by a mentor**: a mentor's review passed. It shows the date of that review, never a name.
 - **Freshness**: 🌱 fresh, 🍂 due for review within 30 days, or 🥀 overdue. How long a review stays fresh depends on `volatility`, so a page about something that changes often goes stale sooner.

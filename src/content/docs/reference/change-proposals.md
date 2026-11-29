@@ -9,7 +9,7 @@ tags: [polls]
 icon: '💡'
 created: '2026-11-24'
 updated: '2026-11-29'
-revisions: 5
+revisions: 7
 ---
 
 ## Proposal: quiz support for polls

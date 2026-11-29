@@ -11,7 +11,7 @@ tags: [sessions, content]
 icon: '📅'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 4
+revisions: 6
 ---
 
 A **session** is one club evening. Its ID is its date, such as `2026-12-01`. Polls belong to a session, and so do sign-in codes.

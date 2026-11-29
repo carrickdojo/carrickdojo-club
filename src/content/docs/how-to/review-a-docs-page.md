@@ -11,7 +11,7 @@ tags: [content]
 icon: '🔍'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 3
+revisions: 5
 ---
 
 Anyone can write a docs page, but only a person can say it is correct. Pages written with help from AI start as `needs-review`. They show as not yet checked until a mentor reviews them.
@@ -73,3 +73,14 @@ Volatility sets how long a review stays fresh:
 ## When a review runs out
 
 If a `reviewed` page has gone past its fresh time, the build prints a warning, for example `docs: "how-it-works/polls" is due for review`. Nothing breaks. Review the page, add a new log entry, and the warning goes away.
+
+## Finding pages that need review
+
+Open [Docs health](/docs/health), linked at the bottom of the sidebar. It lists every page that is:
+
+- 🥀 **Overdue for review**: a mentor's review has run out.
+- 🧭 **Drifted**: the tool has moved on since the page was written.
+- 👀 **Not reviewed yet**: no mentor has checked it.
+- 🏝️ **Orphaned**: no other page links to it, in `related` or in the text.
+
+Fix the page, review it, and it drops off the list. To stop a page being orphaned, add it to another page's `related` list or link to it.

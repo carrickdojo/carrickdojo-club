@@ -17,7 +17,8 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"docs:dates": "node scripts/docs.mjs dates",
-		"docs:new": "node scripts/docs.mjs new"
+		"docs:new": "node scripts/docs.mjs new",
+		"verify": "npm run docs:dates && npm run lint && npm run check && npm run build"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

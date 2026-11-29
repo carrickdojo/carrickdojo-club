@@ -1,0 +1,24 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+</script>
+
+<svelte:head>
+	<title>Tags | Docs | CarrickDojo Club</title>
+	<meta name="description" content="Find docs pages by topic." />
+</svelte:head>
+
+<article class="mx-auto prose w-full p-6">
+	<h1 class="mb-4 text-3xl font-bold">🏷️ Tags</h1>
+	<p>Sections group pages by where they belong. Tags group them by topic, across sections.</p>
+	<ul>
+		{#each data.tags as tag (tag.slug)}
+			<li>
+				<a href={resolve('/docs/tags/[tag]', { tag: tag.slug })}>{tag.icon} {tag.title}</a>
+				<span class="text-muted">· {tag.count} {tag.count === 1 ? 'page' : 'pages'}</span>
+			</li>
+		{/each}
+	</ul>
+</article>

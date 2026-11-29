@@ -9,7 +9,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-11-29'
-revisions: 9
+revisions: 12
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -18,6 +18,8 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-11-29
 
+- **Medium:** Tag pages at `/docs/tags/[tag]` and a tag index at `/docs/tags`. Tag badges link to them. _Why:_ readers can find pages by topic across sections.
+- **Medium:** Docs health page at `/docs/health`, listing pages that are overdue, drifted, not reviewed or orphaned. _Why:_ mentors can see what needs attention without opening every page.
 - **Low:** Docs badges now use icons, show freshness instead of volatility, and show "Trusted by a mentor" with the review date. _Why:_ readers can see at a glance how far to trust a page, and "volatility" meant little to them.
 - **Medium:** Badges under each docs page title: status, volatility, review overdue, tool version drift, AI help and tags. _Why:_ readers can see at a glance how far to trust a page.
 - **Low:** Docs pages show a Revisions count in the footer, filled in by `npm run docs:dates`. _Why:_ readers can see how much a page has been worked on.

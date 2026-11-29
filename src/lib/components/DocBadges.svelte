@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { docs } from '#lib/docs.ts';
 	import { tags } from '../../content/docs/tags';
 
@@ -56,6 +57,11 @@
 		<li class={quiet}>🤖 AI helped write this</li>
 	{/if}
 	{#each doc.tags ?? [] as slug (slug)}
-		<li class={quiet}>{tagInfo(slug)?.icon ?? '🏷️'} {tagInfo(slug)?.title ?? slug}</li>
+		<li class={quiet}>
+			<a href={resolve('/docs/tags/[tag]', { tag: slug })} class="hover:text-accent">
+				{tagInfo(slug)?.icon ?? '🏷️'}
+				{tagInfo(slug)?.title ?? slug}
+			</a>
+		</li>
 	{/each}
 </ul>

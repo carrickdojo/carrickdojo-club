@@ -34,6 +34,27 @@
 					{/each}
 				</ul>
 			{/each}
+			<h2 class="mt-4 mb-1 text-sm font-semibold tracking-wide text-muted uppercase">More</h2>
+			<ul>
+				<li>
+					<a
+						href={resolve('/docs/health')}
+						aria-current={page.url.pathname === '/docs/health' ? 'page' : undefined}
+						class="hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+					>
+						🩺 Docs health
+					</a>
+				</li>
+				<li>
+					<a
+						href={resolve('/docs/tags')}
+						aria-current={page.url.pathname === '/docs/tags' ? 'page' : undefined}
+						class="hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+					>
+						🏷️ Tags
+					</a>
+				</li>
+			</ul>
 		</nav>
 	</aside>
 

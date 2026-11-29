@@ -1,0 +1,14 @@
+import { error } from '@sveltejs/kit';
+import { docs } from '#lib/docs.ts';
+import { tags } from '../../../../content/docs/tags';
+import type { EntryGenerator, PageLoad } from './$types';
+
+export const prerender = true;
+export const entries: EntryGenerator = () => tags.map((tag) => ({ tag: tag.slug }));
+
+export const load: PageLoad = ({ params }) => {
+	const tag = tags.find((item) => item.slug === params.tag);
+	if (!tag) error(404, 'Tag not found');
+
+	return { tag, pages: docs.filter((doc) => doc.tags?.includes(tag.slug)) };
+};
