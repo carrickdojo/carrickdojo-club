@@ -57,7 +57,9 @@ function setValue(lines, key, value) {
 function dates() {
 	// A shallow clone only knows the last few commits, which would give wrong dates
 	if (git('rev-parse', '--is-shallow-repository') === 'true') {
-		console.error('This is a shallow clone, so git dates would be wrong. Run: git fetch --unshallow');
+		console.error(
+			'This is a shallow clone, so git dates would be wrong. Run: git fetch --unshallow'
+		);
 		process.exit(1);
 	}
 

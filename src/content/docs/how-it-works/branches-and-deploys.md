@@ -48,10 +48,6 @@ A production build is stricter than `npm run dev`. For example, a poll dated on 
 
 Variables are defined in `src/env.ts` and read with `$app/env/private`. After changing that file, run `npx svelte-kit sync` or restart `npm run dev`.
 
-## Dates on docs pages
-
-The build asks git when each docs page was created and last changed. Vercel normally downloads only the last few commits, so the build fetches the rest of the history first. The repository is public, so this needs no password. If that ever fails, setting `VERCEL_DEEP_CLONE` to `true` in the Vercel project's environment variables does the same job. If the history still isn't complete, pages show no date rather than a wrong one, and the build prints a warning.
-
 ## Domains
 
 `carrickdojo.com` and `www` are proxied through Cloudflare. `club.` and `cms.` are DNS only.

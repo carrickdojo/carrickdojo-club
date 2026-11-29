@@ -13,8 +13,6 @@ declare global {
 		}
 	}
 	const __BUILD_INFO__: import('#lib/build-info.ts').BuildInfo;
-	// When each docs page was first and last changed, from git (see vite.config.ts)
-	const __DOC_DATES__: Record<string, { created: string; updated: string }>;
 }
 
 export {};

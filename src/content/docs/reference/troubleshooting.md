@@ -40,10 +40,6 @@ Another project's dev server (or a service worker it registered) may be using th
 
 `src/app.d.ts` must import the type as `#lib/build-info.ts`, not `$lib/build-info`. We don't use `$lib`.
 
-## A docs page shows no date, or the build says `git history wasn't available`
-
-The dates come from git. If the build can't get the full history, it shows no date, because a wrong date is worse. On Vercel, add the environment variable `VERCEL_DEEP_CLONE` set to `true`. See [Branches and deploys](/docs/how-it-works/branches-and-deploys). A `created` date in the page's front matter is used when git can't help.
-
 ## The editor and the command line disagree about errors
 
 `npm run check` and `npm run lint` are the source of truth. If the editor still shows errors after they pass, restart the editor's servers: **ESLint: Restart ESLint Server** and **Svelte: Restart Language Server** from the command palette (`Ctrl+Shift+P`).

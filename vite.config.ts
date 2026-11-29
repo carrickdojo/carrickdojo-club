@@ -20,52 +20,12 @@ import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 // Installed version of a package, read from node_modules at build time
 const installed = (name: string): string =>
 	(JSON.parse(readFileSync(`node_modules/${name}/package.json`, 'utf8')) as { version: string })
 		.version;
-
-function git(args: string[]): string {
-	try {
-		return execFileSync('git', args, {
-			encoding: 'utf8',
-			stdio: ['ignore', 'pipe', 'ignore'],
-			timeout: 60_000
-		}).trim();
-	} catch {
-		return '';
-	}
-}
-
-/**
- * When each docs page was first and last changed, from git history: { path: { created, updated } }.
- * Vercel only clones the last few commits, which would give wrong dates. The repo is public, so
- * fetch the rest. If the history still isn't complete, return nothing rather than wrong dates.
- */
-function docDates(): Record<string, { created: string; updated: string }> {
-	const isShallow = () => git(['rev-parse', '--is-shallow-repository']) === 'true';
-	if (isShallow()) git(['fetch', '--unshallow', '--quiet']);
-	if (isShallow()) return {};
-
-	// Newest commit first: a file's first sighting is its last change, its final one its creation
-	const log = git(['log', '--format=%x00%cs', '--name-only', '--', 'src/content/docs']);
-	const dates: Record<string, { created: string; updated: string }> = {};
-	let date = '';
-
-	for (const line of log.split('\n')) {
-		if (line.startsWith('\0')) {
-			date = line.slice(1);
-		} else if (line.endsWith('.md')) {
-			const entry = dates[line];
-			if (entry) entry.created = date;
-			else dates[line] = { created: date, updated: date };
-		}
-	}
-	return dates;
-}
 
 const buildInfo = {
 	built: new Date().toISOString(),
@@ -82,8 +42,7 @@ const buildInfo = {
 
 export default defineConfig({
 	define: {
-		__BUILD_INFO__: JSON.stringify(buildInfo),
-		__DOC_DATES__: JSON.stringify(docDates())
+		__BUILD_INFO__: JSON.stringify(buildInfo)
 	},
 	plugins: [
 		mdsvex({

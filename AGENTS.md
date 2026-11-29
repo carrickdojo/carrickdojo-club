@@ -24,13 +24,15 @@ The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), liv
 
 Run all of these in the project folder.
 
-| Command          | What it does                                              |
-| ---------------- | --------------------------------------------------------- |
-| `npm run dev`    | Starts the dev server on http://localhost:5173            |
-| `npm run check`  | Syncs SvelteKit types, then type-checks with svelte-check |
-| `npm run lint`   | Prettier check, then ESLint                               |
-| `npm run format` | Rewrites files with Prettier                              |
-| `npm run build`  | Production build (also checks content files)              |
+| Command                                        | What it does                                              |
+| ---------------------------------------------- | --------------------------------------------------------- |
+| `npm run dev`                                  | Starts the dev server on http://localhost:5173            |
+| `npm run check`                                | Syncs SvelteKit types, then type-checks with svelte-check |
+| `npm run lint`                                 | Prettier check, then ESLint                               |
+| `npm run format`                               | Rewrites files with Prettier                              |
+| `npm run docs:dates`                           | Fills in `created`/`updated` dates on docs pages          |
+| `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page with good defaults                  |
+| `npm run build`                                | Production build (also checks content files)              |
 
 ## Stack
 
@@ -75,4 +77,4 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 
 Nothing ships without documentation. Every new feature needs a docs page (or an update to one) and a changelog entry in `src/content/docs/reference/changelog.md`. See the docs in `src/content/docs/` for how pages are written.
 
-Every docs page gets its `created` and `updated` dates from git history when the site is built, so never set them by hand.
+Every docs page has `created` and `updated` dates. After editing any docs page, run `npm run docs:dates` so `updated` is today. Make new pages with `npm run docs:new`.

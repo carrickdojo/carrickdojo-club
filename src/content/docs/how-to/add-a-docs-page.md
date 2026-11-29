@@ -13,11 +13,25 @@ updated: '2026-11-29'
 
 Docs pages are Markdown files. Adding one needs no code.
 
+## The quick way
+
+In the project folder, this makes a new page with good defaults (today's dates, `status: needs-review`, `volatility: medium`):
+
+```bash
+npm run docs:new -- how-to/my-guide "My guide"
+```
+
+Then fill in the description and write the page. The longer steps below explain each setting.
+
 ## Dates
 
-You never type dates. The site works them out from git: **created** is the page's first commit and **updated** is the last commit that changed it. Dates matter for technical docs, because a reader needs to know how old a page is.
+Every page has a `created` and an `updated` date. You don't type them by hand. Before you commit, run this in the project folder. It sets `created` from the page's first commit, and `updated` to today for any page you have changed:
 
-If git can't give a date, for example when a page was renamed, add `created: '2026-11-29'` to the front matter. That one always wins. The front matter `updated` is only used when git history isn't available.
+```bash
+npm run docs:dates
+```
+
+Dates matter for technical docs. A reader needs to know how old a page is.
 
 ## Add a page
 
