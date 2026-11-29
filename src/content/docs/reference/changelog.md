@@ -19,13 +19,11 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 ## 2026-11-29
 
 - **Low:** Tidier badges, matching docs and safeguarding menus with a highlighted current page, and cards on the safeguarding landing page. _Why:_ easier to read and to find your way around.
-- **Low:** Three draft safeguarding pages (what it is, volunteer requirements, email and social media), moved from the main site and waiting for the Safeguarding Officer's review. "Reporting a concern" is not written yet. _Why:_ safeguarding moves to the club site.
-- **Medium:** Safeguarding pages at `/safeguarding`, kept apart from the docs but checked and reviewed the same way. No content or header link yet. _Why:_ safeguarding moves to the club site as short public pages.
+- **Medium:** Safeguarding pages at `/safeguarding`, kept apart from the docs but checked and reviewed the same way. Three pages (what it is, volunteer requirements, email and social media) are moved from the main site and wait for the Safeguarding Officer's review. "Reporting a concern" is a draft with placeholders. There is no header link yet. _Why:_ safeguarding moves to the club site as short public pages.
 - **Low:** `npm run verify` runs the docs dates, lint, check and build in one go. _Why:_ one command before a merge, and the dates are never forgotten.
 - **Medium:** Tag pages at `/docs/tags/[tag]` and a tag index at `/docs/tags`. Tag badges link to them. _Why:_ readers can find pages by topic across sections.
 - **Medium:** Docs health page at `/docs/health`, listing pages that are overdue, drifted, not reviewed or orphaned. _Why:_ mentors can see what needs attention without opening every page.
-- **Low:** Docs badges now use icons, show freshness instead of volatility, and show "Trusted by a mentor" with the review date. _Why:_ readers can see at a glance how far to trust a page, and "volatility" meant little to them.
-- **Medium:** Badges under each docs page title: status, volatility, review overdue, tool version drift, AI help and tags. _Why:_ readers can see at a glance how far to trust a page.
+- **Medium:** Badges under each docs page title, with icons: status, freshness (fresh, review due soon or overdue), "Trusted by a mentor" with the review date, a ninja check, tool version drift, AI help and tags. Freshness replaces showing volatility. _Why:_ readers can see at a glance how far to trust a page.
 - **Low:** Docs pages show a Revisions count in the footer, filled in by `npm run docs:dates`. _Why:_ readers can see how much a page has been worked on.
 - **Medium:** Docs for how the site works (architecture, deploys, Markdown content, sessions, polls, sign-in and privacy, the projector screen), getting set up, testing polls at home, how-to guides, standards and technologies. _Why:_ nothing should be without documentation, and new team members need to find their way around.
 - **Low:** `AGENTS.md` for AI agents, a one-line `CLAUDE.md`, and a full README. _Why:_ one place that says how we work.
