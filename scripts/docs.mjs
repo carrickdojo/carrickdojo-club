@@ -2,19 +2,11 @@
 //   npm run docs:dates                                    fills in created, updated and revisions
 //   npm run docs:new -- how-to/my-guide "My guide"        makes a new page with good defaults
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { contentFiles, getValue, readPage } from './content-files.mjs';
 
-const DOCS = 'src/content/docs';
-const COLLECTIONS = 'src/content/collections.ts';
-
-// The folders of the collections, read from the list in src/content/collections.ts
-function collectionFolders() {
-	if (!existsSync(COLLECTIONS)) return [];
-	return [...readFileSync(COLLECTIONS, 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)]
-		.map((match) => join('src/content', match[1]))
-		.filter((folder) => existsSync(folder));
-}
+const DOCS = 'src/routes/docs';
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date());
 
 function git(...args) {
@@ -23,31 +15,6 @@ function git(...args) {
 	} catch {
 		return '';
 	}
-}
-
-function pages(dir = DOCS) {
-	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) return pages(path);
-		return entry.name.endsWith('.md') ? [path] : [];
-	});
-}
-
-// Front matter is the lines between the first two --- lines
-function split(text) {
-	const match = /^---\n([\s\S]*?)\n---\n/.exec(text);
-	if (!match) return null;
-	return { lines: match[1].split('\n'), rest: text.slice(match[0].length) };
-}
-
-function getValue(lines, key) {
-	const line = lines.find((item) => item.startsWith(`${key}:`));
-	return line
-		? line
-				.slice(key.length + 1)
-				.trim()
-				.replace(/^['"]|['"]$/g, '')
-		: undefined;
 }
 
 function setValue(lines, key, value) {
@@ -82,10 +49,9 @@ function dates() {
 
 	let changed = 0;
 
-	const collected = collectionFolders().flatMap((folder) => pages(folder));
-	for (const file of [...pages(), ...collected]) {
-		const parts = split(readFileSync(file, 'utf8'));
-		if (!parts) {
+	for (const file of contentFiles()) {
+		const parts = readPage(file);
+		if (parts.missing) {
 			console.warn(`${file}: no front matter, skipped`);
 			continue;
 		}
@@ -139,13 +105,15 @@ function newPage(slug, title) {
 		process.exit(1);
 	}
 
-	const file = join(DOCS, `${slug}.md`);
+	const folder = join(DOCS, slug);
+	const file = join(folder, '+page.md');
 	if (existsSync(file)) {
 		console.error(`${file} already exists.`);
 		process.exit(1);
 	}
 
 	const quoted = /[:#'"]/.test(title) ? JSON.stringify(title) : title;
+	mkdirSync(folder, { recursive: true });
 	writeFileSync(
 		file,
 		`---
@@ -155,6 +123,7 @@ order: 99
 level: beginner
 volatility: medium
 status: needs-review
+published: false
 created: '${today}'
 updated: '${today}'
 ---

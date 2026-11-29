@@ -21,7 +21,7 @@
 		<ul>
 			{#each data.pages as doc (doc.slug)}
 				<li>
-					<a href={resolve('/docs/[...slug]', { slug: doc.slug })}>{doc.title}</a>
+					<a href={resolve(doc.route as '/')}>{doc.title}</a>
 					{#if doc.description}
 						<span class="text-muted">· {doc.description}</span>
 					{/if}

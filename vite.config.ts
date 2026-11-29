@@ -19,7 +19,7 @@ import { mdsvex } from 'mdsvex';
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { readFileSync } from 'node:fs';
 
 // Installed version of a package, read from node_modules at build time
@@ -40,11 +40,37 @@ const buildInfo = {
 	)
 };
 
+/**
+ * Keeps the text of a page that isn't published out of the live site. In a production build, such a
+ * page keeps its front matter (the build checks it) and loses everything under it, so its text is
+ * never in the site's JavaScript or HTML. `npm run dev` is not changed. The build checks
+ * (scripts/check-build.mjs) confirm that no unpublished text is left in the output.
+ */
+function unpublishedPages(): Plugin {
+	return {
+		name: 'unpublished-pages',
+		enforce: 'pre',
+		apply: 'build',
+		transform(code, id) {
+			// Only a whole page file, not a query such as ?metadata or ?raw
+			if (id.includes('?') || !id.endsWith('.md')) return null;
+			const path = id.replaceAll('\\', '/');
+			if (!/\/src\/routes\/.+\/\+page\.md$|\/src\/content\/home\/.+\.md$/.test(path)) return null;
+
+			const front = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(code);
+			if (!front) return null;
+			if (/^published:\s*true\s*$/m.test(front[0])) return null;
+			return { code: front[0], map: null };
+		}
+	};
+}
+
 export default defineConfig({
 	define: {
 		__BUILD_INFO__: JSON.stringify(buildInfo)
 	},
 	plugins: [
+		unpublishedPages(),
 		mdsvex({
 			extensions: ['.md'],
 			heading_ids: true,

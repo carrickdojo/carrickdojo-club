@@ -24,16 +24,17 @@ The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), liv
 
 Run all of these in the project folder.
 
-| Command                                        | What it does                                              |
-| ---------------------------------------------- | --------------------------------------------------------- |
-| `npm run dev`                                  | Starts the dev server on http://localhost:5173            |
-| `npm run check`                                | Syncs SvelteKit types, then type-checks with svelte-check |
-| `npm run lint`                                 | Prettier check, then ESLint                               |
-| `npm run format`                               | Rewrites files with Prettier                              |
-| `npm run docs:dates`                           | Fills in `created`/`updated` dates on docs pages          |
-| `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page with good defaults                  |
-| `npm run build`                                | Production build (also checks content files)              |
-| `npm run verify`                               | Dates, lint, check and build in one go, before a merge    |
+| Command                                        | What it does                                                 |
+| ---------------------------------------------- | ------------------------------------------------------------ |
+| `npm run dev`                                  | Starts the dev server on http://localhost:5173               |
+| `npm run check`                                | Syncs SvelteKit types, then type-checks with svelte-check    |
+| `npm run lint`                                 | Prettier check, then ESLint                                  |
+| `npm run format`                               | Rewrites files with Prettier                                 |
+| `npm run docs:dates`                           | Fills in `created`/`updated` dates on docs pages             |
+| `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page with good defaults                     |
+| `npm run check:content`                        | Checks published pages for placeholders and missing alt text |
+| `npm run build`                                | Production build (also checks content files)                 |
+| `npm run verify`                               | Dates, lint, check and build in one go, before a merge       |
 
 ## Stack
 
@@ -49,12 +50,13 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 - `Handle` comes from `@sveltejs/kit/hooks`.
 - Imports use `#lib/...` and include the `.ts` extension.
 - Pages use `PageProps` / `LayoutProps` from `./$types`, or ESLint can't resolve the types.
-- Internal links must use `resolve()` from `$app/paths` with real route IDs, e.g. `resolve('/docs/[...slug]', { slug })`.
+- Internal links must use `resolve()` from `$app/paths` with real route IDs, e.g. `resolve('/docs/tags/[tag]', { tag })`. A link to a content page uses its `route`: `resolve(page.route as '/')` (the cast is only for the type checker).
 - If the editor shows errors but `npm run check` and `npm run lint` pass, restart the ESLint and Svelte language servers.
 
 ## Content (Markdown with mdsvex)
 
-- Docs: `src/content/docs/<section>/<page>.md`, with front matter `title`, `description`, `order`, `level`. Sections are listed in `src/content/docs/sections.ts`.
+- Every page is a folder with a `+page.md` in it, and its pictures beside it. Docs: `src/routes/docs/<section>/<page>/+page.md`, with front matter `title`, `description`, `order`, `level`. Sections are listed in `src/routes/docs/sections.ts`. Safeguarding: `src/routes/safeguarding/<page>/+page.md`. Each area has a `section.ts` with its defaults. Front page sections: `src/content/home/*.md`.
+- **Pages are unpublished unless they say `published: true`.** Only a published page is on the live site, and a section can require a review first. Never publish a page for the user. The repository is public, so `published` is not privacy.
 - Session schedule: `src/content/sessions.md`.
 - Polls: `src/content/polls/<slug>.md`. Each file is a questionnaire. Poll IDs must be unique across all files.
 - Front matter must use **block style**, not inline `{ ... }` objects.
@@ -76,6 +78,6 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 
 ## Documentation
 
-Nothing ships without documentation. Every new feature needs a docs page (or an update to one) and a changelog entry in `src/content/docs/reference/changelog.md`. See the docs in `src/content/docs/` for how pages are written.
+Nothing ships without documentation. Every new feature needs a docs page (or an update to one) and a changelog entry in `src/routes/docs/reference/changelog/+page.md`. See the docs in `src/routes/docs/` for how pages are written.
 
 Every docs page has `created` and `updated` dates. After editing any docs page, run `npm run docs:dates` so `updated` is today. Make new pages with `npm run docs:new`.

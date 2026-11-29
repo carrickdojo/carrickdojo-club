@@ -1,0 +1,66 @@
+---
+title: Content in Markdown
+description: How docs, polls and the session schedule are written as Markdown files, and how they are checked.
+order: 3
+level: beginner
+volatility: medium
+status: needs-review
+published: true
+assisted: true
+tags: [content]
+icon: '📝'
+created: '2026-11-29'
+updated: '2026-11-29'
+revisions: 1
+---
+
+Most of our content is Markdown (`.md`) files. The web team edits them like any other file, and the site reads them. This is done with [mdsvex](https://mdsvex.pages.dev/).
+
+| Folder                     | What it holds                                               |
+| -------------------------- | ----------------------------------------------------------- |
+| `src/routes/docs/`         | These docs: a folder for each page, with a `+page.md` in it |
+| `src/routes/safeguarding/` | The safeguarding pages, the same way                        |
+| `src/content/home/`        | The sections of the front page                              |
+| `src/content/polls/`       | One file per questionnaire                                  |
+| `src/content/sessions.md`  | The session schedule                                        |
+
+## Front matter
+
+Each file starts with front matter: settings between two `---` lines. The rules:
+
+- Use **block style**, one setting per line. Inline objects such as `{ a: 1 }` are not supported.
+- **Quote** times and dates, for example `'19:00'` and `'2026-12-01'`. Unquoted, YAML turns them into other things.
+- Use spaces, not tabs, for indenting.
+
+## How the site reads it
+
+The site loads front matter only, using `import.meta.glob` with the `?metadata` query. The page body is loaded separately, one page at a time, so a long docs page never slows down the polls.
+
+## Checks at build time
+
+The session schedule and poll files are checked when the site is built. A mistake stops the build with a message such as:
+
+`Poll file "showcase-poll": 2026-11-29 is not a session day in sessions.md`
+
+This is deliberate. A broken file can never reach the live site. See [Troubleshooting](/docs/reference/troubleshooting).
+
+## Writing Markdown for the site
+
+- Don't put curly braces in normal text. mdsvex treats them as code. Inside a code span or code block they are fine.
+- Link to other docs pages with a path like `/docs/how-it-works/polls`.
+- A page can import a component. See `src/routes/docs/reference/site-information/+page.md`.
+
+## Docs pages
+
+A docs page needs this front matter:
+
+```md
+---
+title: Page title
+description: One line shown in lists
+order: 1
+level: beginner
+---
+```
+
+`level` is `beginner`, `intermediate` or `advanced`. `order` sorts pages inside their section. The section is the folder the file is in, and the section list and order are in `src/routes/docs/sections.ts`. A section with no pages is hidden.

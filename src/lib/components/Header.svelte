@@ -26,7 +26,7 @@
 			</li>
 			<li>
 				<a
-					href={resolve('/docs/[...slug]', { slug: 'start-here/welcome' })}
+					href={resolve('/docs/start-here/welcome')}
 					aria-current={isActive('/docs') ? 'page' : undefined}
 					class={linkClass}
 				>

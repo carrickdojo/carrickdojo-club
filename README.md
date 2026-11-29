@@ -32,9 +32,9 @@ Work on `dev`. `main` goes live, and a GitHub Action copies `main` to `prod`.
 
 ## Documentation
 
-The docs live in `src/content/docs/` and are shown on the site at `/docs`. Each page is a Markdown file with a `title`, `description`, `order` and `level` in its front matter. Start with `src/content/docs/start-here/welcome.md`.
+The docs live in `src/routes/docs/` and are shown on the site at `/docs`. Each page is a folder with a `+page.md` in it, with a `title`, `description`, `order` and `level` in its front matter. Start with `src/routes/docs/start-here/welcome/+page.md`.
 
-Every change needs a docs update and a [changelog](src/content/docs/reference/changelog.md) entry.
+Every change needs a docs update and a [changelog](src/routes/docs/reference/changelog/+page.md) entry.
 
 ## For AI agents
 

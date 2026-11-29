@@ -9,7 +9,9 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
+		"prebuild": "node scripts/check-content.mjs",
 		"build": "vite build",
+		"postbuild": "node scripts/check-build.mjs",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -18,7 +20,9 @@
 		"format": "prettier --write .",
 		"docs:dates": "node scripts/docs.mjs dates",
 		"docs:new": "node scripts/docs.mjs new",
-		"verify": "npm run docs:dates && npm run check && npm run lint && npm run build"
+		"verify": "npm run docs:dates && npm run check && npm run lint && npm run build",
+		"check:content": "node scripts/check-content.mjs",
+		"check:build": "node scripts/check-build.mjs"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

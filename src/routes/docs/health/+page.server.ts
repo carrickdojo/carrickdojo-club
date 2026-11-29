@@ -1,12 +1,11 @@
-import { collectionPages, docs } from '#lib/content.ts';
-import { collections } from '../../../content/collections';
+import { allPages, docs, isVisible } from '#lib/content.ts';
 import type { PageServerLoad } from './$types';
 
 // Built once into plain HTML, like the other docs pages
 export const prerender = true;
 
 // The page text, read here so it never reaches the browser
-const text = import.meta.glob<string>('/src/content/docs/**/*.md', {
+const text = import.meta.glob<string>('/src/routes/docs/**/+page.md', {
 	eager: true,
 	query: '?raw',
 	import: 'default'
@@ -23,7 +22,7 @@ const day = (date: string) =>
 // Which pages link to which: `related` lists, plus links like (/docs/how-to/add-a-poll) in the text
 const linked = new Set<string>();
 for (const doc of docs) {
-	const body = text[`/src/content/docs/${doc.slug}.md`] ?? '';
+	const body = text[`/src/routes/docs/${doc.slug}/+page.md`] ?? '';
 	const found = [...body.matchAll(/\]\(\/docs\/([a-z0-9/-]+)(?:#[^)]*)?\)/g)].map((m) => m[1]);
 	for (const slug of [...found, ...doc.related]) {
 		if (slug !== doc.slug) linked.add(slug);
@@ -31,30 +30,23 @@ for (const doc of docs) {
 }
 
 export const load: PageServerLoad = () => {
-	// The pages of every collection are checked too, but only the docs can be orphaned
-	const everything = [
-		...docs,
-		...collections.filter((c) => c.kind === 'pages').flatMap((c) => collectionPages(c.slug))
-	];
+	// The pages of every area are checked too, but only the docs can be orphaned.
+	// Pages that aren't published are only listed when you run `npm run dev`.
+	const everything = allPages.filter(isVisible);
 
-	// For a collection's page, `collection` and `name` give its address
-	const item = (page: { slug: string; title: string; section: string }, detail: string) => {
-		const collection = collections.find((c) => c.slug === page.section);
-		return {
-			slug: page.slug,
-			title: page.title,
-			detail,
-			collection: collection?.slug,
-			name: collection ? page.slug.slice(collection.slug.length + 1) : undefined
-		};
-	};
+	const item = (page: { slug: string; title: string; route: string }, detail: string) => ({
+		slug: page.slug,
+		title: page.title,
+		route: page.route,
+		detail
+	});
 
 	const groups = [
 		{
 			key: 'overdue',
 			icon: '🥀',
 			title: 'Overdue for review',
-			blurb: 'A mentor reviewed these, but the review has run out.',
+			blurb: 'The approver reviewed these, but the review has run out.',
 			items: everything
 				.filter((doc) => doc.overdue && doc.dueOn)
 				.map((doc) => item(doc, `was due ${day(doc.dueOn ?? '')}`))
@@ -77,10 +69,17 @@ export const load: PageServerLoad = () => {
 			key: 'unreviewed',
 			icon: '👀',
 			title: 'Not reviewed yet',
-			blurb: 'No mentor has checked these.',
+			blurb: 'The approver has not checked these.',
 			items: everything
-				.filter((doc) => doc.status === 'draft' || doc.status === 'needs-review')
-				.map((doc) => item(doc, doc.status))
+				.filter((doc) => doc.status === 'needs-review')
+				.map((doc) => item(doc, `waiting for a ${doc.approver.replace('-', ' ')}`))
+		},
+		{
+			key: 'unpublished',
+			icon: '🚧',
+			title: 'Not published',
+			blurb: 'Only shown when you run npm run dev. Readers of the live site cannot see these.',
+			items: everything.filter((doc) => !doc.published).map((doc) => item(doc, doc.status))
 		},
 		{
 			key: 'orphaned',

@@ -1,5 +1,5 @@
 import { docs } from '#lib/content.ts';
-import { tags } from '../../../content/docs/tags';
+import { tags } from '../tags';
 import type { PageLoad } from './$types';
 
 export const prerender = true;

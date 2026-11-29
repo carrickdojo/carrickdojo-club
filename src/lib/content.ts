@@ -1,17 +1,21 @@
-import { collections } from '../content/collections';
-import { sections } from '../content/docs/sections';
-import { tags } from '../content/docs/tags';
-import { tracks } from '../content/docs/tracks';
-import { collectionMetadata } from '#lib/collections.ts';
+import { sections as docSections } from '../routes/docs/sections';
+import { tags } from '../routes/docs/tags';
+import { tracks } from '../routes/docs/tracks';
 import { buildInfo } from '#lib/build-info.ts';
-
-const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
-// How quickly a page goes out of date: CSS basics hardly ever, SvelteKit often
-const VOLATILITIES = ['low', 'medium', 'high'] as const;
-// Only a person can make a page 'reviewed', by adding a review to src/content/reviews.md
-const STATUSES = ['draft', 'needs-review', 'reviewed', 'deprecated'] as const;
-const OUTCOMES = ['ok', 'updated', 'needs-work'] as const;
-const ROLES = ['mentor', 'ninja'] as const;
+import {
+	APPROVERS,
+	AUDIENCES,
+	LEVELS,
+	OUTCOMES,
+	pageInfo,
+	ROLES,
+	sectionArea,
+	STATUSES,
+	VOLATILITIES,
+	type Approver,
+	type Audience,
+	type SectionConfig
+} from '#lib/content-schema.ts';
 
 // How many days a review stays fresh, by volatility
 const REVIEW_DAYS = { low: 365, medium: 183, high: 92 } as const;
@@ -21,12 +25,20 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const KEYS = [
 	'title',
 	'description',
+	'menuTitle',
 	'order',
 	'level',
 	'volatility',
 	'status',
+	'published',
+	'approver',
+	'audience',
 	'tags',
 	'icon',
+	'image',
+	'imageAlt',
+	'source',
+	'license',
 	'tracks',
 	'created',
 	'updated',
@@ -40,11 +52,21 @@ const KEYS = [
 export interface ContentMeta {
 	title: string;
 	description?: string;
+	// A shorter name for menus. Defaults to the title.
+	menuTitle?: string;
 	order?: number;
 	level?: (typeof LEVELS)[number];
 	// Defaults: volatility 'medium', status 'needs-review'
 	volatility: (typeof VOLATILITIES)[number];
 	status: (typeof STATUSES)[number];
+	// Only a published page is shown on the live site. Default: false. `npm run dev` shows all.
+	published: boolean;
+	// Who must review the page. Default: the section's approver, or a mentor.
+	approver: Approver;
+	// Who the page is for. Default: the section's audience, or everyone. Only a label.
+	audience: Audience;
+	// True if the page set its own audience
+	audienceSet: boolean;
 	// Dates as 'YYYY-MM-DD'. Fill them in with `npm run docs:dates`.
 	created?: string;
 	updated?: string;
@@ -52,6 +74,12 @@ export interface ContentMeta {
 	revisions?: number;
 	tags?: string[];
 	icon?: string;
+	// A picture for the page, as a path from the page's folder, and its description
+	image?: string;
+	imageAlt?: string;
+	// Where the text comes from (an address), and the permission to use it
+	source?: string;
+	license?: string;
 	// The tool this page is written against, e.g. 'sveltekit', and its version as 'major.minor'
 	// e.g. '3.2'. The page is flagged when the version in use moves on.
 	tracks?: string;
@@ -74,7 +102,7 @@ export interface Review {
 }
 
 function fail(slug: string, message: string): never {
-	throw new Error(`Doc "${slug}": ${message}`);
+	throw new Error(`Page "${slug}": ${message}`);
 }
 
 // Problems in the review log are reported, never fatal: they must not stop the site building
@@ -101,8 +129,9 @@ function oneOf<T extends string>(
 
 /**
  * Checks a page's front matter. A mistake stops the build, rather than breaking the live site.
+ * `section` holds the defaults for the area the page is in (see its section.ts).
  */
-function parseDoc(slug: string, meta: unknown): ContentMeta {
+function parsePage(slug: string, meta: unknown, section: SectionConfig): ContentMeta {
 	if (typeof meta !== 'object' || meta === null || Array.isArray(meta)) {
 		fail(slug, 'missing front matter');
 	}
@@ -117,6 +146,35 @@ function parseDoc(slug: string, meta: unknown): ContentMeta {
 	if (record.order !== undefined && typeof record.order !== 'number') {
 		fail(slug, 'order must be a number');
 	}
+
+	if (record.status === 'draft') {
+		fail(slug, 'status draft is gone. Use "published: false", and "status: needs-review"');
+	}
+
+	let published = false;
+	if (record.published !== undefined) {
+		if (typeof record.published !== 'boolean') fail(slug, 'published must be true or false');
+		published = record.published;
+	}
+
+	const approver =
+		record.approver === undefined
+			? (section.approver ?? 'mentor')
+			: oneOf(slug, 'approver', record.approver, APPROVERS);
+	const audience =
+		record.audience === undefined
+			? (section.audience ?? 'everyone')
+			: oneOf(slug, 'audience', record.audience, AUDIENCES);
+
+	const image = text(slug, 'image', record.image);
+	const imageAlt = text(slug, 'imageAlt', record.imageAlt);
+	if (image && !imageAlt)
+		fail(slug, 'image needs imageAlt, a description for people who cannot see it');
+	if (imageAlt && !image) warn(`"${slug}" has imageAlt but no image, so it was ignored`);
+
+	const source = text(slug, 'source', record.source);
+	if (source && !/^https?:\/\//.test(source))
+		fail(slug, 'source must be an address like https://...');
 
 	let pageTags: string[] | undefined;
 	if (record.tags !== undefined) {
@@ -196,6 +254,7 @@ function parseDoc(slug: string, meta: unknown): ContentMeta {
 	return {
 		title,
 		description: text(slug, 'description', record.description),
+		menuTitle: text(slug, 'menuTitle', record.menuTitle),
 		order: record.order,
 		level,
 		volatility:
@@ -204,11 +263,19 @@ function parseDoc(slug: string, meta: unknown): ContentMeta {
 				: oneOf(slug, 'volatility', record.volatility, VOLATILITIES),
 		status:
 			record.status === undefined ? 'needs-review' : oneOf(slug, 'status', record.status, STATUSES),
+		published,
+		approver,
+		audience,
+		audienceSet: record.audience !== undefined,
 		created,
 		updated,
 		revisions,
 		tags: pageTags,
 		icon: text(slug, 'icon', record.icon),
+		image,
+		imageAlt: image ? imageAlt : undefined,
+		source,
+		license: text(slug, 'license', record.license),
 		tracks: track,
 		appliesTo,
 		assisted: record.assisted,
@@ -258,12 +325,32 @@ function parseReview(position: number, entry: unknown): Review | null {
 	};
 }
 
-// Front matter only. The page content is loaded separately, one page at a time.
-const metadata = import.meta.glob<unknown>('/src/content/docs/**/*.md', {
-	eager: true,
-	query: '?metadata',
-	import: 'metadata'
-});
+// Front matter only. A page's text is its own route (a +page.md), so it is never loaded here.
+// Every +page.md in src/routes is a content page, and so is every file in src/content/home.
+const metadata = import.meta.glob<unknown>(
+	['/src/routes/**/+page.md', '/src/content/home/**/*.md'],
+	{
+		eager: true,
+		query: '?metadata',
+		import: 'metadata'
+	}
+);
+
+// The defaults of each area, from the section.ts file in its folder
+const sectionFiles = import.meta.glob<SectionConfig>(
+	['/src/routes/*/section.ts', '/src/content/*/section.ts'],
+	{ eager: true, import: 'section' }
+);
+const areas = new Map<string, SectionConfig>();
+for (const [path, config] of Object.entries(sectionFiles)) {
+	const area = sectionArea(path);
+	if (area) areas.set(area, config);
+}
+
+/** The title, description and defaults of an area such as 'safeguarding', from its section.ts */
+export function sectionConfig(area: string): SectionConfig | undefined {
+	return areas.get(area);
+}
 
 const reviewFile = import.meta.glob<unknown>('/src/content/reviews.md', {
 	eager: true,
@@ -288,45 +375,52 @@ const parsedReviews: Review[] = reviewList
 
 const today = new Date().toISOString().slice(0, 10);
 
-// e.g. '/src/content/docs/reference/changelog.md' becomes slug 'reference/changelog'
-const docsParsed = Object.entries(metadata).map(([path, meta]) => {
-	const slug = path.replace('/src/content/docs/', '').replace(/\.md$/, '');
-	const section = slug.split('/')[0];
-	if (!sections.some((s) => s.slug === section)) {
-		fail(slug, `the folder "${section}" is not listed in sections.ts`);
+// e.g. '/src/routes/docs/reference/changelog/+page.md' becomes slug 'reference/changelog'
+const parsed = Object.entries(metadata).map(([path, meta]) => {
+	const info = pageInfo(path);
+	if (!info) {
+		fail(
+			path,
+			'a content page is a +page.md inside a section folder, such as src/routes/safeguarding'
+		);
 	}
-	return { ...parseDoc(slug, meta), slug, section };
-});
+	const config = areas.get(info.area);
+	if (!config) fail(info.slug, `the folder "${info.area}" needs a section.ts file`);
 
-// Pages in a collection are checked like docs. e.g. '/src/content/charter/index.md' becomes
-// slug 'charter/index', and its section is the collection, 'charter'.
-const collectionParsed = Object.entries(collectionMetadata).map(([path, meta]) => {
-	const slug = path.replace('/src/content/', '').replace(/\.md$/, '');
-	const section = slug.split('/')[0];
-	if (!collections.some((c) => c.slug === section)) {
-		fail(slug, `the folder "${section}" is not listed in src/content/collections.ts`);
+	// Docs pages sit in a section listed in sections.ts. Other areas are a section of their own.
+	let section = info.area;
+	if (info.area === 'docs') {
+		section = info.slug.split('/')[0];
+		if (!docSections.some((s) => s.slug === section)) {
+			fail(info.slug, `the folder "${section}" is not listed in sections.ts`);
+		}
 	}
-	return { ...parseDoc(slug, meta), slug, section };
+	return { ...parsePage(info.slug, meta, config), ...info, section, config };
 });
-
-const parsed = [...docsParsed, ...collectionParsed];
 
 const slugs = new Set(parsed.map((doc) => doc.slug));
 
 const everyPage = parsed
 	.map((doc) => {
 		const own = parsedReviews.filter((review) => review.page === doc.slug);
-		// Only a mentor's review that found nothing wrong, or fixed it, makes a page reviewed
+		// Only a review by the page's approver that found nothing wrong, or fixed it, counts
 		const passed = own.filter(
-			(review) => review.role === 'mentor' && review.outcome !== 'needs-work'
+			(review) => review.role === doc.approver && review.outcome !== 'needs-work'
 		);
 		const reviewedOn = passed.at(-1)?.date ?? null;
 
 		// A page can't claim to be reviewed without a review: show it as needing one
 		let status = doc.status;
 		if (status === 'reviewed' && reviewedOn === null) {
-			warn(`"${doc.slug}" says reviewed, but reviews.md has no mentor review for it`);
+			warn(`"${doc.slug}" says reviewed, but reviews.md has no ${doc.approver} review for it`);
 			status = 'needs-review';
+		}
+
+		// A section can say its pages must be reviewed before they are published
+		if (doc.published && doc.config.requireReview && status !== 'reviewed') {
+			const message = `is published but has no ${doc.approver} review. Set published: false until it is reviewed.`;
+			if (import.meta.env.DEV) warn(`"${doc.slug}" ${message}`);
+			else fail(doc.slug, message);
 		}
 
 		const dueOn =
@@ -359,7 +453,7 @@ const everyPage = parsed
 		// Links to pages that don't exist are dropped, not fatal
 		const existing = (field: string, slug: string | undefined) => {
 			if (slug === undefined || slugs.has(slug)) return slug;
-			warn(`"${doc.slug}" ${field} "${slug}" is not a docs page, so it was ignored`);
+			warn(`"${doc.slug}" ${field} "${slug}" is not a page, so it was ignored`);
 			return undefined;
 		};
 		const related = (doc.related ?? []).flatMap((slug) => existing('related', slug) ?? []);
@@ -380,25 +474,43 @@ const everyPage = parsed
 	})
 	.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
-// The docs, and the collections' pages kept apart from them
-const collectionSlugs: readonly string[] = collections.map((collection) => collection.slug);
-export const docs = everyPage.filter((page) => !collectionSlugs.includes(page.section));
+export type Page = (typeof everyPage)[number];
 
-// The pages of one collection. A draft is only shown in `npm run dev`, never on the live site.
-export function collectionPages(collection: string) {
-	return everyPage.filter(
-		(page) => page.section === collection && (import.meta.env.DEV || page.status !== 'draft')
-	);
+// A page that isn't published is only shown in `npm run dev`, never on the live site
+export const isVisible = (page: Page): boolean => import.meta.env.DEV || page.published;
+
+// Every page, published or not. For the people who look after the site, in `npm run dev`.
+export const allPages = everyPage;
+
+const visible = everyPage.filter(isVisible);
+
+// The docs, and the pages of the other areas kept apart from them
+export const docs = visible.filter((page) => page.area === 'docs');
+
+/** The pages of one area, such as 'safeguarding' or 'home' */
+export function sectionPages(area: string): Page[] {
+	return visible.filter((page) => page.area === area);
+}
+
+/**
+ * The page at a route id, such as '/docs/how-to/add-a-poll' (page.route.id), published or not.
+ * The layout decides what to show for one that isn't published.
+ *
+ * resolve() only knows the fixed addresses, so links to a page in a template are written
+ * resolve(page.route as '/'). The cast is only for the type checker.
+ */
+export function pageForRoute(routeId: string | null | undefined): Page | undefined {
+	return routeId ? everyPage.find((page) => page.route === routeId) : undefined;
 }
 
 // The log, without entries for pages that don't exist (renamed or deleted)
 export const reviews: Review[] = parsedReviews.filter((review) => {
 	const exists = everyPage.some((page) => page.slug === review.page);
-	if (!exists) warn(`reviews.md: "${review.page}" is not a docs page, so it was ignored`);
+	if (!exists) warn(`reviews.md: "${review.page}" is not a page, so it was ignored`);
 	return exists;
 });
 
 // Sections in the order set in sections.ts, skipping any with no pages yet
-export const docsNav = sections
+export const docsNav = docSections
 	.map((section) => ({ ...section, pages: docs.filter((doc) => doc.section === section.slug) }))
 	.filter((section) => section.pages.length > 0);

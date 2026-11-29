@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import type { docs } from '#lib/content.ts';
-	import { tags } from '../../content/docs/tags';
+	import { AUDIENCE_LABELS } from '#lib/content-schema.ts';
+	import type { Page } from '#lib/content.ts';
+	import { tags } from '../../routes/docs/tags';
 
-	let { doc }: { doc: (typeof docs)[number] } = $props();
+	let { doc }: { doc: Page } = $props();
 
 	const base = 'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs';
 	const quiet = `${base} bg-muted/10 text-muted`;
@@ -11,7 +12,6 @@
 	const warning = `${base} bg-accent/15 font-semibold text-accent ring-1 ring-accent/40 ring-inset`;
 
 	const STATUS = {
-		draft: { icon: '✏️', label: 'Draft', style: warning },
 		'needs-review': { icon: '👀', label: 'Needs review', style: warning },
 		reviewed: { icon: '✅', label: 'Reviewed', style: strong },
 		deprecated: { icon: '🗑️', label: 'Deprecated', style: warning }
@@ -33,6 +33,12 @@
 
 <ul class="not-prose mb-6 flex flex-wrap gap-2">
 	<li class={status.style}>{status.icon} {status.label}</li>
+	{#if !doc.published}
+		<li class={warning}>🚧 Not published</li>
+	{/if}
+	{#if doc.audienceSet && doc.audience !== 'everyone'}
+		<li class={quiet}>{AUDIENCE_LABELS[doc.audience]}</li>
+	{/if}
 	<!-- Freshness only means something once a mentor has reviewed the page -->
 	{#if doc.status === 'reviewed' && doc.reviewedOn && doc.dueOn}
 		<li class={strong}>🛡️ Trusted by a mentor · {day(doc.reviewedOn)}</li>
