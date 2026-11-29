@@ -7,6 +7,8 @@ volatility: medium
 status: needs-review
 tags: [content]
 icon: '📝'
+created: '2026-11-29'
+updated: '2026-11-29'
 ---
 
 Most of our content is Markdown (`.md`) files in `src/content/`. The web team edits them like any other file, and the site reads them. This is done with [mdsvex](https://mdsvex.pages.dev/).

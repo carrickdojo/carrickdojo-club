@@ -7,6 +7,8 @@ volatility: medium
 status: needs-review
 tags: [content, wordpress]
 icon: '🏗️'
+created: '2026-11-29'
+updated: '2026-11-29'
 ---
 
 The club site has three parts that work together.

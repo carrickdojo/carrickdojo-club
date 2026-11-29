@@ -7,9 +7,31 @@ volatility: medium
 status: needs-review
 tags: [content]
 icon: '📄'
+created: '2026-11-29'
+updated: '2026-11-29'
 ---
 
 Docs pages are Markdown files. Adding one needs no code.
+
+## The quick way
+
+In the project folder, this makes a new page with good defaults (today's dates, `status: needs-review`, `volatility: medium`):
+
+```bash
+npm run docs:new -- how-to/my-guide "My guide"
+```
+
+Then fill in the description and write the page. The longer steps below explain each setting.
+
+## Dates
+
+Every page has a `created` and an `updated` date. You don't type them by hand. Before you commit, run this in the project folder. It sets `created` from the page's first commit, and `updated` to today for any page you have changed:
+
+```bash
+npm run docs:dates
+```
+
+Dates matter for technical docs. A reader needs to know how old a page is.
 
 ## Add a page
 

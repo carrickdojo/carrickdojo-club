@@ -7,6 +7,8 @@ volatility: low
 status: needs-review
 tags: [content]
 icon: '🔍'
+created: '2026-11-29'
+updated: '2026-11-29'
 ---
 
 Anyone can write a docs page, but only a person can say it is correct. Pages written with help from AI start as `needs-review`. They show as not yet checked until a mentor reviews them.
@@ -39,7 +41,7 @@ Volatility sets how long a review stays fresh:
    - page: how-to/add-a-poll
      date: '2026-12-01'
      role: mentor
-     reviewer: Bryan
+     reviewer: Bryan # optional
      outcome: ok
      note: Followed the steps on a laptop. Works.
    ```
@@ -54,17 +56,17 @@ Volatility sets how long a review stays fresh:
 | `page`     | The page's address without `/docs/`, such as `how-it-works/polls`          |
 | `date`     | The date of the review, quoted                                             |
 | `role`     | `mentor`, or `ninja` for a ninja checking the page is easy to read         |
-| `reviewer` | The mentor's name. **Leave it out for a ninja**                            |
+| `reviewer` | Optional. A mentor's name. Never for a ninja: it is removed if added       |
 | `outcome`  | `ok` (nothing wrong), `updated` (you fixed it) or `needs-work` (not fixed) |
 | `note`     | Optional. One or two lines on what you found                               |
 
 ## Rules
 
-- **Ninja reviews never record a name.** The build stops if one does.
+- **Ninja reviews never record a name.** If one is added, the site removes it.
 - Only a **mentor** review with `ok` or `updated` makes a page `reviewed`. A ninja review is useful feedback but doesn't count for this.
-- The log is public on the site, so mentors should use first names only, and only if they are happy with that.
+- The log is public on the site. The name is optional, so leave it out if you prefer.
 - Never delete old entries. The log is the history.
 
 ## When a review runs out
 
-If a `reviewed` page has gone past its fresh time, the build prints a warning, for example `Doc "how-it-works/polls" is due for review`. Nothing breaks. Review the page, add a new log entry, and the warning goes away.
+If a `reviewed` page has gone past its fresh time, the build prints a warning, for example `docs: "how-it-works/polls" is due for review`. Nothing breaks. Review the page, add a new log entry, and the warning goes away.

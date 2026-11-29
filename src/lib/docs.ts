@@ -23,7 +23,9 @@ const KEYS = [
 	'status',
 	'tags',
 	'icon',
-	'tracks'
+	'tracks',
+	'created',
+	'updated'
 ];
 
 export interface DocMeta {
@@ -31,8 +33,12 @@ export interface DocMeta {
 	description?: string;
 	order?: number;
 	level?: (typeof LEVELS)[number];
+	// Defaults: volatility 'medium', status 'needs-review'
 	volatility: (typeof VOLATILITIES)[number];
 	status: (typeof STATUSES)[number];
+	// Dates as 'YYYY-MM-DD'. Fill them in with `npm run docs:dates`.
+	created?: string;
+	updated?: string;
 	tags?: string[];
 	icon?: string;
 	// The package this page describes, e.g. 'sveltekit'. Used to flag the page when it changes.
@@ -52,8 +58,9 @@ function fail(slug: string, message: string): never {
 	throw new Error(`Doc "${slug}": ${message}`);
 }
 
-function failReview(position: number, message: string): never {
-	throw new Error(`reviews.md: review ${position}: ${message}`);
+// Problems in the review log are reported, never fatal: they must not stop the site building
+function warn(message: string): void {
+	if (import.meta.env.SSR) console.warn(`docs: ${message}`);
 }
 
 function text(slug: string, name: string, value: unknown): string | undefined {
@@ -108,13 +115,34 @@ function parseDoc(slug: string, meta: unknown): DocMeta {
 
 	const level = record.level === undefined ? undefined : oneOf(slug, 'level', record.level, LEVELS);
 
+	// Dates never stop the build: a bad or missing one is reported and left out
+	const date = (name: 'created' | 'updated'): string | undefined => {
+		const value = record[name];
+		if (typeof value === 'string' && DATE.test(value) && !Number.isNaN(Date.parse(value))) {
+			return value;
+		}
+		warn(`"${slug}" has no ${name} date (run: npm run docs:dates)`);
+		return undefined;
+	};
+	const created = date('created');
+	const updated = date('updated');
+	if (created && updated && updated < created) {
+		warn(`"${slug}" says it was updated before it was created`);
+	}
+
 	return {
 		title,
 		description: text(slug, 'description', record.description),
 		order: record.order,
 		level,
-		volatility: oneOf(slug, 'volatility', record.volatility, VOLATILITIES),
-		status: oneOf(slug, 'status', record.status, STATUSES),
+		volatility:
+			record.volatility === undefined
+				? 'medium'
+				: oneOf(slug, 'volatility', record.volatility, VOLATILITIES),
+		status:
+			record.status === undefined ? 'needs-review' : oneOf(slug, 'status', record.status, STATUSES),
+		created,
+		updated,
 		tags: pageTags,
 		icon: text(slug, 'icon', record.icon),
 		tracks: text(slug, 'tracks', record.tracks)
@@ -123,45 +151,42 @@ function parseDoc(slug: string, meta: unknown): DocMeta {
 
 /**
  * Checks one entry in reviews.md. Reviews are by people: a mentor, or a ninja checking the page
- * is easy to read. A ninja's name is never recorded.
+ * is easy to read. A problem is reported and the entry skipped, so the log never stops the build.
  */
-function parseReview(position: number, entry: unknown): Review {
-	if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
-		failReview(position, 'needs a page, date, role and outcome');
-	}
-	const record = entry as Record<string, unknown>;
-	const { page, date, role, reviewer, outcome, note } = record;
+function parseReview(position: number, entry: unknown): Review | null {
+	const skip = (message: string): null => {
+		warn(`reviews.md: review ${position} skipped: ${message}`);
+		return null;
+	};
 
-	if (typeof page !== 'string' || page === '') failReview(position, 'needs the page slug');
+	if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
+		return skip('needs a page, date, role and outcome');
+	}
+	const { page, date, role, reviewer, outcome, note } = entry as Record<string, unknown>;
+
+	if (typeof page !== 'string' || page === '') return skip('needs the page');
 	if (typeof date !== 'string' || !DATE.test(date) || Number.isNaN(Date.parse(date))) {
-		failReview(position, "date must be a quoted date like '2026-11-29'");
+		return skip("date must be a quoted date like '2026-11-29'");
 	}
 
 	const reviewRole = ROLES.find((item) => item === role);
-	if (reviewRole === undefined) failReview(position, `role must be one of: ${ROLES.join(', ')}`);
+	if (reviewRole === undefined) return skip(`role must be one of: ${ROLES.join(', ')}`);
 
 	const reviewOutcome = OUTCOMES.find((item) => item === outcome);
-	if (reviewOutcome === undefined) {
-		failReview(position, `outcome must be one of: ${OUTCOMES.join(', ')}`);
-	}
+	if (reviewOutcome === undefined) return skip(`outcome must be one of: ${OUTCOMES.join(', ')}`);
 
-	if (reviewRole === 'mentor' && (typeof reviewer !== 'string' || reviewer === '')) {
-		failReview(position, 'a mentor review needs a reviewer name');
-	}
+	// A ninja's name is never kept, even if someone types it in
 	if (reviewRole === 'ninja' && reviewer !== undefined) {
-		failReview(position, "a ninja's name must never be recorded: remove reviewer");
-	}
-	if (note !== undefined && (typeof note !== 'string' || note === '')) {
-		failReview(position, 'note must be some text');
+		warn(`reviews.md: review ${position}: a ninja's name was removed`);
 	}
 
 	return {
 		page,
 		date,
 		role: reviewRole,
-		reviewer: typeof reviewer === 'string' ? reviewer : undefined,
+		reviewer: reviewRole === 'mentor' && typeof reviewer === 'string' ? reviewer : undefined,
 		outcome: reviewOutcome,
-		note: typeof note === 'string' ? note : undefined
+		note: typeof note === 'string' && note !== '' ? note : undefined
 	};
 }
 
@@ -179,14 +204,18 @@ const reviewFile = import.meta.glob<unknown>('/src/content/reviews.md', {
 });
 
 const reviewMeta = Object.values(reviewFile)[0];
-if (typeof reviewMeta !== 'object' || reviewMeta === null || Array.isArray(reviewMeta)) {
-	throw new Error('reviews.md: missing front matter');
+let reviewList: unknown[] = [];
+if (typeof reviewMeta === 'object' && reviewMeta !== null && !Array.isArray(reviewMeta)) {
+	const found = (reviewMeta as Record<string, unknown>).reviews;
+	if (Array.isArray(found)) reviewList = found;
+	else warn('reviews.md: reviews must be a list, so no reviews were read');
+} else {
+	warn('reviews.md: missing or has no front matter, so no reviews were read');
 }
-const reviewList = (reviewMeta as Record<string, unknown>).reviews;
-if (!Array.isArray(reviewList)) throw new Error('reviews.md: reviews must be a list');
 
-export const reviews: Review[] = reviewList
+const parsedReviews: Review[] = reviewList
 	.map((entry: unknown, index: number) => parseReview(index + 1, entry))
+	.filter((review): review is Review => review !== null)
 	.sort((a, b) => a.date.localeCompare(b.date));
 
 const today = new Date().toISOString().slice(0, 10);
@@ -202,18 +231,18 @@ export const docs = Object.entries(metadata)
 		return { ...parseDoc(slug, meta), slug, section };
 	})
 	.map((doc) => {
-		const own = reviews.filter((review) => review.page === doc.slug);
+		const own = parsedReviews.filter((review) => review.page === doc.slug);
 		// Only a mentor's review that found nothing wrong, or fixed it, makes a page reviewed
 		const passed = own.filter(
 			(review) => review.role === 'mentor' && review.outcome !== 'needs-work'
 		);
 		const reviewedOn = passed.at(-1)?.date ?? null;
 
-		if (doc.status === 'reviewed' && reviewedOn === null) {
-			fail(
-				doc.slug,
-				'status is reviewed, but reviews.md has no mentor review (ok or updated) for it'
-			);
+		// A page can't claim to be reviewed without a review: show it as needing one
+		let status = doc.status;
+		if (status === 'reviewed' && reviewedOn === null) {
+			warn(`"${doc.slug}" says reviewed, but reviews.md has no mentor review for it`);
+			status = 'needs-review';
 		}
 
 		const dueOn =
@@ -223,30 +252,19 @@ export const docs = Object.entries(metadata)
 						.toISOString()
 						.slice(0, 10);
 
-		return {
-			...doc,
-			reviewedOn,
-			dueOn,
-			overdue: doc.status === 'reviewed' && dueOn !== null && dueOn < today,
-			lastReview: own.at(-1) ?? null
-		};
+		const overdue = status === 'reviewed' && dueOn !== null && dueOn < today;
+		if (overdue) warn(`"${doc.slug}" is due for review (last reviewed ${reviewedOn})`);
+
+		return { ...doc, status, reviewedOn, dueOn, overdue, lastReview: own.at(-1) ?? null };
 	})
 	.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
-// Tell the team at build time (and in the dev terminal) when a reviewed page has gone stale
-if (import.meta.env.SSR) {
-	for (const doc of docs) {
-		if (doc.overdue) {
-			console.warn(`Doc "${doc.slug}" is due for review (last reviewed ${doc.reviewedOn}).`);
-		}
-	}
-}
-
-for (const review of reviews) {
-	if (!docs.some((doc) => doc.slug === review.page)) {
-		throw new Error(`reviews.md: "${review.page}" is not a docs page (check the slug)`);
-	}
-}
+// The log, without entries for pages that don't exist (renamed or deleted)
+export const reviews: Review[] = parsedReviews.filter((review) => {
+	const exists = docs.some((doc) => doc.slug === review.page);
+	if (!exists) warn(`reviews.md: "${review.page}" is not a docs page, so it was ignored`);
+	return exists;
+});
 
 // Sections in the order set in sections.ts, skipping any with no pages yet
 export const docsNav = sections

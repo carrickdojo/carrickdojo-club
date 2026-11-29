@@ -7,6 +7,8 @@ volatility: medium
 status: needs-review
 tags: [polls, content]
 icon: '➕'
+created: '2026-11-29'
+updated: '2026-11-29'
 ---
 
 For what each setting means, see [Polls](/docs/how-it-works/polls). This page is the checklist.

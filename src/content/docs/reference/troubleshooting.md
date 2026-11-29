@@ -7,6 +7,8 @@ volatility: high
 status: needs-review
 tags: [troubleshooting, tooling]
 icon: '🩹'
+created: '2026-11-23'
+updated: '2026-11-29'
 ---
 
 ## `Module '"$app/env/private"' has no exported member 'X'`

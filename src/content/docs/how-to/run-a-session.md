@@ -7,6 +7,8 @@ volatility: medium
 status: needs-review
 tags: [polls, sessions, sign-in]
 icon: '🎬'
+created: '2026-11-29'
+updated: '2026-11-29'
 ---
 
 ## Before the session

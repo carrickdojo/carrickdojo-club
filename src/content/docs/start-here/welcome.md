@@ -7,6 +7,8 @@ volatility: low
 status: needs-review
 tags: [setup]
 icon: '👋'
+created: '2026-11-23'
+updated: '2026-11-29'
 ---
 
 Welcome to the CarrickDojo web team docs! This is where we explain how our site works and how you can help build it.

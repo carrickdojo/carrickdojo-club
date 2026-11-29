@@ -7,6 +7,8 @@ volatility: high
 status: needs-review
 tags: [setup, tooling]
 icon: '💻'
+created: '2026-11-29'
+updated: '2026-11-29'
 ---
 
 These steps assume Linux. Run each command in the folder shown.

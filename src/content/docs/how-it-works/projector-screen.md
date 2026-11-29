@@ -7,6 +7,8 @@ volatility: medium
 status: needs-review
 tags: [polls, sessions]
 icon: '📽️'
+created: '2026-11-29'
+updated: '2026-11-29'
 ---
 
 The projector screen, at `/screen/polls`, shows the polls to the whole room. It is opened by signing in with the **screen code** (or a mentor code) on the projector's computer. Member codes are sent to `/polls` instead.

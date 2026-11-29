@@ -6,6 +6,8 @@ level: beginner
 volatility: low
 status: needs-review
 icon: '📜'
+created: '2026-11-23'
+updated: '2026-11-29'
 ---
 
 Each entry records what changed, why, and how important it was.
