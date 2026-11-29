@@ -18,7 +18,7 @@ tags: [polls, content]
 icon: '🗳️'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 11
+revisions: 13
 ---
 
 A **poll** is one question. A **questionnaire** is a file with one or more polls for one session. Each file in `src/content/polls/` is a questionnaire.

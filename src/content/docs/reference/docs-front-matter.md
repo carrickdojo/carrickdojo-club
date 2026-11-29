@@ -12,7 +12,7 @@ tags: [content]
 icon: '📋'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 9
+revisions: 10
 ---
 
 The front matter is the block between the two `---` lines at the top of a docs page. Only `title` is needed. Everything else has a good default. The build checks all of it and reports mistakes.
@@ -48,7 +48,7 @@ The front matter is the block between the two `---` lines at the top of a docs p
 
 ## Dates
 
-Never type `created`, `updated` or `revisions`. Run `npm run docs:dates` before you commit and it works them out from git. `revisions` counts the commits that changed the page, plus one for changes you haven't committed yet. See [Add a docs page](/docs/how-to/add-a-docs-page).
+Never type `created`, `updated` or `revisions`. Run `npm run docs:dates` before you commit and it works them out from git. `revisions` counts the commits that changed the page. When the script saves a new number, it adds one for the commit you are about to make, so the number is right once you commit and running it again changes nothing. See [Add a docs page](/docs/how-to/add-a-docs-page).
 
 ## Status
 

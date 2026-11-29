@@ -12,7 +12,7 @@ tags: [privacy]
 icon: '🔒'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 11
+revisions: 13
 ---
 
 Our members are children. Privacy comes before every feature. If a feature can't be built safely, we don't build it.

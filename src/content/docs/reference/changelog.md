@@ -10,7 +10,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-11-29'
-revisions: 24
+revisions: 26
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -19,6 +19,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-11-29
 
+- **Low:** Fixed `npm run docs:dates` adding one to every page's revisions each time its changes were committed. A number it saves now includes the commit you are about to make, so a second run changes nothing. _Why:_ the count kept climbing without any change to the pages.
 - **Medium:** Secrets scanning with gitleaks. GitHub scans every push to `dev` and `main`, and every pull request, for passwords, keys and tokens. An optional pre-commit hook (`npm run hooks:install`) stops a secret before it is committed. New docs page "Secrets scanning". _Why:_ the repository is public and the site is for children, so a leaked secret must never reach GitHub.
 - **Low:** A project rule that all code is commented for people new to programming: a note at the top of every file, and the what and why of every function and tricky block. Added to `AGENTS.md` and the Code standards page. _Why:_ many of our contributors are just starting out, and the code is part of how they learn.
 - **Medium:** All content now lives in `src/content/<area>/`: the docs, the safeguarding pages, the welcome message on the front page and the charter, one Markdown file per page with its picture beside it. The routes are made by hand, only for the areas in use, and each shows its Markdown. The collection list, the route matcher and the shared loader's list of folders are gone: a folder with a `section.ts` is an area. Every address stays the same. Added a sample welcome message (not published) with a picture, and a charter skeleton (not published). _Why:_ one place for all content, easy to find, with no content hidden inside `src/routes`.

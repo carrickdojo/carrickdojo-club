@@ -42,7 +42,10 @@ function setNumber(lines, key, value) {
  * Both dates come from git, so they are always right and a wrong one is corrected on the next run.
  * created: the date of the file's first commit (today if it has never been committed).
  * updated: today if the file has uncommitted changes, otherwise the date of its last commit.
- * revisions: how many commits changed the file, plus one if it has uncommitted changes.
+ * revisions: how many commits changed the file. Saving a new number is itself a change that you
+ * will commit, and that commit counts too, so a number this script writes is the commit count plus
+ * one. A clean page that already says the count, or the count plus one, is left alone. Without
+ * this, every run-and-commit would add one to every page for ever.
  * These are saved in each page's front matter, so the site build never needs git.
  */
 function dates() {
@@ -87,7 +90,10 @@ function dates() {
 		const before = parts.lines.join('\n');
 		setValue(parts.lines, 'created', created);
 		setValue(parts.lines, 'updated', updated);
-		setNumber(parts.lines, 'revisions', commits + (edited ? 1 : 0));
+		// The number already saved, and whether it is one we would accept as correct
+		const saved = Number(getValue(parts.lines, 'revisions'));
+		const settled = !edited && (saved === commits || saved === commits + 1);
+		setNumber(parts.lines, 'revisions', settled ? saved : commits + 1);
 
 		if (parts.lines.join('\n') !== before) {
 			writeFileSync(file, `---\n${parts.lines.join('\n')}\n---\n${parts.rest}`);

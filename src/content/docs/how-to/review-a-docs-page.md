@@ -12,7 +12,7 @@ tags: [content]
 icon: '🔍'
 created: '2026-11-29'
 updated: '2026-11-29'
-revisions: 10
+revisions: 12
 ---
 
 Anyone can write a docs page, but only a person can say it is correct. Pages written with help from AI start as `needs-review`. They show as not yet checked until a mentor reviews them.
