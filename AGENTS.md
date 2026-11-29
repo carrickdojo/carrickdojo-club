@@ -34,7 +34,7 @@ Run all of these in the project folder.
 
 ## Stack
 
-SvelteKit 3, Svelte 5 (runes), Tailwind 4 with the typography plugin, mdsvex 1.0, TypeScript, deployed to Vercel with `adapter-vercel`. The CMS is WordPress at cms.carrickdojo.com (REST prefix `/json`) and the polling plugin lives in the separate `blobiddy/carrickdojo-polls` repo.
+SvelteKit 3, Svelte 5 (runes), Tailwind 4 with the typography plugin, mdsvex 1.0, TypeScript, deployed to Vercel with `adapter-vercel`. The CMS is WordPress at cms.carrickdojo.com (REST prefix `/json`) and the polling plugin lives in the separate `carrickdojo/carrickdojo-headless-wordpress-plugin` repo.
 
 ## Branches and deploys
 
