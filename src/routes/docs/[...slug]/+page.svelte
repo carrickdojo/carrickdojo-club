@@ -1,4 +1,5 @@
 <script lang="ts">
+	import DocBadges from '#lib/components/DocBadges.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -25,6 +26,7 @@
 
 <article class="mx-auto prose w-full p-6">
 	<h1 class="mb-4 text-3xl font-bold">{data.doc.title}</h1>
+	<DocBadges doc={data.doc} />
 	<data.content />
 </article>
 

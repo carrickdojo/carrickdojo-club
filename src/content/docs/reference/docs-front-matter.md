@@ -48,10 +48,20 @@ Never type `created`, `updated` or `revisions`. Run `npm run docs:dates` before 
 - **reviewed**: a mentor checked it and logged the review. See [Review a docs page](/docs/how-to/review-a-docs-page).
 - **deprecated**: out of date. Set `replacedBy` to point readers at the new page.
 
+## Badges
+
+Every page shows badges under its title: its status, its volatility, and its tags. Three more appear only when they apply:
+
+- **Review overdue**: a mentor's last review is older than the volatility allows.
+- **Written for a tool version**: the tool in use has moved to a different `major.minor` from `appliesTo`.
+- **AI helped write this**: `assisted` is `true`.
+
+A warning badge is orange. A page that isn't `reviewed` also gets one, because no person has checked it yet.
+
 ## Staying up to date
 
 - **`volatility`** decides how long a review stays fresh: 12 months for `low`, 6 for `medium`, 3 for `high`.
-- **`tracks` and `appliesTo`** are for pages about a tool whose version changes, such as SvelteKit. When the version in use moves to a different `major.minor`, the build prints a warning and the page shows a notice, so someone checks it.
+- **`tracks` and `appliesTo`** are for pages about a tool whose version changes, such as SvelteKit. When the version in use moves to a different `major.minor`, the build prints a warning and the page shows a badge, so someone checks it.
 
 ## An example
 
