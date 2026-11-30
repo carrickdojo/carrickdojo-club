@@ -10,8 +10,8 @@ assisted: true
 tags: [content, wordpress]
 icon: '🏗️'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 14
+updated: '2026-11-30'
+revisions: 15
 ---
 
 The club site has three parts that work together.
@@ -50,6 +50,10 @@ Questions and the schedule are in git, so every change is reviewed, tested at bu
 | `src/content/`        | Markdown content: docs, safeguarding, home, charter, polls and the session schedule     |
 | `src/hooks.server.ts` | Runs on every request: reads the sign-in cookie, sets cache headers                     |
 | `src/env.ts`          | The environment variables the site understands                                          |
+| `scripts/`            | Helpers that run with npm: docs dates, content checks, the build check                  |
+| `scripts/hooks/`      | The optional pre-commit check for secrets                                               |
+| `.github/workflows/`  | GitHub Actions: copy `main` to `prod`, and scan for secrets                             |
+| `.gitleaks.toml`      | The settings for the secrets scan                                                       |
 
 ## Related pages
 

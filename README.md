@@ -29,6 +29,10 @@ npm run dev     # start the dev server at http://localhost:5173
 
 Polls need a secret. Set `DOJO_POLLING_SECRET` (it must match the one on the Polls page in WordPress) in a `.env` file. Sign-in refuses to run without it.
 
+## Secrets
+
+Never commit passwords, keys or tokens. [gitleaks](https://github.com/gitleaks/gitleaks) scans every push on GitHub. To scan on your own computer before each commit, install gitleaks and run `npm run hooks:install`. See the docs page "Secrets scanning".
+
 ## Branches
 
 Work on `dev`. `main` goes live, and a GitHub Action copies `main` to `prod`.

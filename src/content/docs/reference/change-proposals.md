@@ -9,8 +9,8 @@ published: true
 tags: [polls, content]
 icon: '💡'
 created: '2026-11-24'
-updated: '2026-11-29'
-revisions: 16
+updated: '2026-11-30'
+revisions: 17
 ---
 
 ## Proposal: quiz support for polls
@@ -92,7 +92,7 @@ These are suggestions, not part of the rename:
 
 ## Proposal: one folder for each page, and a published setting
 
-**Status: built on 2026-11-29, waiting for testing.**
+**Status: built and tested on 2026-11-29.** All content now lives in `src/content/<area>/`, with a hand-made route for each area. The text below is kept as the record of the plan.
 
 ### Problem
 

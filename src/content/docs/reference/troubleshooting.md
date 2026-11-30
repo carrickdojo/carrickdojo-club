@@ -12,8 +12,8 @@ appliesTo: '3.4'
 tags: [troubleshooting, tooling]
 icon: '🩹'
 created: '2026-11-23'
-updated: '2026-11-29'
-revisions: 18
+updated: '2026-11-30'
+revisions: 19
 ---
 
 ## `Module '"$app/env/private"' has no exported member 'X'`
@@ -48,3 +48,15 @@ Another project's dev server (or a service worker it registered) may be using th
 ## The editor and the command line disagree about errors
 
 `npm run check` and `npm run lint` are the source of truth. If the editor still shows errors after they pass, restart the editor's servers: **ESLint: Restart ESLint Server** and **Svelte: Restart Language Server** from the command palette (`Ctrl+Shift+P`).
+
+## A commit is stopped with `leaks found`
+
+The pre-commit check found something that looks like a secret in the files you are committing. It prints the file, the line and the rule, with the secret hidden. If it is a real secret, treat it as stolen and follow [Secrets scanning](/docs/standards/secrets-scanning). If it is harmless, such as an example value, add `gitleaks:allow` to the end of that line, or ask the webmaster to add it to `.gitleaks.toml`.
+
+## The Gitleaks run on GitHub fails with a licence error
+
+The `GITLEAKS_LICENSE` secret is missing or wrong. A repository secret by that name is under **Settings, Secrets and variables, Actions**. Pull requests from forks never get secrets, so the scan can't run on them.
+
+## Every page's `revisions` goes up when I run `npm run docs:dates`
+
+`revisions` is the number of commits that changed the page, so it rises when many pages were committed since the last run, for example after a rename or a big change. Commit the new numbers, then run `npm run docs:dates` again. It should say "All dates are up to date". If it keeps changing pages, tell the webmaster.

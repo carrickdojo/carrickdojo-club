@@ -11,8 +11,8 @@ related: [how-to/review-a-docs-page, reference/docs-front-matter]
 tags: [content]
 icon: '📄'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 15
+updated: '2026-11-30'
+revisions: 16
 ---
 
 Docs pages are Markdown files. Adding one needs no code.
@@ -34,6 +34,8 @@ Every page has a `created` and an `updated` date. You don't type them by hand. B
 ```bash
 npm run docs:dates
 ```
+
+`revisions` is the number of commits that changed the page. When the script saves a number it adds one for the commit you are about to make, so after you commit, running it again changes nothing. See [Docs front matter](/docs/reference/docs-front-matter).
 
 Dates matter for technical docs. A reader needs to know how old a page is.
 

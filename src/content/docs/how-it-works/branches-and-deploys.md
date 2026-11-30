@@ -10,19 +10,21 @@ assisted: true
 tags: [deploys, tooling]
 icon: '🚀'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 15
+updated: '2026-11-30'
+revisions: 16
 ---
 
 ## The branches
 
-| Branch | Purpose                                                  |
-| ------ | -------------------------------------------------------- |
-| `dev`  | Where all work happens                                   |
-| `main` | The live site. Only merge here when `dev` builds cleanly |
-| `prod` | A copy of `main`, made automatically by a GitHub Action  |
+| Branch | Purpose                                                          |
+| ------ | ---------------------------------------------------------------- |
+| `dev`  | Where all work happens                                           |
+| `main` | The live site. Only merge here when `dev` builds cleanly         |
+| `prod` | The live site. Made automatically from `main` by a GitHub Action |
 
-The Action is in `.github/workflows/main.yml`. Every push to `main` makes a "Recommit" onto `prod`. You never commit to `prod` yourself.
+The Action is in `.github/workflows/main.yml`. Every push to `main` makes a "Recommit" onto `prod`, and Vercel builds `prod`. The Action makes the commit itself because Vercel limits a project to commits from one account, and our mentors commit from different accounts. You never commit to `prod` yourself.
+
+A second Action, `.github/workflows/gitleaks.yml`, runs on pushes to `dev` and `main` and on pull requests. It scans for secrets such as passwords and keys. See [Secrets scanning](/docs/standards/secrets-scanning).
 
 ## Making a change
 
@@ -31,6 +33,9 @@ The Action is in `.github/workflows/main.yml`. Every push to `main` makes a "Rec
    - `npm run check` type-checks the project
    - `npm run lint` checks formatting and code rules
    - `npm run build` makes sure a production build passes
+
+   `npm run verify` does the dates, `check`, `lint` and `build` in one go.
+
 3. Merge `dev` into `main`.
 4. Vercel builds the site and puts it live.
 

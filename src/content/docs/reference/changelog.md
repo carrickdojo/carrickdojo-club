@@ -9,8 +9,8 @@ published: true
 assisted: true
 icon: '📜'
 created: '2026-11-23'
-updated: '2026-11-29'
-revisions: 26
+updated: '2026-11-30'
+revisions: 27
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -19,6 +19,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-11-29
 
+- **Low:** The docs now cover the secrets scan and pre-commit check (Branches and deploys, Laptop setup, Architecture, Troubleshooting, README), how `prod` is made and why, how `revisions` is counted, and the final content layout. _Why:_ nothing should be without documentation.
 - **Low:** Fixed `npm run docs:dates` adding one to every page's revisions each time its changes were committed. A number it saves now includes the commit you are about to make, so a second run changes nothing. _Why:_ the count kept climbing without any change to the pages.
 - **Medium:** Secrets scanning with gitleaks. GitHub scans every push to `dev` and `main`, and every pull request, for passwords, keys and tokens. An optional pre-commit hook (`npm run hooks:install`) stops a secret before it is committed. New docs page "Secrets scanning". _Why:_ the repository is public and the site is for children, so a leaked secret must never reach GitHub.
 - **Low:** A project rule that all code is commented for people new to programming: a note at the top of every file, and the what and why of every function and tricky block. Added to `AGENTS.md` and the Code standards page. _Why:_ many of our contributors are just starting out, and the code is part of how they learn.
