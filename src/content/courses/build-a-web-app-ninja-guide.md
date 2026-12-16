@@ -4,18 +4,25 @@ menuTitle: Ninja guide
 description: What we do each week of the Build a Web App course, with the steps and what you will be able to do at the end.
 order: 2
 volatility: medium
-status: needs-review
-published: false
-assisted: true
+published: true
+status: reviewed
+assisted: false
 audience: ninja
 icon: '🥷'
+created: '2026-12-16'
+updated: '2026-12-16'
+revisions: 2
 ---
 
 Four weeks, 40 minutes each. Ninjas change our main website, build their own web app, put it online and make a simple game with Phaser.js. It is a big step after Scratch. It is a jumping in at the deep-end course for web development, and there will be lots of new concepts and tools that take years to learn - but this course is about a fun project to start.
 
-## Week 1: Edit a real website
+::toc[On this page]
 
-**What you'll learn:** how a website is built from HTML and CSS, and how a change you make reaches the live site.
+## 🌐 Week 1: Edit a real website
+
+:::tip[What you'll learn]
+How a website is built from HTML and CSS, and how a change you make reaches the live site.
+:::
 
 Steps:
 
@@ -31,11 +38,15 @@ Steps:
 10. A mentor checks your change and approves it.
 11. The site rebuilds. Refresh the live site and find your change.
 
-**By the end you can:** find a page's HTML and CSS, change them, and send your change to the live website.
+:::important[By the end you can]
+Find a page's HTML and CSS, change them, and send your change to the live website.
+:::
 
-## Week 2: Frameworks
+## 🧩 Week 2: Frameworks
 
-**What you'll learn:** what a framework is and why developers use one.
+:::tip[What you'll learn]
+What a framework is and why developers use one.
+:::
 
 Steps:
 
@@ -49,11 +60,15 @@ Steps:
 8. Edit the main page and watch the browser update by itself.
 9. Add a heading, a button and a colour.
 
-**By the end you can:** create a Svelte app, run it on your own laptop, and change its main page.
+:::important[By the end you can]
+Create a Svelte app, run it on your own laptop, and change its main page.
+:::
 
-## Week 3: Publish your own
+## 🚀 Week 3: Publish your own
 
-**What you'll learn:** how an app gets from your laptop onto the internet.
+:::tip[What you'll learn]
+How an app gets from your laptop onto the internet.
+:::
 
 Steps:
 
@@ -67,11 +82,15 @@ Steps:
 8. Make a change, commit and push.
 9. Watch it rebuild and check the live page.
 
-**By the end you can:** put your own app online and update it.
+:::important[By the end you can]
+Put your own app online and update it.
+:::
 
-## Week 4: A game
+## 🎮 Week 4: A game
 
-**What you'll learn:** what a game is made of (a scene, a character, controls, a score), and how Phaser.js helps you build one.
+:::tip[What you'll learn]
+What a game is made of (a scene, a character, controls, a score), and how Phaser.js helps you build one.
+:::
 
 Steps:
 
@@ -86,8 +105,12 @@ Steps:
 9. Play and tweak it.
 10. Commit and push, so your game goes live.
 
-**By the end you can:** build a simple game page and keep going with the Phaser tutorials.
+:::important[By the end you can]
+Build a simple game page and keep going with the Phaser tutorials.
+:::
 
 ## Before you come
 
+:::warning
 To use your own laptop, you will need to be able to install three applications - VSCode, Git and Node.js. Node.js can be a bit messy and won't work on some machines and Chromebooks. The Dojo laptops can be used for this project.
+:::

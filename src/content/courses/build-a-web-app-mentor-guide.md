@@ -4,11 +4,14 @@ menuTitle: Mentor guide
 description: How to run the Build a Web App course, with the set-up before Week 1 and what mentors and ninjas do in each 10-minute block.
 order: 3
 volatility: medium
-status: needs-review
-published: false
-assisted: true
+published: true
+status: reviewed
+assisted: false
 audience: mentor
 icon: '🧑‍🏫'
+created: '2026-12-16'
+updated: '2026-12-16'
+revisions: 2
 ---
 
 ## The aim
