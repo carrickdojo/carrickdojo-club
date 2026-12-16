@@ -10,50 +10,48 @@ assisted: true
 tags: [content, wordpress]
 icon: '🏗️'
 created: '2026-11-29'
-updated: '2026-11-30'
-revisions: 15
+updated: '2026-12-16'
+revisions: 16
 ---
 
-The club site has three parts that work together.
+The club site has two parts that work together.
 
-| Part                 | What it is                                               | Where it lives                                      |
-| -------------------- | -------------------------------------------------------- | --------------------------------------------------- |
-| **The club site**    | The SvelteKit website you are reading                    | `carrickdojo/carrickdojo-club` on GitHub            |
-| **The CMS**          | WordPress, with a JSON API under `/json`                 | cms.carrickdojo.com                                 |
-| **The polls plugin** | A WordPress plugin that stores codes, sign-ins and votes | `carrickdojo/carrickdojo-headless-wordpress-plugin` |
+| Part              | What it is                                                          | Where it lives                           |
+| ----------------- | ------------------------------------------------------------------- | ---------------------------------------- |
+| **The club site** | The SvelteKit website you are reading, running on Vercel            | `carrickdojo/carrickdojo-club` on GitHub |
+| **The database**  | Neon Postgres in the EU (Frankfurt). It holds email accounts, if on | Neon                                     |
+
+WordPress and its polls plugin are **no longer used** by the site. Polls, session codes and the projector screen were removed on 16 December 2026.
 
 ## How a request flows
 
-1. A ninja's browser asks the club site for a page.
-2. The club site (running on Vercel) asks the polls plugin for what it needs, such as "who is this token?" or "record this vote".
-3. The plugin answers, and the club site builds the page.
-
-The browser **never** talks to WordPress directly. Every call goes through server code in `src/lib/server/`, which can never be sent to the browser. That is where the polling secret (`DOJO_POLLING_SECRET`) is used.
+1. A browser asks the club site for a page.
+2. Most pages are built in advance from Markdown files in git, so they need nothing else.
+3. Pages that need to know who you are (`/account`) ask the database, through server code in `src/lib/server/`. That code can never be sent to the browser, and it is where the database address and the sign-in secret are used.
 
 ## What lives where
 
-| What                                   | Stored in             | For how long                          |
-| -------------------------------------- | --------------------- | ------------------------------------- |
-| Docs, session schedule, poll questions | Markdown files in git | Permanently                           |
-| Session codes and sign-ins             | WordPress             | Until the day after the session       |
-| Votes and results                      | WordPress             | See [Polls](/docs/how-it-works/polls) |
+| What                                        | Stored in             | For how long                 |
+| ------------------------------------------- | --------------------- | ---------------------------- |
+| Docs, safeguarding, charter, poll questions | Markdown files in git | Permanently                  |
+| Email accounts (when switched on)           | Neon Postgres         | Until the account is deleted |
 
-Questions and the schedule are in git, so every change is reviewed, tested at build time and has a history.
+Pages are in git, so every change is reviewed, tested at build time and has a history.
 
 ## The code
 
-| Folder                | Contents                                                                                |
-| --------------------- | --------------------------------------------------------------------------------------- |
-| `src/routes/`         | Pages: home, `/docs`, `/safeguarding`, `/charter`, `/signin`, `/polls`, `/screen/polls` |
-| `src/lib/server/`     | Server-only code: the plugin client, sessions, poll files, CMS client                   |
-| `src/lib/components/` | Shared components such as `PollResults` and `CountdownRing`                             |
-| `src/content/`        | Markdown content: docs, safeguarding, home, charter, polls and the session schedule     |
-| `src/hooks.server.ts` | Runs on every request: reads the sign-in cookie, sets cache headers                     |
-| `src/env.ts`          | The environment variables the site understands                                          |
-| `scripts/`            | Helpers that run with npm: docs dates, content checks, the build check                  |
-| `scripts/hooks/`      | The optional pre-commit check for secrets                                               |
-| `.github/workflows/`  | GitHub Actions: copy `main` to `prod`, and scan for secrets                             |
-| `.gitleaks.toml`      | The settings for the secrets scan                                                       |
+| Folder                | Contents                                                                                                                               |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/routes/`         | Pages: home, `/docs`, `/courses`, `/safeguarding`, `/charter`, `/account`                                                              |
+| `src/lib/server/`     | Server-only code: the sign-in system (Better Auth), the database, helpers                                                              |
+| `src/lib/components/` | Shared components such as the header and icons                                                                                         |
+| `src/content/`        | Markdown content: docs, courses, safeguarding, home, charter, polls and the session schedule (the last two are not used at the moment) |
+| `src/hooks.server.ts` | Runs on every request: finds who is signed in, sets cache headers                                                                      |
+| `src/env.ts`          | The environment variables the site understands                                                                                         |
+| `scripts/`            | Helpers that run with pnpm: docs dates, content checks, the build check, the database tables                                           |
+| `scripts/hooks/`      | The optional pre-commit check for secrets                                                                                              |
+| `.github/workflows/`  | GitHub Actions: copy `main` to `prod`, and scan for secrets                                                                            |
+| `.gitleaks.toml`      | The settings for the secrets scan                                                                                                      |
 
 ## Related pages
 

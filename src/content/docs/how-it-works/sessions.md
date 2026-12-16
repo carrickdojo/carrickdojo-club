@@ -4,16 +4,20 @@ description: How the site knows when a club session is on, and how to change the
 order: 4
 level: beginner
 volatility: medium
-status: needs-review
+status: deprecated
 published: true
 assisted: true
 related: [how-it-works/polls, getting-set-up/local-test-session]
 tags: [sessions, content]
 icon: '📅'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-16'
+revisions: 14
 ---
+
+:::warning[This page is out of date]
+The session schedule no longer does anything: the code that read it, and the session codes that used it, were removed on 16 December 2026. The file `src/content/sessions.md` is kept in case sessions come back.
+:::
 
 A **session** is one club evening. Its ID is its date, such as `2026-12-01`. Polls belong to a session, and so do sign-in codes.
 

@@ -4,16 +4,20 @@ description: Step by step, how to add a questionnaire for a session.
 order: 1
 level: beginner
 volatility: medium
-status: needs-review
+status: deprecated
 published: true
 assisted: true
 related: [how-it-works/polls, how-it-works/sessions]
 tags: [polls, content]
 icon: '➕'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-16'
+revisions: 14
 ---
+
+:::warning[This page is out of date]
+Polls were removed from the site on 16 December 2026, so a poll file added now does nothing. This page is kept for the record, in case polls come back.
+:::
 
 For what each setting means, see [Polls](/docs/how-it-works/polls). This page is the checklist.
 

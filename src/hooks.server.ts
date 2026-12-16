@@ -3,19 +3,10 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import { building } from '$app/env';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { accountsReady, getAuth } from '#lib/server/auth.ts';
-import { SIGNIN_COOKIE, cookieOptions } from '#lib/server/signin.ts';
 
-// Runs on the server for every request, before the page is built. This is where we read the
-// sign-in cookie, keep a signed-in child's session alive, and stop personal pages being cached.
+// Runs on the server for every request, before the page is built. This is where we find out who
+// is signed in (email accounts) and stop personal pages being cached.
 export const handle: Handle = async ({ event, resolve }) => {
-	// The sign-in cookie holds the token from the polling plugin. `locals` lets pages and server
-	// code read it later in the same request.
-	const token = event.cookies.get(SIGNIN_COOKIE);
-	event.locals.token = token;
-
-	// Each visit restarts the 10-minute idle timer
-	if (token) event.cookies.set(SIGNIN_COOKIE, token, cookieOptions());
-
 	// Email accounts (Better Auth). Only when accounts are on, and never while the site is being
 	// built, because a build has no signed-in visitor and must not need the database.
 	const accounts = !building && accountsReady();
@@ -50,14 +41,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		: await resolve(event);
 
 	// Never cache anything personal: a cached page could show one child's sign-in to another
-	if (
-		token ||
-		event.locals.user ||
-		path.startsWith('/polls') ||
-		path.startsWith('/signin') ||
-		path.startsWith('/account') ||
-		path.startsWith('/api/auth')
-	) {
+	if (event.locals.user || path.startsWith('/account') || path.startsWith('/api/auth')) {
 		response.headers.set('Cache-Control', 'private, no-store');
 	}
 

@@ -13,10 +13,10 @@ tags: [sign-in, privacy]
 icon: '🔐'
 created: '2026-12-16'
 updated: '2026-12-16'
-revisions: 1
+revisions: 2
 ---
 
-This page is about **email accounts**, a new way to sign in. The code from a slip of paper (see [Sign-in and privacy](/docs/how-it-works/sign-in-and-privacy)) is unchanged and still how ninjas vote in polls.
+This page is about **email accounts**, the only way to sign in now. The old code from a slip of paper, and the polls that used it, have been removed (see [Sign-in and privacy](/docs/how-it-works/sign-in-and-privacy)).
 
 Email accounts are a first step. A person can sign up with a name, an email and a password, sign in and sign out. There are no roles yet, no consent step and no emails sent. **They are switched off on the live site** until the Safeguarding Officer has reviewed them.
 
@@ -36,8 +36,6 @@ Email accounts are a first step. A person can sign up with a name, an email and 
 | `/account/signin` | Sign in with an email and password                                |
 | `/account`        | Shows who is signed in, with a sign-out button                    |
 | `/api/auth/...`   | Better Auth's own address, used by the pages above                |
-
-`/signin` is a different page: it is where ninjas type the code from their slip.
 
 When someone signs in with a wrong password, or an email that has no account, they see the **same message**, so a stranger can't tell which accounts exist.
 

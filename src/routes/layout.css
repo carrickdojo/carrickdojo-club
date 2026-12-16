@@ -29,6 +29,12 @@
 	}
 }
 
+/* The header sticks to the top of the page, so when a link jumps to a heading, leave room for it
+   instead of hiding the heading underneath */
+html {
+	scroll-padding-top: 5rem;
+}
+
 body {
 	@apply bg-bg text-fg antialiased;
 }

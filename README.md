@@ -2,11 +2,11 @@
 
 The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), live at [club.carrickdojo.com](https://club.carrickdojo.com).
 
-It shows our docs and runs polls at club sessions. Members sign in with a code from a slip, vote on questionnaires, and the mentors can show live results on the projector. **The site is for children, so privacy comes first.**
+It shows our docs, courses, safeguarding pages and charter. Email accounts are built but switched off on the live site. **The site is for children, so privacy comes first.**
 
 ## Stack
 
-SvelteKit 3, Svelte 5, Tailwind 4, mdsvex, TypeScript, deployed on Vercel. Content is written in Markdown. Polls are stored by the [CarrickDojo headless WordPress plugin](https://github.com/carrickdojo/carrickdojo-headless-wordpress-plugin) at cms.carrickdojo.com.
+SvelteKit 3, Svelte 5, Tailwind 4, mdsvex, TypeScript, deployed on Vercel. Content is written in Markdown. Email accounts use [Better Auth](https://www.better-auth.com) with a Neon Postgres database in the EU.
 
 ## Getting started
 
@@ -27,7 +27,7 @@ npm run dev     # start the dev server at http://localhost:5173
 | `npm run docs:dates`                           | Fills in each docs page's dates and revisions |
 | `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page                         |
 
-Polls need a secret. Set `DOJO_POLLING_SECRET` (it must match the one on the Polls page in WordPress) in a `.env` file. Sign-in refuses to run without it.
+To try email accounts, put `DATABASE_URL` and `BETTER_AUTH_SECRET` in `.env.local`, then make the tables. See the docs page "Accounts and email sign-in". Without them the account pages show "not found" and the rest of the site works.
 
 ## Secrets
 

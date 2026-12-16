@@ -10,8 +10,8 @@ assisted: true
 tags: [setup, tooling]
 icon: '💻'
 created: '2026-11-29'
-updated: '2026-11-30'
-revisions: 14
+updated: '2026-12-16'
+revisions: 15
 ---
 
 These steps assume Linux. Run each command in the folder shown.
@@ -52,7 +52,7 @@ If port 5173 is already in use by another project, Vite uses the next free port 
 
 ## Environment variables
 
-You don't need any to browse the docs. To try polls you need `DOJO_POLLING_SECRET`, which must match the secret on the Polls page in WordPress. Ask the webmaster for it. The full list is in [Branches and deploys](/docs/how-it-works/branches-and-deploys).
+You don't need any to browse the docs. To try email accounts you need `DATABASE_URL` and `BETTER_AUTH_SECRET` in `.env.local`. Ask the webmaster for the database address. The full list is in [Branches and deploys](/docs/how-it-works/branches-and-deploys).
 
 ## Check for secrets before you commit (optional)
 
@@ -72,4 +72,4 @@ Both `check` and `lint` must pass before you ask for a change to be merged. If t
 
 ## Next
 
-[Testing polls at home](/docs/getting-set-up/local-test-session)
+[Branches and deploys](/docs/how-it-works/branches-and-deploys)

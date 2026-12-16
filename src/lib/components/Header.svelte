@@ -1,29 +1,78 @@
 <script lang="ts">
 	// The menu bar across the top of every page. The current section is marked with
-	// aria-current, which highlights it and tells screen readers where the reader is.
+	// aria-current, which highlights it and tells screen readers where the reader is. When email
+	// accounts are on, the right-hand side offers Sign in and Sign up, or Account once signed in.
 	import { page } from '$app/state';
-	import roundel from '#lib/assets/coderdojo-roundel.svg';
 	import { resolve } from '$app/paths';
-	// Tailwind classes for the menu links. aria-[current=page] styles the link for the current page.
-	const linkClass =
-		'hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent';
+	import { fly } from 'svelte/transition';
+	import { prefersReducedMotion } from 'svelte/motion';
+	import roundel from '#lib/assets/coderdojo-roundel.svg';
+	import Icon from '#lib/components/Icon.svelte';
 
-	// Highlights the section you're in, e.g. /projects/my-game highlights Projects
+	// Are email accounts switched on? The layout tells us (see src/routes/+layout.server.ts).
+	let { accounts }: { accounts: boolean } = $props();
+
+	// Is someone signed in? 'unknown' until the site answers. We show nothing while it is unknown,
+	// so a signed-in person never sees "Sign in" flash up first.
+	let signedIn = $state<boolean | 'unknown'>('unknown');
+
+	// Most pages are built in advance, so they can't know who is looking. After the page loads we
+	// ask the site, and the answer comes from the sign-in cookie. If the answer doesn't come, the
+	// account links just stay hidden.
+	$effect(() => {
+		if (!accounts) return;
+		const controller = new AbortController();
+		fetch(resolve('/account/status'), { signal: controller.signal })
+			.then((response) => (response.ok ? response.json() : null))
+			.then((answer: { signedIn: boolean } | null) => {
+				if (answer) signedIn = answer.signedIn;
+			})
+			.catch(() => {});
+		// If the header goes away before the answer arrives, stop waiting
+		return () => controller.abort();
+	});
+
+	// Tailwind classes shared by every menu link. `group` lets the icon react when you point at the
+	// link. The ::after line under the words grows from the left on hover and stays for the current
+	// page. motion-reduce turns the movement off for people who asked their computer for less.
+	const linkClass =
+		'group relative flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors duration-200 ' +
+		'hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ' +
+		'aria-[current=page]:font-semibold aria-[current=page]:text-accent ' +
+		'after:absolute after:inset-x-2 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 ' +
+		'after:rounded-full after:bg-accent after:transition-transform after:duration-300 ' +
+		'hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none';
+
+	// The icon next to a link lifts a little on hover
+	const iconClass =
+		'size-5 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0';
+
+	// Highlights the section you're in, e.g. /courses/my-course highlights Courses
 	const isActive = (href: string) =>
 		href === '/'
 			? page.url.pathname === '/'
 			: page.url.pathname === href || page.url.pathname.startsWith(href + '/');
+
+	// How the account links slide in. No movement if the computer asks for less motion.
+	const slideIn = () => ({ y: -6, duration: prefersReducedMotion.current ? 0 : 250 });
 </script>
 
-<header class="border-b border-muted/30">
+<header class="sticky top-0 z-40 border-b border-muted/30 bg-bg/85 backdrop-blur">
 	<nav aria-label="Main" class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 p-4">
-		<a href={resolve('/')} class="mr-auto flex items-center gap-2 font-bold">
-			<img src={roundel} alt="" width="32" height="32" />
+		<a href={resolve('/')} class="group mr-auto flex items-center gap-2 font-bold">
+			<img
+				src={roundel}
+				alt=""
+				width="32"
+				height="32"
+				class="transition-transform duration-500 group-hover:rotate-[360deg] motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+			/>
 			CarrickDojo Club
 		</a>
-		<ul class="flex gap-4">
+		<ul class="flex flex-wrap gap-x-2">
 			<li>
 				<a href={resolve('/')} aria-current={isActive('/') ? 'page' : undefined} class={linkClass}>
+					<Icon name="home" class={iconClass} />
 					Home
 				</a>
 			</li>
@@ -33,16 +82,8 @@
 					aria-current={isActive('/docs') ? 'page' : undefined}
 					class={linkClass}
 				>
+					<Icon name="docs" class={iconClass} />
 					Docs
-				</a>
-			</li>
-			<li>
-				<a
-					href={resolve('/polls')}
-					aria-current={isActive('/polls') ? 'page' : undefined}
-					class={linkClass}
-				>
-					Polls
 				</a>
 			</li>
 			<li>
@@ -51,9 +92,46 @@
 					aria-current={isActive('/courses') ? 'page' : undefined}
 					class={linkClass}
 				>
+					<Icon name="courses" class={iconClass} />
 					Courses
 				</a>
 			</li>
 		</ul>
+
+		{#if accounts}
+			<!-- Always the same height, so the bar doesn't jump when the links appear -->
+			<div class="flex min-h-9 items-center gap-2">
+				{#if signedIn === false}
+					<a
+						in:fly={slideIn()}
+						href={resolve('/account/signin')}
+						aria-current={isActive('/account/signin') ? 'page' : undefined}
+						class={linkClass}
+					>
+						<Icon name="signin" class={iconClass} />
+						Sign in
+					</a>
+					<a
+						in:fly={slideIn()}
+						href={resolve('/account/signup')}
+						aria-current={isActive('/account/signup') ? 'page' : undefined}
+						class="flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 font-semibold text-bg shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+					>
+						<Icon name="signup" class="size-5" />
+						Sign up
+					</a>
+				{:else if signedIn === true}
+					<a
+						in:fly={slideIn()}
+						href={resolve('/account')}
+						aria-current={page.url.pathname === '/account' ? 'page' : undefined}
+						class={linkClass}
+					>
+						<Icon name="account" class={iconClass} />
+						Account
+					</a>
+				{/if}
+			</div>
+		{/if}
 	</nav>
 </header>

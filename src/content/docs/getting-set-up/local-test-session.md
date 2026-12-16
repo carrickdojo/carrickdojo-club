@@ -4,16 +4,20 @@ description: How to run a test session on your own computer when there is no rea
 order: 2
 level: intermediate
 volatility: medium
-status: needs-review
+status: deprecated
 published: true
 assisted: true
 related: [how-it-works/sessions, how-to/run-a-session]
 tags: [testing, polls, sessions, sign-in]
 icon: '🧪'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-16'
+revisions: 14
 ---
+
+:::warning[This page is out of date]
+Testing polls at home no longer applies: polls and session codes were removed on 16 December 2026. This page is kept for the record.
+:::
 
 Polls only work during a session, and sign-in codes only work on their own day. To test on a day with no club session, you need two things: the site must treat today as a session, and WordPress must have codes for today.
 

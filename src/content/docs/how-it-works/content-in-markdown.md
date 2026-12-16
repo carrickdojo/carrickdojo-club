@@ -10,8 +10,8 @@ assisted: true
 tags: [content]
 icon: '📝'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 10
+updated: '2026-12-16'
+revisions: 12
 ---
 
 Most of our content is Markdown (`.md`) files. The web team edits them like any other file, and the site reads them. This is done with [mdsvex](https://mdsvex.pages.dev/).
@@ -23,8 +23,8 @@ Most of our content is Markdown (`.md`) files. The web team edits them like any 
 | `src/content/courses/`      | The course pages and their guides, one file each               |
 | `src/content/home/`         | The welcome message on the front page                          |
 | `src/content/charter/`      | The club charter                                               |
-| `src/content/polls/`        | One file per questionnaire                                     |
-| `src/content/sessions.md`   | The session schedule                                           |
+| `src/content/polls/`        | One file per questionnaire (not used at the moment)            |
+| `src/content/sessions.md`   | The session schedule (not used at the moment)                  |
 
 ## Front matter
 
@@ -36,20 +36,18 @@ Each file starts with front matter: settings between two `---` lines. The rules:
 
 ## How the site reads it
 
-The site loads front matter only, using `import.meta.glob` with the `?metadata` query. The page body is loaded separately, one page at a time, so a long docs page never slows down the polls.
+The site loads front matter only, using `import.meta.glob` with the `?metadata` query. The page body is loaded separately, one page at a time, so a long docs page never slows down the menu.
 
 ## Checks at build time
 
-The session schedule and poll files are checked when the site is built. A mistake stops the build with a message such as:
+The front matter of every page is checked when the site is built, and so are published pages (no placeholders such as `TODO`, and a description for every picture). A mistake stops the build with a message that says which page and what is wrong. This is deliberate. A broken file can never reach the live site. See [Troubleshooting](/docs/reference/troubleshooting).
 
-`Poll file "showcase-poll": 2026-11-29 is not a session day in sessions.md`
-
-This is deliberate. A broken file can never reach the live site. See [Troubleshooting](/docs/reference/troubleshooting).
+The poll files and the session schedule are not checked at the moment, because nothing reads them.
 
 ## Writing Markdown for the site
 
 - Don't put curly braces in normal text. mdsvex treats them as code. Inside a code span or code block they are fine.
-- Link to other docs pages with a path like `/docs/how-it-works/polls`.
+- Link to other docs pages with a path like `/docs/how-it-works/architecture`.
 - A page can import a component. See `src/content/docs/reference/site-information.md`.
 
 ## Docs pages

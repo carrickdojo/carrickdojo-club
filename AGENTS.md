@@ -19,7 +19,7 @@ The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), liv
 - Optional extras are suggestions, never required steps.
 - Instructions assume Linux and Firefox. Prefer open source.
 - **Comment for beginners.** Many of our contributors are just starting to code. Every file starts with a short comment saying what it is for and where it fits. Every function, exported value and non-obvious block has a comment saying what it does and why, in plain words, with any jargon explained. Explain regular expressions (with an example of what matches), config options and workarounds. Don't comment what is already obvious. Update the comment when you change the code. See the docs page "Code standards".
-- **Never commit secrets** (passwords, keys, tokens, the polling secret). They go in `.env`, which git ignores. gitleaks scans every push and, with `npm run hooks:install`, every commit. See the docs page "Secrets scanning".
+- **Never commit secrets** (passwords, keys, tokens, the database address, the sign-in secret). They go in `.env`, which git ignores. gitleaks scans every push and, with `npm run hooks:install`, every commit. See the docs page "Secrets scanning".
 - **Agents may read this repo but must not commit.** Webmaster makes all commits.
 
 ## Commands
@@ -41,7 +41,7 @@ Run all of these in the project folder.
 
 ## Stack
 
-SvelteKit 3, Svelte 5 (runes), Tailwind 4 with the typography plugin, mdsvex 1.0, TypeScript, deployed to Vercel with `adapter-vercel`. The CMS is WordPress at cms.carrickdojo.com (REST prefix `/json`) and the polling plugin lives in the separate `carrickdojo/carrickdojo-headless-wordpress-plugin` repo.
+SvelteKit 3, Svelte 5 (runes), Tailwind 4 with the typography plugin, mdsvex 1.0, TypeScript, deployed to Vercel with `adapter-vercel`. Email accounts use Better Auth with a Neon Postgres database in the EU. WordPress and the polling plugin are no longer used by the site.
 
 ## Branches and deploys
 
@@ -60,24 +60,23 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 
 - All content is in `src/content/<area>/`, one Markdown file per page, with its picture beside it (`image` and `imageAlt` in the front matter). Docs: `src/content/docs/<section>/<page>.md`, with front matter `title`, `description`, `order`, `level`; sections are listed in `src/content/docs/sections.ts`. Safeguarding: `src/content/safeguarding/<page>.md`. Front page: `src/content/home/welcome-message.md`. Charter: `src/content/charter/club-charter.md`. Each area has a `section.ts` with its defaults. Routes are made by hand in `src/routes/`, only for the areas in use, and each shows its Markdown. No content goes in `src/routes`.
 - **Pages are unpublished unless they say `published: true`.** Only a published page is on the live site, and a section can require a review first. Never publish a page for the user. The repository is public, so `published` is not privacy.
-- Session schedule: `src/content/sessions.md`.
-- Polls: `src/content/polls/<slug>.md`. Each file is a questionnaire. Poll IDs must be unique across all files.
+- Session schedule (`src/content/sessions.md`) and polls (`src/content/polls/<slug>.md`): kept in git but **not used at the moment**, because polls and session codes were removed. Nothing reads or checks them.
 - Front matter must use **block style**, not inline `{ ... }` objects.
 - Dates and times in front matter must be quoted, e.g. `'19:00'`, `'2026-12-01'`.
 - Content files are checked at build time. A mistake stops the build rather than breaking the live site.
 
-## Sessions and testing
+## Email accounts
 
-- The club meets on Tuesdays 19:00-20:00, except during breaks. `src/lib/server/sessions.ts` reads the schedule.
-- In `npm run dev`, every date counts as a session, so the team can test at home. A production build only accepts real session days, so never commit a test date.
-- Sign-in codes are made in WordPress (Polls admin page) for one date. They work only on that day and are deleted the day after.
+- Better Auth, in `src/lib/server/`, with accounts stored in Neon. The pages are under `/account`. They are **off** unless `DATABASE_URL` and `BETTER_AUTH_SECRET` are set, and on a deployed site also `BETTER_AUTH_URL` and `ACCOUNTS_ENABLED=true`.
+- Never switch accounts on for the live site without the Safeguarding Officer's agreement.
+- `pnpm run auth:migrate` makes the database tables. It reads `.env.local`, which git ignores.
 
 ## Privacy rules (never break these)
 
-- Votes carry no code. Never log a sign-in code.
-- The sign-in cookie (`dojo_signin`) is HttpOnly, with a 10-minute idle timeout. Personal pages are sent with `Cache-Control: private, no-store`.
+- Never log a name, email address, password or sign-in cookie.
+- A wrong email and a wrong password give the same message.
+- The sign-in cookie is HttpOnly. Personal pages are sent with `Cache-Control: private, no-store`.
 - Personas use generic words only, never real names or franchise names.
-- While a poll is open only totals are shown. With fewer than 5 votes after closing, only the total is shown.
 
 ## Documentation
 

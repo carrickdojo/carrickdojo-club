@@ -9,10 +9,8 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 
-		// Locals holds data for one request, set in hooks.server.ts. `token` is the sign-in token,
-		// if the child is signed in.
+		// Locals holds data for one request, set in hooks.server.ts.
 		interface Locals {
-			token?: string;
 			// The signed-in account (email sign-in), if there is one. Only set when accounts are on.
 			user?: { id: string; name: string; email: string };
 		}

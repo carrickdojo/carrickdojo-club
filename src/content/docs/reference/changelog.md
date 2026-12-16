@@ -10,7 +10,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-12-16'
-revisions: 29
+revisions: 31
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -19,10 +19,12 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-12-16
 
+- **Medium:** A new header: icons, a sliding underline on the current page, a sticky bar, and **Sign in** and **Sign up** links on the right, or **Account** once signed in. They only show while email accounts are on. The **Polls** link is gone, because polls and session codes are being retired. A new `/account/status` address tells the header whether someone is signed in, with a yes or a no only. _Why:_ the club is moving from codes to accounts, and people need to find sign-in from every page.
 - **Medium:** Email accounts, built on Better Auth and stored in Neon: sign up at `/account/signup`, sign in at `/account/signin`, and your account page at `/account`. They are **off** unless the database and secret are set, and on a deployed site also `BETTER_AUTH_URL` and `ACCOUNTS_ENABLED=true`, so the live site is unchanged. `pnpm run auth:migrate` makes the tables. New packages `better-auth` and `pg`. New docs page "Accounts and email sign-in" (not published) and five new environment variables. _Why:_ the club is moving from codes to accounts for everyone, with consent, and this is the first working piece.
 - **Medium:** Courses at `/courses`, a new content area. The menu groups a course with its guides, and the landing page has a card for each course. The first course, Build a Web App, has a Ninja guide and a Mentor guide. A mentor must review a course page before it can be published. New docs page "Add a course page". _Why:_ the club is starting short courses, and ninjas and mentors need a guide for each, kept in one place with the same review process as the docs.
 - **Low:** A "Courses" link in the header. _Why:_ readers can find the courses.
 - **Low:** The Ninja guide has callouts, a contents list and a diagram of how a change reaches the live site. _Why:_ easier and more fun to read.
+- **High:** The old code sign-in, polls, mentor page and projector screen are removed: `/signin`, `/polls`, `/mentor` and `/screen/polls`, the code behind them, the `dojo_signin` cookie, and the `CMS_URL` and `DOJO_POLLING_SECRET` settings. WordPress and its polls plugin are no longer used by the site. The poll questions and the session schedule stay in git, unused. The six pages about polls and sessions are marked deprecated, and the other docs, `AGENTS.md` and the README are updated. _Why:_ the club is moving to email accounts, and polls and session codes are parked.
 
 ## 2026-11-29
 

@@ -6,7 +6,7 @@
 	import Header from '#lib/components/Header.svelte';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
 </script>
 
 <svelte:head>
@@ -21,7 +21,7 @@
 </a>
 
 <div class="flex min-h-dvh flex-col">
-	<Header />
+	<Header accounts={data.accounts} />
 	<main id="content" class="flex flex-1 flex-col">
 		{@render children()}
 	</main>
