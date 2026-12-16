@@ -13,6 +13,8 @@ declare global {
 		// if the child is signed in.
 		interface Locals {
 			token?: string;
+			// The signed-in account (email sign-in), if there is one. Only set when accounts are on.
+			user?: { id: string; name: string; email: string };
 		}
 	}
 	// A value Vite fills in at build time (see vite.config.ts), so it has to be declared here

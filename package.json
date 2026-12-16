@@ -23,7 +23,8 @@
 		"verify": "npm run docs:dates && npm run check && npm run lint && npm run build",
 		"check:content": "node scripts/check-content.mjs",
 		"check:build": "node scripts/check-build.mjs",
-		"hooks:install": "git config core.hooksPath scripts/hooks"
+		"hooks:install": "git config core.hooksPath scripts/hooks",
+		"auth:migrate": "node --env-file=.env.local scripts/auth-migrate.mjs"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -51,6 +52,7 @@
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^22",
+		"@types/pg": "^8.23.1",
 		"@types/qrcode": "^1.5.6",
 		"eslint": "^10.15.0",
 		"eslint-config-prettier": "^10.1.8",
@@ -68,5 +70,9 @@
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
 		"vite": "^8.3.8"
+	},
+	"dependencies": {
+		"better-auth": "^1.7.30",
+		"pg": "^8.23.1"
 	}
 }

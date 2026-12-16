@@ -11,11 +11,13 @@ related: [standards/privacy-for-kids, how-it-works/polls]
 tags: [sign-in, privacy]
 icon: '🔑'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-16'
+revisions: 14
 ---
 
 The club site is for children, so we collect as little as possible. There are no accounts. A ninja signs in with a **code on a slip of paper**, valid for one session.
+
+Email accounts are being built but are switched off on the live site. They are described on the page "Accounts and email sign-in", which is not published yet.
 
 ## Codes
 

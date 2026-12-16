@@ -14,5 +14,27 @@ export const variables = defineEnvVars({
 		description: 'Polling secret. Must match the one set on the Polls page in WordPress.',
 		// Optional, so a missing value can't break the build. Sign-in refuses to run without it.
 		schema: (value: string | undefined) => value || undefined
+	},
+	DATABASE_URL: {
+		description: 'Neon Postgres address (direct connection). Used to make the account tables.',
+		// Optional, so a missing value can't break the build. Accounts stay off without it.
+		schema: (value: string | undefined) => value || undefined
+	},
+	DATABASE_URL_POOLED: {
+		description: 'Neon Postgres address (pooled connection). The site uses it when it is set.',
+		schema: (value: string | undefined) => value || undefined
+	},
+	BETTER_AUTH_SECRET: {
+		description: 'Secret that signs sign-in cookies. At least 32 random characters.',
+		schema: (value: string | undefined) => value || undefined
+	},
+	BETTER_AUTH_URL: {
+		description: 'The address the site runs at, without a trailing slash. Needed on the live site.',
+		schema: (value: string | undefined) => (value ? value.replace(/\/$/, '') : undefined)
+	},
+	ACCOUNTS_ENABLED: {
+		description: 'Set to true to open accounts on a deployed site. Not needed on a laptop.',
+		// Anything but the exact word true leaves accounts off
+		schema: (value: string | undefined) => (value === 'true' ? 'true' : undefined)
 	}
 });

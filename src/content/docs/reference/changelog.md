@@ -9,8 +9,8 @@ published: true
 assisted: true
 icon: '📜'
 created: '2026-11-23'
-updated: '2026-11-30'
-revisions: 27
+updated: '2026-12-16'
+revisions: 29
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -19,6 +19,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-12-16
 
+- **Medium:** Email accounts, built on Better Auth and stored in Neon: sign up at `/account/signup`, sign in at `/account/signin`, and your account page at `/account`. They are **off** unless the database and secret are set, and on a deployed site also `BETTER_AUTH_URL` and `ACCOUNTS_ENABLED=true`, so the live site is unchanged. `pnpm run auth:migrate` makes the tables. New packages `better-auth` and `pg`. New docs page "Accounts and email sign-in" (not published) and five new environment variables. _Why:_ the club is moving from codes to accounts for everyone, with consent, and this is the first working piece.
 - **Medium:** Courses at `/courses`, a new content area. The menu groups a course with its guides, and the landing page has a card for each course. The first course, Build a Web App, has a Ninja guide and a Mentor guide. A mentor must review a course page before it can be published. New docs page "Add a course page". _Why:_ the club is starting short courses, and ninjas and mentors need a guide for each, kept in one place with the same review process as the docs.
 - **Low:** A "Courses" link in the header. _Why:_ readers can find the courses.
 - **Low:** The Ninja guide has callouts, a contents list and a diagram of how a change reaches the live site. _Why:_ easier and more fun to read.
