@@ -38,6 +38,17 @@ Steps:
 10. A mentor checks your change and approves it.
 11. The site rebuilds. Refresh the live site and find your change.
 
+```mermaid title="How your change reaches the live site"
+graph LR
+  accTitle: How your change reaches the live site
+  A[Edit your page] --> B[Commit]
+  B --> C[Pull, then push to dev]
+  C --> D{Mentor approves?}
+  D -->|Yes| E[Merged to main]
+  E --> F[The site rebuilds]
+  F --> G[Your change is live]
+```
+
 :::important[By the end you can]
 Find a page's HTML and CSS, change them, and send your change to the live website.
 :::

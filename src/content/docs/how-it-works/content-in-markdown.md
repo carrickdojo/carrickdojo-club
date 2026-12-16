@@ -20,6 +20,7 @@ Most of our content is Markdown (`.md`) files. The web team edits them like any 
 | --------------------------- | -------------------------------------------------------------- |
 | `src/content/docs/`         | These docs: a Markdown file for each page, in a section folder |
 | `src/content/safeguarding/` | The safeguarding pages, one file each                          |
+| `src/content/courses/`      | The course pages and their guides, one file each               |
 | `src/content/home/`         | The welcome message on the front page                          |
 | `src/content/charter/`      | The club charter                                               |
 | `src/content/polls/`        | One file per questionnaire                                     |

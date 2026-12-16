@@ -16,19 +16,20 @@ updated: '2026-11-29'
 revisions: 3
 ---
 
-All the content lives in `src/content/`, in a folder for each area. Each page is a Markdown file, and its picture sits beside it. The routes are made by hand, only for the areas the site uses, and each one shows its Markdown. The docs, the safeguarding pages, the welcome message and the charter share the same front matter, review log, badges and dates.
+All the content lives in `src/content/`, in a folder for each area. Each page is a Markdown file, and its picture sits beside it. The routes are made by hand, only for the areas the site uses, and each one shows its Markdown. The docs, the safeguarding pages, the courses, the welcome message and the charter share the same front matter, review log, badges and dates.
 
 ```text
 src/content/
   docs/<section>/<page>.md        shown at /docs/<section>/<page>
   safeguarding/<page>.md          shown at /safeguarding/<page>
+  courses/<page>.md               shown at /courses/<page>
   home/welcome-message.md         shown on the front page
   home/welcome.svg                its picture
   charter/club-charter.md         shown at /charter
   reviews.md                      the review log
 ```
 
-Each area has a `section.ts` in its folder with its title and defaults. The route that shows the area is in `src/routes/`: `src/routes/safeguarding/` has a menu, a landing page and a `[slug]` page, and `src/routes/charter/+page.svelte` shows the charter.
+Each area has a `section.ts` in its folder with its title and defaults. The route that shows the area is in `src/routes/`: `src/routes/safeguarding/` has a menu, a landing page and a `[slug]` page, and `src/routes/charter/+page.svelte` shows the charter. `src/routes/courses/` is like safeguarding, but its menu and landing page group a course with its guides: see [Add a course page](/docs/how-to/add-a-course-page).
 
 A picture is named in the page's front matter, `image: ./welcome.svg` with `imageAlt` describing it, and sits in the same folder.
 

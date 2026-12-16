@@ -45,6 +45,15 @@
 					Polls
 				</a>
 			</li>
+			<li>
+				<a
+					href={resolve('/courses')}
+					aria-current={isActive('/courses') ? 'page' : undefined}
+					class={linkClass}
+				>
+					Courses
+				</a>
+			</li>
 		</ul>
 	</nav>
 </header>

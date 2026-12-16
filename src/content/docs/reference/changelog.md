@@ -17,6 +17,12 @@ Each entry records what changed, why, and how important it was.
 
 Impact levels: **Critical** (security or site down) · **High** (broken feature) · **Medium** (new feature or improvement) · **Low** (cosmetic, tidy-up)
 
+## 2026-12-16
+
+- **Medium:** Courses at `/courses`, a new content area. The menu groups a course with its guides, and the landing page has a card for each course. The first course, Build a Web App, has a Ninja guide and a Mentor guide. A mentor must review a course page before it can be published. New docs page "Add a course page". _Why:_ the club is starting short courses, and ninjas and mentors need a guide for each, kept in one place with the same review process as the docs.
+- **Low:** A "Courses" link in the header. _Why:_ readers can find the courses.
+- **Low:** The Ninja guide has callouts, a contents list and a diagram of how a change reaches the live site. _Why:_ easier and more fun to read.
+
 ## 2026-11-29
 
 - **Low:** The docs now cover the secrets scan and pre-commit check (Branches and deploys, Laptop setup, Architecture, Troubleshooting, README), how `prod` is made and why, how `revisions` is counted, and the final content layout. _Why:_ nothing should be without documentation.
