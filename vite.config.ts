@@ -36,6 +36,8 @@ const installed = (name: string): string =>
 const buildInfo = {
 	built: new Date().toISOString(),
 	commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? 'local',
+	// The whole hash, for the link to the commit on GitHub
+	commitFull: process.env.VERCEL_GIT_COMMIT_SHA ?? 'local',
 	branch: process.env.VERCEL_GIT_COMMIT_REF ?? 'local',
 	node: process.version,
 	packages: Object.fromEntries(

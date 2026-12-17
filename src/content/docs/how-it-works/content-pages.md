@@ -29,7 +29,7 @@ src/content/
   reviews.md                      the review log
 ```
 
-Each area has a `section.ts` in its folder with its title and defaults. The route that shows the area is in `src/routes/`: `src/routes/safeguarding/` has a menu, a landing page and a `[slug]` page, and `src/routes/charter/+page.svelte` shows the charter. `src/routes/courses/` is like safeguarding, but its menu and landing page group a course with its guides: see [Add a course page](/docs/how-to/add-a-course-page).
+Each area has a `section.ts` in its folder with its title and defaults. The route that shows the area is in `src/routes/`: `src/routes/(public)/safeguarding/` has a menu, a landing page and a `[slug]` page, and `src/routes/(public)/charter/+page.svelte` shows the charter. Privacy (`src/content/privacy/`) and About (`src/content/about/`) work the same way, at `/privacy` and `/about`, and the footer links to them once they are published. `src/routes/(public)/courses/` is like safeguarding, but its menu and landing page group a course with its guides: see [Add a course page](/docs/how-to/add-a-course-page).
 
 A picture is named in the page's front matter, `image: ./welcome.svg` with `imageAlt` describing it, and sits in the same folder.
 
@@ -59,7 +59,7 @@ Log a review in `src/content/reviews.md` with the page name: `safeguarding/repor
 
 1. Make a folder in `src/content/`, for example `src/content/library/`, with a `section.ts` like the one in `src/content/safeguarding/`.
 2. Add a Markdown file for each page.
-3. Make the route in `src/routes/`, for example `src/routes/library/`. Copy `+page.ts` and `+page.svelte` from `src/routes/safeguarding/[slug]/`, and change the area name in them.
+3. Make the route in `src/routes/`, for example `src/routes/(public)/library/`. Copy `+page.ts` and `+page.svelte` from `src/routes/(public)/safeguarding/[slug]/`, and change the area name in them.
 4. Run `pnpm run docs:dates` after committing, to fill in dates and revisions.
 
 A Markdown file in a folder with no `section.ts` stops the build. Nothing is shown until its route exists.

@@ -29,6 +29,8 @@ Nothing about visitors who don't make an account. With accounts switched on, the
 
 ## Privacy rules
 
+- The sidebar remembers whether it is open in a small cookie called `sidebar_state`. It holds only `true` or `false`, lasts 7 days, and is set only when a signed-in member opens or closes the sidebar.
+- The theme button remembers day or night in the browser's own storage, under the name `theme`. It holds only `day` or `night`, stays on that browser, and is never sent to the site.
 - The site never logs a name, email address, password or sign-in cookie. Error logs say only that something failed.
 - A wrong email and a wrong password give the same message, so a stranger can't tell which accounts exist.
 - Passwords are only ever stored as a hash.

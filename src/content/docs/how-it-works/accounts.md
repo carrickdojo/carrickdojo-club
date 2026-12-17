@@ -38,7 +38,9 @@ Email accounts are a first step. A person can sign up with a name, an email and 
 | `/account/profile` | Your own profile: nickname and a short bio, which you can change  |
 | `/api/auth/...`    | Better Auth's own address, used by the pages above                |
 
-**The profile** is one row per member in the `profile` table, made the first time they open the page. The nickname starts as the sign-up name. The nickname can be up to 20 characters and the bio up to 160. Links, email addresses and phone numbers are refused, because other members will read these words. **Roles** are kept in the `role_grant` table: who holds which role, when it started and when it ended. A member can hold several roles, and an ended role stays as history. The list of roles is in `src/lib/roles.ts`, and a role shows as a badge on the profile. Sign-up gives no role. There is no admin screen yet, so the webmaster uses `pnpm run roles:grant <email> <role>` and `pnpm run roles:end <email> <role>` from the project folder.
+**The profile** is one row per member in the `profile` table, made the first time they open the page. The nickname starts as the sign-up name. The nickname can be up to 20 characters and the bio up to 160. Links, email addresses and phone numbers are refused, because other members will read these words. **The sidebar** shows on every member page. It starts collapsed to a strip of icons (Profile, Belts, Achievements, and Account at the bottom). Pointing at an icon shows its name, and the button at the bottom opens it. On a phone the menu button in the top bar opens it as a panel. It is the shadcn-svelte Sidebar (`src/lib/components/ui/sidebar/`), and our own part is `AppSidebar.svelte`. Profile, Belts and Achievements each have their own page. The profile also shows your belts and achievements as a summary.
+
+**Roles** are kept in the `role_grant` table: who holds which role, when it started and when it ended. A member can hold several roles, and an ended role stays as history. The list of roles is in `src/lib/roles.ts`, and a role shows as a badge on the profile. Sign-up gives no role. There is no admin screen yet, so the webmaster uses `pnpm run roles:grant <email> <role>` and `pnpm run roles:end <email> <role>` from the project folder.
 
 **Belts** follow the CarrickDojo ninja advancement guidelines: white, yellow, blue, green, orange, red, purple and black, listed in `src/lib/belts.ts`. Each award is a row in the `belt_award` table (who, when, and when it was taken back, if it was). The profile shows a shelf: earned belts in colour, the next one outlined, the rest faded. For now the webmaster awards belts with `pnpm run belts:award <email> <belt>` and `belts:revoke`. The session counts in the list are not checked yet.
 
@@ -50,29 +52,33 @@ When someone signs in with a wrong password, or an email that has no account, th
 
 ## Where the code is
 
-| File                               | What it does                                                          |
-| ---------------------------------- | --------------------------------------------------------------------- |
-| `src/lib/server/auth-config.ts`    | The Better Auth settings. Shared by the site and the migration script |
-| `src/lib/server/auth.ts`           | Builds Better Auth for the site, and `accountsReady()`                |
-| `src/lib/server/db.ts`             | The connection to Neon                                                |
-| `src/hooks.server.ts`              | Finds who is signed in, and hands `/api/auth/...` to Better Auth      |
-| `src/lib/server/profile.ts`        | Reads and saves a profile, and checks the nickname and bio            |
-| `src/content/achievements.json`    | The list of achievements                                              |
-| `src/lib/achievements.ts`          | Reads that list for the site                                          |
-| `src/lib/achievement-icons.js`     | The icons an achievement can use                                      |
-| `src/lib/server/achievements.ts`   | Reads the achievements a member has unlocked                          |
-| `scripts/achievements.mjs`         | Awards an achievement, or takes one back                              |
-| `src/lib/belts.ts`                 | The belts in order, shared by the site and the belts script           |
-| `src/lib/server/belts.ts`          | Reads the belts a member holds now                                    |
-| `scripts/belts.mjs`                | Awards a belt, or takes one back                                      |
-| `src/lib/roles.ts`                 | The list of roles, shared by the site and the roles script            |
-| `src/lib/server/roles.ts`          | Reads the roles a member holds now                                    |
-| `scripts/roles.mjs`                | Gives a member a role, or ends one                                    |
-| `src/lib/avatar.ts`                | The avatar parts and the check that keeps only known ones             |
-| `src/lib/components/Avatar.svelte` | Draws an avatar as an SVG picture                                     |
-| `src/routes/account/`              | The account pages                                                     |
-| `scripts/auth-migrate.mjs`         | Makes Better Auth's database tables                                   |
-| `scripts/db-migrate.mjs`           | Makes the club's own tables, such as `profile`                        |
+| File                                        | What it does                                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `src/lib/server/auth-config.ts`             | The Better Auth settings. Shared by the site and the migration script                                         |
+| `src/lib/server/auth.ts`                    | Builds Better Auth for the site, and `accountsReady()`                                                        |
+| `src/lib/server/db.ts`                      | The connection to Neon                                                                                        |
+| `src/hooks.server.ts`                       | Finds who is signed in, and hands `/api/auth/...` to Better Auth                                              |
+| `src/lib/server/profile.ts`                 | Reads and saves a profile, and checks the nickname and bio                                                    |
+| `src/content/achievements.json`             | The list of achievements                                                                                      |
+| `src/lib/achievements.ts`                   | Reads that list for the site                                                                                  |
+| `src/lib/achievement-icons.js`              | The icons an achievement can use                                                                              |
+| `src/lib/server/achievements.ts`            | Reads the achievements a member has unlocked                                                                  |
+| `scripts/achievements.mjs`                  | Awards an achievement, or takes one back                                                                      |
+| `src/lib/belts.ts`                          | The belts in order, shared by the site and the belts script                                                   |
+| `src/lib/server/belts.ts`                   | Reads the belts a member holds now                                                                            |
+| `scripts/belts.mjs`                         | Awards a belt, or takes one back                                                                              |
+| `src/lib/roles.ts`                          | The list of roles, shared by the site and the roles script                                                    |
+| `src/lib/server/roles.ts`                   | Reads the roles a member holds now                                                                            |
+| `scripts/roles.mjs`                         | Gives a member a role, or ends one                                                                            |
+| `src/lib/avatar.ts`                         | The avatar parts and the check that keeps only known ones                                                     |
+| `src/lib/components/Avatar.svelte`          | Draws an avatar as an SVG picture                                                                             |
+| `src/routes/(member)/`                      | The signed-in area: its layout, which checks sign-in and draws the sidebar, and the account and profile pages |
+| `src/routes/(public)/account/`              | The sign-in and sign-up pages                                                                                 |
+| `src/lib/components/AppSidebar.svelte`      | The sidebar's items                                                                                           |
+| `src/lib/components/BeltShelf.svelte`       | The row of eight belts, used on the profile and belts pages                                                   |
+| `src/lib/components/AchievementList.svelte` | The unlocked achievements, used on the profile and achievements pages                                         |
+| `scripts/auth-migrate.mjs`                  | Makes Better Auth's database tables                                                                           |
+| `scripts/db-migrate.mjs`                    | Makes the club's own tables, such as `profile`                                                                |
 
 ## Try it on your laptop
 

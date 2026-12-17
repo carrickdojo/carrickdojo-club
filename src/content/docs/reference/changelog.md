@@ -31,6 +31,11 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 - **Medium:** Roles: a `role_grant` table, the list of roles in `src/lib/roles.ts`, role badges on the profile, and `pnpm run roles:grant` and `roles:end` for the webmaster. _Why:_ the base for belts and for deciding who may see or do what. Roles are only labels for now.
 - **Medium:** Belts: the eight ninja belts from the CarrickDojo advancement guidelines, a `belt_award` table, a belt shelf on the profile, and `pnpm run belts:award` and `belts:revoke` for the webmaster. _Why:_ every ninja can see what they have earned and what is next. A mentor screen comes next.
 - **Medium:** Achievements: a list in `src/content/achievements.json` that mentors add to, an `achievement_award` table, an achievements panel on the profile, and `pnpm run achievements:award` and `achievements:revoke`. The build checks the list. _Why:_ every ninja can see what they have unlocked. A mentor screen comes next.
+- **High:** The site now has two layouts: `(public)` pages with the header, and a `(member)` area for signed-in people. Member pages are checked on the server in one place, and show a sidebar built from shadcn-svelte (collapsed to icons, remembers if you open it, a panel on phones). Addresses don't change. _Why:_ one gate and one frame for every member page, with no flash or extra request.
+- **High:** The header is now always at the top and a new footer always at the bottom, and only the main part of each page scrolls. The footer has Privacy, Site information and About icons, the copyright (a link home), a day/night theme button and the build with a link to its commit. _Why:_ the menu and the footer links are always in reach, on every page. The page also scrolls back to the top when you go to another page.
+- **Medium:** Privacy and About pages at `/privacy` and `/about`, written as drafts. They stay unpublished until the Safeguarding Officer (Privacy) and the mentors (About) have read them, and the footer shows their icons only once they are published.
+- **Medium:** Belts and Achievements have their own pages, `/account/belts` and `/account/achievements`, in the sidebar. The profile still shows both as a summary.
+- **Low:** The theme choice is kept in the browser under the name `theme`. It is described in the privacy docs.
 
 ## 2026-11-29
 

@@ -57,9 +57,9 @@
 	const slideIn = () => ({ y: -6, duration: prefersReducedMotion.current ? 0 : 250 });
 </script>
 
-<header class="sticky top-0 z-40 border-b border-muted/30 bg-bg/85 backdrop-blur">
+<header class="shrink-0 border-b border-muted/30 bg-bg">
 	<nav aria-label="Main" class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 p-4">
-		<a href={resolve('/')} class="group mr-auto flex items-center gap-2 font-bold">
+		<a href={resolve('/(public)')} class="group mr-auto flex items-center gap-2 font-bold">
 			<img
 				src={roundel}
 				alt=""
@@ -71,14 +71,18 @@
 		</a>
 		<ul class="flex flex-wrap gap-x-2">
 			<li>
-				<a href={resolve('/')} aria-current={isActive('/') ? 'page' : undefined} class={linkClass}>
+				<a
+					href={resolve('/(public)')}
+					aria-current={isActive('/') ? 'page' : undefined}
+					class={linkClass}
+				>
 					<Icon name="home" class={iconClass} />
 					Home
 				</a>
 			</li>
 			<li>
 				<a
-					href={resolve('/docs/[...slug]', { slug: 'start-here/welcome' })}
+					href={resolve('/(public)/docs/[...slug]', { slug: 'start-here/welcome' })}
 					aria-current={isActive('/docs') ? 'page' : undefined}
 					class={linkClass}
 				>
@@ -88,7 +92,7 @@
 			</li>
 			<li>
 				<a
-					href={resolve('/courses')}
+					href={resolve('/(public)/courses')}
 					aria-current={isActive('/courses') ? 'page' : undefined}
 					class={linkClass}
 				>
@@ -104,7 +108,7 @@
 				{#if signedIn === false}
 					<a
 						in:fly={slideIn()}
-						href={resolve('/account/signin')}
+						href={resolve('/(public)/account/signin')}
 						aria-current={isActive('/account/signin') ? 'page' : undefined}
 						class={linkClass}
 					>
@@ -113,7 +117,7 @@
 					</a>
 					<a
 						in:fly={slideIn()}
-						href={resolve('/account/signup')}
+						href={resolve('/(public)/account/signup')}
 						aria-current={isActive('/account/signup') ? 'page' : undefined}
 						class="flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 font-semibold text-bg shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 					>
@@ -123,7 +127,7 @@
 				{:else if signedIn === true}
 					<a
 						in:fly={slideIn()}
-						href={resolve('/account')}
+						href={resolve('/(member)/account')}
 						aria-current={page.url.pathname === '/account' ? 'page' : undefined}
 						class={linkClass}
 					>

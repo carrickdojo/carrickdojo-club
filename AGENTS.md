@@ -71,6 +71,13 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 - Never switch accounts on for the live site without the Safeguarding Officer's agreement.
 - `pnpm run auth:migrate` makes Better Auth's tables, then `pnpm run db:migrate` makes the club's own (such as `profile`). Both read `.env.local`, which git ignores. `pnpm run roles:grant <email> <role>` and `roles:end` give and end roles (listed in `src/lib/roles.ts`). `pnpm run belts:award <email> <belt>` and `belts:revoke` do the same for belts (`src/lib/belts.ts`). `pnpm run achievements:award <email> <id>` and `achievements:revoke` do the same for achievements (`src/content/achievements.json`).
 
+## Interface components
+
+- UI parts come from shadcn-svelte (Bits UI and Tailwind), copied into `src/lib/components/ui/`. Add more with `pnpm dlx shadcn-svelte@latest add <name>` (config in `components.json`). That folder is generated: Prettier and ESLint skip it, so don't reformat it.
+- Pages are in two layouts: `src/routes/(public)/` and `src/routes/(member)/`. Put signed-in pages in `(member)`. `resolve()` needs the group in the route name, e.g. `resolve('/(public)/courses')`.
+- Every page sits in a frame: header on top, footer at the bottom, and only `main` scrolls (`src/lib/components/ScrollMain.svelte`). Don't use `min-h-dvh` or `h-screen` inside a page, and don't put `<main>` in a page. To scroll to the top or to a heading, scroll that box, not the window.
+- Our `muted` and `accent` colours are text and brand colours, so shadcn's `bg-muted` and `bg-accent` look different from stock. Check them when you add a component.
+
 ## Privacy rules (never break these)
 
 - Never log a name, email address, password or sign-in cookie.

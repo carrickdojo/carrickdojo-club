@@ -3,6 +3,7 @@
 export interface BuildInfo {
 	built: string;
 	commit: string;
+	commitFull: string;
 	branch: string;
 	node: string;
 	packages: Record<string, string>;

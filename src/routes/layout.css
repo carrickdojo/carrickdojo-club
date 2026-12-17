@@ -2,12 +2,12 @@
    names (bg, fg, muted, accent) become Tailwind classes such as bg-bg and text-accent, so every
    page changes theme together. */
 @import 'tailwindcss';
-@import "tw-animate-css";
-@import "shadcn-svelte/tailwind.css";
-@import "@fontsource-variable/montserrat";
-@import "@fontsource-variable/geist-mono";
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/geist-mono';
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-theme='night'], [data-theme='night'] *));
 @plugin '@tailwindcss/typography';
 
 /* Day theme (default). Tailwind turns these into bg-bg, text-fg, text-accent etc. */
@@ -73,12 +73,6 @@
 	}
 }
 
-/* The header sticks to the top of the page, so when a link jumps to a heading, leave room for it
-   instead of hiding the heading underneath */
-html {
-	scroll-padding-top: 5rem;
-}
-
 body {
 	@apply bg-bg text-fg antialiased;
 }
@@ -131,7 +125,9 @@ body {
 	--sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
+/* The shadcn parts' night colours. They follow our night theme (chosen, or the OS preferring dark),
+   instead of shadcn's usual .dark class. The two blocks hold the same colours. */
+[data-theme='night'] {
 	--background: oklch(0.145 0 0);
 	--foreground: oklch(0.985 0 0);
 	--card: oklch(0.205 0 0);
@@ -163,6 +159,42 @@ body {
 	--sidebar-accent-foreground: oklch(0.985 0 0);
 	--sidebar-border: oklch(1 0 0 / 10%);
 	--sidebar-ring: oklch(0.556 0 0);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='day']) {
+		--background: oklch(0.145 0 0);
+		--foreground: oklch(0.985 0 0);
+		--card: oklch(0.205 0 0);
+		--card-foreground: oklch(0.985 0 0);
+		--popover: oklch(0.205 0 0);
+		--popover-foreground: oklch(0.985 0 0);
+		--primary: oklch(0.448 0.119 151.328);
+		--primary-foreground: oklch(0.982 0.018 155.826);
+		--secondary: oklch(0.274 0.006 286.033);
+		--secondary-foreground: oklch(0.985 0 0);
+		--muted: oklch(0.269 0 0);
+		--muted-foreground: oklch(0.708 0 0);
+		--accent: oklch(0.448 0.119 151.328);
+		--accent-foreground: oklch(0.982 0.018 155.826);
+		--destructive: oklch(0.704 0.191 22.216);
+		--border: oklch(1 0 0 / 10%);
+		--input: oklch(1 0 0 / 15%);
+		--ring: oklch(0.556 0 0);
+		--chart-1: oklch(0.823 0.12 346.018);
+		--chart-2: oklch(0.656 0.241 354.308);
+		--chart-3: oklch(0.592 0.249 0.584);
+		--chart-4: oklch(0.525 0.223 3.958);
+		--chart-5: oklch(0.459 0.187 3.815);
+		--sidebar: oklch(0.205 0 0);
+		--sidebar-foreground: oklch(0.985 0 0);
+		--sidebar-primary: oklch(0.723 0.219 149.579);
+		--sidebar-primary-foreground: oklch(0.982 0.018 155.826);
+		--sidebar-accent: oklch(0.269 0 0);
+		--sidebar-accent-foreground: oklch(0.985 0 0);
+		--sidebar-border: oklch(1 0 0 / 10%);
+		--sidebar-ring: oklch(0.556 0 0);
+	}
 }
 
 @layer base {

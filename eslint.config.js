@@ -13,7 +13,7 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
 	// The helper scripts are plain JavaScript and are checked by running them
-	{ ignores: ['scripts/**'] },
+	{ ignores: ['scripts/**', 'src/lib/components/ui/**', 'src/lib/hooks/**', 'src/lib/utils.ts'] },
 	includeIgnoreFile(gitignorePath),
 	js.configs.recommended,
 	ts.configs.recommendedTypeChecked,
