@@ -9,13 +9,40 @@ published: true
 assisted: true
 icon: '📜'
 created: '2026-11-23'
-updated: '2026-11-30'
-revisions: 27
+updated: '2026-12-17'
+revisions: 34
 ---
 
 Each entry records what changed, why, and how important it was.
 
 Impact levels: **Critical** (security or site down) · **High** (broken feature) · **Medium** (new feature or improvement) · **Low** (cosmetic, tidy-up)
+
+## 2026-12-17
+
+- **Medium:** A real account settings page at `/account`: a privacy link, **Clear saved settings** (forgets the day or night choice, so the site follows the computer again), **Sign out**, **Sign out everywhere**, and **Delete my account**. Deleting asks for the password and waits 28 days, with a banner and a **Keep my account** button. A new `account_deletion` table (run `pnpm run db:migrate`) and a script, `pnpm run accounts:purge` (add `--delete` to really delete). _Why:_ members must be able to leave and take their data with them, and a mistake must be undoable.
+- **Low:** The header link now shows the member's avatar and nickname instead of "My profile". `/api/session` now returns the nickname and avatar as well as yes or no. _Why:_ it is clearer who is signed in.
+
+## 2026-12-16
+
+- **Medium:** A new header: icons, a sliding underline on the current page, a sticky bar, and **Sign in** and **Sign up** links on the right, or **Account** once signed in. They only show while email accounts are on. The **Polls** link is gone, because polls and session codes are being retired. A new `/account/status` address tells the header whether someone is signed in, with a yes or a no only. _Why:_ the club is moving from codes to accounts, and people need to find sign-in from every page.
+- **Medium:** Email accounts, built on Better Auth and stored in Neon: sign up at `/account/signup`, sign in at `/account/signin`, and your account page at `/account`. They are **off** unless the database and secret are set, and on a deployed site also `BETTER_AUTH_URL` and `ACCOUNTS_ENABLED=true`, so the live site is unchanged. `pnpm run auth:migrate` makes the tables. New packages `better-auth` and `pg`. New docs page "Accounts and email sign-in" (not published) and five new environment variables. _Why:_ the club is moving from codes to accounts for everyone, with consent, and this is the first working piece.
+- **Medium:** Courses at `/courses`, a new content area. The menu groups a course with its guides, and the landing page has a card for each course. The first course, Build a Web App, has a Ninja guide and a Mentor guide. A mentor must review a course page before it can be published. New docs page "Add a course page". _Why:_ the club is starting short courses, and ninjas and mentors need a guide for each, kept in one place with the same review process as the docs.
+- **Low:** A "Courses" link in the header. _Why:_ readers can find the courses.
+- **Low:** The Ninja guide has callouts, a contents list and a diagram of how a change reaches the live site. _Why:_ easier and more fun to read.
+- **High:** The old code sign-in, polls, mentor page and projector screen are removed: `/signin`, `/polls`, `/mentor` and `/screen/polls`, the code behind them, the `dojo_signin` cookie, and the `CMS_URL` and `DOJO_POLLING_SECRET` settings. WordPress and its polls plugin are no longer used by the site. The poll questions and the session schedule stay in git, unused. The six pages about polls and sessions are marked deprecated, and the other docs, `AGENTS.md` and the README are updated. _Why:_ the club is moving to email accounts, and polls and session codes are parked.
+- **Low:** Every command in the docs, `AGENTS.md`, the README and the code comments now says `pnpm` instead of `npm`, and the `verify` script uses `pnpm run`. _Why:_ the project already uses pnpm (`pnpm-lock.yaml`), so the old commands were wrong.
+- **Medium:** A profile page for each signed-in member at `/account/profile`, with a nickname and a short bio, and a new `profile` table made by `pnpm run db:migrate`. _Why:_ the first step towards member profiles. Only you can see your own for now.
+- **Medium:** An avatar builder on the profile page: pick a character, colour, hat and face, with a live preview and a Randomise button. It is saved as a few IDs, so no pictures are stored. _Why:_ a fun, private way for members to show who they are.
+- **Medium:** Roles: a `role_grant` table, the list of roles in `src/lib/roles.ts`, role badges on the profile, and `pnpm run roles:grant` and `roles:end` for the webmaster. _Why:_ the base for belts and for deciding who may see or do what. Roles are only labels for now.
+- **Medium:** Belts: the eight ninja belts from the CarrickDojo advancement guidelines, a `belt_award` table, a belt shelf on the profile, and `pnpm run belts:award` and `belts:revoke` for the webmaster. _Why:_ every ninja can see what they have earned and what is next. A mentor screen comes next.
+- **Medium:** Achievements: a list in `src/content/achievements.json` that mentors add to, an `achievement_award` table, an achievements panel on the profile, and `pnpm run achievements:award` and `achievements:revoke`. The build checks the list. _Why:_ every ninja can see what they have unlocked. A mentor screen comes next.
+- **High:** The site now has two layouts: `(public)` pages with the header, and a `(member)` area for signed-in people. Member pages are checked on the server in one place, and show a sidebar built from shadcn-svelte (collapsed to icons, remembers if you open it, a panel on phones). Addresses don't change. _Why:_ one gate and one frame for every member page, with no flash or extra request.
+- **High:** The header is now always at the top and a new footer always at the bottom, and only the main part of each page scrolls. The footer has Privacy, Site information and About icons, the copyright (a link home), a day/night theme button and the build with a link to its commit. _Why:_ the menu and the footer links are always in reach, on every page. The page also scrolls back to the top when you go to another page.
+- **Medium:** Privacy and About pages at `/privacy` and `/about`, written as drafts. They stay unpublished until the Safeguarding Officer (Privacy) and the mentors (About) have read them, and the footer shows their icons only once they are published.
+- **Medium:** Belts and Achievements have their own pages, `/account/belts` and `/account/achievements`, in the sidebar. The profile still shows both as a summary.
+- **Low:** The theme choice is kept in the browser under the name `theme`. It is described in the privacy docs.
+- **High:** The account addresses were tidied: sign-in and sign-up are now `/signin` and `/signup`, your own pages are `/mise`, `/mise/belts` and `/mise/achievements` ("mise" is Irish for "me"), `/account` is for settings only, and the "who is signed in" check is `/api/session`. The header link is now "My profile". Pages in `(member)` are switched off by route name when accounts are off, so a new member page is covered automatically. _Why:_ one consistent plan for addresses before more pages are added.
+- **High:** Mentors can give belts and achievements at `/mentor/award`: choose a member by nickname and avatar, then an award they don't have yet. Each award records who gave it. Only the roles named in the club's rules (today `mentor` and `technical-mentor`) see the Award entry in the sidebar or can open the page, and nobody can award themselves. The rules are kept in one file, ready for the club settings pages to change later. _Why:_ awards no longer need the webmaster to run a script.
 
 ## 2026-11-29
 

@@ -2,36 +2,36 @@
 
 The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), live at [club.carrickdojo.com](https://club.carrickdojo.com).
 
-It shows our docs and runs polls at club sessions. Members sign in with a code from a slip, vote on questionnaires, and the mentors can show live results on the projector. **The site is for children, so privacy comes first.**
+It shows our docs, courses, safeguarding pages and charter. Email accounts are built but switched off on the live site. **The site is for children, so privacy comes first.**
 
 ## Stack
 
-SvelteKit 3, Svelte 5, Tailwind 4, mdsvex, TypeScript, deployed on Vercel. Content is written in Markdown. Polls are stored by the [CarrickDojo headless WordPress plugin](https://github.com/carrickdojo/carrickdojo-headless-wordpress-plugin) at cms.carrickdojo.com.
+SvelteKit 3, Svelte 5, Tailwind 4, mdsvex, TypeScript, deployed on Vercel. Content is written in Markdown. Email accounts use [Better Auth](https://www.better-auth.com) with a Neon Postgres database in the EU.
 
 ## Getting started
 
-Run these in the project folder. This project uses **npm**.
+Run these in the project folder. This project uses **pnpm**.
 
 ```bash
-npm install     # install the packages
-npm run dev     # start the dev server at http://localhost:5173
+pnpm install     # install the packages
+pnpm run dev     # start the dev server at http://localhost:5173
 ```
 
-| Command                                        | What it does                                  |
-| ---------------------------------------------- | --------------------------------------------- |
-| `npm run check`                                | Type-check the project                        |
-| `npm run lint`                                 | Check formatting (Prettier) and ESLint        |
-| `npm run format`                               | Fix formatting                                |
-| `npm run build`                                | Production build                              |
-| `npm run verify`                               | Dates, check, lint and build in one go        |
-| `npm run docs:dates`                           | Fills in each docs page's dates and revisions |
-| `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page                         |
+| Command                                         | What it does                                  |
+| ----------------------------------------------- | --------------------------------------------- |
+| `pnpm run check`                                | Type-check the project                        |
+| `pnpm run lint`                                 | Check formatting (Prettier) and ESLint        |
+| `pnpm run format`                               | Fix formatting                                |
+| `pnpm run build`                                | Production build                              |
+| `pnpm run verify`                               | Dates, check, lint and build in one go        |
+| `pnpm run docs:dates`                           | Fills in each docs page's dates and revisions |
+| `pnpm run docs:new -- <section>/<name> "Title"` | Makes a new docs page                         |
 
-Polls need a secret. Set `DOJO_POLLING_SECRET` (it must match the one on the Polls page in WordPress) in a `.env` file. Sign-in refuses to run without it.
+To try email accounts, put `DATABASE_URL` and `BETTER_AUTH_SECRET` in `.env.local`, then make the tables (`pnpm run auth:migrate`, then `pnpm run db:migrate`). See the docs page "Accounts and email sign-in". Without them the account pages show "not found" and the rest of the site works.
 
 ## Secrets
 
-Never commit passwords, keys or tokens. [gitleaks](https://github.com/gitleaks/gitleaks) scans every push on GitHub. To scan on your own computer before each commit, install gitleaks and run `npm run hooks:install`. See the docs page "Secrets scanning".
+Never commit passwords, keys or tokens. [gitleaks](https://github.com/gitleaks/gitleaks) scans every push on GitHub. To scan on your own computer before each commit, install gitleaks and run `pnpm run hooks:install`. See the docs page "Secrets scanning".
 
 ## Branches
 

@@ -1,6 +1,6 @@
-// Docs helper. Run it from the project folder with npm:
-//   npm run docs:dates                                    fills in created, updated and revisions
-//   npm run docs:new -- how-to/my-guide "My guide"        makes a new page with good defaults
+// Docs helper. Run it from the project folder with pnpm:
+//   pnpm run docs:dates                                    fills in created, updated and revisions
+//   pnpm run docs:new -- how-to/my-guide "My guide"        makes a new page with good defaults
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -110,8 +110,8 @@ function dates() {
 // file already exists, so it can never overwrite a page.
 function newPage(slug, title) {
 	if (!slug || !title || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(slug)) {
-		console.error('Usage: npm run docs:new -- <section>/<page-name> "Page title"');
-		console.error('Example: npm run docs:new -- how-to/my-guide "My guide"');
+		console.error('Usage: pnpm run docs:new -- <section>/<page-name> "Page title"');
+		console.error('Example: pnpm run docs:new -- how-to/my-guide "My guide"');
 		process.exit(1);
 	}
 
@@ -149,7 +149,7 @@ Write the page here.
 	console.log(`Created ${file}`);
 }
 
-// Which command was asked for: `npm run docs:dates` or `npm run docs:new -- ...`
+// Which command was asked for: `pnpm run docs:dates` or `pnpm run docs:new -- ...`
 const [command, ...args] = process.argv.slice(2);
 
 if (command === 'dates') dates();

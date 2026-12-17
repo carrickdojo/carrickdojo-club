@@ -9,8 +9,8 @@ published: true
 tags: [polls, content]
 icon: '💡'
 created: '2026-11-24'
-updated: '2026-11-30'
-revisions: 17
+updated: '2026-12-17'
+revisions: 19
 ---
 
 ## Proposal: quiz support for polls
@@ -71,7 +71,7 @@ A rename only. No page, address or behaviour changes.
    - The `docs:dates` and `docs:new` scripts keep their names.
 4. Document it: "Content collections" and the code standards mention the new
    file name, and the changelog gets a **Low** entry.
-5. Check with `npm run verify`. Nothing should look different on the site.
+5. Check with `pnpm run verify`. Nothing should look different on the site.
 
 ### Optional follow-ups
 

@@ -11,11 +11,11 @@ related: [standards/privacy-for-kids, standards/code-standards]
 tags: [tooling, privacy]
 icon: '🔐'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 1
+updated: '2026-12-17'
+revisions: 4
 ---
 
-A **secret** is anything that gives access to something: a password, an API key, a token, the polling secret. If a secret is committed to our repository, anyone can read it, because the repository is public. So we scan for secrets in two places, using a free tool called **gitleaks**.
+A **secret** is anything that gives access to something: a password, an API key, a token, the database address, the sign-in secret. If a secret is committed to our repository, anyone can read it, because the repository is public. So we scan for secrets in two places, using a free tool called **gitleaks**.
 
 ## The two layers
 
@@ -34,7 +34,7 @@ Run these once. The commands assume Linux.
 2. In the folder you downloaded it to, run `tar -xzf <the file you downloaded> gitleaks`. This unpacks the program.
 3. In the same folder, run `sudo install -m 755 gitleaks /usr/local/bin/gitleaks`. This puts it where your computer can find it.
 4. Run `gitleaks version` to check it works.
-5. In the project folder, run `npm run hooks:install`. This tells git to use the checks in `scripts/hooks`.
+5. In the project folder, run `pnpm run hooks:install`. This tells git to use the checks in `scripts/hooks`.
 
 If gitleaks isn't installed, the hook says so and lets the commit through. The GitHub check still runs after you push.
 

@@ -12,18 +12,18 @@ appliesTo: '3.4'
 tags: [tooling, accessibility]
 icon: '✅'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 12
+updated: '2026-12-17'
+revisions: 14
 ---
 
 ## The checks
 
 Two commands must pass before a change is merged:
 
-- `npm run check` runs `svelte-check`, which finds type errors.
-- `npm run lint` runs Prettier and ESLint. ESLint uses type-aware rules, so it catches unsafe code that plain linting misses.
+- `pnpm run check` runs `svelte-check`, which finds type errors.
+- `pnpm run lint` runs Prettier and ESLint. ESLint uses type-aware rules, so it catches unsafe code that plain linting misses.
 
-`npm run format` fixes formatting for you. In VS Code, turn on format on save.
+`pnpm run format` fixes formatting for you. In VS Code, turn on format on save.
 
 If the editor and the command line disagree, the command line is right. Restart the ESLint and Svelte language servers.
 
@@ -82,8 +82,8 @@ const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 ## Before you ask for a merge
 
-1. `npm run check` and `npm run lint` pass.
-2. `npm run build` passes if you changed content files or anything the build uses.
+1. `pnpm run check` and `pnpm run lint` pass.
+2. `pnpm run build` passes if you changed content files or anything the build uses.
 3. The docs are updated, and there is a [changelog](/docs/reference/changelog) entry.
 
-`npm run verify` does the dates, `check`, `lint` and `build` in one go, and stops at the first failure. It can rewrite docs front matter, so commit or stage your work first.
+`pnpm run verify` does the dates, `check`, `lint` and `build` in one go, and stops at the first failure. It can rewrite docs front matter, so commit or stage your work first.

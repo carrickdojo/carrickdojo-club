@@ -72,7 +72,7 @@
 	{/if}
 	{#each doc.tags ?? [] as slug (slug)}
 		<li class={quiet}>
-			<a href={resolve('/docs/tags/[tag]', { tag: slug })} class="hover:text-accent">
+			<a href={resolve('/(public)/docs/tags/[tag]', { tag: slug })} class="hover:text-accent">
 				{tagInfo(slug)?.icon ?? '🏷️'}
 				{tagInfo(slug)?.title ?? slug}
 			</a>

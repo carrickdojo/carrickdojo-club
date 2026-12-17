@@ -4,16 +4,20 @@ description: What a mentor does before, during and after a club session that use
 order: 3
 level: beginner
 volatility: medium
-status: needs-review
+status: deprecated
 published: true
 assisted: true
 related: [how-it-works/projector-screen, how-it-works/sign-in-and-privacy]
 tags: [polls, sessions, sign-in]
 icon: '🎬'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-16'
+revisions: 14
 ---
+
+:::warning[This page is out of date]
+Running a polling session no longer applies: polls, session codes and the projector screen were removed on 16 December 2026. This page is kept for the record.
+:::
 
 ## Before the session
 

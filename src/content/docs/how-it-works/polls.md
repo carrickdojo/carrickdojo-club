@@ -4,7 +4,7 @@ description: How questionnaires and polls are written, how voting works, and how
 order: 5
 level: intermediate
 volatility: medium
-status: needs-review
+status: deprecated
 published: true
 assisted: true
 related:
@@ -17,9 +17,13 @@ related:
 tags: [polls, content]
 icon: '🗳️'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-16'
+revisions: 14
 ---
+
+:::warning[This page is out of date]
+Polls, and the sign-in codes that went with them, were removed from the site on 16 December 2026. Nothing on the site reads the poll files any more. This page is kept for the record, in case polls come back.
+:::
 
 A **poll** is one question. A **questionnaire** is a file with one or more polls for one session. Each file in `src/content/polls/` is a questionnaire.
 

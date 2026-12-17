@@ -11,8 +11,8 @@ related: [how-to/review-a-docs-page, reference/docs-front-matter]
 tags: [content]
 icon: '📄'
 created: '2026-11-29'
-updated: '2026-11-30'
-revisions: 16
+updated: '2026-12-17'
+revisions: 18
 ---
 
 Docs pages are Markdown files. Adding one needs no code.
@@ -22,17 +22,17 @@ Docs pages are Markdown files. Adding one needs no code.
 In the project folder, this makes a new page with good defaults (today's dates, `status: needs-review`, `volatility: medium`, `published: false`):
 
 ```bash
-npm run docs:new -- how-to/my-guide "My guide"
+pnpm run docs:new -- how-to/my-guide "My guide"
 ```
 
-Then fill in the description and write the page. A new page is not published, so it only shows when you run `npm run dev`. Change it to `published: true` when it is ready. The longer steps below explain each setting.
+Then fill in the description and write the page. A new page is not published, so it only shows when you run `pnpm run dev`. Change it to `published: true` when it is ready. The longer steps below explain each setting.
 
 ## Dates
 
 Every page has a `created` and an `updated` date. You don't type them by hand. Before you commit, run this in the project folder. It sets `created` from the page's first commit, and `updated` to today for any page you have changed:
 
 ```bash
-npm run docs:dates
+pnpm run docs:dates
 ```
 
 `revisions` is the number of commits that changed the page. When the script saves a number it adds one for the commit you are about to make, so after you commit, running it again changes nothing. See [Docs front matter](/docs/reference/docs-front-matter).
@@ -69,8 +69,8 @@ Dates matter for technical docs. A reader needs to know how old a page is.
    `order` sorts pages within the section. `level` is `beginner`, `intermediate` or `advanced`. `published` must be `true` for the page to show on the live site.
 
 4. Write the page below the front matter.
-5. Open `/docs` with `npm run dev` running and check the sidebar, the breadcrumbs and your links.
-6. Run `npm run lint`. Prettier formats Markdown too.
+5. Open `/docs` with `pnpm run dev` running and check the sidebar, the breadcrumbs and your links.
+6. Run `pnpm run lint`. Prettier formats Markdown too.
 7. Add a changelog entry.
 
 ## Writing tips

@@ -4,16 +4,20 @@ description: Step by step, how to add a questionnaire for a session.
 order: 1
 level: beginner
 volatility: medium
-status: needs-review
+status: deprecated
 published: true
 assisted: true
 related: [how-it-works/polls, how-it-works/sessions]
 tags: [polls, content]
 icon: '➕'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-17'
+revisions: 16
 ---
+
+:::warning[This page is out of date]
+Polls were removed from the site on 16 December 2026, so a poll file added now does nothing. This page is kept for the record, in case polls come back.
+:::
 
 For what each setting means, see [Polls](/docs/how-it-works/polls). This page is the checklist.
 
@@ -43,9 +47,9 @@ For what each setting means, see [Polls](/docs/how-it-works/polls). This page is
    ```
 
 4. **Give every poll a unique `id`** across all poll files. Use lowercase letters, numbers and hyphens, with at least one letter.
-5. **Save and look at it.** With `npm run dev` running, open `/polls/club-name`.
-6. **Run the checks:** `npm run check` and `npm run lint`.
-7. **Run `npm run build`.** It makes sure the poll passes the build's checks.
+5. **Save and look at it.** With `pnpm run dev` running, open `/polls/club-name`.
+6. **Run the checks:** `pnpm run check` and `pnpm run lint`.
+7. **Run `pnpm run build`.** It makes sure the poll passes the build's checks.
 8. **Add a changelog entry** in `src/content/docs/reference/changelog.md`.
 
 ## Opening times

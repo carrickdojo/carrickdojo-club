@@ -7,6 +7,13 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+// The text in one box of a submitted form, or '' if it is missing. A form box can also hold an
+// uploaded file, so we check that it is text before using it.
+export function formText(data: FormData, key: string): string {
+	const value = data.get(key);
+	return typeof value === 'string' ? value : '';
+}
+
 /**
  * '2026-11-24 19:00' in Irish time becomes an exact moment, allowing for summer time.
  */

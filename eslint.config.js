@@ -1,4 +1,4 @@
-// ESLint finds mistakes and unsafe code. `npm run lint` runs it. The settings below are the
+// ESLint finds mistakes and unsafe code. `pnpm run lint` runs it. The settings below are the
 // SvelteKit defaults plus type-aware rules, which use TypeScript's knowledge of our types.
 import prettier from 'eslint-config-prettier';
 import path from 'node:path';
@@ -13,7 +13,7 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
 	// The helper scripts are plain JavaScript and are checked by running them
-	{ ignores: ['scripts/**'] },
+	{ ignores: ['scripts/**', 'src/lib/components/ui/**', 'src/lib/hooks/**', 'src/lib/utils.ts'] },
 	includeIgnoreFile(gitignorePath),
 	js.configs.recommended,
 	ts.configs.recommendedTypeChecked,

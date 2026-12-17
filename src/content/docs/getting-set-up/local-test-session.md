@@ -4,22 +4,26 @@ description: How to run a test session on your own computer when there is no rea
 order: 2
 level: intermediate
 volatility: medium
-status: needs-review
+status: deprecated
 published: true
 assisted: true
 related: [how-it-works/sessions, how-to/run-a-session]
 tags: [testing, polls, sessions, sign-in]
 icon: '🧪'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-17'
+revisions: 16
 ---
+
+:::warning[This page is out of date]
+Testing polls at home no longer applies: polls and session codes were removed on 16 December 2026. This page is kept for the record.
+:::
 
 Polls only work during a session, and sign-in codes only work on their own day. To test on a day with no club session, you need two things: the site must treat today as a session, and WordPress must have codes for today.
 
 ## 1. The site: nothing to do
 
-When you run `npm run dev`, **every date counts as a full-day session**. A production build uses the real schedule. See [Sessions](/docs/how-it-works/sessions).
+When you run `pnpm run dev`, **every date counts as a full-day session**. A production build uses the real schedule. See [Sessions](/docs/how-it-works/sessions).
 
 ## 2. A poll dated today
 
@@ -52,12 +56,12 @@ Open http://localhost:5173/signin and sign in:
 
 ## If sign-in fails
 
-| Message                                   | Cause                                                                 |
-| ----------------------------------------- | --------------------------------------------------------------------- |
-| That code isn't valid for today's session | WordPress has no codes for today, or the code was mistyped            |
-| Codes only work on the day of the session | The code is for a different date                                      |
-| Polls are not set up yet                  | `DOJO_POLLING_SECRET` is missing or doesn't match                     |
-| There's no session today                  | You are on a production build on a non-session day, not `npm run dev` |
+| Message                                   | Cause                                                                  |
+| ----------------------------------------- | ---------------------------------------------------------------------- |
+| That code isn't valid for today's session | WordPress has no codes for today, or the code was mistyped             |
+| Codes only work on the day of the session | The code is for a different date                                       |
+| Polls are not set up yet                  | `DOJO_POLLING_SECRET` is missing or doesn't match                      |
+| There's no session today                  | You are on a production build on a non-session day, not `pnpm run dev` |
 
 The first one is the most common. Check the **Sessions** table on the Polls page to see which dates have codes.
 

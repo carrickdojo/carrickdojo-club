@@ -4,16 +4,20 @@ description: How the site knows when a club session is on, and how to change the
 order: 4
 level: beginner
 volatility: medium
-status: needs-review
+status: deprecated
 published: true
 assisted: true
 related: [how-it-works/polls, getting-set-up/local-test-session]
 tags: [sessions, content]
 icon: '📅'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-17'
+revisions: 16
 ---
+
+:::warning[This page is out of date]
+The session schedule no longer does anything: the code that read it, and the session codes that used it, were removed on 16 December 2026. The file `src/content/sessions.md` is kept in case sessions come back.
+:::
 
 A **session** is one club evening. Its ID is its date, such as `2026-12-01`. Polls belong to a session, and so do sign-in codes.
 
@@ -60,7 +64,7 @@ You can set your own `opens` and `closes` as quoted Irish times, such as `'2026-
 
 ## Testing at home
 
-When you run `npm run dev`, **every date counts as a full-day session**, so the team can test any day. A production build uses the real schedule. Because of that, a poll with a date that isn't a session day passes in dev but stops the build.
+When you run `pnpm run dev`, **every date counts as a full-day session**, so the team can test any day. A production build uses the real schedule. Because of that, a poll with a date that isn't a session day passes in dev but stops the build.
 
 Sign-in codes are separate. They are made in WordPress for one date. See [Sign-in and privacy](/docs/how-it-works/sign-in-and-privacy).
 

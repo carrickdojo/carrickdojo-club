@@ -4,15 +4,19 @@ description: What the screen at /screen/polls shows, and how it works.
 order: 7
 level: intermediate
 volatility: medium
-status: needs-review
+status: deprecated
 published: true
 assisted: true
 tags: [polls, sessions]
 icon: '📽️'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 13
+updated: '2026-12-16'
+revisions: 14
 ---
+
+:::warning[This page is out of date]
+The projector screen at `/screen/polls` was removed on 16 December 2026, together with the polls. This page is kept for the record, in case it comes back.
+:::
 
 The projector screen, at `/screen/polls`, shows the polls to the whole room. It is opened by signing in with the **screen code** (or a mentor code) on the projector's computer. Member codes are sent to `/polls` instead.
 

@@ -36,6 +36,8 @@ const installed = (name: string): string =>
 const buildInfo = {
 	built: new Date().toISOString(),
 	commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? 'local',
+	// The whole hash, for the link to the commit on GitHub
+	commitFull: process.env.VERCEL_GIT_COMMIT_SHA ?? 'local',
 	branch: process.env.VERCEL_GIT_COMMIT_REF ?? 'local',
 	node: process.version,
 	packages: Object.fromEntries(
@@ -48,14 +50,15 @@ const buildInfo = {
 
 /**
  * Keeps the text of a page that isn't published out of the live site. In a production build, such a
- * page keeps its front matter (the build checks it) and loses everything under it, so its text is
- * never in the site's JavaScript or HTML. `npm run dev` is not changed. The build checks
- * (scripts/check-build.mjs) confirm that no unpublished text is left in the output.
+ * page is swapped for an empty component once mdsvex has compiled it (mdsvex reads the page from
+ * the file itself, so the swap has to come after it), so its text is never in the site's JavaScript
+ * or HTML. The front matter is still read by the build checks. `pnpm run dev` is not changed. The
+ * build checks (scripts/check-build.mjs) confirm that no unpublished text is left in the output.
  */
 function unpublishedPages(): Plugin {
 	return {
 		name: 'unpublished-pages',
-		enforce: 'pre',
+		enforce: 'post',
 		apply: 'build',
 		transform(code, id) {
 			// Only a whole page file, not a query such as ?metadata or ?raw. Those queries read just
@@ -67,11 +70,11 @@ function unpublishedPages(): Plugin {
 			// The (?!polls\/) part means 'not followed by polls/'.
 			if (!/\/src\/content\/(?!polls\/)[^/]+\/.+\.md$/.test(path)) return null;
 
-			// The front matter is the part between the two --- lines at the top. Keep it, drop the rest.
-			const front = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(code);
-			if (!front) return null;
-			if (/^published:\s*true\s*$/m.test(front[0])) return null;
-			return { code: front[0], map: null };
+			// The front matter is the part between the two --- lines at the top of the file. The file is
+			// read here because `code` is already compiled, and only a page with published: true stays.
+			const front = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(readFileSync(id, 'utf8'));
+			if (!front || /^published:\s*true\s*$/m.test(front[0])) return null;
+			return { code: 'export default function Unpublished() {}', map: null };
 		}
 	};
 }

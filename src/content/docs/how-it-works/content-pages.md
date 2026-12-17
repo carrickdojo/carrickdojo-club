@@ -12,29 +12,30 @@ related:
 tags: [content]
 icon: '🗂️'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 3
+updated: '2026-12-17'
+revisions: 7
 ---
 
-All the content lives in `src/content/`, in a folder for each area. Each page is a Markdown file, and its picture sits beside it. The routes are made by hand, only for the areas the site uses, and each one shows its Markdown. The docs, the safeguarding pages, the welcome message and the charter share the same front matter, review log, badges and dates.
+All the content lives in `src/content/`, in a folder for each area. Each page is a Markdown file, and its picture sits beside it. The routes are made by hand, only for the areas the site uses, and each one shows its Markdown. The docs, the safeguarding pages, the courses, the welcome message and the charter share the same front matter, review log, badges and dates.
 
 ```text
 src/content/
   docs/<section>/<page>.md        shown at /docs/<section>/<page>
   safeguarding/<page>.md          shown at /safeguarding/<page>
+  courses/<page>.md               shown at /courses/<page>
   home/welcome-message.md         shown on the front page
   home/welcome.svg                its picture
   charter/club-charter.md         shown at /charter
   reviews.md                      the review log
 ```
 
-Each area has a `section.ts` in its folder with its title and defaults. The route that shows the area is in `src/routes/`: `src/routes/safeguarding/` has a menu, a landing page and a `[slug]` page, and `src/routes/charter/+page.svelte` shows the charter.
+Each area has a `section.ts` in its folder with its title and defaults. The route that shows the area is in `src/routes/`: `src/routes/(public)/safeguarding/` has a menu, a landing page and a `[slug]` page, and `src/routes/(public)/charter/+page.svelte` shows the charter. Privacy (`src/content/privacy/`) and About (`src/content/about/`) work the same way, at `/privacy` and `/about`, and the footer links to them once they are published. `src/routes/(public)/courses/` is like safeguarding, but its menu and landing page group a course with its guides: see [Add a course page](/docs/how-to/add-a-course-page).
 
 A picture is named in the page's front matter, `image: ./welcome.svg` with `imageAlt` describing it, and sits in the same folder.
 
 ## Publishing
 
-A page is only on the live site when it says `published: true`. It is checked at build time, and the text of a page that isn't published is never sent to readers. `npm run dev` shows every page. See [Docs front matter](/docs/reference/docs-front-matter).
+A page is only on the live site when it says `published: true`. It is checked at build time, and the text of a page that isn't published is never sent to readers. `pnpm run dev` shows every page. See [Docs front matter](/docs/reference/docs-front-matter).
 
 A picture that belongs to an unpublished page is still copied into the build, because pictures are not checked the way text is. Don't put anything private in a picture.
 
@@ -58,13 +59,13 @@ Log a review in `src/content/reviews.md` with the page name: `safeguarding/repor
 
 1. Make a folder in `src/content/`, for example `src/content/library/`, with a `section.ts` like the one in `src/content/safeguarding/`.
 2. Add a Markdown file for each page.
-3. Make the route in `src/routes/`, for example `src/routes/library/`. Copy `+page.ts` and `+page.svelte` from `src/routes/safeguarding/[slug]/`, and change the area name in them.
-4. Run `npm run docs:dates` after committing, to fill in dates and revisions.
+3. Make the route in `src/routes/`, for example `src/routes/(public)/library/`. Copy `+page.ts` and `+page.svelte` from `src/routes/(public)/safeguarding/[slug]/`, and change the area name in them.
+4. Run `pnpm run docs:dates` after committing, to fill in dates and revisions.
 
 A Markdown file in a folder with no `section.ts` stops the build. Nothing is shown until its route exists.
 
 ## Checks
 
-`npm run check:content` runs before every build. It stops a published page that still has a placeholder, or a picture without a description. After the build, `npm run check:build` confirms that no text from an unpublished page is in the output.
+`pnpm run check:content` runs before every build. It stops a published page that still has a placeholder, or a picture without a description. After the build, `pnpm run check:build` confirms that no text from an unpublished page is in the output.
 
 Pages show up on the [docs health page](/docs/health) too.

@@ -7,3 +7,9 @@ bun.lockb
 
 # Miscellaneous
 /static/
+
+# Code copied in by shadcn-svelte. We leave it as generated, so it can be updated cleanly.
+/src/lib/components/ui/
+/src/lib/hooks/
+/src/lib/utils.ts
+/components.json
