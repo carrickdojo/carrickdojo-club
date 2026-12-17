@@ -124,15 +124,6 @@
 						<Icon name="signin" class={iconClass} />
 						Sign in
 					</a>
-					<a
-						in:fly={slideIn()}
-						href={resolve('/(public)/signup')}
-						aria-current={isActive('/signup') ? 'page' : undefined}
-						class="flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 font-semibold text-bg shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-					>
-						<Icon name="signup" class="size-5" />
-						Sign up
-					</a>
 				{:else if signedIn === true}
 					<a
 						in:fly={slideIn()}

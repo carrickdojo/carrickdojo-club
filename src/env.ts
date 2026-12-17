@@ -25,5 +25,15 @@ export const variables = defineEnvVars({
 		description: 'Set to true to open accounts on a deployed site. Not needed on a laptop.',
 		// Anything but the exact word true leaves accounts off
 		schema: (value: string | undefined) => (value === 'true' ? 'true' : undefined)
+	},
+	RESEND_API_KEY: {
+		description: 'Key for sending email through Resend. Without it, no email is sent.',
+		// Optional, so a missing value can't break the build. The site just can't send email.
+		schema: (value: string | undefined) => value || undefined
+	},
+	EMAIL_FROM: {
+		description: 'Who email comes from, such as: CarrickDojo <no-reply@updates.carrickdojo.com>.',
+		// The domain must be verified in Resend
+		schema: (value: string | undefined) => value || 'CarrickDojo <no-reply@updates.carrickdojo.com>'
 	}
 });

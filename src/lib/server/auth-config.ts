@@ -15,16 +15,43 @@ export type AuthSettings = {
 	baseURL: string;
 	// Extra features to switch on. The site adds the one that sets cookies in SvelteKit.
 	plugins?: BetterAuthPlugin[];
+	// Sign-up is closed by default: nobody can make an account through the site or the web address
+	// /api/auth/sign-up/email. Only the script that makes accounts (scripts/accounts-create.mjs)
+	// turns this on, for its own run.
+	allowSignUp?: boolean;
+	// Sends the "reset your password" email. Without it, reset is off. The site gives one, and the
+	// scripts that only make tables or accounts don't need to.
+	sendResetPassword?: (data: {
+		user: { name: string; email: string };
+		url: string;
+	}) => Promise<void>;
 };
 
 // Builds the sign-in system. Email and password sign-in is on. Anything we add later, such as
 // roles, passkeys or extra fields, is added here once, so the site and the script both get it.
-export function createAuth({ database, secret, baseURL, plugins = [] }: AuthSettings) {
+export function createAuth({
+	database,
+	secret,
+	baseURL,
+	plugins = [],
+	sendResetPassword,
+	allowSignUp = false
+}: AuthSettings) {
 	return betterAuth({
 		database,
 		secret,
 		baseURL,
-		emailAndPassword: { enabled: true },
+		emailAndPassword: {
+			enabled: true,
+			disableSignUp: !allowSignUp,
+			sendResetPassword,
+			// The link works for one hour, and only once
+			resetPasswordTokenExpiresIn: 60 * 60,
+			// A reset signs the person out everywhere else, in case someone else had got in
+			revokeSessionsOnPasswordReset: true
+		},
+		// Asking for reset emails is limited, so nobody can fill an inbox with them (3 in 10 minutes)
+		rateLimit: { customRules: { '/request-password-reset': { window: 600, max: 3 } } },
 		plugins
 	});
 }

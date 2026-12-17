@@ -4,6 +4,8 @@
 	// right: the theme button, and the build, with its short commit number above a button that opens
 	// the commit on GitHub.
 	import { resolve } from '$app/paths';
+	import BotIcon from '@lucide/svelte/icons/bot';
+	import BotOffIcon from '@lucide/svelte/icons/bot-off';
 	import GitCommitIcon from '@lucide/svelte/icons/git-commit-horizontal';
 	import InfoIcon from '@lucide/svelte/icons/info';
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
@@ -11,6 +13,7 @@
 	import { buildInfo } from '#lib/build-info.ts';
 	import FooterButton from '#lib/components/FooterButton.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+	import { mascot } from '#lib/mascot/mascot.svelte.ts';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 
 	// Privacy and About only show when their pages are published (or while developing), because a
@@ -50,6 +53,16 @@
 			<a href={resolve('/(public)')} class="text-muted hover:text-accent">© {year} CarrickDojo</a>
 
 			<div class="flex items-end justify-end gap-1">
+				<FooterButton
+					label={mascot.enabled ? 'Turn Sionna the robot off' : 'Turn Sionna the robot on'}
+					onclick={() => mascot.setEnabled(!mascot.enabled)}
+				>
+					{#if mascot.enabled}
+						<BotIcon class="size-5" />
+					{:else}
+						<BotOffIcon class="size-5" />
+					{/if}
+				</FooterButton>
 				<ThemeToggle />
 				{#if commitUrl}
 					<FooterButton label="Build {buildInfo.commit} on GitHub" href={commitUrl}>

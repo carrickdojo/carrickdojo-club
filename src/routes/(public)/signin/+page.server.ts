@@ -7,8 +7,10 @@ import { formText } from '#lib/server/helpers.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // Already signed in? Go to your profile instead of showing the form.
-export const load: PageServerLoad = ({ locals }) => {
+export const load: PageServerLoad = ({ locals, url }) => {
 	if (locals.user) redirect(303, '/mise');
+	// After choosing a new password the person comes here with ?reset=1, so we can say it worked
+	return { reset: url.searchParams.get('reset') === '1' };
 };
 
 // The form action runs when the form is sent. We send back the email, but never the password.

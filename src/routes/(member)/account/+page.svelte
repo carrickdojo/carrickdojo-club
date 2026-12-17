@@ -89,6 +89,58 @@
 	</section>
 
 	<section>
+		<h2 class={h2Class}>Password</h2>
+		<form method="POST" action="?/changePassword" class="space-y-3">
+			<div class="space-y-1">
+				<label for="current" class="block font-semibold">Current password</label>
+				<input
+					id="current"
+					name="current"
+					type="password"
+					required
+					maxlength="128"
+					autocomplete="current-password"
+					class="w-full rounded border border-muted/50 bg-bg px-3 py-2"
+				/>
+			</div>
+			<div class="space-y-1">
+				<label for="new-password" class="block font-semibold">New password</label>
+				<input
+					id="new-password"
+					name="password"
+					type="password"
+					required
+					minlength="8"
+					maxlength="128"
+					autocomplete="new-password"
+					class="w-full rounded border border-muted/50 bg-bg px-3 py-2"
+				/>
+			</div>
+			<div class="space-y-1">
+				<label for="again" class="block font-semibold">The new one again</label>
+				<input
+					id="again"
+					name="again"
+					type="password"
+					required
+					maxlength="128"
+					autocomplete="new-password"
+					class="w-full rounded border border-muted/50 bg-bg px-3 py-2"
+				/>
+			</div>
+			{#if form?.passwordError}
+				<p role="alert" class="text-sm font-semibold text-red-600">{form.passwordError}</p>
+			{/if}
+			{#if form?.passwordChanged}
+				<p role="status" class="text-sm font-semibold">
+					Your password is changed. Other devices were signed out.
+				</p>
+			{/if}
+			<button type="submit" class={quietButtonClass}>Change password</button>
+		</form>
+	</section>
+
+	<section>
 		<h2 class={h2Class}>Sign out</h2>
 		<div class="flex flex-wrap gap-3">
 			<form method="POST" action="?/signout">

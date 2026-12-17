@@ -7,6 +7,7 @@
 	import favicon from '#lib/assets/coderdojo-roundel.svg';
 	import Footer from '#lib/components/Footer.svelte';
 	import Header from '#lib/components/Header.svelte';
+	import Stage from '#lib/mascot/Stage.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();
@@ -29,5 +30,7 @@
 	<div class="flex min-h-0 flex-1 print:block">
 		{@render children()}
 	</div>
+	<!-- Sionna the robot runs along the top edge of the footer. It takes no room. -->
+	<Stage />
 	<Footer privacy={data.footer.privacy} about={data.footer.about} />
 </div>

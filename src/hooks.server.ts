@@ -12,14 +12,15 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const accounts = !building && accountsReady();
 	const path = event.url.pathname;
 
-	// The pages that only make sense with accounts: everything in the (member) folder, the sign-in
-	// and sign-up pages, and the check for who is signed in. We go by the route's name, not its
+	// The pages that only make sense with accounts: everything in the (member) folder, the sign-in,
+	// forgotten-password and reset pages, and the check for who is signed in. We go by the route's name, not its
 	// address, so a new page in (member) is covered without being added to a list here.
 	const routeId = event.route.id ?? '';
 	const accountRoute =
 		routeId.startsWith('/(member)') ||
 		routeId === '/(public)/signin' ||
-		routeId === '/(public)/signup' ||
+		routeId === '/(public)/forgot-password' ||
+		routeId === '/(public)/reset-password' ||
 		routeId === '/api/session';
 
 	// While accounts are off, these pages don't exist, so nobody can open them or send them a form

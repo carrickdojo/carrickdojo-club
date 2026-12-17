@@ -13,7 +13,7 @@ tags: [content]
 icon: '🗂️'
 created: '2026-11-29'
 updated: '2026-12-17'
-revisions: 7
+revisions: 8
 ---
 
 All the content lives in `src/content/`, in a folder for each area. Each page is a Markdown file, and its picture sits beside it. The routes are made by hand, only for the areas the site uses, and each one shows its Markdown. The docs, the safeguarding pages, the courses, the welcome message and the charter share the same front matter, review log, badges and dates.
@@ -23,7 +23,9 @@ src/content/
   docs/<section>/<page>.md        shown at /docs/<section>/<page>
   safeguarding/<page>.md          shown at /safeguarding/<page>
   courses/<page>.md               shown at /courses/<page>
-  home/welcome-message.md         shown on the front page
+  home/welcome-message.md         shown in the About tile on the front page
+  home/our-approach-to-data.md    shown at /our-approach (How we handle data)
+  news.md                         the news tile on the front page
   home/welcome.svg                its picture
   charter/club-charter.md         shown at /charter
   reviews.md                      the review log

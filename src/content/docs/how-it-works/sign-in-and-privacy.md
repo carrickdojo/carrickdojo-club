@@ -12,7 +12,7 @@ tags: [sign-in, privacy]
 icon: '🔑'
 created: '2026-11-29'
 updated: '2026-12-17'
-revisions: 18
+revisions: 19
 ---
 
 The club site is for children, so we collect as little as possible.
@@ -25,7 +25,7 @@ Nothing about visitors who don't make an account. With accounts switched on, the
 
 ## Cache rules
 
-`src/hooks.server.ts` sends `Cache-Control: private, no-store` for any signed-in request, for the account pages (everything in `(member)`, sign-in, sign-up and `/api/session`) and for `/api/auth`. This stops a browser or proxy keeping one person's page and showing it to another.
+`src/hooks.server.ts` sends `Cache-Control: private, no-store` for any signed-in request, for the account pages (everything in `(member)`, sign-in, forgot-password, reset-password and `/api/session`) and for `/api/auth`. This stops a browser or proxy keeping one person's page and showing it to another.
 
 ## Privacy rules
 
@@ -34,6 +34,7 @@ Nothing about visitors who don't make an account. With accounts switched on, the
 - The sidebar remembers whether it is open in a small cookie called `sidebar_state`. It holds only `true` or `false`, lasts 7 days, and is set only when a signed-in member opens or closes the sidebar.
 - The theme button remembers day or night in the browser's own storage, under the name `theme`. It holds only `day` or `night`, stays on that browser, and is never sent to the site.
 - The site never logs a name, email address, password or sign-in cookie. Error logs say only that something failed.
+- A password reset gives the same answer whether or not an email has an account. The link is single-use and lasts one hour, and the reset email holds no personal details beyond the address it goes to. Resetting signs out every device.
 - A wrong email and a wrong password give the same message, so a stranger can't tell which accounts exist.
 - Passwords are only ever stored as a hash.
 - The database address and the sign-in secret only live on the server, in `src/lib/server/` and in `.env.local` or Vercel's settings.

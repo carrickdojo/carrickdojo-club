@@ -11,7 +11,7 @@ tags: [deploys, tooling]
 icon: '🚀'
 created: '2026-11-29'
 updated: '2026-12-17'
-revisions: 20
+revisions: 21
 ---
 
 ## The branches
@@ -47,13 +47,15 @@ A production build is stricter than `pnpm run dev`. For example, a published pag
 
 ## Environment variables
 
-| Variable              | What it does                                                            | Default |
-| --------------------- | ----------------------------------------------------------------------- | ------- |
-| `DATABASE_URL`        | Neon database address (direct). Used to make the account tables         | none    |
-| `DATABASE_URL_POOLED` | Neon database address (pooled). The site uses it when it is set         | none    |
-| `BETTER_AUTH_SECRET`  | Signs sign-in cookies. At least 32 random characters                    | none    |
-| `BETTER_AUTH_URL`     | The site's address, without a trailing slash. Needed on a deployed site | none    |
-| `ACCOUNTS_ENABLED`    | `true` opens email accounts on a deployed site                          | off     |
+| Variable              | What it does                                                            | Default   |
+| --------------------- | ----------------------------------------------------------------------- | --------- |
+| `DATABASE_URL`        | Neon database address (direct). Used to make the account tables         | none      |
+| `DATABASE_URL_POOLED` | Neon database address (pooled). The site uses it when it is set         | none      |
+| `BETTER_AUTH_SECRET`  | Signs sign-in cookies. At least 32 random characters                    | none      |
+| `BETTER_AUTH_URL`     | The site's address, without a trailing slash. Needed on a deployed site | none      |
+| `ACCOUNTS_ENABLED`    | `true` opens email accounts on a deployed site                          | off       |
+| `RESEND_API_KEY`      | Key for sending email through Resend. Without it no email is sent       | none      |
+| `EMAIL_FROM`          | Who email comes from. The domain must be verified in Resend             | see below |
 
 These variables are for email accounts and have no default: without them accounts stay off, and the build still passes. On Vercel, set them for **Production** and **Preview** only when the Safeguarding Officer has agreed that accounts can open. See the page "Accounts and email sign-in", which is not published yet.
 

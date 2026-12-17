@@ -3,7 +3,7 @@
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
-	let { form }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -12,6 +12,12 @@
 
 <div class="mx-auto w-full max-w-sm p-6">
 	<h1 class="mb-4 text-3xl font-bold">Sign in with email</h1>
+
+	{#if data.reset}
+		<p role="status" class="mb-4 font-semibold">
+			Your password is changed. Sign in with the new one.
+		</p>
+	{/if}
 
 	<form method="POST" class="space-y-4">
 		<div class="space-y-1">
@@ -50,7 +56,6 @@
 	</form>
 
 	<p class="mt-6 text-sm">
-		No account yet?
-		<a href={resolve('/(public)/signup')} class="underline">Sign up</a>
+		<a href={resolve('/(public)/forgot-password')} class="underline">Forgot your password?</a>
 	</p>
 </div>

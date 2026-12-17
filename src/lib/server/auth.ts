@@ -10,6 +10,7 @@ import {
 import { getRequestEvent } from '$app/server';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { createAuth } from '#lib/server/auth-config.ts';
+import { sendEmail } from '#lib/server/email.ts';
 import { getPool } from '#lib/server/db.ts';
 
 // Are accounts switched on? They need the database and the secret to be set. On the live site they
@@ -29,7 +30,25 @@ function makeAuth() {
 		database: getPool(),
 		secret: BETTER_AUTH_SECRET,
 		baseURL: BETTER_AUTH_URL ?? 'http://localhost:5173',
-		plugins: [sveltekitCookies(getRequestEvent)]
+		plugins: [sveltekitCookies(getRequestEvent)],
+		// The email with the link to choose a new password
+		sendResetPassword: ({ user, url }) =>
+			sendEmail({
+				to: user.email,
+				subject: 'Reset your CarrickDojo club password',
+				text: [
+					`Hi ${user.name},`,
+					'',
+					'Someone, hopefully you, asked to reset your password for the CarrickDojo club site.',
+					'Use this link in the next hour to choose a new one:',
+					'',
+					url,
+					'',
+					"If it wasn't you, ignore this email. Your password stays the same.",
+					'',
+					'CarrickDojo'
+				].join('\n')
+			})
 	});
 }
 

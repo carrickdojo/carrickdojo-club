@@ -10,8 +10,8 @@ assisted: true
 tags: [content]
 icon: '📝'
 created: '2026-11-29'
-updated: '2026-12-16'
-revisions: 12
+updated: '2026-12-17'
+revisions: 13
 ---
 
 Most of our content is Markdown (`.md`) files. The web team edits them like any other file, and the site reads them. This is done with [mdsvex](https://mdsvex.pages.dev/).
@@ -21,10 +21,11 @@ Most of our content is Markdown (`.md`) files. The web team edits them like any 
 | `src/content/docs/`         | These docs: a Markdown file for each page, in a section folder |
 | `src/content/safeguarding/` | The safeguarding pages, one file each                          |
 | `src/content/courses/`      | The course pages and their guides, one file each               |
-| `src/content/home/`         | The welcome message on the front page                          |
+| `src/content/home/`         | The welcome message (front page) and "How we handle data"      |
 | `src/content/charter/`      | The club charter                                               |
 | `src/content/polls/`        | One file per questionnaire (not used at the moment)            |
 | `src/content/sessions.md`   | The session schedule (not used at the moment)                  |
+| `src/content/news.md`       | The news on the front page, newest first                       |
 
 ## Front matter
 
