@@ -77,7 +77,29 @@ const statements = [
 		user_id text primary key references "user" (id) on delete cascade,
 		requested_at timestamptz not null default now(),
 		purge_after timestamptz not null
-	)`
+	)`,
+
+	// A person's check of a docs page. Reviews are only added, never changed or deleted, so the
+	// history is kept. `page` is the page's slug, `role` is the kind of approver the review counts as
+	// (as in the page's front matter), and `page_hash` is a fingerprint of the page text at the time,
+	// so a later edit can be spotted. It is empty for reviews imported from the old log (reviews.md).
+	// `reviewer_id` is empty for those too, and is set to empty if the reviewer's account is deleted.
+	`create table if not exists doc_review (
+		id bigint generated always as identity primary key,
+		page text not null,
+		page_hash text,
+		role text not null check (role in ('mentor', 'ninja', 'safeguarding-officer')),
+		outcome text not null check (outcome in ('ok', 'updated', 'needs-work')),
+		note text,
+		reviewer_id text references "user" (id) on delete set null,
+		source text not null default 'site' check (source in ('site', 'reviews.md')),
+		reviewed_at timestamptz not null default now()
+	)`,
+	`create index if not exists doc_review_page on doc_review (page, reviewed_at)`,
+
+	// The commit the site was built from when the review was made, so a reviewer can be shown what
+	// changed since. It is empty for imported reviews, and when the site runs on a laptop.
+	`alter table doc_review add column if not exists commit text`
 ];
 
 const pool = new pg.Pool({ connectionString, max: 1 });

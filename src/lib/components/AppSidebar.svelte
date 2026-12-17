@@ -5,16 +5,19 @@
 	import { page } from '$app/state';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import AwardIcon from '@lucide/svelte/icons/award';
+	import ClipboardCheckIcon from '@lucide/svelte/icons/clipboard-check';
 	import MedalIcon from '@lucide/svelte/icons/medal';
 	import SettingsIcon from '@lucide/svelte/icons/settings';
 	import TrophyIcon from '@lucide/svelte/icons/trophy';
 	import UserIcon from '@lucide/svelte/icons/user';
 
-	// Does this member see the Award entry? The layout works it out from the club's rules.
-	let { canAward }: { canAward: boolean } = $props();
+	// Does this member see the Award and Review entries? The layout works it out from the club's
+	// rules and the member's roles.
+	let { canAward, canReview }: { canAward: boolean; canReview: boolean } = $props();
 
 	// The pages in the sidebar. To add one, add a line here: its name, an icon and the route.
-	// `forAwarders` shows it only to people who may give out awards. `nested` also highlights it on
+	// `forAwarders` shows it only to people who may give out awards, and `forReviewers` only to
+	// people who can review pages. `nested` also highlights it on
 	// the pages inside it (such as the page for one member).
 	const items = [
 		{
@@ -22,6 +25,7 @@
 			icon: UserIcon,
 			route: '/(member)/mise',
 			forAwarders: false,
+			forReviewers: false,
 			nested: false
 		},
 		{
@@ -29,6 +33,7 @@
 			icon: AwardIcon,
 			route: '/(member)/mise/belts',
 			forAwarders: false,
+			forReviewers: false,
 			nested: false
 		},
 		{
@@ -36,6 +41,7 @@
 			icon: TrophyIcon,
 			route: '/(member)/mise/achievements',
 			forAwarders: false,
+			forReviewers: false,
 			nested: false
 		},
 		{
@@ -43,11 +49,22 @@
 			icon: MedalIcon,
 			route: '/(member)/mentor/award',
 			forAwarders: true,
+			forReviewers: false,
+			nested: true
+		},
+		{
+			title: 'Review',
+			icon: ClipboardCheckIcon,
+			route: '/(member)/review',
+			forAwarders: false,
+			forReviewers: true,
 			nested: true
 		}
 	] as const;
 
-	const visible = $derived(items.filter((item) => !item.forAwarders || canAward));
+	const visible = $derived(
+		items.filter((item) => (!item.forAwarders || canAward) && (!item.forReviewers || canReview))
+	);
 
 	const isCurrent = (item: (typeof items)[number]) =>
 		page.route.id === item.route || (item.nested && page.route.id?.startsWith(item.route + '/'));

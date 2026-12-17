@@ -10,6 +10,7 @@ export const ROLES = [
 	{ id: 'technical-mentor', label: 'Technical mentor' },
 	{ id: 'committee', label: 'Committee' },
 	{ id: 'safeguarding-officer', label: 'Safeguarding Officer' },
+	{ id: 'reviewer', label: 'Reviewer' },
 	{ id: 'champion', label: 'Champion' },
 	{ id: 'webmaster', label: 'Webmaster' }
 ] as const;

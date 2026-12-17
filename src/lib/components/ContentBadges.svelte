@@ -58,6 +58,9 @@
 			<li class={quiet}>🌱 Fresh</li>
 		{/if}
 	{/if}
+	{#if doc.editedSinceReview}
+		<li class={warning}>✏️ Edited since its last review</li>
+	{/if}
 	{#if ninjaChecked}
 		<li class={quiet}>🥷 Checked by a ninja</li>
 	{/if}

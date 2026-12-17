@@ -23,7 +23,8 @@ import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, type Plugin } from 'vite';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 
 // Installed version of a package, read from node_modules at build time. We show these on the
 // site information page and use them to spot docs written for an older version of a tool.
@@ -79,6 +80,46 @@ function unpublishedPages(): Plugin {
 	};
 }
 
+/**
+ * A fingerprint of every content page, as the module 'virtual:page-hashes': an object from the
+ * page's file (such as 'src/content/docs/how-to/add-a-poll.md') to a hash of its text below the
+ * front matter. A review is saved with the hash, so an edit made afterwards is noticed. The hash
+ * leaves out the front matter, because `pnpm run docs:dates` changes its dates on every commit.
+ * Only hashes are in the module, never any text, so unpublished pages stay private.
+ */
+function pageHashes(): Plugin {
+	const id = 'virtual:page-hashes';
+	return {
+		name: 'page-hashes',
+		resolveId(source) {
+			return source === id ? `\0${id}` : null;
+		},
+		// In `pnpm run dev`, an edited page makes the hashes out of date, so the module is thrown away
+		// (with the code that imported it) and made again on the next request.
+		configureServer(server) {
+			server.watcher.on('change', (file) => {
+				if (!file.endsWith('.md') || !file.includes('/src/content/')) return;
+				const module = server.moduleGraph.getModuleById(`\0${id}`);
+				if (module) server.moduleGraph.invalidateModule(module);
+			});
+		},
+		load(loaded) {
+			if (loaded !== `\0${id}`) return null;
+			const hashes: Record<string, string> = {};
+			// Every Markdown file in a folder of src/content, like the pages the site reads. The polls
+			// and the files straight in src/content (the review log, the sessions) are not pages.
+			for (const entry of readdirSync('src/content', { recursive: true, encoding: 'utf8' })) {
+				const file = `src/content/${entry.replaceAll('\\', '/')}`;
+				if (!file.endsWith('.md') || /^src\/content\/(polls\/|[^/]+\.md$)/.test(file)) continue;
+				const text = readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
+				const body = text.replace(/^---\n[\s\S]*?\n---\n?/, '');
+				hashes[file] = createHash('sha256').update(body.trim()).digest('hex');
+			}
+			return `export default ${JSON.stringify(hashes)};`;
+		}
+	};
+}
+
 // The build settings. `plugins` run in order: ours first, then mdsvex (turns Markdown into
 // Svelte pages), Tailwind (styles) and SvelteKit itself.
 export default defineConfig({
@@ -87,6 +128,7 @@ export default defineConfig({
 	},
 	plugins: [
 		unpublishedPages(),
+		pageHashes(),
 		// The mdsvex plugins add features to Markdown pages, such as callouts and tabs
 		mdsvex({
 			extensions: ['.md'],

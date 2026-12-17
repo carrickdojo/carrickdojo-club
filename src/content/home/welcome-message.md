@@ -5,8 +5,8 @@ description: A welcome from CarrickDojo, the CoderDojo in Carrick-on-Shannon.
 published: true
 status: reviewed
 created: '2026-11-29'
-updated: '2026-12-16'
-revisions: 4
+updated: '2026-12-17'
+revisions: 5
 ---
 
 Welcome to CarrickDojo, the CoderDojo in Carrick-on-Shannon, County Leitrim.

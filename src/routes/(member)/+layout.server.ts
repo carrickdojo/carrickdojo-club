@@ -4,6 +4,7 @@
 // is drawn the right way on the first paint, with no flash.
 import { redirect } from '@sveltejs/kit';
 import { getDeletion } from '#lib/server/deletion.ts';
+import { canReviewAny } from '#lib/server/doc-review.ts';
 import { canAward } from '#lib/server/rules.ts';
 import type { LayoutServerLoad } from './$types';
 
@@ -13,6 +14,7 @@ export const load: LayoutServerLoad = async ({ locals, cookies }) => {
 		sidebarOpen: cookies.get('sidebar_state') === 'true',
 		// Does the sidebar show the Award entry? (The award pages check the role again themselves.)
 		canAward: await canAward(locals.user.id),
+		canReview: await canReviewAny(locals.user.id),
 		// The date the account will be deleted, if the member has asked for that (shown as a banner)
 		deletion: (await getDeletion(locals.user.id))?.toISOString() ?? null
 	};

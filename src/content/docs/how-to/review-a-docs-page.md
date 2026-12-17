@@ -11,8 +11,8 @@ related: [how-to/add-a-docs-page, reference/docs-front-matter]
 tags: [content]
 icon: '🔍'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 12
+updated: '2026-12-17'
+revisions: 13
 ---
 
 Anyone can write a docs page, but only a person can say it is correct. Pages written with help from AI start as `needs-review`. They show as not yet checked until a mentor reviews them.
@@ -35,46 +35,47 @@ Volatility sets how long a review stays fresh:
 
 ## How to review a page
 
-1. Read the page and **do** what it says: run the commands, click the links, follow the steps.
-2. Check it against the code or the live site. Is anything wrong, missing or out of date?
-3. Fix problems in the page.
-4. Add an entry at the bottom of the list in `src/content/reviews.md`:
+Reviewing is done on the site by a member with the `reviewer` role (or the Safeguarding Officer for any page). The webmaster gives the role with `pnpm run roles:grant <email> reviewer`.
 
-   ```md
-   reviews:
-
-   - page: how-to/add-a-poll
-     date: '2026-12-01'
-     role: mentor
-     reviewer: Bryan # optional
-     outcome: ok
-     note: Followed the steps on a laptop. Works.
-   ```
-
-5. If the outcome is `ok` or `updated`, change the page's `status` to `reviewed`.
+1. Sign in and open **Review** in the sidebar. The queue lists the pages that need a review, most urgent first.
+2. Open a page. Read it and **do** what it says: run the commands, click the links, follow the steps. A page that is not published has no text on the live site, so use the GitHub link on the review screen. It shows the text the review covers.
+3. Check it against the code or the live site. Is anything wrong, missing or out of date? If a page was reviewed before, the screen links to what changed since.
+4. Fix problems in the page itself (a change in git, like any other).
+5. Choose an outcome and save: **Approve** (nothing wrong), **Approve, after I fixed it**, or **Needs work** (with a note saying what to fix).
 6. Add a changelog entry if you changed what the page says.
 
-## The entry
+## How an approval reaches the live site
 
-| Setting    | Meaning                                                                    |
-| ---------- | -------------------------------------------------------------------------- |
-| `page`     | The page's address without `/docs/`, such as `how-it-works/polls`          |
-| `date`     | The date of the review, quoted                                             |
-| `role`     | `mentor`, or `ninja` for a ninja checking the page is easy to read         |
-| `reviewer` | Optional. A mentor's name. Never for a ninja: it is removed if added       |
-| `outcome`  | `ok` (nothing wrong), `updated` (you fixed it) or `needs-work` (not fixed) |
-| `note`     | Optional. One or two lines on what you found                               |
+An approval saved on the site is not public yet. The webmaster publishes approvals:
+
+1. Run `pnpm run reviews:export` in the project folder. It writes every review into `src/content/reviews.md`.
+2. Look at the change with `git diff`, then commit and merge as usual.
+3. The next build reads the log. The page shows **Reviewed**, the Trusted badge and its freshness, and a published safeguarding page is allowed through the build.
+
+The review applies to the exact text it was made on. Each review has a fingerprint of the page's text (the front matter is left out). If the text is edited afterwards, the page goes back to **Needs review**, shows **Edited since its last review**, and a published page in a section that needs a review stops the build until it is reviewed again. Changing only the front matter, such as dates, does not count as an edit.
+
+## The log
+
+`src/content/reviews.md` is made by the export. Don't edit it by hand: the next export replaces it (and the script refuses to drop an entry that only the file has, unless you run it with `--force`). Each entry is:
+
+| Setting   | Meaning                                                                    |
+| --------- | -------------------------------------------------------------------------- |
+| `page`    | The page's address without `/docs/`, such as `how-it-works/polls`          |
+| `date`    | The date of the review, quoted                                             |
+| `role`    | `mentor`, `safeguarding-officer`, or `ninja` for an older ninja review     |
+| `outcome` | `ok` (nothing wrong), `updated` (you fixed it) or `needs-work` (not fixed) |
+| `hash`    | The fingerprint of the page text. Older entries don't have one             |
 
 ## Rules
 
-- **Ninja reviews never record a name.** If one is added, the site removes it.
-- Only a **mentor** review with `ok` or `updated` makes a page `reviewed`. A ninja review is useful feedback but doesn't count for this.
-- The log is public on the site. The name is optional, so leave it out if you prefer.
-- Never delete old entries. The log is the history.
+- **The log has no names and no notes.** The repository is public. Notes stay in the database, and only reviewers see them.
+- Only a review by the page's approver, or by the Safeguarding Officer, with `ok` or `updated` makes a page `reviewed`. A ninja review is useful feedback but doesn't count for this.
+- An older entry without a `hash` counts for any version of the page.
+- Never delete old reviews. The history is kept.
 
 ## When a review runs out
 
-If a `reviewed` page has gone past its fresh time, the build prints a warning, for example `docs: "how-it-works/polls" is due for review`. Nothing breaks. Review the page, add a new log entry, and the warning goes away.
+If a `reviewed` page has gone past its fresh time, the build prints a warning, for example `docs: "how-it-works/polls" is due for review`. Nothing breaks. Review the page again on the site and publish the approval, and the warning goes away.
 
 ## Finding pages that need review
 

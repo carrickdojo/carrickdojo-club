@@ -5,6 +5,7 @@
 import { sections as docSections } from '../content/docs/sections';
 import { tags } from '../content/docs/tags';
 import { tracks } from '../content/docs/tracks';
+import hashes from 'virtual:page-hashes';
 import { buildInfo } from '#lib/build-info.ts';
 import {
 	APPROVERS,
@@ -23,7 +24,7 @@ import {
 } from '#lib/content-schema.ts';
 
 // How many days a review stays fresh, by volatility
-const REVIEW_DAYS = { low: 365, medium: 183, high: 92 } as const;
+export const REVIEW_DAYS = { low: 365, medium: 183, high: 92 } as const;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -104,6 +105,9 @@ export interface Review {
 	reviewer?: string;
 	outcome: (typeof OUTCOMES)[number];
 	note?: string;
+	// A fingerprint of the page when it was reviewed (see the pageHashes plugin in vite.config.ts).
+	// Reviews made on the site have one. Older ones don't, and count for any version of the page.
+	hash?: string;
 }
 
 function fail(slug: string, message: string): never {
@@ -302,7 +306,7 @@ function parseReview(position: number, entry: unknown): Review | null {
 	if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
 		return skip('needs a page, date, role and outcome');
 	}
-	const { page, date, role, reviewer, outcome, note } = entry as Record<string, unknown>;
+	const { page, date, role, reviewer, outcome, note, hash } = entry as Record<string, unknown>;
 
 	if (typeof page !== 'string' || page === '') return skip('needs the page');
 	if (typeof date !== 'string' || !DATE.test(date) || Number.isNaN(Date.parse(date))) {
@@ -315,6 +319,10 @@ function parseReview(position: number, entry: unknown): Review | null {
 	const reviewOutcome = OUTCOMES.find((item) => item === outcome);
 	if (reviewOutcome === undefined) return skip(`outcome must be one of: ${OUTCOMES.join(', ')}`);
 
+	if (hash !== undefined && (typeof hash !== 'string' || !/^[0-9a-f]{64}$/.test(hash))) {
+		return skip('hash must be 64 letters and digits, as `pnpm run reviews:export` writes it');
+	}
+
 	// A ninja's name is never kept, even if someone types it in
 	if (reviewRole === 'ninja' && reviewer !== undefined) {
 		warn(`reviews.md: review ${position}: a ninja's name was removed`);
@@ -326,7 +334,8 @@ function parseReview(position: number, entry: unknown): Review | null {
 		role: reviewRole,
 		reviewer: reviewRole === 'mentor' && typeof reviewer === 'string' ? reviewer : undefined,
 		outcome: reviewOutcome,
-		note: typeof note === 'string' && note !== '' ? note : undefined
+		note: typeof note === 'string' && note !== '' ? note : undefined,
+		hash: typeof hash === 'string' ? hash : undefined
 	};
 }
 
@@ -403,17 +412,31 @@ const slugs = new Set(parsed.map((doc) => doc.slug));
 const everyPage = parsed
 	.map((doc) => {
 		const own = parsedReviews.filter((review) => review.page === doc.slug);
-		// Only a review by the page's approver that found nothing wrong, or fixed it, counts
-		const passed = own.filter(
-			(review) => review.role === doc.approver && review.outcome !== 'needs-work'
+		// A review counts if it was made by the page's approver (or the Safeguarding Officer, who may
+		// review any page) and found nothing wrong, or fixed it
+		const counted = own.filter(
+			(review) =>
+				(review.role === doc.approver || review.role === 'safeguarding-officer') &&
+				review.outcome !== 'needs-work'
+		);
+		// It still counts only while the page says what it said then. A review with no fingerprint
+		// (an older one) counts for any version.
+		const currentHash = hashes[doc.file];
+		const passed = counted.filter(
+			(review) => review.hash === undefined || review.hash === currentHash
 		);
 		const reviewedOn = passed.at(-1)?.date ?? null;
+		// Reviewed once, but the text has changed since
+		const editedSinceReview = passed.length === 0 && counted.length > 0;
 
-		// A page can't claim to be reviewed without a review: show it as needing one
+		// The status follows the reviews: reviewed while a review counts, and needing one otherwise.
+		// A deprecated page stays deprecated. (`status: reviewed` in the page itself is not needed.)
 		let status = doc.status;
-		if (status === 'reviewed' && reviewedOn === null) {
-			warn(`"${doc.slug}" says reviewed, but reviews.md has no ${doc.approver} review for it`);
-			status = 'needs-review';
+		if (status !== 'deprecated') status = reviewedOn === null ? 'needs-review' : 'reviewed';
+		if (doc.status === 'reviewed' && reviewedOn === null) {
+			warn(
+				`"${doc.slug}" says reviewed, but reviews.md has no current ${doc.approver} review for it`
+			);
 		}
 
 		// A section can say its pages must be reviewed before they are published
@@ -465,6 +488,7 @@ const everyPage = parsed
 			related,
 			replacedBy,
 			versionDrift,
+			editedSinceReview,
 			reviewedOn,
 			dueOn,
 			overdue,

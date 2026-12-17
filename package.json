@@ -28,6 +28,8 @@
 		"db:migrate": "node --env-file=.env.local scripts/db-migrate.mjs",
 		"roles:grant": "node --env-file=.env.local scripts/roles.mjs grant",
 		"roles:end": "node --env-file=.env.local scripts/roles.mjs end",
+		"reviews:export": "node --env-file=.env.local scripts/reviews-export.mjs",
+		"reviews:import": "node --env-file=.env.local scripts/reviews-import.mjs",
 		"accounts:purge": "node --env-file=.env.local scripts/accounts-purge.mjs",
 		"belts:award": "node --env-file=.env.local scripts/belts.mjs award",
 		"belts:revoke": "node --env-file=.env.local scripts/belts.mjs revoke",

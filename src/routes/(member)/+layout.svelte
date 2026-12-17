@@ -26,7 +26,7 @@
 <!-- `open` only sets the starting state. After that the sidebar looks after itself and the cookie.
      The classes keep the sidebar inside this row, instead of covering the whole window. -->
 <Sidebar.Provider open={data.sidebarOpen} class="relative h-full min-h-0">
-	<AppSidebar canAward={data.canAward} />
+	<AppSidebar canAward={data.canAward} canReview={data.canReview} />
 	<div class="flex min-w-0 flex-1 flex-col">
 		<div class="flex items-center border-b border-muted/30 p-2 md:hidden print:hidden">
 			<Sidebar.Trigger

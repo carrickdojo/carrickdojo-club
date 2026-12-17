@@ -10,8 +10,8 @@ assisted: false
 audience: ninja
 icon: '🥷'
 created: '2026-12-16'
-updated: '2026-12-16'
-revisions: 4
+updated: '2026-12-17'
+revisions: 5
 ---
 
 Four weeks, 40 minutes each. Ninjas change our main website, build their own web app, put it online and make a simple game with Phaser.js. It is a big step after Scratch. It is a jumping in at the deep-end course for web development, and there will be lots of new concepts and tools that take years to learn - but this course is about a fun project to start.

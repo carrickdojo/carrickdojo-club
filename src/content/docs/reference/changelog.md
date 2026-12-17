@@ -10,7 +10,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-12-17'
-revisions: 34
+revisions: 35
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -19,6 +19,10 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-12-17
 
+- **Medium:** Approvals now reach the site. `pnpm run reviews:export` writes the reviews made on the site into `src/content/reviews.md`, with a fingerprint of each page's text. The build reads it: a page's status follows its reviews (no more `status: reviewed` by hand), a page edited after approval goes back to needs review and shows an "Edited since its last review" badge, and a published safeguarding page without a current approval stops the build. The queue shows approvals waiting for the next rebuild. The Review a docs page how-to is rewritten. _Why:_ reviewers approve on the site, and the webmaster's rebuild is what publishes it.
+- **Medium:** A review screen for each page at `/review/<page>`: links to read the page (on GitHub for a page that isn't published), what changed since the last review, the earlier reviews, and a form to approve it or say it needs work. Reviews now keep the commit they were made on (run `pnpm run db:migrate`). _Why:_ reviewers can approve pages on the site. Nothing reads these approvals into the build yet.
+- **Medium:** A review queue at `/review` for reviewers and Safeguarding Officers: the pages that need a review (never reviewed, needs work, edited since, overdue or due soon), most urgent first, with a **Review** entry in the sidebar. _Why:_ reviewers can see what needs checking. Approving from the queue comes next.
+- **Medium:** The first step of reviewing docs pages on the site: a `reviewer` role, a `doc_review` table (run `pnpm run db:migrate`), a fingerprint of each page so an edit voids its review, and `pnpm run reviews:import` to copy the old log into the table. There are no screens yet, and `reviews.md` still decides what the build shows. _Why:_ reviews should be made by people with the right role on the site, and tied to the exact text they checked.
 - **Medium:** A real account settings page at `/account`: a privacy link, **Clear saved settings** (forgets the day or night choice, so the site follows the computer again), **Sign out**, **Sign out everywhere**, and **Delete my account**. Deleting asks for the password and waits 28 days, with a banner and a **Keep my account** button. A new `account_deletion` table (run `pnpm run db:migrate`) and a script, `pnpm run accounts:purge` (add `--delete` to really delete). _Why:_ members must be able to leave and take their data with them, and a mistake must be undoable.
 - **Low:** The header link now shows the member's avatar and nickname instead of "My profile". `/api/session` now returns the nickname and avatar as well as yes or no. _Why:_ it is clearer who is signed in.
 

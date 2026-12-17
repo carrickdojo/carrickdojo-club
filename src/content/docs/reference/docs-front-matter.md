@@ -12,7 +12,7 @@ tags: [content]
 icon: '📋'
 created: '2026-11-29'
 updated: '2026-12-17'
-revisions: 12
+revisions: 13
 ---
 
 The front matter is the block between the two `---` lines at the top of a docs page. Only `title` is needed. Everything else has a good default. The build checks all of it and reports mistakes.
@@ -53,7 +53,7 @@ Never type `created`, `updated` or `revisions`. Run `pnpm run docs:dates` before
 ## Status
 
 - **needs-review**: finished, but no person has checked it yet. This is the default.
-- **reviewed**: a mentor checked it and logged the review. See [Review a docs page](/docs/how-to/review-a-docs-page).
+- **reviewed**: a mentor checked it and the review is in the log. You don't set this by hand: it follows the review log, and goes back to `needs-review` if the page text is edited. See [Review a docs page](/docs/how-to/review-a-docs-page).
 - **deprecated**: out of date. Set `replacedBy` to point readers at the new page.
 
 ## Published
