@@ -11,8 +11,8 @@ related: [how-it-works/polls, getting-set-up/local-test-session]
 tags: [sessions, content]
 icon: '📅'
 created: '2026-11-29'
-updated: '2026-12-16'
-revisions: 14
+updated: '2026-12-17'
+revisions: 16
 ---
 
 :::warning[This page is out of date]

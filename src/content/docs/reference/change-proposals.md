@@ -9,8 +9,8 @@ published: true
 tags: [polls, content]
 icon: '💡'
 created: '2026-11-24'
-updated: '2026-11-30'
-revisions: 17
+updated: '2026-12-17'
+revisions: 19
 ---
 
 ## Proposal: quiz support for polls

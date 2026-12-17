@@ -11,8 +11,8 @@ related: [how-to/review-a-docs-page, reference/docs-front-matter]
 tags: [content]
 icon: '📄'
 created: '2026-11-29'
-updated: '2026-11-30'
-revisions: 16
+updated: '2026-12-17'
+revisions: 18
 ---
 
 Docs pages are Markdown files. Adding one needs no code.

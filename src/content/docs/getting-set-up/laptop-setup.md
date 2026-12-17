@@ -10,8 +10,8 @@ assisted: true
 tags: [setup, tooling]
 icon: '💻'
 created: '2026-11-29'
-updated: '2026-12-16'
-revisions: 15
+updated: '2026-12-17'
+revisions: 17
 ---
 
 These steps assume Linux. Run each command in the folder shown.

@@ -12,8 +12,8 @@ appliesTo: '3.4'
 tags: [tooling]
 icon: '🧰'
 created: '2026-11-29'
-updated: '2026-12-16'
-revisions: 14
+updated: '2026-12-17'
+revisions: 17
 ---
 
 These are the main tools. The exact versions in the current build are on the [Site information](/docs/reference/site-information) page.

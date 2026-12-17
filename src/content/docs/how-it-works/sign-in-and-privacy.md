@@ -11,8 +11,8 @@ related: [standards/privacy-for-kids, how-it-works/branches-and-deploys]
 tags: [sign-in, privacy]
 icon: '🔑'
 created: '2026-11-29'
-updated: '2026-12-16'
-revisions: 15
+updated: '2026-12-17'
+revisions: 18
 ---
 
 The club site is for children, so we collect as little as possible.

@@ -12,8 +12,8 @@ appliesTo: '3.4'
 tags: [troubleshooting, tooling]
 icon: '🩹'
 created: '2026-11-23'
-updated: '2026-12-16'
-revisions: 20
+updated: '2026-12-17'
+revisions: 23
 ---
 
 ## `Module '"$app/env/private"' has no exported member 'X'`

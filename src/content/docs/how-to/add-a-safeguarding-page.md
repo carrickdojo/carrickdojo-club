@@ -11,8 +11,8 @@ related: [how-to/review-a-docs-page, how-to/add-a-docs-page]
 tags: [content, privacy]
 icon: '🛡️'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 6
+updated: '2026-12-17'
+revisions: 8
 ---
 
 Safeguarding pages are public pages for parents and mentors at `/safeguarding`. They are [content pages](/docs/how-it-works/content-pages): kept apart from the docs, but with the same front matter, review log and badges.

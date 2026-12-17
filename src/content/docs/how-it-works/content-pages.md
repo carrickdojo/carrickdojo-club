@@ -12,8 +12,8 @@ related:
 tags: [content]
 icon: '🗂️'
 created: '2026-11-29'
-updated: '2026-11-29'
-revisions: 3
+updated: '2026-12-17'
+revisions: 7
 ---
 
 All the content lives in `src/content/`, in a folder for each area. Each page is a Markdown file, and its picture sits beside it. The routes are made by hand, only for the areas the site uses, and each one shows its Markdown. The docs, the safeguarding pages, the courses, the welcome message and the charter share the same front matter, review log, badges and dates.

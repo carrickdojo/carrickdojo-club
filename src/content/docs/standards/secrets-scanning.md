@@ -11,8 +11,8 @@ related: [standards/privacy-for-kids, standards/code-standards]
 tags: [tooling, privacy]
 icon: '🔐'
 created: '2026-11-29'
-updated: '2026-12-16'
-revisions: 2
+updated: '2026-12-17'
+revisions: 4
 ---
 
 A **secret** is anything that gives access to something: a password, an API key, a token, the database address, the sign-in secret. If a secret is committed to our repository, anyone can read it, because the repository is public. So we scan for secrets in two places, using a free tool called **gitleaks**.
