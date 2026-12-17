@@ -22,3 +22,13 @@ export function setTheme(theme: Theme): void {
 		// Storage is blocked: nothing to do
 	}
 }
+
+// Forgets the saved choice, so the site follows the computer's setting again
+export function clearTheme(): void {
+	delete document.documentElement.dataset.theme;
+	try {
+		localStorage.removeItem('theme');
+	} catch {
+		// Storage is blocked: nothing to forget
+	}
+}

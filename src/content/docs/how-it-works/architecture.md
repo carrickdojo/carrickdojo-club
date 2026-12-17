@@ -27,7 +27,7 @@ WordPress and its polls plugin are **no longer used** by the site. Polls, sessio
 
 1. A browser asks the club site for a page.
 2. Most pages are built in advance from Markdown files in git, so they need nothing else.
-3. Pages that need to know who you are (`/account`) ask the database, through server code in `src/lib/server/`. That code can never be sent to the browser, and it is where the database address and the sign-in secret are used.
+3. Pages that need to know who you are (such as `/mise`) ask the database, through server code in `src/lib/server/`. That code can never be sent to the browser, and it is where the database address and the sign-in secret are used.
 
 ## What lives where
 
@@ -60,7 +60,7 @@ Every page has the same frame, set up in `src/routes/+layout.svelte`: the header
 The row is filled by one of two layouts. The pages sit in two folders under `src/routes/`, and the folder names in brackets are not part of the address, so `src/routes/(public)/courses/` is still `/courses`.
 
 - **`(public)`** is the home page, docs, courses, safeguarding, the charter, Privacy, About, and the sign-in and sign-up pages. They are built in advance and shared by everyone.
-- **`(member)`** is the signed-in area: `/account` and the pages under it, and the pages added later. Its layout stops anyone who isn't signed in (see `+layout.server.ts` in that folder), so a new page here is protected without extra code. It shows the sidebar beside the page, and reads the sidebar's open/closed state from a cookie on the server.
+- **`(member)`** is the signed-in area: `/mise` (your own pages), `/account` (settings), `/mentor/...` (mentor tools, behind a role check in its own layout) and the pages added later. Its layout stops anyone who isn't signed in (see `+layout.server.ts` in that folder), so a new page here is protected without extra code. It shows the sidebar beside the page, and reads the sidebar's open/closed state from a cookie on the server.
 - **To add a member page:** make a folder in `src/routes/(member)/`, then add a line to `items` in `src/lib/components/AppSidebar.svelte`.
 - **Links:** `resolve()` takes the route name with its group, for example `resolve('/(public)/courses')`. The editor suggests the right names. A member page's own `load` and form actions still check `locals.user`, because they run alongside the layout's check, and a form can be sent without opening the page first.
 

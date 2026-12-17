@@ -5,16 +5,52 @@
 	import { page } from '$app/state';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import AwardIcon from '@lucide/svelte/icons/award';
+	import MedalIcon from '@lucide/svelte/icons/medal';
 	import SettingsIcon from '@lucide/svelte/icons/settings';
 	import TrophyIcon from '@lucide/svelte/icons/trophy';
 	import UserIcon from '@lucide/svelte/icons/user';
 
-	// The pages in the sidebar. To add one, add a line here: its name, an icon, and the route.
+	// Does this member see the Award entry? The layout works it out from the club's rules.
+	let { canAward }: { canAward: boolean } = $props();
+
+	// The pages in the sidebar. To add one, add a line here: its name, an icon and the route.
+	// `forAwarders` shows it only to people who may give out awards. `nested` also highlights it on
+	// the pages inside it (such as the page for one member).
 	const items = [
-		{ title: 'Profile', icon: UserIcon, route: '/(member)/account/profile' },
-		{ title: 'Belts', icon: AwardIcon, route: '/(member)/account/belts' },
-		{ title: 'Achievements', icon: TrophyIcon, route: '/(member)/account/achievements' }
+		{
+			title: 'Profile',
+			icon: UserIcon,
+			route: '/(member)/mise',
+			forAwarders: false,
+			nested: false
+		},
+		{
+			title: 'Belts',
+			icon: AwardIcon,
+			route: '/(member)/mise/belts',
+			forAwarders: false,
+			nested: false
+		},
+		{
+			title: 'Achievements',
+			icon: TrophyIcon,
+			route: '/(member)/mise/achievements',
+			forAwarders: false,
+			nested: false
+		},
+		{
+			title: 'Award',
+			icon: MedalIcon,
+			route: '/(member)/mentor/award',
+			forAwarders: true,
+			nested: true
+		}
 	] as const;
+
+	const visible = $derived(items.filter((item) => !item.forAwarders || canAward));
+
+	const isCurrent = (item: (typeof items)[number]) =>
+		page.route.id === item.route || (item.nested && page.route.id?.startsWith(item.route + '/'));
 </script>
 
 <!-- `absolute h-full` keeps the sidebar inside its row, between the header and footer -->
@@ -23,12 +59,9 @@
 		<Sidebar.Group>
 			<Sidebar.GroupContent>
 				<Sidebar.Menu>
-					{#each items as item (item.title)}
+					{#each visible as item (item.title)}
 						<Sidebar.MenuItem>
-							<Sidebar.MenuButton
-								tooltipContent={item.title}
-								isActive={page.route.id === item.route}
-							>
+							<Sidebar.MenuButton tooltipContent={item.title} isActive={isCurrent(item)}>
 								{#snippet child({ props })}
 									<a href={resolve(item.route)} {...props}>
 										<item.icon />

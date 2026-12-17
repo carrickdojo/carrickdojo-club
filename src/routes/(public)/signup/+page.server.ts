@@ -10,9 +10,9 @@ import type { Actions, PageServerLoad } from './$types';
 const MIN_PASSWORD = 8;
 const MAX_PASSWORD = 128;
 
-// Already signed in? Go to the account page instead of showing the form.
+// Already signed in? Go to your profile instead of showing the form.
 export const load: PageServerLoad = ({ locals }) => {
-	if (locals.user) redirect(303, '/account');
+	if (locals.user) redirect(303, '/mise');
 };
 
 // The form action runs when the form is sent. `fail` sends the person back to the form with a
@@ -61,6 +61,6 @@ export const actions = {
 			return fail(500, { error: 'Sorry, signing up is not working right now.', name, email });
 		}
 
-		redirect(303, '/account');
+		redirect(303, '/mise');
 	}
 } satisfies Actions;

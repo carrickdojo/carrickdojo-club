@@ -68,7 +68,16 @@ const statements = [
 
 	// A ninja holds an achievement only once at a time (a taken-back one does not count)
 	`create unique index if not exists achievement_award_active
-		on achievement_award (user_id, achievement) where revoked_at is null`
+		on achievement_award (user_id, achievement) where revoked_at is null`,
+
+	// A member who has asked to delete their account. The account stays, and can be saved by
+	// cancelling, until `purge_after`. After that the webmaster runs `pnpm run accounts:purge`,
+	// which deletes the account and everything that belongs to it.
+	`create table if not exists account_deletion (
+		user_id text primary key references "user" (id) on delete cascade,
+		requested_at timestamptz not null default now(),
+		purge_after timestamptz not null
+	)`
 ];
 
 const pool = new pg.Pool({ connectionString, max: 1 });

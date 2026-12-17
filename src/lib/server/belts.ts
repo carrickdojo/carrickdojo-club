@@ -11,3 +11,13 @@ export async function getBelts(userId: string): Promise<BeltId[]> {
 	);
 	return rows.map((row) => row.belt).filter(isBelt);
 }
+
+// Gives a member a belt, and records who gave it. If they already hold it, nothing changes and
+// this says so, by returning false.
+export async function awardBelt(userId: string, belt: BeltId, awardedBy: string): Promise<boolean> {
+	const result = await getPool().query(
+		'insert into belt_award (user_id, belt, awarded_by) values ($1, $2, $3) on conflict do nothing',
+		[userId, belt, awardedBy]
+	);
+	return (result.rowCount ?? 0) > 0;
+}

@@ -60,7 +60,7 @@
 				{/each}
 			</ul>
 		{/if}
-		<a href={resolve('/(member)/account')} class="text-sm underline">Back to your account</a>
+		<a href={resolve('/(member)/account')} class="text-sm underline">Account settings</a>
 	</aside>
 
 	<section>
@@ -105,13 +105,13 @@
 		<h2 class="mt-10 mb-4 text-2xl font-bold">My belts</h2>
 		<BeltShelf belts={data.belts} />
 		<p class="mt-3 text-sm">
-			<a href={resolve('/(member)/account/belts')} class="underline">All about belts</a>
+			<a href={resolve('/(member)/mise/belts')} class="underline">All about belts</a>
 		</p>
 
 		<h2 class="mt-10 mb-1 text-2xl font-bold">My achievements</h2>
 		<AchievementList unlocked={data.achievements} />
 		<p class="mt-3 text-sm">
-			<a href={resolve('/(member)/account/achievements')} class="underline">
+			<a href={resolve('/(member)/mise/achievements')} class="underline">
 				All about achievements
 			</a>
 		</p>

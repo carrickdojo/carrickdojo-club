@@ -15,3 +15,17 @@ export async function getAchievements(userId: string): Promise<Unlocked[]> {
 		.filter((row) => findAchievement(row.achievement))
 		.map((row) => ({ id: row.achievement, awardedAt: row.awarded_at.toISOString() }));
 }
+
+// Gives a member an achievement, and records who gave it. If they already hold it, nothing
+// changes and this says so, by returning false.
+export async function awardAchievement(
+	userId: string,
+	achievement: string,
+	awardedBy: string
+): Promise<boolean> {
+	const result = await getPool().query(
+		'insert into achievement_award (user_id, achievement, awarded_by) values ($1, $2, $3) on conflict do nothing',
+		[userId, achievement, awardedBy]
+	);
+	return (result.rowCount ?? 0) > 0;
+}

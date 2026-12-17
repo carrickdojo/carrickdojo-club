@@ -7,7 +7,9 @@
 	import { fly } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import roundel from '#lib/assets/coderdojo-roundel.svg';
+	import Avatar from '#lib/components/Avatar.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import type { AvatarConfig } from '#lib/avatar.ts';
 
 	// Are email accounts switched on? The layout tells us (see src/routes/+layout.server.ts).
 	let { accounts }: { accounts: boolean } = $props();
@@ -16,16 +18,23 @@
 	// so a signed-in person never sees "Sign in" flash up first.
 	let signedIn = $state<boolean | 'unknown'>('unknown');
 
+	// The nickname and avatar to show once signed in (until they arrive, the link just says so)
+	let me = $state<{ nickname: string; avatar: AvatarConfig }>();
+
 	// Most pages are built in advance, so they can't know who is looking. After the page loads we
 	// ask the site, and the answer comes from the sign-in cookie. If the answer doesn't come, the
 	// account links just stay hidden.
 	$effect(() => {
 		if (!accounts) return;
 		const controller = new AbortController();
-		fetch(resolve('/account/status'), { signal: controller.signal })
+		fetch(resolve('/api/session'), { signal: controller.signal })
 			.then((response) => (response.ok ? response.json() : null))
-			.then((answer: { signedIn: boolean } | null) => {
-				if (answer) signedIn = answer.signedIn;
+			.then((answer: { signedIn: boolean; nickname?: string; avatar?: AvatarConfig } | null) => {
+				if (!answer) return;
+				signedIn = answer.signedIn;
+				if (answer.nickname && answer.avatar) {
+					me = { nickname: answer.nickname, avatar: answer.avatar };
+				}
 			})
 			.catch(() => {});
 		// If the header goes away before the answer arrives, stop waiting
@@ -108,8 +117,8 @@
 				{#if signedIn === false}
 					<a
 						in:fly={slideIn()}
-						href={resolve('/(public)/account/signin')}
-						aria-current={isActive('/account/signin') ? 'page' : undefined}
+						href={resolve('/(public)/signin')}
+						aria-current={isActive('/signin') ? 'page' : undefined}
 						class={linkClass}
 					>
 						<Icon name="signin" class={iconClass} />
@@ -117,8 +126,8 @@
 					</a>
 					<a
 						in:fly={slideIn()}
-						href={resolve('/(public)/account/signup')}
-						aria-current={isActive('/account/signup') ? 'page' : undefined}
+						href={resolve('/(public)/signup')}
+						aria-current={isActive('/signup') ? 'page' : undefined}
 						class="flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 font-semibold text-bg shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 					>
 						<Icon name="signup" class="size-5" />
@@ -127,12 +136,18 @@
 				{:else if signedIn === true}
 					<a
 						in:fly={slideIn()}
-						href={resolve('/(member)/account')}
-						aria-current={page.url.pathname === '/account' ? 'page' : undefined}
+						href={resolve('/(member)/mise')}
+						aria-current={page.url.pathname === '/mise' ? 'page' : undefined}
+						aria-label={me ? `My profile (${me.nickname})` : undefined}
 						class={linkClass}
 					>
-						<Icon name="account" class={iconClass} />
-						Account
+						{#if me}
+							<Avatar avatar={me.avatar} class="size-7" />
+							<span class="max-w-32 truncate">{me.nickname}</span>
+						{:else}
+							<Icon name="account" class={iconClass} />
+							My profile
+						{/if}
 					</a>
 				{/if}
 			</div>

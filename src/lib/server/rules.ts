@@ -1,0 +1,51 @@
+// The club's rules about awards, in one place. Server code only.
+//
+// Today the rules are the defaults below. Later the club settings pages will let the committee
+// change them, and `getRules` will read them from the database instead. Nothing that asks the
+// rules (the award pages, the sidebar) will need to change when that happens.
+//
+// Not a rule, so not here: nobody can ever award themselves. That is a safeguarding rule, and it is
+// written into the award code itself.
+import { error } from '@sveltejs/kit';
+import type { RoleId } from '#lib/roles.ts';
+import { getRoles } from '#lib/server/roles.ts';
+
+export type AwardKind = 'belt' | 'achievement';
+
+export type Rules = {
+	// Which roles may give out each kind of award
+	awardBelts: RoleId[];
+	awardAchievements: RoleId[];
+};
+
+const DEFAULTS: Rules = {
+	awardBelts: ['mentor', 'technical-mentor'],
+	awardAchievements: ['mentor', 'technical-mentor']
+};
+
+// The rules as they stand now (it returns a promise because it will read the database later)
+export function getRules(): Promise<Rules> {
+	return Promise.resolve(DEFAULTS);
+}
+
+// Can this member give out awards? Pass a kind to ask about just belts or just achievements.
+export async function canAward(userId: string, kind?: AwardKind): Promise<boolean> {
+	const [rules, roles] = await Promise.all([getRules(), getRoles(userId)]);
+	const allowed =
+		kind === 'belt'
+			? rules.awardBelts
+			: kind === 'achievement'
+				? rules.awardAchievements
+				: [...rules.awardBelts, ...rules.awardAchievements];
+	return roles.some((role) => allowed.includes(role));
+}
+
+// Stops the request with "not found" unless the member may give out awards. Every award page and
+// action calls this, because a page's load and an action run on their own, not only after the layout.
+export async function requireAwarder(
+	user: { id: string } | undefined,
+	kind?: AwardKind
+): Promise<{ id: string }> {
+	if (!user || !(await canAward(user.id, kind))) error(404, 'Not found');
+	return user;
+}

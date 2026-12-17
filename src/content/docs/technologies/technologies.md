@@ -38,7 +38,7 @@ These are the main tools. The exact versions in the current build are on the [Si
 ## Learning
 
 - The SvelteKit and Svelte tutorials at svelte.dev are the best place to start.
-- Read the code in `src/routes/(public)/account/signin/` for a small, real example of a page with a form.
+- Read the code in `src/routes/(public)/signin/` for a small, real example of a page with a form.
 - Check the docs for the **version we use**. Svelte 5 and SvelteKit 3 are different from older versions, and older tutorials may not apply.
 
 ## Choosing something new

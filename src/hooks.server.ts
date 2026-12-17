@@ -12,8 +12,18 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const accounts = !building && accountsReady();
 	const path = event.url.pathname;
 
-	// While accounts are off, the account pages don't exist, so nobody can open them or send them a form
-	if (!accounts && (path === '/account' || path.startsWith('/account/'))) error(404, 'Not found');
+	// The pages that only make sense with accounts: everything in the (member) folder, the sign-in
+	// and sign-up pages, and the check for who is signed in. We go by the route's name, not its
+	// address, so a new page in (member) is covered without being added to a list here.
+	const routeId = event.route.id ?? '';
+	const accountRoute =
+		routeId.startsWith('/(member)') ||
+		routeId === '/(public)/signin' ||
+		routeId === '/(public)/signup' ||
+		routeId === '/api/session';
+
+	// While accounts are off, these pages don't exist, so nobody can open them or send them a form
+	if (!accounts && accountRoute) error(404, 'Not found');
 	if (accounts) {
 		// Only ask the database who this is when the visitor has a sign-in cookie. Most visitors
 		// don't, so the rest of the site stays as fast as before. The name ends the same way with or
@@ -41,7 +51,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		: await resolve(event);
 
 	// Never cache anything personal: a cached page could show one child's sign-in to another
-	if (event.locals.user || path.startsWith('/account') || path.startsWith('/api/auth')) {
+	if (event.locals.user || accountRoute || path.startsWith('/api/auth')) {
 		response.headers.set('Cache-Control', 'private, no-store');
 	}
 

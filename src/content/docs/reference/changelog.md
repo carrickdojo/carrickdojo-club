@@ -17,6 +17,11 @@ Each entry records what changed, why, and how important it was.
 
 Impact levels: **Critical** (security or site down) · **High** (broken feature) · **Medium** (new feature or improvement) · **Low** (cosmetic, tidy-up)
 
+## 2026-12-17
+
+- **Medium:** A real account settings page at `/account`: a privacy link, **Clear saved settings** (forgets the day or night choice, so the site follows the computer again), **Sign out**, **Sign out everywhere**, and **Delete my account**. Deleting asks for the password and waits 28 days, with a banner and a **Keep my account** button. A new `account_deletion` table (run `pnpm run db:migrate`) and a script, `pnpm run accounts:purge` (add `--delete` to really delete). _Why:_ members must be able to leave and take their data with them, and a mistake must be undoable.
+- **Low:** The header link now shows the member's avatar and nickname instead of "My profile". `/api/session` now returns the nickname and avatar as well as yes or no. _Why:_ it is clearer who is signed in.
+
 ## 2026-12-16
 
 - **Medium:** A new header: icons, a sliding underline on the current page, a sticky bar, and **Sign in** and **Sign up** links on the right, or **Account** once signed in. They only show while email accounts are on. The **Polls** link is gone, because polls and session codes are being retired. A new `/account/status` address tells the header whether someone is signed in, with a yes or a no only. _Why:_ the club is moving from codes to accounts, and people need to find sign-in from every page.
@@ -36,6 +41,8 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 - **Medium:** Privacy and About pages at `/privacy` and `/about`, written as drafts. They stay unpublished until the Safeguarding Officer (Privacy) and the mentors (About) have read them, and the footer shows their icons only once they are published.
 - **Medium:** Belts and Achievements have their own pages, `/account/belts` and `/account/achievements`, in the sidebar. The profile still shows both as a summary.
 - **Low:** The theme choice is kept in the browser under the name `theme`. It is described in the privacy docs.
+- **High:** The account addresses were tidied: sign-in and sign-up are now `/signin` and `/signup`, your own pages are `/mise`, `/mise/belts` and `/mise/achievements` ("mise" is Irish for "me"), `/account` is for settings only, and the "who is signed in" check is `/api/session`. The header link is now "My profile". Pages in `(member)` are switched off by route name when accounts are off, so a new member page is covered automatically. _Why:_ one consistent plan for addresses before more pages are added.
+- **High:** Mentors can give belts and achievements at `/mentor/award`: choose a member by nickname and avatar, then an award they don't have yet. Each award records who gave it. Only the roles named in the club's rules (today `mentor` and `technical-mentor`) see the Award entry in the sidebar or can open the page, and nobody can award themselves. The rules are kept in one file, ready for the club settings pages to change later. _Why:_ awards no longer need the webmaster to run a script.
 
 ## 2026-11-29
 

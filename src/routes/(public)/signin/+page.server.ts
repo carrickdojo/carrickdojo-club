@@ -6,9 +6,9 @@ import { getAuth } from '#lib/server/auth.ts';
 import { formText } from '#lib/server/helpers.ts';
 import type { Actions, PageServerLoad } from './$types';
 
-// Already signed in? Go to the account page instead of showing the form.
+// Already signed in? Go to your profile instead of showing the form.
 export const load: PageServerLoad = ({ locals }) => {
-	if (locals.user) redirect(303, '/account');
+	if (locals.user) redirect(303, '/mise');
 };
 
 // The form action runs when the form is sent. We send back the email, but never the password.
@@ -38,6 +38,6 @@ export const actions = {
 			return fail(500, { error: 'Sorry, signing in is not working right now.', email });
 		}
 
-		redirect(303, '/account');
+		redirect(303, '/mise');
 	}
 } satisfies Actions;

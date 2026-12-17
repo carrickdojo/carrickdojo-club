@@ -16,6 +16,6 @@
 	<h1 class="mb-2 text-3xl font-bold">Achievements</h1>
 	<AchievementList unlocked={data.achievements} />
 	<p class="mt-6 text-sm">
-		<a href={resolve('/(member)/account/profile')} class="underline">Back to your profile</a>
+		<a href={resolve('/(member)/mise')} class="underline">Back to your profile</a>
 	</p>
 </div>

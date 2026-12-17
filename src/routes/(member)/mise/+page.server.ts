@@ -11,7 +11,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 // Not signed in? Go to the sign-in page. Otherwise show the profile.
 export const load: PageServerLoad = async ({ locals }) => {
-	if (!locals.user) redirect(303, '/account/signin');
+	if (!locals.user) redirect(303, '/signin');
 	return {
 		profile: await getProfile(locals.user),
 		roles: await getRoles(locals.user.id),
@@ -24,7 +24,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 // friendly message and what they typed.
 export const actions = {
 	save: async ({ request, locals }) => {
-		if (!locals.user) redirect(303, '/account/signin');
+		if (!locals.user) redirect(303, '/signin');
 
 		const data = await request.formData();
 		const nickname = formText(data, 'nickname').trim();
@@ -39,7 +39,7 @@ export const actions = {
 
 	// The avatar picker sends the four choices. cleanAvatar drops anything that is not on our lists.
 	avatar: async ({ request, locals }) => {
-		if (!locals.user) redirect(303, '/account/signin');
+		if (!locals.user) redirect(303, '/signin');
 
 		const data = await request.formData();
 		const avatar = cleanAvatar({

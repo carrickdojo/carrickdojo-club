@@ -67,14 +67,14 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 
 ## Email accounts
 
-- Better Auth, in `src/lib/server/`, with accounts stored in Neon. The pages are under `/account`. They are **off** unless `DATABASE_URL` and `BETTER_AUTH_SECRET` are set, and on a deployed site also `BETTER_AUTH_URL` and `ACCOUNTS_ENABLED=true`.
+- Better Auth, in `src/lib/server/`, with accounts stored in Neon. The pages are `/signin`, `/signup`, `/mise` (your own pages), `/account` (settings) and later `/members/[id]` and `/mentor/...`. They are **off** unless `DATABASE_URL` and `BETTER_AUTH_SECRET` are set, and on a deployed site also `BETTER_AUTH_URL` and `ACCOUNTS_ENABLED=true`.
 - Never switch accounts on for the live site without the Safeguarding Officer's agreement.
-- `pnpm run auth:migrate` makes Better Auth's tables, then `pnpm run db:migrate` makes the club's own (such as `profile`). Both read `.env.local`, which git ignores. `pnpm run roles:grant <email> <role>` and `roles:end` give and end roles (listed in `src/lib/roles.ts`). `pnpm run belts:award <email> <belt>` and `belts:revoke` do the same for belts (`src/lib/belts.ts`). `pnpm run achievements:award <email> <id>` and `achievements:revoke` do the same for achievements (`src/content/achievements.json`).
+- `pnpm run auth:migrate` makes Better Auth's tables, then `pnpm run db:migrate` makes the club's own (such as `profile`). Both read `.env.local`, which git ignores. `pnpm run roles:grant <email> <role>` and `roles:end` give and end roles (listed in `src/lib/roles.ts`). `pnpm run belts:award <email> <belt>` and `belts:revoke` do the same for belts (`src/lib/belts.ts`). `pnpm run achievements:award <email> <id>` and `achievements:revoke` do the same for achievements (`src/content/achievements.json`). `pnpm run accounts:purge` lists accounts whose 28-day deletion wait is over; add `--delete` to remove them.
 
 ## Interface components
 
 - UI parts come from shadcn-svelte (Bits UI and Tailwind), copied into `src/lib/components/ui/`. Add more with `pnpm dlx shadcn-svelte@latest add <name>` (config in `components.json`). That folder is generated: Prettier and ESLint skip it, so don't reformat it.
-- Pages are in two layouts: `src/routes/(public)/` and `src/routes/(member)/`. Put signed-in pages in `(member)`. `resolve()` needs the group in the route name, e.g. `resolve('/(public)/courses')`.
+- Pages are in two layouts: `src/routes/(public)/` and `src/routes/(member)/`. Put signed-in pages in `(member)`. `resolve()` needs the group in the route name, e.g. `resolve('/(public)/courses')`. Addresses: `/mise/...` is always the signed-in person's own pages, `/account/...` is settings and personal data, `/mentor/...` is mentor tools (its layout checks the role; each page's `load` and actions check it again, and awards are never given to yourself), and `/api/...` is for the site's own data calls. Account pages are switched off by route name in `src/hooks.server.ts`, not by address.
 - Every page sits in a frame: header on top, footer at the bottom, and only `main` scrolls (`src/lib/components/ScrollMain.svelte`). Don't use `min-h-dvh` or `h-screen` inside a page, and don't put `<main>` in a page. To scroll to the top or to a heading, scroll that box, not the window.
 - Our `muted` and `accent` colours are text and brand colours, so shadcn's `bg-muted` and `bg-accent` look different from stock. Check them when you add a component.
 

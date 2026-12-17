@@ -1,40 +1,148 @@
 <script lang="ts">
-	// The account page: the signed-in person's name and email, a link to their profile, and a
-	// sign-out button.
+	// The account settings page: who is signed in, the privacy link, clearing what this browser has
+	// saved, signing out, and (in red) deleting the account.
 	import { resolve } from '$app/paths';
+	import { SIDEBAR_COOKIE_NAME } from '#lib/components/ui/sidebar/constants.js';
+	import { clearTheme } from '#lib/theme.ts';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
+
+	// The day the account will be deleted, written for people (Irish style)
+	let deletionDay = $derived(
+		data.deletion
+			? new Date(data.deletion).toLocaleDateString('en-IE', {
+					day: 'numeric',
+					month: 'long',
+					year: 'numeric',
+					timeZone: 'Europe/Dublin'
+				})
+			: undefined
+	);
+
+	// Forgets what this browser saved for the site: the day or night choice and whether the sidebar
+	// is open. It does not sign you out.
+	let cleared = $state(false);
+	function clearSaved() {
+		clearTheme();
+		document.cookie = `${SIDEBAR_COOKIE_NAME}=; path=/; max-age=0`;
+		cleared = true;
+	}
+
+	const buttonClass = 'rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90';
+	const quietButtonClass =
+		'rounded border border-muted/50 px-5 py-2 font-semibold hover:border-accent';
+	const h2Class = 'mb-2 text-xl font-bold';
 </script>
 
 <svelte:head>
-	<title>Your account | CarrickDojo Club</title>
+	<title>Account settings | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-sm p-6">
-	<h1 class="mb-4 text-3xl font-bold">Your account</h1>
+<div class="mx-auto w-full max-w-xl space-y-8 p-6">
+	<h1 class="text-3xl font-bold">Account settings</h1>
 
-	<dl class="mb-6 space-y-2">
-		<div>
-			<dt class="text-sm text-muted">Name</dt>
-			<dd class="font-semibold">{data.user.name}</dd>
-		</div>
-		<div>
-			<dt class="text-sm text-muted">Email</dt>
-			<dd class="font-semibold">{data.user.email}</dd>
-		</div>
-	</dl>
+	<section>
+		<h2 class={h2Class}>You</h2>
+		<dl class="space-y-2">
+			<div>
+				<dt class="text-sm text-muted">Name</dt>
+				<dd class="font-semibold">{data.user.name}</dd>
+			</div>
+			<div>
+				<dt class="text-sm text-muted">Email</dt>
+				<dd class="font-semibold">{data.user.email}</dd>
+			</div>
+		</dl>
+	</section>
 
-	<p class="mb-6">
-		<a href={resolve('/(member)/account/profile')} class="underline">Your profile</a>
-	</p>
+	<section>
+		<h2 class={h2Class}>Privacy</h2>
+		<p>
+			Read what this site keeps about you, in
+			<!-- The Privacy page links only once it is published (the layout works that out) -->
+			{#if data.footer.privacy}
+				<a href={resolve('/(public)/privacy')} class="underline">our privacy page</a>.
+			{:else}
+				<a
+					href={resolve('/(public)/docs/[...slug]', { slug: 'standards/privacy-for-kids' })}
+					class="underline"
+				>
+					Privacy for kids
+				</a>.
+			{/if}
+		</p>
+	</section>
 
-	<form method="POST" action="?/signout">
-		<button
-			type="submit"
-			class="rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90"
-		>
-			Sign out
+	<section>
+		<h2 class={h2Class}>This browser</h2>
+		<p class="mb-3">
+			The site remembers your day or night choice and whether the sidebar is open. This forgets
+			both. You stay signed in.
+		</p>
+		<button type="button" onclick={clearSaved} class={quietButtonClass}>
+			Clear saved settings
 		</button>
-	</form>
+		{#if cleared}
+			<p role="status" class="mt-2 text-sm font-semibold">Cleared.</p>
+		{/if}
+	</section>
+
+	<section>
+		<h2 class={h2Class}>Sign out</h2>
+		<div class="flex flex-wrap gap-3">
+			<form method="POST" action="?/signout">
+				<button type="submit" class={buttonClass}>Sign out</button>
+			</form>
+			<form method="POST" action="?/signoutAll">
+				<button type="submit" class={quietButtonClass}>Sign out everywhere</button>
+			</form>
+		</div>
+		<p class="mt-2 text-sm text-muted">
+			"Everywhere" ends every sign-in on every device, such as a phone or a computer you used once.
+		</p>
+	</section>
+
+	<section class="rounded border-2 border-red-600 p-5">
+		<h2 class="mb-2 text-xl font-bold text-red-600">Delete my account</h2>
+
+		{#if deletionDay}
+			<p class="mb-3 font-semibold">Your account will be deleted on {deletionDay}.</p>
+			<p class="mb-3">Until then nothing is lost. If you change your mind, cancel now.</p>
+			<form method="POST" action="?/cancelDelete">
+				<button type="submit" class={buttonClass}>Keep my account</button>
+			</form>
+		{:else}
+			<p class="mb-2">
+				This deletes your account and everything on it: your profile, avatar, belts, achievements
+				and roles. Awards you gave to other members stay, without your name.
+			</p>
+			<p class="mb-4">
+				You have {data.graceDays} days to change your mind. Until then you can still sign in and cancel.
+				After that it cannot be undone.
+			</p>
+			<form method="POST" action="?/requestDelete" class="space-y-3">
+				<div class="space-y-1">
+					<label for="password" class="block font-semibold">Your password</label>
+					<input
+						id="password"
+						name="password"
+						type="password"
+						autocomplete="current-password"
+						required
+						class="w-full rounded border border-muted/50 bg-bg px-3 py-2"
+					/>
+				</div>
+				{#if form?.deleteError}
+					<p role="alert" class="text-sm font-semibold text-red-600">{form.deleteError}</p>
+				{/if}
+				<button
+					type="submit"
+					class="rounded bg-red-700 px-5 py-2 font-semibold text-white hover:opacity-90"
+				>
+					Delete my account
+				</button>
+			</form>
+		{/if}
+	</section>
 </div>

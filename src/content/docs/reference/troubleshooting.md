@@ -29,7 +29,7 @@ The types for `$app/env/private` are generated from `src/env.ts`. After adding o
 
 TypeScript needs `src/md.d.ts`, which declares `.md` imports as Svelte components. Restart the Svelte language server after adding it.
 
-## `/account/signup` says "not found"
+## `/signup` says "not found"
 
 Email accounts are switched off. On a laptop, `DATABASE_URL` and `BETTER_AUTH_SECRET` must be in `.env.local`. On a deployed site, accounts also need `BETTER_AUTH_URL` and `ACCOUNTS_ENABLED=true`. See [Branches and deploys](/docs/how-it-works/branches-and-deploys).
 
