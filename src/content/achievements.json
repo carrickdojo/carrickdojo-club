@@ -1,0 +1,82 @@
+{
+	"categories": [
+		{ "id": "coding", "label": "Coding" },
+		{ "id": "creativity", "label": "Creativity" },
+		{ "id": "teamwork", "label": "Teamwork" },
+		{ "id": "helping", "label": "Helping others" },
+		{ "id": "club", "label": "Club life" }
+	],
+	"achievements": [
+		{
+			"id": "welcome",
+			"title": "Welcome to the Dojo",
+			"description": "Came to your first session.",
+			"category": "club",
+			"icon": "shield"
+		},
+		{
+			"id": "first-project",
+			"title": "First project",
+			"description": "Finished your very first project.",
+			"category": "coding",
+			"icon": "rocket"
+		},
+		{
+			"id": "bug-squasher",
+			"title": "Bug squasher",
+			"description": "Found a bug in your code and fixed it.",
+			"category": "coding",
+			"icon": "bug"
+		},
+		{
+			"id": "curious-coder",
+			"title": "Curious coder",
+			"description": "Asked a great question or tried something new.",
+			"category": "coding",
+			"icon": "lightbulb"
+		},
+		{
+			"id": "game-maker",
+			"title": "Game maker",
+			"description": "Made a game that someone else played.",
+			"category": "creativity",
+			"icon": "game"
+		},
+		{
+			"id": "sound-designer",
+			"title": "Sound designer",
+			"description": "Added your own music or sound to a project.",
+			"category": "creativity",
+			"icon": "music"
+		},
+		{
+			"id": "team-player",
+			"title": "Team player",
+			"description": "Built something together with another ninja.",
+			"category": "teamwork",
+			"icon": "puzzle"
+		},
+		{
+			"id": "helped-a-new-ninja",
+			"title": "Helped a new ninja",
+			"description": "Showed a new ninja the ropes.",
+			"category": "helping",
+			"icon": "heart"
+		},
+		{
+			"id": "showed-it-off",
+			"title": "Showed it off",
+			"description": "Presented a project to the Dojo.",
+			"category": "club",
+			"icon": "trophy"
+		},
+		{
+			"id": "view-source",
+			"title": "Secret: view source",
+			"description": "Found the hidden message in the club site's code.",
+			"category": "coding",
+			"icon": "code",
+			"secret": true
+		}
+	]
+}

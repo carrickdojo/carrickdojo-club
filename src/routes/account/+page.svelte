@@ -1,5 +1,7 @@
 <script lang="ts">
-	// The account page: the signed-in person's name and email, and a sign-out button.
+	// The account page: the signed-in person's name and email, a link to their profile, and a
+	// sign-out button.
+	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -22,6 +24,10 @@
 			<dd class="font-semibold">{data.user.email}</dd>
 		</div>
 	</dl>
+
+	<p class="mb-6">
+		<a href={resolve('/account/profile')} class="underline">Your profile</a>
+	</p>
 
 	<form method="POST" action="?/signout">
 		<button

@@ -64,7 +64,7 @@ export interface ContentMeta {
 	// Defaults: volatility 'medium', status 'needs-review'
 	volatility: (typeof VOLATILITIES)[number];
 	status: (typeof STATUSES)[number];
-	// Only a published page is shown on the live site. Default: false. `npm run dev` shows all.
+	// Only a published page is shown on the live site. Default: false. `pnpm run dev` shows all.
 	published: boolean;
 	// Who must review the page. Default: the section's approver, or a mentor.
 	approver: Approver;
@@ -72,10 +72,10 @@ export interface ContentMeta {
 	audience: Audience;
 	// True if the page set its own audience
 	audienceSet: boolean;
-	// Dates as 'YYYY-MM-DD'. Fill them in with `npm run docs:dates`.
+	// Dates as 'YYYY-MM-DD'. Fill them in with `pnpm run docs:dates`.
 	created?: string;
 	updated?: string;
-	// How many times the page has been changed. Fill it in with `npm run docs:dates`.
+	// How many times the page has been changed. Fill it in with `pnpm run docs:dates`.
 	revisions?: number;
 	tags?: string[];
 	icon?: string;
@@ -237,7 +237,7 @@ function parsePage(slug: string, meta: unknown, section: SectionConfig): Content
 		if (typeof value === 'string' && DATE.test(value) && !Number.isNaN(Date.parse(value))) {
 			return value;
 		}
-		warn(`"${slug}" has no ${name} date (run: npm run docs:dates)`);
+		warn(`"${slug}" has no ${name} date (run: pnpm run docs:dates)`);
 		return undefined;
 	};
 	const created = date('created');
@@ -252,7 +252,7 @@ function parsePage(slug: string, meta: unknown, section: SectionConfig): Content
 		if (Number.isInteger(record.revisions) && (record.revisions as number) > 0) {
 			revisions = record.revisions as number;
 		} else {
-			warn(`"${slug}" has a bad revisions count (run: npm run docs:dates)`);
+			warn(`"${slug}" has a bad revisions count (run: pnpm run docs:dates)`);
 		}
 	}
 
@@ -476,10 +476,10 @@ const everyPage = parsed
 
 export type Page = (typeof everyPage)[number];
 
-// A page that isn't published is only shown in `npm run dev`, never on the live site
+// A page that isn't published is only shown in `pnpm run dev`, never on the live site
 export const isVisible = (page: Page): boolean => import.meta.env.DEV || page.published;
 
-// Every page, published or not. For the people who look after the site, in `npm run dev`.
+// Every page, published or not. For the people who look after the site, in `pnpm run dev`.
 export const allPages = everyPage;
 
 const visible = everyPage.filter(isVisible);

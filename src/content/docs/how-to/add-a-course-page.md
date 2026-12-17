@@ -39,11 +39,11 @@ Use `menuTitle` for the short name in the menu, such as `Ninja guide`, and `audi
 
 1. Make a file in `src/content/courses/` with the front matter described in [Docs front matter](/docs/reference/docs-front-matter). Leave `published: false` until it is reviewed. `tags`, `tracks` and `appliesTo` aren't needed. Don't put a colon in the `title`, because YAML reads it wrongly.
 2. Write it in Markdown. Don't put curly braces in normal text.
-3. Run `npm run docs:dates` to fill in the dates and revisions.
+3. Run `pnpm run docs:dates` to fill in the dates and revisions.
 
 ## Making it look good
 
-These mdsvex features are switched on. The VS Code preview doesn't draw them, so check them with `npm run dev`.
+These mdsvex features are switched on. The VS Code preview doesn't draw them, so check them with `pnpm run dev`.
 
 - **A callout:** `:::tip[Title]`, then the text, then `:::` on a line of its own. The kinds are `note`, `tip`, `important`, `warning` and `caution`.
 - **A contents list:** `::toc[On this page]` on a line of its own.
@@ -67,4 +67,4 @@ A course page needs a mentor's review before it can be published. Log it in `src
   outcome: ok
 ```
 
-Then set the page's `status` to `reviewed` and `published` to `true`. A published page with no mentor review stops the production build, and only gives a warning in `npm run dev`. See [Review a docs page](/docs/how-to/review-a-docs-page) for the rest.
+Then set the page's `status` to `reviewed` and `published` to `true`. A published page with no mentor review stops the production build, and only gives a warning in `pnpm run dev`. See [Review a docs page](/docs/how-to/review-a-docs-page) for the rest.

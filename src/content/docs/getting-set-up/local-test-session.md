@@ -23,7 +23,7 @@ Polls only work during a session, and sign-in codes only work on their own day. 
 
 ## 1. The site: nothing to do
 
-When you run `npm run dev`, **every date counts as a full-day session**. A production build uses the real schedule. See [Sessions](/docs/how-it-works/sessions).
+When you run `pnpm run dev`, **every date counts as a full-day session**. A production build uses the real schedule. See [Sessions](/docs/how-it-works/sessions).
 
 ## 2. A poll dated today
 
@@ -56,12 +56,12 @@ Open http://localhost:5173/signin and sign in:
 
 ## If sign-in fails
 
-| Message                                   | Cause                                                                 |
-| ----------------------------------------- | --------------------------------------------------------------------- |
-| That code isn't valid for today's session | WordPress has no codes for today, or the code was mistyped            |
-| Codes only work on the day of the session | The code is for a different date                                      |
-| Polls are not set up yet                  | `DOJO_POLLING_SECRET` is missing or doesn't match                     |
-| There's no session today                  | You are on a production build on a non-session day, not `npm run dev` |
+| Message                                   | Cause                                                                  |
+| ----------------------------------------- | ---------------------------------------------------------------------- |
+| That code isn't valid for today's session | WordPress has no codes for today, or the code was mistyped             |
+| Codes only work on the day of the session | The code is for a different date                                       |
+| Polls are not set up yet                  | `DOJO_POLLING_SECRET` is missing or doesn't match                      |
+| There's no session today                  | You are on a production build on a non-session day, not `pnpm run dev` |
 
 The first one is the most common. Check the **Sessions** table on the Polls page to see which dates have codes.
 

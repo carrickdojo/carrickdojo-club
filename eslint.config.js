@@ -1,4 +1,4 @@
-// ESLint finds mistakes and unsafe code. `npm run lint` runs it. The settings below are the
+// ESLint finds mistakes and unsafe code. `pnpm run lint` runs it. The settings below are the
 // SvelteKit defaults plus type-aware rules, which use TypeScript's knowledge of our types.
 import prettier from 'eslint-config-prettier';
 import path from 'node:path';

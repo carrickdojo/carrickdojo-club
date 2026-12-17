@@ -20,11 +20,18 @@
 		"format": "prettier --write .",
 		"docs:dates": "node scripts/docs.mjs dates",
 		"docs:new": "node scripts/docs.mjs new",
-		"verify": "npm run docs:dates && npm run check && npm run lint && npm run build",
+		"verify": "pnpm run docs:dates && pnpm run check && pnpm run lint && pnpm run build",
 		"check:content": "node scripts/check-content.mjs",
 		"check:build": "node scripts/check-build.mjs",
 		"hooks:install": "git config core.hooksPath scripts/hooks",
-		"auth:migrate": "node --env-file=.env.local scripts/auth-migrate.mjs"
+		"auth:migrate": "node --env-file=.env.local scripts/auth-migrate.mjs",
+		"db:migrate": "node --env-file=.env.local scripts/db-migrate.mjs",
+		"roles:grant": "node --env-file=.env.local scripts/roles.mjs grant",
+		"roles:end": "node --env-file=.env.local scripts/roles.mjs end",
+		"belts:award": "node --env-file=.env.local scripts/belts.mjs award",
+		"belts:revoke": "node --env-file=.env.local scripts/belts.mjs revoke",
+		"achievements:award": "node --env-file=.env.local scripts/achievements.mjs award",
+		"achievements:revoke": "node --env-file=.env.local scripts/achievements.mjs revoke"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

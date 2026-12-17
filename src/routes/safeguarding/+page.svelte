@@ -3,7 +3,7 @@
 	import { sectionConfig, sectionPages } from '#lib/content.ts';
 
 	// The landing page: a card for each page in src/content/safeguarding.
-	// Only visible pages are listed. Unpublished ones appear only in `npm run dev`.
+	// Only visible pages are listed. Unpublished ones appear only in `pnpm run dev`.
 	const config = sectionConfig('safeguarding');
 	const items = sectionPages('safeguarding');
 

@@ -47,9 +47,9 @@ For what each setting means, see [Polls](/docs/how-it-works/polls). This page is
    ```
 
 4. **Give every poll a unique `id`** across all poll files. Use lowercase letters, numbers and hyphens, with at least one letter.
-5. **Save and look at it.** With `npm run dev` running, open `/polls/club-name`.
-6. **Run the checks:** `npm run check` and `npm run lint`.
-7. **Run `npm run build`.** It makes sure the poll passes the build's checks.
+5. **Save and look at it.** With `pnpm run dev` running, open `/polls/club-name`.
+6. **Run the checks:** `pnpm run check` and `pnpm run lint`.
+7. **Run `pnpm run build`.** It makes sure the poll passes the build's checks.
 8. **Add a changelog entry** in `src/content/docs/reference/changelog.md`.
 
 ## Opening times

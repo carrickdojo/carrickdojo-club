@@ -19,36 +19,36 @@ The front matter is the block between the two `---` lines at the top of a docs p
 
 ## The settings
 
-| Setting       | What it is                                                               | Default        |
-| ------------- | ------------------------------------------------------------------------ | -------------- |
-| `title`       | The page title. **Required**                                             |                |
-| `description` | One line saying what the page is for                                     | none           |
-| `order`       | Sorts the page inside its section. Lower comes first                     | `99`           |
-| `level`       | `beginner`, `intermediate` or `advanced`                                 | none           |
-| `volatility`  | How quickly the page goes out of date: `low`, `medium` or `high`         | `medium`       |
-| `status`      | `needs-review`, `reviewed` or `deprecated`                               | `needs-review` |
-| `published`   | `true` to show the page on the live site. `npm run dev` shows every page | `false`        |
-| `approver`    | Who must review it: `mentor` or `safeguarding-officer`                   | the section's  |
-| `audience`    | Who it is for: `ninja`, `parent`, `mentor`, `web-team` or `everyone`     | the section's  |
-| `menuTitle`   | A shorter name for the menu                                              | the `title`    |
-| `image`       | A picture in the page's folder, such as `./photo.webp`                   | none           |
-| `imageAlt`    | What the picture shows, for people who can't see it. Needed with `image` | none           |
-| `source`      | The address the text comes from, if it is not ours                       | none           |
-| `license`     | The permission to use that text, and the date it was given               | none           |
-| `tags`        | A list of tags from `src/content/docs/tags.ts`                           | none           |
-| `icon`        | One emoji shown with the page                                            | none           |
-| `tracks`      | The tool the page is written against. See `src/content/docs/tracks.ts`   | none           |
-| `appliesTo`   | The version of that tool, as `'major.minor'` such as `'3.4'`, quoted     | none           |
-| `assisted`    | `true` if AI helped write the page                                       | `false`        |
-| `related`     | A list of other pages to link to, as slugs like `how-it-works/polls`     | none           |
-| `replacedBy`  | For a `deprecated` page: the slug of the page that replaces it           | none           |
-| `created`     | The date the page was created. Filled in for you                         | from git       |
-| `updated`     | The date the page last changed. Filled in for you                        | from git       |
-| `revisions`   | How many times the page has changed. Filled in for you                   | from git       |
+| Setting       | What it is                                                                | Default        |
+| ------------- | ------------------------------------------------------------------------- | -------------- |
+| `title`       | The page title. **Required**                                              |                |
+| `description` | One line saying what the page is for                                      | none           |
+| `order`       | Sorts the page inside its section. Lower comes first                      | `99`           |
+| `level`       | `beginner`, `intermediate` or `advanced`                                  | none           |
+| `volatility`  | How quickly the page goes out of date: `low`, `medium` or `high`          | `medium`       |
+| `status`      | `needs-review`, `reviewed` or `deprecated`                                | `needs-review` |
+| `published`   | `true` to show the page on the live site. `pnpm run dev` shows every page | `false`        |
+| `approver`    | Who must review it: `mentor` or `safeguarding-officer`                    | the section's  |
+| `audience`    | Who it is for: `ninja`, `parent`, `mentor`, `web-team` or `everyone`      | the section's  |
+| `menuTitle`   | A shorter name for the menu                                               | the `title`    |
+| `image`       | A picture in the page's folder, such as `./photo.webp`                    | none           |
+| `imageAlt`    | What the picture shows, for people who can't see it. Needed with `image`  | none           |
+| `source`      | The address the text comes from, if it is not ours                        | none           |
+| `license`     | The permission to use that text, and the date it was given                | none           |
+| `tags`        | A list of tags from `src/content/docs/tags.ts`                            | none           |
+| `icon`        | One emoji shown with the page                                             | none           |
+| `tracks`      | The tool the page is written against. See `src/content/docs/tracks.ts`    | none           |
+| `appliesTo`   | The version of that tool, as `'major.minor'` such as `'3.4'`, quoted      | none           |
+| `assisted`    | `true` if AI helped write the page                                        | `false`        |
+| `related`     | A list of other pages to link to, as slugs like `how-it-works/polls`      | none           |
+| `replacedBy`  | For a `deprecated` page: the slug of the page that replaces it            | none           |
+| `created`     | The date the page was created. Filled in for you                          | from git       |
+| `updated`     | The date the page last changed. Filled in for you                         | from git       |
+| `revisions`   | How many times the page has changed. Filled in for you                    | from git       |
 
 ## Dates
 
-Never type `created`, `updated` or `revisions`. Run `npm run docs:dates` before you commit and it works them out from git. `revisions` counts the commits that changed the page. When the script saves a new number, it adds one for the commit you are about to make, so the number is right once you commit and running it again changes nothing. See [Add a docs page](/docs/how-to/add-a-docs-page).
+Never type `created`, `updated` or `revisions`. Run `pnpm run docs:dates` before you commit and it works them out from git. `revisions` counts the commits that changed the page. When the script saves a new number, it adds one for the commit you are about to make, so the number is right once you commit and running it again changes nothing. See [Add a docs page](/docs/how-to/add-a-docs-page).
 
 ## Status
 
@@ -58,9 +58,9 @@ Never type `created`, `updated` or `revisions`. Run `npm run docs:dates` before 
 
 ## Published
 
-A page is only shown on the live site if it says `published: true`. A page that says nothing is not published. This protects pages that aren't ready: `npm run dev` shows everything, with a "Not published" badge, and the live site shows "not found" for its address and never sends its text. Our docs pages all say `published: true`.
+A page is only shown on the live site if it says `published: true`. A page that says nothing is not published. This protects pages that aren't ready: `pnpm run dev` shows everything, with a "Not published" badge, and the live site shows "not found" for its address and never sends its text. Our docs pages all say `published: true`.
 
-Some sections also need a review first. A safeguarding page can't be published until its approver, the Safeguarding Officer, has reviewed it, and the build stops if it is. A published page also can't still have placeholders such as `TODO` or `TO BE COMPLETED`, and every picture needs a description. Run `npm run check:content` to see any problems.
+Some sections also need a review first. A safeguarding page can't be published until its approver, the Safeguarding Officer, has reviewed it, and the build stops if it is. A published page also can't still have placeholders such as `TODO` or `TO BE COMPLETED`, and every picture needs a description. Run `pnpm run check:content` to see any problems.
 
 ## Approver and audience
 
@@ -77,7 +77,7 @@ Every page shows badges under its title: its status and its tags. A tag badge li
 - **Checked by a ninja**: the latest review in the log was by a ninja.
 - **Written for a tool version**: the tool in use has moved to a different `major.minor` from `appliesTo`.
 - **AI helped write this**: `assisted` is `true`.
-- **Not published**: only seen in `npm run dev`.
+- **Not published**: only seen in `pnpm run dev`.
 - **Audience**: for example "For parents", when the page's audience differs from its section's.
 
 A warning badge is orange. A page that isn't `reviewed` also gets one, because no person has checked it yet.

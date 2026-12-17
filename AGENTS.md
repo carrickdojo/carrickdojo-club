@@ -8,10 +8,10 @@ The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), liv
 
 ## Working rules
 
-- **Package manager: npm.** The lockfile is `package-lock.json`. Never use pnpm or yarn commands.
+- **Package manager: pnpm.** The lockfile is `pnpm-lock.yaml`. Never use npm or yarn commands.
 - **One step at a time.** Make one small change, then check it works. No big scripts.
 - Always say which folder a command runs in, with a one-line description of what it does.
-- Code must be Prettier-stable and pass `npm run check` and `npm run lint`.
+- Code must be Prettier-stable and pass `pnpm run check` and `pnpm run lint`.
 - Don't assume tools or versions: check the docs for the versions in use.
 - Keep defaults (names, labels, conventions) unless there is a reason to change them.
 - Look at the evidence (the failing output, the log) before diagnosing, and say how confident you are.
@@ -19,25 +19,25 @@ The website for the CarrickDojo coding club (CoderDojo, Carrick-on-Shannon), liv
 - Optional extras are suggestions, never required steps.
 - Instructions assume Linux and Firefox. Prefer open source.
 - **Comment for beginners.** Many of our contributors are just starting to code. Every file starts with a short comment saying what it is for and where it fits. Every function, exported value and non-obvious block has a comment saying what it does and why, in plain words, with any jargon explained. Explain regular expressions (with an example of what matches), config options and workarounds. Don't comment what is already obvious. Update the comment when you change the code. See the docs page "Code standards".
-- **Never commit secrets** (passwords, keys, tokens, the database address, the sign-in secret). They go in `.env`, which git ignores. gitleaks scans every push and, with `npm run hooks:install`, every commit. See the docs page "Secrets scanning".
+- **Never commit secrets** (passwords, keys, tokens, the database address, the sign-in secret). They go in `.env`, which git ignores. gitleaks scans every push and, with `pnpm run hooks:install`, every commit. See the docs page "Secrets scanning".
 - **Agents may read this repo but must not commit.** Webmaster makes all commits.
 
 ## Commands
 
 Run all of these in the project folder.
 
-| Command                                        | What it does                                                 |
-| ---------------------------------------------- | ------------------------------------------------------------ |
-| `npm run dev`                                  | Starts the dev server on http://localhost:5173               |
-| `npm run check`                                | Syncs SvelteKit types, then type-checks with svelte-check    |
-| `npm run lint`                                 | Prettier check, then ESLint                                  |
-| `npm run format`                               | Rewrites files with Prettier                                 |
-| `npm run docs:dates`                           | Fills in `created`/`updated` dates on docs pages             |
-| `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page with good defaults                     |
-| `npm run check:content`                        | Checks published pages for placeholders and missing alt text |
-| `npm run build`                                | Production build (also checks content files)                 |
-| `npm run check:build`                          | After a build: checks no unpublished text is in the output   |
-| `npm run verify`                               | Dates, check, lint and build in one go, before a merge       |
+| Command                                         | What it does                                                 |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| `pnpm run dev`                                  | Starts the dev server on http://localhost:5173               |
+| `pnpm run check`                                | Syncs SvelteKit types, then type-checks with svelte-check    |
+| `pnpm run lint`                                 | Prettier check, then ESLint                                  |
+| `pnpm run format`                               | Rewrites files with Prettier                                 |
+| `pnpm run docs:dates`                           | Fills in `created`/`updated` dates on docs pages             |
+| `pnpm run docs:new -- <section>/<name> "Title"` | Makes a new docs page with good defaults                     |
+| `pnpm run check:content`                        | Checks published pages for placeholders and missing alt text |
+| `pnpm run build`                                | Production build (also checks content files)                 |
+| `pnpm run check:build`                          | After a build: checks no unpublished text is in the output   |
+| `pnpm run verify`                               | Dates, check, lint and build in one go, before a merge       |
 
 ## Stack
 
@@ -54,7 +54,7 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 - Imports use `#lib/...` and include the `.ts` extension.
 - Pages use `PageProps` / `LayoutProps` from `./$types`, or ESLint can't resolve the types.
 - Internal links must use `resolve()` from `$app/paths` with real route IDs, e.g. `resolve('/docs/tags/[tag]', { tag })`. A link to a content page uses its area's route, e.g. `resolve('/docs/[...slug]', { slug: page.slug })` or `resolve('/safeguarding/[slug]', { slug: page.name })`.
-- If the editor shows errors but `npm run check` and `npm run lint` pass, restart the ESLint and Svelte language servers.
+- If the editor shows errors but `pnpm run check` and `pnpm run lint` pass, restart the ESLint and Svelte language servers.
 
 ## Content (Markdown with mdsvex)
 
@@ -69,7 +69,7 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 
 - Better Auth, in `src/lib/server/`, with accounts stored in Neon. The pages are under `/account`. They are **off** unless `DATABASE_URL` and `BETTER_AUTH_SECRET` are set, and on a deployed site also `BETTER_AUTH_URL` and `ACCOUNTS_ENABLED=true`.
 - Never switch accounts on for the live site without the Safeguarding Officer's agreement.
-- `pnpm run auth:migrate` makes the database tables. It reads `.env.local`, which git ignores.
+- `pnpm run auth:migrate` makes Better Auth's tables, then `pnpm run db:migrate` makes the club's own (such as `profile`). Both read `.env.local`, which git ignores. `pnpm run roles:grant <email> <role>` and `roles:end` give and end roles (listed in `src/lib/roles.ts`). `pnpm run belts:award <email> <belt>` and `belts:revoke` do the same for belts (`src/lib/belts.ts`). `pnpm run achievements:award <email> <id>` and `achievements:revoke` do the same for achievements (`src/content/achievements.json`).
 
 ## Privacy rules (never break these)
 
@@ -82,4 +82,4 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 
 Nothing ships without documentation. Every new feature needs a docs page (or an update to one) and a changelog entry in `src/content/docs/reference/changelog.md`. See the docs in `src/content/docs/` for how pages are written.
 
-Every docs page has `created` and `updated` dates. After editing any docs page, run `npm run docs:dates` so `updated` is today. Make new pages with `npm run docs:new`.
+Every docs page has `created` and `updated` dates. After editing any docs page, run `pnpm run docs:dates` so `updated` is today. Make new pages with `pnpm run docs:new`.

@@ -11,7 +11,7 @@
 	let { children }: LayoutProps = $props();
 
 	const title = sectionConfig('courses')?.title ?? 'Courses';
-	// Only visible pages appear in the menu: published ones on the live site, all in `npm run dev`
+	// Only visible pages appear in the menu: published ones on the live site, all in `pnpm run dev`
 	const items = courses();
 
 	// The words shown in the menu for a page: its short menu title if it has one

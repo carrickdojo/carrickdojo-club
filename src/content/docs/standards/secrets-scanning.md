@@ -34,7 +34,7 @@ Run these once. The commands assume Linux.
 2. In the folder you downloaded it to, run `tar -xzf <the file you downloaded> gitleaks`. This unpacks the program.
 3. In the same folder, run `sudo install -m 755 gitleaks /usr/local/bin/gitleaks`. This puts it where your computer can find it.
 4. Run `gitleaks version` to check it works.
-5. In the project folder, run `npm run hooks:install`. This tells git to use the checks in `scripts/hooks`.
+5. In the project folder, run `pnpm run hooks:install`. This tells git to use the checks in `scripts/hooks`.
 
 If gitleaks isn't installed, the hook says so and lets the commit through. The GitHub check still runs after you push.
 

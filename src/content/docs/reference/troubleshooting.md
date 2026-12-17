@@ -18,7 +18,7 @@ revisions: 20
 
 ## `Module '"$app/env/private"' has no exported member 'X'`
 
-The types for `$app/env/private` are generated from `src/env.ts`. After adding or changing a variable there, run `npx svelte-kit sync` in the project folder, or restart `npm run dev`.
+The types for `$app/env/private` are generated from `src/env.ts`. After adding or changing a variable there, run `pnpm exec svelte-kit sync` in the project folder, or restart `pnpm run dev`.
 
 ## `.md` page shows raw Markdown, or 404s
 
@@ -35,7 +35,7 @@ Email accounts are switched off. On a laptop, `DATABASE_URL` and `BETTER_AUTH_SE
 
 ## The page is broken, with `__SVELTEKIT_HAS_REROUTE__` or `failed to connect to websocket` in the console
 
-Another project's dev server (or a service worker it registered) may be using the same address, `localhost:5173`. Run `ss -ltnp | grep 5173` to see what is listening, stop it, and restart `npm run dev` here. In Firefox, `about:serviceworkers` lists service workers to unregister.
+Another project's dev server (or a service worker it registered) may be using the same address, `localhost:5173`. Run `ss -ltnp | grep 5173` to see what is listening, stop it, and restart `pnpm run dev` here. In Firefox, `about:serviceworkers` lists service workers to unregister.
 
 ## Lint says `Unsafe assignment of an error typed value` for `__BUILD_INFO__`
 
@@ -43,7 +43,7 @@ Another project's dev server (or a service worker it registered) may be using th
 
 ## The editor and the command line disagree about errors
 
-`npm run check` and `npm run lint` are the source of truth. If the editor still shows errors after they pass, restart the editor's servers: **ESLint: Restart ESLint Server** and **Svelte: Restart Language Server** from the command palette (`Ctrl+Shift+P`).
+`pnpm run check` and `pnpm run lint` are the source of truth. If the editor still shows errors after they pass, restart the editor's servers: **ESLint: Restart ESLint Server** and **Svelte: Restart Language Server** from the command palette (`Ctrl+Shift+P`).
 
 ## A commit is stopped with `leaks found`
 
@@ -53,6 +53,6 @@ The pre-commit check found something that looks like a secret in the files you a
 
 The `GITLEAKS_LICENSE` secret is missing or wrong. A repository secret by that name is under **Settings, Secrets and variables, Actions**. Pull requests from forks never get secrets, so the scan can't run on them.
 
-## Every page's `revisions` goes up when I run `npm run docs:dates`
+## Every page's `revisions` goes up when I run `pnpm run docs:dates`
 
-`revisions` is the number of commits that changed the page, so it rises when many pages were committed since the last run, for example after a rename or a big change. Commit the new numbers, then run `npm run docs:dates` again. It should say "All dates are up to date". If it keeps changing pages, tell the webmaster.
+`revisions` is the number of commits that changed the page, so it rises when many pages were committed since the last run, for example after a rename or a big change. Commit the new numbers, then run `pnpm run docs:dates` again. It should say "All dates are up to date". If it keeps changing pages, tell the webmaster.

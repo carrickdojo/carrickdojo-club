@@ -23,7 +23,7 @@ Each page is a Markdown file in `src/content/safeguarding/`. The file name is th
 
 ## Published or not
 
-A page is only on the live site when it says `published: true`. Without it, a page is only shown when you run `npm run dev`. The live site leaves it out of the menu and the landing page, and the address shows a "not found" page instead of the text.
+A page is only on the live site when it says `published: true`. Without it, a page is only shown when you run `pnpm run dev`. The live site leaves it out of the menu and the landing page, and the address shows a "not found" page instead of the text.
 
 The site won't let a safeguarding page be published until the Safeguarding Officer has reviewed it, and it won't publish a page that still has `TO BE COMPLETED` or `TODO` in it. The repository is public, so an unpublished page can still be read on GitHub.
 
@@ -31,7 +31,7 @@ The site won't let a safeguarding page be published until the Safeguarding Offic
 
 1. Make a file in `src/content/safeguarding/`, such as `my-page.md`, with the front matter described in [Docs front matter](/docs/reference/docs-front-matter). `tags`, `tracks` and `appliesTo` aren't needed. Leave `published: false`.
 2. Keep it short, in plain words, and stick to the club's policy. Never invent policy.
-3. Run `npm run docs:dates`. It fills in the dates and revisions for these pages too.
+3. Run `pnpm run docs:dates`. It fills in the dates and revisions for these pages too.
 
 ## Review
 

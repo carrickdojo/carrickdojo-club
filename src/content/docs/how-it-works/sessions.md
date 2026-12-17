@@ -64,7 +64,7 @@ You can set your own `opens` and `closes` as quoted Irish times, such as `'2026-
 
 ## Testing at home
 
-When you run `npm run dev`, **every date counts as a full-day session**, so the team can test any day. A production build uses the real schedule. Because of that, a poll with a date that isn't a session day passes in dev but stops the build.
+When you run `pnpm run dev`, **every date counts as a full-day session**, so the team can test any day. A production build uses the real schedule. Because of that, a poll with a date that isn't a session day passes in dev but stops the build.
 
 Sign-in codes are separate. They are made in WordPress for one date. See [Sign-in and privacy](/docs/how-it-works/sign-in-and-privacy).
 

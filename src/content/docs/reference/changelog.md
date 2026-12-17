@@ -25,6 +25,12 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 - **Low:** A "Courses" link in the header. _Why:_ readers can find the courses.
 - **Low:** The Ninja guide has callouts, a contents list and a diagram of how a change reaches the live site. _Why:_ easier and more fun to read.
 - **High:** The old code sign-in, polls, mentor page and projector screen are removed: `/signin`, `/polls`, `/mentor` and `/screen/polls`, the code behind them, the `dojo_signin` cookie, and the `CMS_URL` and `DOJO_POLLING_SECRET` settings. WordPress and its polls plugin are no longer used by the site. The poll questions and the session schedule stay in git, unused. The six pages about polls and sessions are marked deprecated, and the other docs, `AGENTS.md` and the README are updated. _Why:_ the club is moving to email accounts, and polls and session codes are parked.
+- **Low:** Every command in the docs, `AGENTS.md`, the README and the code comments now says `pnpm` instead of `npm`, and the `verify` script uses `pnpm run`. _Why:_ the project already uses pnpm (`pnpm-lock.yaml`), so the old commands were wrong.
+- **Medium:** A profile page for each signed-in member at `/account/profile`, with a nickname and a short bio, and a new `profile` table made by `pnpm run db:migrate`. _Why:_ the first step towards member profiles. Only you can see your own for now.
+- **Medium:** An avatar builder on the profile page: pick a character, colour, hat and face, with a live preview and a Randomise button. It is saved as a few IDs, so no pictures are stored. _Why:_ a fun, private way for members to show who they are.
+- **Medium:** Roles: a `role_grant` table, the list of roles in `src/lib/roles.ts`, role badges on the profile, and `pnpm run roles:grant` and `roles:end` for the webmaster. _Why:_ the base for belts and for deciding who may see or do what. Roles are only labels for now.
+- **Medium:** Belts: the eight ninja belts from the CarrickDojo advancement guidelines, a `belt_award` table, a belt shelf on the profile, and `pnpm run belts:award` and `belts:revoke` for the webmaster. _Why:_ every ninja can see what they have earned and what is next. A mentor screen comes next.
+- **Medium:** Achievements: a list in `src/content/achievements.json` that mentors add to, an `achievement_award` table, an achievements panel on the profile, and `pnpm run achievements:award` and `achievements:revoke`. The build checks the list. _Why:_ every ninja can see what they have unlocked. A mentor screen comes next.
 
 ## 2026-11-29
 

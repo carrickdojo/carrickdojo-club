@@ -5,7 +5,7 @@
 
 	// The landing page: a card for each course in src/content/courses. A course's guides don't get
 	// a card: they are reached from the course's own page and from the menu.
-	// Only visible pages are listed. Unpublished ones appear only in `npm run dev`.
+	// Only visible pages are listed. Unpublished ones appear only in `pnpm run dev`.
 	const config = sectionConfig('courses');
 	const items = courses().map((course) => course.page);
 

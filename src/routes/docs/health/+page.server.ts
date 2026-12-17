@@ -35,7 +35,7 @@ for (const doc of docs) {
 // Sorts every page into the groups shown on the health page
 export const load: PageServerLoad = () => {
 	// The pages of every area are checked too, but only the docs can be orphaned.
-	// Pages that aren't published are only listed when you run `npm run dev`.
+	// Pages that aren't published are only listed when you run `pnpm run dev`.
 	const everything = allPages.filter(isVisible);
 
 	const item = (
@@ -86,7 +86,7 @@ export const load: PageServerLoad = () => {
 			key: 'unpublished',
 			icon: '🚧',
 			title: 'Not published',
-			blurb: 'Only shown when you run npm run dev. Readers of the live site cannot see these.',
+			blurb: 'Only shown when you run pnpm run dev. Readers of the live site cannot see these.',
 			items: everything.filter((doc) => !doc.published).map((doc) => item(doc, doc.status))
 		},
 		{

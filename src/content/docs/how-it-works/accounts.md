@@ -30,32 +30,57 @@ Email accounts are a first step. A person can sign up with a name, an email and 
 
 ## The pages
 
-| Address           | What it does                                                      |
-| ----------------- | ----------------------------------------------------------------- |
-| `/account/signup` | Make an account: name, email and a password (8 to 128 characters) |
-| `/account/signin` | Sign in with an email and password                                |
-| `/account`        | Shows who is signed in, with a sign-out button                    |
-| `/api/auth/...`   | Better Auth's own address, used by the pages above                |
+| Address            | What it does                                                      |
+| ------------------ | ----------------------------------------------------------------- |
+| `/account/signup`  | Make an account: name, email and a password (8 to 128 characters) |
+| `/account/signin`  | Sign in with an email and password                                |
+| `/account`         | Shows who is signed in, with a sign-out button                    |
+| `/account/profile` | Your own profile: nickname and a short bio, which you can change  |
+| `/api/auth/...`    | Better Auth's own address, used by the pages above                |
+
+**The profile** is one row per member in the `profile` table, made the first time they open the page. The nickname starts as the sign-up name. The nickname can be up to 20 characters and the bio up to 160. Links, email addresses and phone numbers are refused, because other members will read these words. **Roles** are kept in the `role_grant` table: who holds which role, when it started and when it ended. A member can hold several roles, and an ended role stays as history. The list of roles is in `src/lib/roles.ts`, and a role shows as a badge on the profile. Sign-up gives no role. There is no admin screen yet, so the webmaster uses `pnpm run roles:grant <email> <role>` and `pnpm run roles:end <email> <role>` from the project folder.
+
+**Belts** follow the CarrickDojo ninja advancement guidelines: white, yellow, blue, green, orange, red, purple and black, listed in `src/lib/belts.ts`. Each award is a row in the `belt_award` table (who, when, and when it was taken back, if it was). The profile shows a shelf: earned belts in colour, the next one outlined, the rest faded. For now the webmaster awards belts with `pnpm run belts:award <email> <belt>` and `belts:revoke`. The session counts in the list are not checked yet.
+
+**Achievements** are listed in `src/content/achievements.json`: an ID, a title, a description, a category and an icon, and optionally `"secret": true`. A mentor adds one through git, like a course page, and the webmaster approves it. The build stops if an entry is wrong, such as a repeated ID, an unknown icon or an unknown category. Each award is a row in the `achievement_award` table. The profile shows the unlocked ones grouped by category, newest first, with a count such as "2 of 9 unlocked". A secret achievement shows nothing, and is not counted, until it is unlocked. For now the webmaster awards them with `pnpm run achievements:award <email> <id>` and `achievements:revoke`. The icons are in `src/lib/achievement-icons.js`.
+
+The avatar is four choices (character, colour, hat and face) saved as a few IDs in the profile, never as an image. The server keeps only IDs on our lists (`src/lib/avatar.ts`), so nothing else can be saved. `Avatar.svelte` draws it. For now only you can see your profile. Belts and achievements come in later steps.
 
 When someone signs in with a wrong password, or an email that has no account, they see the **same message**, so a stranger can't tell which accounts exist.
 
 ## Where the code is
 
-| File                            | What it does                                                          |
-| ------------------------------- | --------------------------------------------------------------------- |
-| `src/lib/server/auth-config.ts` | The Better Auth settings. Shared by the site and the migration script |
-| `src/lib/server/auth.ts`        | Builds Better Auth for the site, and `accountsReady()`                |
-| `src/lib/server/db.ts`          | The connection to Neon                                                |
-| `src/hooks.server.ts`           | Finds who is signed in, and hands `/api/auth/...` to Better Auth      |
-| `src/routes/account/`           | The three pages                                                       |
-| `scripts/auth-migrate.mjs`      | Makes the database tables                                             |
+| File                               | What it does                                                          |
+| ---------------------------------- | --------------------------------------------------------------------- |
+| `src/lib/server/auth-config.ts`    | The Better Auth settings. Shared by the site and the migration script |
+| `src/lib/server/auth.ts`           | Builds Better Auth for the site, and `accountsReady()`                |
+| `src/lib/server/db.ts`             | The connection to Neon                                                |
+| `src/hooks.server.ts`              | Finds who is signed in, and hands `/api/auth/...` to Better Auth      |
+| `src/lib/server/profile.ts`        | Reads and saves a profile, and checks the nickname and bio            |
+| `src/content/achievements.json`    | The list of achievements                                              |
+| `src/lib/achievements.ts`          | Reads that list for the site                                          |
+| `src/lib/achievement-icons.js`     | The icons an achievement can use                                      |
+| `src/lib/server/achievements.ts`   | Reads the achievements a member has unlocked                          |
+| `scripts/achievements.mjs`         | Awards an achievement, or takes one back                              |
+| `src/lib/belts.ts`                 | The belts in order, shared by the site and the belts script           |
+| `src/lib/server/belts.ts`          | Reads the belts a member holds now                                    |
+| `scripts/belts.mjs`                | Awards a belt, or takes one back                                      |
+| `src/lib/roles.ts`                 | The list of roles, shared by the site and the roles script            |
+| `src/lib/server/roles.ts`          | Reads the roles a member holds now                                    |
+| `scripts/roles.mjs`                | Gives a member a role, or ends one                                    |
+| `src/lib/avatar.ts`                | The avatar parts and the check that keeps only known ones             |
+| `src/lib/components/Avatar.svelte` | Draws an avatar as an SVG picture                                     |
+| `src/routes/account/`              | The account pages                                                     |
+| `scripts/auth-migrate.mjs`         | Makes Better Auth's database tables                                   |
+| `scripts/db-migrate.mjs`           | Makes the club's own tables, such as `profile`                        |
 
 ## Try it on your laptop
 
 1. Make a Neon project and copy its **direct** and **pooled** connection addresses. Put them in `.env.local`, which git ignores. Never commit them.
 2. Add a secret to `.env.local`: `BETTER_AUTH_SECRET`, at least 32 random characters. Make one with `openssl rand -hex 32`.
 3. Make the tables, from the project folder: `pnpm run auth:migrate`. It is safe to run again, because it only makes what is missing. It needs Node 22.18 or newer.
-4. Start the site with `pnpm run dev` and open `/account/signup`.
+4. Make the club's own tables: `pnpm run db:migrate`. Run it after step 3, and again whenever a new table is added. It is also safe to run again.
+5. Start the site with `pnpm run dev` and open `/account/signup`.
 
 On a laptop, accounts switch on by themselves when `DATABASE_URL` and `BETTER_AUTH_SECRET` are set. Without them the account pages show "not found" and the rest of the site works as before.
 
@@ -66,7 +91,7 @@ On the live site accounts are **off** unless you set all of these in Vercel: `DA
 ## Not done yet
 
 - **Email is not checked.** Anyone can sign up with any address, because we send no email yet. Verification and password reset come with Resend.
-- **No roles or consent.** Ninja, guardian, mentor and the rest, and how consent is kept, are the next step.
+- **Roles are only labels so far.** Nothing is allowed or blocked by a role yet, there is no admin screen, and the two-person rules for sensitive roles are not built. How consent is kept is also still to do.
 - **No accounts without an email,** for young ninjas. This is still to be decided.
 - **Rate limiting** (stopping many wrong passwords) is on, but it counts in memory on each server. Before accounts go live, move it into the database.
 - **Sign-up is open** to anyone who finds the page. Before it goes live it needs a way to limit who can sign up.

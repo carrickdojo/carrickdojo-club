@@ -1,5 +1,5 @@
 // After a build: makes sure no text from a page that isn't published is in the output.
-// Runs after every build (npm runs it as "postbuild"), and by hand with: npm run check:build
+// Runs after every build (pnpm runs it as "postbuild"), and by hand with: pnpm run check:build
 //
 // For each unpublished page this takes a distinctive run of words from its text and looks for it
 // in the built files. The words are only ever read here, never printed.
@@ -28,7 +28,7 @@ function files(dir) {
 
 const folders = OUTPUT.filter((dir) => existsSync(dir));
 if (folders.length === 0) {
-	console.error('Build check: no build output found. Run: npm run build');
+	console.error('Build check: no build output found. Run: pnpm run build');
 	process.exit(1);
 }
 

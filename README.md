@@ -10,28 +10,28 @@ SvelteKit 3, Svelte 5, Tailwind 4, mdsvex, TypeScript, deployed on Vercel. Conte
 
 ## Getting started
 
-Run these in the project folder. This project uses **npm**.
+Run these in the project folder. This project uses **pnpm**.
 
 ```bash
-npm install     # install the packages
-npm run dev     # start the dev server at http://localhost:5173
+pnpm install     # install the packages
+pnpm run dev     # start the dev server at http://localhost:5173
 ```
 
-| Command                                        | What it does                                  |
-| ---------------------------------------------- | --------------------------------------------- |
-| `npm run check`                                | Type-check the project                        |
-| `npm run lint`                                 | Check formatting (Prettier) and ESLint        |
-| `npm run format`                               | Fix formatting                                |
-| `npm run build`                                | Production build                              |
-| `npm run verify`                               | Dates, check, lint and build in one go        |
-| `npm run docs:dates`                           | Fills in each docs page's dates and revisions |
-| `npm run docs:new -- <section>/<name> "Title"` | Makes a new docs page                         |
+| Command                                         | What it does                                  |
+| ----------------------------------------------- | --------------------------------------------- |
+| `pnpm run check`                                | Type-check the project                        |
+| `pnpm run lint`                                 | Check formatting (Prettier) and ESLint        |
+| `pnpm run format`                               | Fix formatting                                |
+| `pnpm run build`                                | Production build                              |
+| `pnpm run verify`                               | Dates, check, lint and build in one go        |
+| `pnpm run docs:dates`                           | Fills in each docs page's dates and revisions |
+| `pnpm run docs:new -- <section>/<name> "Title"` | Makes a new docs page                         |
 
-To try email accounts, put `DATABASE_URL` and `BETTER_AUTH_SECRET` in `.env.local`, then make the tables. See the docs page "Accounts and email sign-in". Without them the account pages show "not found" and the rest of the site works.
+To try email accounts, put `DATABASE_URL` and `BETTER_AUTH_SECRET` in `.env.local`, then make the tables (`pnpm run auth:migrate`, then `pnpm run db:migrate`). See the docs page "Accounts and email sign-in". Without them the account pages show "not found" and the rest of the site works.
 
 ## Secrets
 
-Never commit passwords, keys or tokens. [gitleaks](https://github.com/gitleaks/gitleaks) scans every push on GitHub. To scan on your own computer before each commit, install gitleaks and run `npm run hooks:install`. See the docs page "Secrets scanning".
+Never commit passwords, keys or tokens. [gitleaks](https://github.com/gitleaks/gitleaks) scans every push on GitHub. To scan on your own computer before each commit, install gitleaks and run `pnpm run hooks:install`. See the docs page "Secrets scanning".
 
 ## Branches
 

@@ -35,7 +35,7 @@ A picture is named in the page's front matter, `image: ./welcome.svg` with `imag
 
 ## Publishing
 
-A page is only on the live site when it says `published: true`. It is checked at build time, and the text of a page that isn't published is never sent to readers. `npm run dev` shows every page. See [Docs front matter](/docs/reference/docs-front-matter).
+A page is only on the live site when it says `published: true`. It is checked at build time, and the text of a page that isn't published is never sent to readers. `pnpm run dev` shows every page. See [Docs front matter](/docs/reference/docs-front-matter).
 
 A picture that belongs to an unpublished page is still copied into the build, because pictures are not checked the way text is. Don't put anything private in a picture.
 
@@ -60,12 +60,12 @@ Log a review in `src/content/reviews.md` with the page name: `safeguarding/repor
 1. Make a folder in `src/content/`, for example `src/content/library/`, with a `section.ts` like the one in `src/content/safeguarding/`.
 2. Add a Markdown file for each page.
 3. Make the route in `src/routes/`, for example `src/routes/library/`. Copy `+page.ts` and `+page.svelte` from `src/routes/safeguarding/[slug]/`, and change the area name in them.
-4. Run `npm run docs:dates` after committing, to fill in dates and revisions.
+4. Run `pnpm run docs:dates` after committing, to fill in dates and revisions.
 
 A Markdown file in a folder with no `section.ts` stops the build. Nothing is shown until its route exists.
 
 ## Checks
 
-`npm run check:content` runs before every build. It stops a published page that still has a placeholder, or a picture without a description. After the build, `npm run check:build` confirms that no text from an unpublished page is in the output.
+`pnpm run check:content` runs before every build. It stops a published page that still has a placeholder, or a picture without a description. After the build, `pnpm run check:build` confirms that no text from an unpublished page is in the output.
 
 Pages show up on the [docs health page](/docs/health) too.

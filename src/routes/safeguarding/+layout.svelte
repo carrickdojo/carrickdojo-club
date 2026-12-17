@@ -9,7 +9,7 @@
 	let { children }: LayoutProps = $props();
 
 	const title = sectionConfig('safeguarding')?.title ?? 'Safeguarding';
-	// Only visible pages appear in the menu: published ones on the live site, all in `npm run dev`
+	// Only visible pages appear in the menu: published ones on the live site, all in `pnpm run dev`
 	const items = sectionPages('safeguarding');
 </script>
 
