@@ -10,7 +10,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-12-18'
-revisions: 38
+revisions: 39
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -19,6 +19,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-12-18
 
+- **Low:** The menu bar now reads **About**, **Docs**, **Courses**, **Contact**, then **Sign in**. The **Home** link is gone (the logo still goes home), and About and Contact are new, each with an icon.
 - **Low:** The **Contact us** page is tidier. The topic is now a set of icon tiles instead of a dropdown, the boxes for a topic slide in once it is chosen, name and email (and phone and best time) sit side by side, and a side card explains the call option. It still works in both themes and stops moving for visitors who asked for less motion. The form text and rules are unchanged.
 - **Medium:** New public **Contact us** page at `/contact` (also in the footer), with a form that sends email through Resend. The topic picks the inbox: `hello@carrickdojo.com` for most topics, `webmaster@` for website problems and `safeguarding@` for the Safeguarding topic, which has no message box (only how to reach the person). The note is at most 300 characters, a notice asks people not to send sensitive details, and a **phone number** can be given for a call. Messages are not stored. A small table (`contact_attempt`) keeps a scrambled visitor ID for a day to limit how often one visitor can send, so run `pnpm run db:migrate`. The form needs `RESEND_API_KEY`; without it the page shows the `hello@` address.
 - **Low:** The built-in picture files are no longer kept in git. They live in the R2 bucket only, so the repository stays small. `images.json` still lists them, and the build still checks every entry, but it no longer looks for the files or checks the SVGs. `/images-source` is git-ignored so a local backup is never committed.

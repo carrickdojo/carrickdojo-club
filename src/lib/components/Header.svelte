@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The menu bar across the top of every page. The current section is marked with
+	// The menu bar across the top of every page: About, Docs, Courses and Contact (the logo goes home). The current section is marked with
 	// aria-current, which highlights it and tells screen readers where the reader is. When email
 	// accounts are on, the right-hand side offers Sign in and Sign up, or Account once signed in.
 	import { page } from '$app/state';
@@ -92,12 +92,12 @@
 		<ul class="flex flex-wrap gap-x-2">
 			<li>
 				<a
-					href={resolve('/(public)')}
-					aria-current={isActive('/') ? 'page' : undefined}
+					href={resolve('/(public)/about')}
+					aria-current={isActive('/about') ? 'page' : undefined}
 					class={linkClass}
 				>
-					<Icon name="home" class={iconClass} />
-					Home
+					<Icon name="about" class={iconClass} />
+					About
 				</a>
 			</li>
 			<li>
@@ -118,6 +118,16 @@
 				>
 					<Icon name="courses" class={iconClass} />
 					Courses
+				</a>
+			</li>
+			<li>
+				<a
+					href={resolve('/(public)/contact')}
+					aria-current={isActive('/contact') ? 'page' : undefined}
+					class={linkClass}
+				>
+					<Icon name="contact" class={iconClass} />
+					Contact
 				</a>
 			</li>
 		</ul>
