@@ -210,7 +210,18 @@ const statements = [
 		id text primary key,
 		label text not null,
 		position integer not null default 0
-	)`
+	)`,
+
+	// Lets the contact form limit how often one visitor can send. `visitor` is a scrambled (hashed)
+	// version of the visitor's address, never the address itself, and rows older than a day are
+	// deleted by the form. There is no message in it.
+	`create table if not exists contact_attempt (
+		id bigint generated always as identity primary key,
+		visitor text not null,
+		topic text not null,
+		created_at timestamptz not null default now()
+	)`,
+	`create index if not exists contact_attempt_visitor on contact_attempt (visitor, created_at desc)`
 ];
 
 // Copies the groups and pictures built into the site (src/content/images.json) into the database,

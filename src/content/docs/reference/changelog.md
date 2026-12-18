@@ -10,7 +10,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-12-18'
-revisions: 37
+revisions: 38
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -19,6 +19,8 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-12-18
 
+- **Low:** The **Contact us** page is tidier. The topic is now a set of icon tiles instead of a dropdown, the boxes for a topic slide in once it is chosen, name and email (and phone and best time) sit side by side, and a side card explains the call option. It still works in both themes and stops moving for visitors who asked for less motion. The form text and rules are unchanged.
+- **Medium:** New public **Contact us** page at `/contact` (also in the footer), with a form that sends email through Resend. The topic picks the inbox: `hello@carrickdojo.com` for most topics, `webmaster@` for website problems and `safeguarding@` for the Safeguarding topic, which has no message box (only how to reach the person). The note is at most 300 characters, a notice asks people not to send sensitive details, and a **phone number** can be given for a call. Messages are not stored. A small table (`contact_attempt`) keeps a scrambled visitor ID for a day to limit how often one visitor can send, so run `pnpm run db:migrate`. The form needs `RESEND_API_KEY`; without it the page shows the `hello@` address.
 - **Low:** The built-in picture files are no longer kept in git. They live in the R2 bucket only, so the repository stays small. `images.json` still lists them, and the build still checks every entry, but it no longer looks for the files or checks the SVGs. `/images-source` is git-ignored so a local backup is never committed.
 - **Medium:** The web page tool can now use fonts. A new **Fonts** group of snippets gives the five fonts from carrickdojo.com (Lato, League Gothic, Schoolbell, VT323, iA Writer Mono) under MAIN's own font names. The files are in `static/fonts` with their licences, and the sandbox policy now lets a preview frame load fonts from the site's own address (`font-src`), so the sandbox check needs a fresh run and the Safeguarding Officer's review. `vercel.json` is new: it sends the CORS header the sandboxed frame needs for `/fonts/`. No database change.
 - **Medium:** The picture library now holds 86 more pictures from our main site (`carrickdojo.com`): CoderDojo cartoon people and pixel art senseis, small illustrations (robot, shark, whiteboard, traffic lights and more), backgrounds, the split CoderDojo logo and 18 Lucide line icons, in three new groups (**CoderDojo people**, **Icons**, **Backgrounds**). Other organisations' logos were left out. The picture files must be uploaded to R2 under the same names. Run `pnpm run db:migrate` to add them to the database.

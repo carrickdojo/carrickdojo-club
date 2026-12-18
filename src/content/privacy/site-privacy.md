@@ -4,8 +4,8 @@ description: What this site keeps about you, in plain words.
 published: false
 status: needs-review
 created: '2026-12-17'
-updated: '2026-12-17'
-revisions: 1
+updated: '2026-12-18'
+revisions: 2
 ---
 
 **DRAFT for the Safeguarding Officer to read before anything is published.**
@@ -19,6 +19,10 @@ Nothing about you is kept. The site has no tracking and no adverts.
 ## If you have an account
 
 Accounts are switched off on the live site until the Safeguarding Officer has agreed. When they are on, the site keeps your name, your email address and a scrambled (hashed) version of your password. It also keeps your nickname, your short bio, your avatar, your belts and achievements, and any club roles you hold. This is stored in a database in the EU.
+
+## If you use the contact form
+
+The form at `/contact` sends an email to us. It asks for a first name (you can leave it out), an email address or a phone number, and a short note. We use these only to reply to you. We do not keep the message on the website: it is an email, and it is sent through a service called Resend. To stop people sending us too much, the site keeps a scrambled code made from your visitor address (not the address itself) with the time, for one day. Please don't put any sensitive details in the form. We are happy to call and discuss anything over the phone.
 
 ## What your browser keeps
 

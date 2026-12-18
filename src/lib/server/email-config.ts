@@ -12,6 +12,8 @@ export type Email = {
 	subject: string;
 	text: string;
 	html?: string;
+	// Where a reply goes, if not to the sender address (such as the person who used a contact form)
+	replyTo?: string;
 };
 
 // Sends the email, or throws an error that says what went wrong. The error never holds the key.
@@ -28,7 +30,8 @@ export async function sendWithResend(
 			to: [email.to],
 			subject: email.subject,
 			text: email.text,
-			html: email.html
+			html: email.html,
+			reply_to: email.replyTo
 		})
 	});
 	if (response.ok) return;

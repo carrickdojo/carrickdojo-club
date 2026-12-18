@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The footer along the bottom of every page. On the left: Privacy, Site information and About,
+	// The footer along the bottom of every page. On the left: Privacy, Site information, About and Contact us,
 	// as icons with their names in tooltips. In the middle: the copyright, which links home. On the
 	// right: the robot switch, the full screen button, the theme button, and the build, with its short commit number above a button that opens
 	// the commit on GitHub.
@@ -8,6 +8,7 @@
 	import BotOffIcon from '@lucide/svelte/icons/bot-off';
 	import GitCommitIcon from '@lucide/svelte/icons/git-commit-horizontal';
 	import InfoIcon from '@lucide/svelte/icons/info';
+	import MailIcon from '@lucide/svelte/icons/mail';
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import { buildInfo } from '#lib/build-info.ts';
@@ -49,6 +50,9 @@
 						<UsersIcon class="size-5" />
 					</FooterButton>
 				{/if}
+				<FooterButton label="Contact us" href={resolve('/(public)/contact')}>
+					<MailIcon class="size-5" />
+				</FooterButton>
 			</nav>
 
 			<a href={resolve('/(public)')} class="text-muted hover:text-accent">© {year} CarrickDojo</a>

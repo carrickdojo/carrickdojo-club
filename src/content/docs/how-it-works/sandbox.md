@@ -10,7 +10,7 @@ assisted: true
 related: [how-it-works/architecture, how-it-works/sign-in-and-privacy]
 tags: [privacy]
 icon: '📦'
-created: '2026-12-17'
+created: '2026-12-18'
 updated: '2026-12-18'
 revisions: 1
 ---
