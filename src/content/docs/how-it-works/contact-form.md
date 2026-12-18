@@ -12,14 +12,14 @@ tags: [privacy]
 icon: '✉️'
 created: '2026-12-18'
 updated: '2026-12-18'
-revisions: 1
+revisions: 2
 ---
 
 The **Contact us** page is at `/contact`. Anyone can use it, and it needs no account. It sends an email through Resend (the same way as the other emails from the site) and then forgets the message.
 
 ## Where a message goes
 
-The visitor picks a topic from a row of icon tiles (really radio buttons, so the keyboard works). The boxes for that topic appear once one is chosen, so the form needs JavaScript. The topic decides the inbox:
+The visitor picks a topic from a row of icon tiles (really radio buttons, so the keyboard works). The boxes for that topic appear once one is chosen, so the form needs JavaScript. A link such as `/contact?topic=volunteering` starts with that topic chosen (the ids are in `src/lib/contact.ts`). The topic decides the inbox:
 
 | Topic                                                                                 | Goes to                        |
 | ------------------------------------------------------------------------------------- | ------------------------------ |

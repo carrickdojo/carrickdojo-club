@@ -3,6 +3,7 @@
 	// asks how to reach the person, and the Safeguarding Officer makes contact. If the site can't send
 	// email, the page shows the address instead of the form.
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { EMPTY_VALUES, HELLO_ADDRESS, LIMITS, TOPICS } from '#lib/contact.ts';
 	import type { PageProps } from './$types';
 	import BugIcon from '@lucide/svelte/icons/bug';
@@ -23,7 +24,9 @@
 	// again with the answer, so the first value is the one that matters.
 	// svelte-ignore state_referenced_locally
 	const start = form && 'values' in form && form.values ? form.values : EMPTY_VALUES;
-	let topic = $state(start.topic);
+	// A link such as /contact?topic=volunteering picks that topic ahead of time
+	const asked = page.url.searchParams.get('topic') ?? '';
+	let topic = $state(start.topic || (TOPICS.some((item) => item.id === asked) ? asked : ''));
 	let note = $state(start.note);
 
 	let safeguarding = $derived(topic === 'safeguarding');
