@@ -12,7 +12,7 @@ tags: [privacy, sign-in]
 icon: '📁'
 created: '2026-12-18'
 updated: '2026-12-18'
-revisions: 1
+revisions: 3
 ---
 
 A **project** is anything a member makes on the site and saves: a web page, pixel art, a sprite animation, a Python file, a block program. This page is the foundation the tools build on. It is about who owns a project and who may see it. The tools themselves come later.
