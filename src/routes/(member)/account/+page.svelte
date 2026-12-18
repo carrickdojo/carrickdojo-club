@@ -1,8 +1,11 @@
 <script lang="ts">
 	// The account settings page: who is signed in, the privacy link, clearing what this browser has
 	// saved, signing out, and (in red) deleting the account.
+	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import { SIDEBAR_COOKIE_NAME } from '#lib/components/ui/sidebar/constants.js';
+	import { motion } from '#lib/motion.svelte.ts';
+	import { MOTION_ASPECTS, MOTION_CHOICES } from '#lib/motion.ts';
 	import { clearTheme } from '#lib/theme.ts';
 	import type { PageProps } from './$types';
 
@@ -72,6 +75,47 @@
 				</a>.
 			{/if}
 		</p>
+	</section>
+
+	<section>
+		<h2 class={h2Class}>Motion</h2>
+		<p class="mb-3 text-muted">
+			Choose for each part of the site whether it moves. "Follow my browser" uses your browser's own
+			"reduce motion" setting.
+		</p>
+		<form
+			method="POST"
+			action="?/motion"
+			class="space-y-3"
+			use:enhance={() =>
+				async ({ result, update }) => {
+					await update({ reset: false });
+					// The page uses the new settings straight away, without a reload
+					if (result.type === 'success' && result.data?.motion) motion.set(result.data.motion);
+				}}
+		>
+			{#each MOTION_ASPECTS as aspect (aspect.id)}
+				<div>
+					<label for="motion-{aspect.id}" class="font-semibold">{aspect.label}</label>
+					<span class="block text-sm text-muted">{aspect.help}</span>
+					<select
+						id="motion-{aspect.id}"
+						name={aspect.id}
+						class="mt-1 rounded border border-muted/50 bg-bg px-3 py-2"
+					>
+						{#each MOTION_CHOICES as choice (choice.id)}
+							<option value={choice.id} selected={data.motion[aspect.id] === choice.id}>
+								{choice.label}
+							</option>
+						{/each}
+					</select>
+				</div>
+			{/each}
+			<button class={buttonClass}>Save motion settings</button>
+			{#if form?.motionSaved}
+				<p role="status">Saved.</p>
+			{/if}
+		</form>
 	</section>
 
 	<section>
@@ -166,8 +210,8 @@
 			</form>
 		{:else}
 			<p class="mb-2">
-				This deletes your account and everything on it: your profile, avatar, belts, achievements
-				and roles. Awards you gave to other members stay, without your name.
+				This deletes your account and everything on it: your profile, avatar, projects, belts,
+				achievements and roles. Awards you gave to other members stay, without your name.
 			</p>
 			<p class="mb-4">
 				You have {data.graceDays} days to change your mind. Until then you can still sign in and cancel.

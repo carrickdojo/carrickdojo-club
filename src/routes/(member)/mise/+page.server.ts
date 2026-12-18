@@ -1,12 +1,11 @@
 // Your own profile page: your nickname and bio, and a form to change them. Only runs while
 // accounts are on (see hooks.server.ts).
 import { fail, redirect } from '@sveltejs/kit';
-import { cleanAvatar } from '#lib/avatar.ts';
 import { formText } from '#lib/server/helpers.ts';
 import { getAchievements } from '#lib/server/achievements.ts';
 import { getBelts } from '#lib/server/belts.ts';
 import { getRoles } from '#lib/server/roles.ts';
-import { checkProfileText, getProfile, saveAvatar, saveProfile } from '#lib/server/profile.ts';
+import { checkProfileText, getProfile, saveProfile } from '#lib/server/profile.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // Not signed in? Go to the sign-in page. Otherwise show the profile.
@@ -35,21 +34,5 @@ export const actions = {
 
 		await saveProfile(locals.user.id, nickname, bio);
 		return { saved: true };
-	},
-
-	// The avatar picker sends the four choices. cleanAvatar drops anything that is not on our lists.
-	avatar: async ({ request, locals }) => {
-		if (!locals.user) redirect(303, '/signin');
-
-		const data = await request.formData();
-		const avatar = cleanAvatar({
-			body: formText(data, 'body'),
-			colour: formText(data, 'colour'),
-			hat: formText(data, 'hat'),
-			face: formText(data, 'face')
-		});
-
-		await saveAvatar(locals.user.id, avatar);
-		return { avatarSaved: true };
 	}
 } satisfies Actions;

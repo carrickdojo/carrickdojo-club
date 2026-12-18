@@ -6,18 +6,31 @@
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import AwardIcon from '@lucide/svelte/icons/award';
 	import ClipboardCheckIcon from '@lucide/svelte/icons/clipboard-check';
+	import FolderIcon from '@lucide/svelte/icons/folder';
+	import InboxIcon from '@lucide/svelte/icons/inbox';
+	import ImageIcon from '@lucide/svelte/icons/image';
+	import ImagesIcon from '@lucide/svelte/icons/images';
+	import PresentationIcon from '@lucide/svelte/icons/presentation';
 	import MedalIcon from '@lucide/svelte/icons/medal';
+	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
+	import SmileIcon from '@lucide/svelte/icons/smile';
 	import SettingsIcon from '@lucide/svelte/icons/settings';
 	import TrophyIcon from '@lucide/svelte/icons/trophy';
 	import UserIcon from '@lucide/svelte/icons/user';
 
 	// Does this member see the Award and Review entries? The layout works it out from the club's
 	// rules and the member's roles.
-	let { canAward, canReview }: { canAward: boolean; canReview: boolean } = $props();
+	let {
+		canAward,
+		canReview,
+		isStaff,
+		canManageImages
+	}: { canAward: boolean; canReview: boolean; isStaff: boolean; canManageImages: boolean } =
+		$props();
 
 	// The pages in the sidebar. To add one, add a line here: its name, an icon and the route.
-	// `forAwarders` shows it only to people who may give out awards, and `forReviewers` only to
-	// people who can review pages. `nested` also highlights it on
+	// `forAwarders` shows it only to people who may give out awards, `forReviewers` only to
+	// people who can review pages, and `forCurators` only to Image curators. `nested` also highlights it on
 	// the pages inside it (such as the page for one member).
 	const items = [
 		{
@@ -26,6 +39,18 @@
 			route: '/(member)/mise',
 			forAwarders: false,
 			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
+			nested: false
+		},
+		{
+			title: 'Avatar',
+			icon: SmileIcon,
+			route: '/(member)/avatar',
+			forAwarders: false,
+			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
 			nested: false
 		},
 		{
@@ -34,6 +59,8 @@
 			route: '/(member)/mise/belts',
 			forAwarders: false,
 			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
 			nested: false
 		},
 		{
@@ -42,7 +69,29 @@
 			route: '/(member)/mise/achievements',
 			forAwarders: false,
 			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
 			nested: false
+		},
+		{
+			title: 'Projects',
+			icon: FolderIcon,
+			route: '/(member)/projects',
+			forAwarders: false,
+			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
+			nested: true
+		},
+		{
+			title: 'Images',
+			icon: ImageIcon,
+			route: '/(member)/images',
+			forAwarders: false,
+			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
+			nested: true
 		},
 		{
 			title: 'Award',
@@ -50,6 +99,48 @@
 			route: '/(member)/mentor/award',
 			forAwarders: true,
 			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
+			nested: true
+		},
+		{
+			title: 'Handed in',
+			icon: InboxIcon,
+			route: '/(member)/mentor/submissions',
+			forAwarders: true,
+			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
+			nested: true
+		},
+		{
+			title: 'Present',
+			icon: PresentationIcon,
+			route: '/(member)/mentor/present',
+			forAwarders: true,
+			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
+			nested: true
+		},
+		{
+			title: 'Manage pictures',
+			icon: ImagesIcon,
+			route: '/(member)/images/manage',
+			forAwarders: false,
+			forReviewers: false,
+			forStaff: false,
+			forCurators: true,
+			nested: true
+		},
+		{
+			title: 'All avatars',
+			icon: ShieldCheckIcon,
+			route: '/(member)/staff/avatars',
+			forAwarders: false,
+			forReviewers: false,
+			forStaff: true,
+			forCurators: false,
 			nested: true
 		},
 		{
@@ -58,12 +149,20 @@
 			route: '/(member)/review',
 			forAwarders: false,
 			forReviewers: true,
+			forStaff: false,
+			forCurators: false,
 			nested: true
 		}
 	] as const;
 
 	const visible = $derived(
-		items.filter((item) => (!item.forAwarders || canAward) && (!item.forReviewers || canReview))
+		items.filter(
+			(item) =>
+				(!item.forAwarders || canAward) &&
+				(!item.forReviewers || canReview) &&
+				(!item.forStaff || isStaff) &&
+				(!item.forCurators || canManageImages)
+		)
 	);
 
 	const isCurrent = (item: (typeof items)[number]) =>

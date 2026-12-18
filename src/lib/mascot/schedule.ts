@@ -20,9 +20,6 @@ const QUIET = ['signin', 'forgot-password', 'reset-password', '/account', '/revi
 export const quietRoute = (routeId: string | null): boolean =>
 	QUIET.some((word) => (routeId ?? '').includes(word));
 
-export const prefersLessMotion = (): boolean =>
-	window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 // True if a person is typing in a form field right now
 export function typing(): boolean {
 	const element = document.activeElement;

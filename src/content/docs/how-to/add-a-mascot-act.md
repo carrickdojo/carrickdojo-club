@@ -11,8 +11,8 @@ related: [how-it-works/architecture, how-to/add-a-docs-page]
 tags: [content]
 icon: '🤖'
 created: '2026-12-17'
-updated: '2026-12-17'
-revisions: 1
+updated: '2026-12-18'
+revisions: 2
 ---
 
 Sionna (SHIN-uh) is the CarrickDojo robot. From time to time she runs in along the bottom of the page, stops in the middle, does something, and runs away. Everything she does is an **act**, and every act is one small file. You can add your own.
@@ -102,7 +102,7 @@ They keep acts short, kind and safe. An act that breaks a limit is **left out, w
 2. Or add `?mascot=high-five` to any address on the dev server to play your act at once (`?mascot=now` plays a random one).
 3. If your act isn't in the list, look at the terminal and the browser console for a line starting `mascot:`. It says what to fix.
 
-Sionna doesn't run for people who ask their computer for less movement, so switch that setting off on your computer when you test. The robot icon in the footer turns her off and on.
+Sionna doesn't run for people who ask their computer for less movement, or whose account setting for Sionna (Account settings, Motion) is "Never move", so switch those off when you test ("Always move" makes her run whatever the computer says). The robot icon in the footer turns her off and on.
 
 ## Share it
 

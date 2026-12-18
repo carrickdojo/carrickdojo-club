@@ -4,7 +4,7 @@
 	import { onMount } from 'svelte';
 	import { acts } from '#lib/mascot/acts.ts';
 	import { mascot } from '#lib/mascot/mascot.svelte.ts';
-	import { prefersLessMotion } from '#lib/mascot/schedule.ts';
+	import { motion } from '#lib/motion.svelte.ts';
 	import { KINDS, type ActKind } from '#lib/mascot/types.ts';
 
 	// Said in plain words, in the order they happen
@@ -15,9 +15,9 @@
 		click: { title: 'Clicks', text: 'What happens when you click or tap Sionna.' }
 	};
 
-	// Checked in the browser, because the answer comes from the person's own computer
-	let lessMotion = $state(false);
-	onMount(() => (lessMotion = prefersLessMotion()));
+	// Checked in the browser, because the answer comes from the person's own computer and settings
+	let lessMotion = $derived(!motion.allowed('sionna'));
+	onMount(() => motion.init());
 </script>
 
 <svelte:head>
@@ -38,8 +38,8 @@
 	</p>
 	{#if lessMotion}
 		<p class="mt-3 rounded-lg border-2 border-fg/20 p-3">
-			Your computer is set to show less movement, so Sionna is staying home. The acts are listed
-			below.
+			Movement is turned off (in your browser or in your account settings), so Sionna is staying
+			home. The acts are listed below.
 		</p>
 	{:else if !mascot.enabled}
 		<p class="mt-3 rounded-lg border-2 border-fg/20 p-3">

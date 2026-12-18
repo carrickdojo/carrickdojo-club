@@ -10,6 +10,8 @@ export type Achievement = {
 	category: string;
 	icon: string;
 	secret?: boolean;
+	// Given by the site on its own when a member does something (see `awardAuto`), not by a mentor
+	auto?: string;
 };
 
 export const CATEGORIES: { id: string; label: string }[] = data.categories;

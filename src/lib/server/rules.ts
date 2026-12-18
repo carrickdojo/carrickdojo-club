@@ -40,6 +40,21 @@ export async function canAward(userId: string, kind?: AwardKind): Promise<boolea
 	return roles.some((role) => allowed.includes(role));
 }
 
+// Can this member look after the picture library (add, edit and remove pictures, and manage its
+// groups)? Only Image curators. Mentors and technical mentors need the role too. Members never upload.
+export async function canManageImages(userId: string): Promise<boolean> {
+	const roles = await getRoles(userId);
+	return roles.includes('image-curator');
+}
+
+// Stops the request with "not found" unless the member may manage the picture library
+export async function requireImageManager(
+	user: { id: string } | undefined
+): Promise<{ id: string }> {
+	if (!user || !(await canManageImages(user.id))) error(404, 'Not found');
+	return user;
+}
+
 // Stops the request with "not found" unless the member may give out awards. Every award page and
 // action calls this, because a page's load and an action run on their own, not only after the layout.
 export async function requireAwarder(

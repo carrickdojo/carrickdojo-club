@@ -12,7 +12,9 @@ export const ROLES = [
 	{ id: 'safeguarding-officer', label: 'Safeguarding Officer' },
 	{ id: 'reviewer', label: 'Reviewer' },
 	{ id: 'champion', label: 'Champion' },
-	{ id: 'webmaster', label: 'Webmaster' }
+	{ id: 'webmaster', label: 'Webmaster' },
+	{ id: 'image-curator', label: 'Image curator' },
+	{ id: 'image-helper', label: 'Image helper' }
 ] as const;
 
 export type RoleId = (typeof ROLES)[number]['id'];

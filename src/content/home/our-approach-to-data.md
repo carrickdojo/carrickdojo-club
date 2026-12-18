@@ -3,9 +3,9 @@ title: How we handle data
 description: How CarrickDojo thinks about children's data on the new club site.
 published: true
 status: reviewed
-created: '2026-12-17'
-updated: '2026-12-17'
-revisions: 1
+created: '2026-11-29'
+updated: '2026-12-18'
+revisions: 7
 ---
 
 Every organisation in Ireland has massive issues with data right now, and for children-first organisations it's not even clear what our obligations are. Managing data in an ever-changing technical and legal landscape is the hardest challenge facing us.

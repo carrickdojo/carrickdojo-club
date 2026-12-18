@@ -13,14 +13,18 @@
 	import { dayName, getAct, pickAct } from '#lib/mascot/acts.ts';
 	import Robot from '#lib/mascot/characters/robot/Robot.svelte';
 	import { mascot } from '#lib/mascot/mascot.svelte.ts';
-	import { between, prefersLessMotion, quietRoute, TIMING, typing } from '#lib/mascot/schedule.ts';
+	import { between, quietRoute, TIMING, typing } from '#lib/mascot/schedule.ts';
+	import { motion } from '#lib/motion.svelte.ts';
 	import { COLOURS, type Act, type Prop } from '#lib/mascot/types.ts';
 
 	let container = $state<HTMLElement>();
 	let wrapper = $state<HTMLElement>();
 	let svg = $state<SVGSVGElement>();
 	// Created in the browser only, so the page's HTML doesn't carry the picture
-	let armed = $state(false);
+	// Sionna moves only once the page is ready in the browser, and only if the member's motion
+	// settings (or the browser's) allow it. This is checked again each time, so a change takes effect.
+	let mounted = $state(false);
+	let armed = $derived(mounted && motion.allowed('sionna'));
 	let visible = $state(false);
 	let facingLeft = $state(false);
 	let bubble = $state('');
@@ -276,7 +280,7 @@
 			document.hidden ||
 			typing() ||
 			quietRoute(page.route.id) ||
-			prefersLessMotion()
+			!motion.allowed('sionna')
 		) {
 			schedule(TIMING.retry);
 			return;
@@ -292,7 +296,8 @@
 
 	onMount(() => {
 		mascot.init();
-		armed = !prefersLessMotion();
+		motion.init();
+		mounted = true;
 		// The developer's shortcut: /anything?mascot=wave plays one act straight away (dev server only)
 		const wanted = import.meta.env.DEV ? new URL(location.href).searchParams.get('mascot') : null;
 		if (wanted) setTimeout(() => mascot.play(wanted === 'now' ? undefined : wanted), 600);

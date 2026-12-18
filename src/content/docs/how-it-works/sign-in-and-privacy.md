@@ -11,8 +11,8 @@ related: [standards/privacy-for-kids, how-it-works/branches-and-deploys]
 tags: [sign-in, privacy]
 icon: '🔑'
 created: '2026-11-29'
-updated: '2026-12-17'
-revisions: 19
+updated: '2026-12-18'
+revisions: 20
 ---
 
 The club site is for children, so we collect as little as possible.
@@ -30,7 +30,7 @@ Nothing about visitors who don't make an account. With accounts switched on, the
 ## Privacy rules
 
 - `/api/session` gives the header the signed-in member's nickname and avatar, and nothing else (no real name, no email). It needs the sign-in cookie and is never cached.
-- Deleting an account is a request that waits 28 days, kept in the `account_deletion` table (who and when, nothing else). After that the account and its profile, roles, belts, achievements and sign-ins are deleted by script. **Clear saved settings** on the account page forgets the theme and sidebar choices in the browser.
+- Deleting an account is a request that waits 28 days, kept in the `account_deletion` table (who and when, nothing else). After that the account and its profile, projects (and the shares of them), roles, belts, achievements and sign-ins are deleted by script. **Clear saved settings** on the account page forgets the theme and sidebar choices in the browser.
 - The sidebar remembers whether it is open in a small cookie called `sidebar_state`. It holds only `true` or `false`, lasts 7 days, and is set only when a signed-in member opens or closes the sidebar.
 - The theme button remembers day or night in the browser's own storage, under the name `theme`. It holds only `day` or `night`, stays on that browser, and is never sent to the site.
 - The site never logs a name, email address, password or sign-in cookie. Error logs say only that something failed.

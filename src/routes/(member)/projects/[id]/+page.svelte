@@ -1,0 +1,460 @@
+<script lang="ts">
+	// One project. The owner can share it, change its settings or delete it. Anyone else it is
+	// shared with can look at it, and copy it if the owner allows. The editor for each kind of
+	// project comes with the tool for that kind.
+	import { enhance } from '$app/forms';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import { tick } from 'svelte';
+	import CheckIcon from '@lucide/svelte/icons/check';
+	import PencilIcon from '@lucide/svelte/icons/pencil';
+	import ShareIcon from '@lucide/svelte/icons/share-2';
+	import Trash2Icon from '@lucide/svelte/icons/trash-2';
+	import XIcon from '@lucide/svelte/icons/x';
+	import Avatar from '#lib/components/Avatar.svelte';
+	import PixelEditor from '#lib/components/PixelEditor.svelte';
+	import WebPagePlayground from '#lib/components/WebPagePlayground.svelte';
+	import ToolButton from '#lib/components/ToolButton.svelte';
+	import * as Sheet from '#lib/components/ui/sheet/index.js';
+	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+	import { parseAvatarData } from '#lib/avatars.ts';
+	import { motion } from '#lib/motion.svelte.ts';
+	import { kindLabel, LICENSES, licenseInfo, TITLE_MAX } from '#lib/projects.ts';
+	import type { PageProps } from './$types';
+
+	let { data, form }: PageProps = $props();
+	let project = $derived(data.project);
+	let license = $derived(licenseInfo(project.license));
+	// Tools that need the whole screen get a one line heading and the full width
+	let compact = $derived(Boolean(data.pixel || data.webPage));
+
+	// The box above the list of members filters it as you type. Members already shared with are left out.
+	let search = $state('');
+	let choices = $derived(
+		data.members
+			.filter((member) => !project.sharedWith.some((entry) => entry.id === member.id))
+			.filter((member) => member.nickname.toLowerCase().includes(search.trim().toLowerCase()))
+			.slice(0, 20)
+	);
+
+	// The title bar of a pixel art project: click the title or the licence to change it
+	let renaming = $state(false);
+	let relicensing = $state(false);
+	let titleInput = $state<HTMLInputElement>();
+	// The Share icon on a project card comes here with `?share`, to open the panel at once
+	let shareOpen = $state(page.url.searchParams.has('share'));
+	let deleteOpen = $state(false);
+	// Panels slide in unless the member asked for stillness (Account page, Motion)
+	let panelMotion = $derived(motion.allowed('screens') ? '' : 'animate-none! transition-none!');
+
+	async function startRename(): Promise<void> {
+		renaming = true;
+		await tick();
+		titleInput?.select();
+	}
+
+	const buttonClass = 'rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90';
+	const quietButtonClass =
+		'rounded border border-muted/50 px-4 py-2 font-semibold hover:border-accent';
+	const inputClass = 'w-full rounded border border-muted/50 bg-bg px-3 py-2';
+</script>
+
+<svelte:head>
+	<title>{project.title} | CarrickDojo Club</title>
+</svelte:head>
+
+{#snippet members()}
+	{#if project.sharedWith.length === 0}
+		<p class="mb-3">Not shared with anyone one by one.</p>
+	{:else}
+		<ul class="mb-3 space-y-2">
+			{#each project.sharedWith as member (member.id)}
+				<li class="flex items-center justify-between gap-3">
+					<span class="font-semibold">{member.nickname}</span>
+					<form method="POST" action="?/unshare">
+						<input type="hidden" name="member" value={member.id} />
+						<button type="submit" class={quietButtonClass}>Stop sharing</button>
+					</form>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+
+	<label for="search" class="mb-1 block font-semibold">Add a member</label>
+	<input
+		id="search"
+		type="search"
+		bind:value={search}
+		placeholder="Type a nickname"
+		class="{inputClass} mb-2"
+	/>
+	{#if form?.shareError}
+		<p role="alert" class="mb-2 font-semibold text-red-600">{form.shareError}</p>
+	{/if}
+	{#if choices.length === 0}
+		<p>Nobody to add.</p>
+	{:else}
+		<ul class="grid gap-2 sm:grid-cols-2">
+			{#each choices as member (member.id)}
+				<li>
+					<form method="POST" action="?/share">
+						<input type="hidden" name="member" value={member.id} />
+						<button
+							type="submit"
+							class="flex w-full items-center gap-3 rounded border border-muted/30 p-2 text-left hover:border-accent"
+						>
+							<Avatar avatar={member.avatar} class="size-10" />
+							<span class="font-semibold">{member.nickname}</span>
+						</button>
+					</form>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+{/snippet}
+
+<div class="mx-auto w-full {compact ? 'space-y-4 p-3' : `max-w-3xl space-y-8 p-6`}">
+	{#if !compact}
+		<p><a href={resolve('/(member)/projects')} class="underline">All projects</a></p>
+	{/if}
+
+	<header class={compact ? 'flex flex-wrap items-center gap-x-4 gap-y-1' : 'space-y-1'}>
+		{#if compact}
+			<a href={resolve('/(member)/projects')} class="underline">All projects</a>
+		{/if}
+		{#if compact && project.access === 'owner'}
+			<!-- Click the title to rename it -->
+			{#if renaming}
+				<form
+					method="POST"
+					action="?/rename"
+					class="flex items-center gap-1"
+					use:enhance={() =>
+						async ({ result, update }) => {
+							await update({ reset: false });
+							if (result.type === 'success') renaming = false;
+						}}
+				>
+					<input
+						bind:this={titleInput}
+						name="title"
+						required
+						maxlength={TITLE_MAX}
+						value={project.title}
+						aria-label="Title"
+						class="rounded border border-accent bg-bg px-2 py-1 text-xl font-bold"
+						onkeydown={(event) => {
+							if (event.key === 'Escape') renaming = false;
+						}}
+					/>
+					<button
+						type="submit"
+						class="rounded p-1.5 transition-colors hover:bg-accent/20"
+						aria-label="Save the title"
+					>
+						<CheckIcon class="size-5" />
+					</button>
+					<button
+						type="button"
+						class="rounded p-1.5 transition-colors hover:bg-accent/20"
+						aria-label="Cancel"
+						onclick={() => (renaming = false)}
+					>
+						<XIcon class="size-5" />
+					</button>
+				</form>
+			{:else}
+				<h1 class="text-xl font-bold">
+					<button
+						type="button"
+						class="group flex items-center gap-1.5 rounded px-1 transition-colors hover:bg-accent/10"
+						onclick={startRename}
+						aria-label="Change the title: {project.title}"
+					>
+						{project.title}
+						<PencilIcon
+							class="size-4 opacity-40 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+						/>
+					</button>
+				</h1>
+			{/if}
+			{#if form?.renameError}
+				<p role="alert" class="font-semibold text-red-600">{form.renameError}</p>
+			{/if}
+		{:else}
+			<h1 class="font-bold {compact ? 'text-xl' : 'text-3xl'}">{project.title}</h1>
+		{/if}
+		<p class="flex items-center gap-2 text-muted">
+			{kindLabel(project.kind)}
+			{#if project.access !== 'owner'}
+				by <Avatar avatar={project.owner.avatar} class="size-6" />
+				{project.owner.nickname}
+			{/if}
+		</p>
+		<div class="flex items-center gap-1 text-sm text-muted">
+			{#if compact && project.access === 'owner' && !project.licenseLocked}
+				<!-- Click the licence to change it -->
+				{#if relicensing}
+					<form
+						method="POST"
+						action="?/relicense"
+						class="flex items-center gap-1"
+						use:enhance={() =>
+							async ({ result, update }) => {
+								await update({ reset: false });
+								if (result.type === 'success') relicensing = false;
+							}}
+					>
+						<label for="license-quick">Licence:</label>
+						<select
+							id="license-quick"
+							name="license"
+							class="rounded border border-accent bg-bg px-2 py-1 text-fg"
+							onchange={(event) => event.currentTarget.form?.requestSubmit()}
+							onkeydown={(event) => {
+								if (event.key === 'Escape') relicensing = false;
+							}}
+						>
+							{#each LICENSES as option (option.id)}
+								<option value={option.id} selected={option.id === project.license}>
+									{option.label}
+								</option>
+							{/each}
+						</select>
+						<button
+							type="button"
+							class="rounded p-1 transition-colors hover:bg-accent/20"
+							aria-label="Cancel"
+							onclick={() => (relicensing = false)}
+						>
+							<XIcon class="size-4" />
+						</button>
+					</form>
+				{:else}
+					<button
+						type="button"
+						class="group flex items-center gap-1 rounded px-1 transition-colors hover:bg-accent/10"
+						onclick={() => (relicensing = true)}
+						aria-label="Change the licence: {license.label}"
+					>
+						Licence: {license.label}
+						<PencilIcon
+							class="size-3.5 opacity-40 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+						/>
+					</button>
+				{/if}
+				{#if form?.licenseError}
+					<span role="alert" class="font-semibold text-red-600">{form.licenseError}</span>
+				{/if}
+			{:else}
+				Licence:
+				{#if license.url}
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a href={license.url} rel="noopener noreferrer" class="underline">{license.label}</a>
+				{:else}
+					{license.label}
+				{/if}
+			{/if}
+		</div>
+		{#if compact && project.access === 'owner'}
+			<!-- Share and Delete open panels from the side -->
+			<span class="ml-auto flex items-center gap-1">
+				<Tooltip.Provider delayDuration={400}>
+					<ToolButton
+						label="Share"
+						help="Share: choose who can see this project."
+						side="bottom"
+						onclick={() => (shareOpen = true)}
+					>
+						<ShareIcon class="size-5" />
+					</ToolButton>
+					<ToolButton
+						label="Delete"
+						help="Delete this project."
+						side="bottom"
+						onclick={() => (deleteOpen = true)}
+					>
+						<Trash2Icon class="size-5 text-red-600" />
+					</ToolButton>
+				</Tooltip.Provider>
+			</span>
+		{/if}
+		{#if project.basedOn}
+			<p class="text-sm text-muted">Based on a project by {project.basedOn}.</p>
+		{/if}
+		{#if project.access === 'staff'}
+			<p class="text-sm font-semibold">You can see this because of your role. Read only.</p>
+		{/if}
+	</header>
+
+	{#if data.webPage}
+		<WebPagePlayground
+			initial={data.webPage}
+			readonly={project.access !== 'owner'}
+			libraryImages={data.libraryImages}
+			libraryCategories={data.libraryCategories}
+		/>
+	{:else if data.pixel}
+		<PixelEditor
+			initial={data.pixel}
+			readonly={project.access !== 'owner'}
+			title={project.title}
+			canAvatar={project.access === 'owner' && Boolean(parseAvatarData(data.pixel))}
+		/>
+	{:else}
+		<section class="rounded border border-muted/30 p-5">
+			<p>The editor for this kind of project is coming soon.</p>
+		</section>
+	{/if}
+
+	{#if project.access === 'shared' && project.allowClone}
+		<section>
+			<form method="POST" action="?/clone">
+				<button type="submit" class={buttonClass}>Make my own copy</button>
+			</form>
+			{#if form?.cloneError}
+				<p role="alert" class="mt-2 font-semibold text-red-600">{form.cloneError}</p>
+			{/if}
+		</section>
+	{/if}
+
+	{#if project.access === 'owner' && !compact}
+		<section>
+			<h2 class="mb-2 text-xl font-bold">Settings</h2>
+			<form method="POST" action="?/settings" class="space-y-3">
+				<div class="space-y-1">
+					<label for="title" class="block font-semibold">Title</label>
+					<input
+						id="title"
+						name="title"
+						required
+						maxlength={TITLE_MAX}
+						value={project.title}
+						class={inputClass}
+					/>
+				</div>
+				<div class="space-y-1">
+					<label for="license" class="block font-semibold">Licence</label>
+					{#if project.licenseLocked}
+						<p>
+							{license.label}. A copy keeps the licence of the project it was made from.
+						</p>
+					{:else}
+						<select id="license" name="license" class={inputClass}>
+							{#each LICENSES as option (option.id)}
+								<option value={option.id} selected={option.id === project.license}>
+									{option.label}
+								</option>
+							{/each}
+						</select>
+						<p class="text-sm text-muted">
+							The licence says what other people may do with your work. It is your choice.
+						</p>
+					{/if}
+				</div>
+				<label class="flex items-center gap-2">
+					<input type="checkbox" name="sharedAll" checked={project.sharedAll} />
+					Share with all members
+				</label>
+				<label class="flex items-center gap-2">
+					<input type="checkbox" name="allowClone" checked={project.allowClone} />
+					Let people who can see it make their own copy
+				</label>
+				{#if form?.settingsError}
+					<p role="alert" class="font-semibold text-red-600">{form.settingsError}</p>
+				{/if}
+				{#if form?.settingsSaved}
+					<p role="status" class="font-semibold">Saved.</p>
+				{/if}
+				<button type="submit" class={buttonClass}>Save</button>
+			</form>
+			<p class="mt-2 text-sm text-muted">
+				Only people with a club account can ever see a project, and only if you share it. Nobody
+				else can change it.
+			</p>
+		</section>
+
+		<section id="share">
+			<h2 class="mb-2 text-xl font-bold">Share with certain members</h2>
+			{@render members()}
+		</section>
+
+		<section class="rounded border-2 border-red-600 p-5">
+			<h2 class="mb-2 text-xl font-bold text-red-600">Delete this project</h2>
+			<p class="mb-3">
+				This deletes the project for good. Copies other members made of it stay with them.
+			</p>
+			<form method="POST" action="?/delete">
+				<button
+					type="submit"
+					class="rounded bg-red-600 px-5 py-2 font-semibold text-white hover:opacity-90"
+				>
+					Delete it
+				</button>
+			</form>
+		</section>
+	{/if}
+</div>
+
+{#if compact && project.access === 'owner'}
+	<!-- Share panel -->
+	<Sheet.Root bind:open={shareOpen}>
+		<Sheet.Content side="right" class="gap-0 overflow-y-auto p-5 {panelMotion}">
+			<Sheet.Header class="p-0 pb-4">
+				<Sheet.Title class="text-xl font-bold">Share</Sheet.Title>
+				<Sheet.Description>
+					Only people with a club account can ever see a project, and only if you share it. Nobody
+					else can change it.
+				</Sheet.Description>
+			</Sheet.Header>
+			<div class="space-y-6">
+				<form method="POST" action="?/settings" use:enhance class="space-y-3">
+					<input type="hidden" name="title" value={project.title} />
+					<input type="hidden" name="license" value={project.license} />
+					<label class="flex items-center gap-2">
+						<input type="checkbox" name="sharedAll" checked={project.sharedAll} />
+						Share with all members
+					</label>
+					<label class="flex items-center gap-2">
+						<input type="checkbox" name="allowClone" checked={project.allowClone} />
+						Let people who can see it make their own copy
+					</label>
+					{#if form?.settingsError}
+						<p role="alert" class="font-semibold text-red-600">{form.settingsError}</p>
+					{/if}
+					{#if form?.settingsSaved}
+						<p role="status" class="font-semibold">Saved.</p>
+					{/if}
+					<button type="submit" class={buttonClass}>Save</button>
+				</form>
+				<div>
+					<h3 class="mb-2 text-lg font-bold">Share with certain members</h3>
+					{@render members()}
+				</div>
+			</div>
+		</Sheet.Content>
+	</Sheet.Root>
+
+	<!-- Delete panel -->
+	<Sheet.Root bind:open={deleteOpen}>
+		<Sheet.Content side="right" class="gap-0 p-5 {panelMotion}">
+			<Sheet.Header class="p-0 pb-4">
+				<Sheet.Title class="text-xl font-bold text-red-600">Delete this project</Sheet.Title>
+				<Sheet.Description>
+					This deletes the project for good. Copies other members made of it stay with them.
+				</Sheet.Description>
+			</Sheet.Header>
+			<form method="POST" action="?/delete" class="flex gap-2">
+				<button
+					type="submit"
+					class="rounded bg-red-600 px-5 py-2 font-semibold text-white hover:opacity-90"
+				>
+					Yes, delete it
+				</button>
+				<button type="button" class={quietButtonClass} onclick={() => (deleteOpen = false)}>
+					Keep it
+				</button>
+			</form>
+		</Sheet.Content>
+	</Sheet.Root>
+{/if}

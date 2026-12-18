@@ -1,12 +1,13 @@
 // A member's profile: nickname, bio and avatar. Server code only, because it talks to the database.
 import { cleanAvatar, type AvatarConfig } from '#lib/avatar.ts';
+import { cleanMotion, type Motion } from '#lib/motion.ts';
 import { getPool } from '#lib/server/db.ts';
 
 // How long the free text may be. Short on purpose: this is read by other members.
 export const NICKNAME_MAX = 20;
 export const BIO_MAX = 160;
 
-export type Profile = { nickname: string; bio: string; avatar: AvatarConfig };
+export type Profile = { nickname: string; bio: string; avatar: AvatarConfig; motion: Motion };
 
 // Checks what a member typed. Returns a friendly message if it is not allowed, or null if it is
 // fine. Other members read these words, so we keep contact details and links out of them.
@@ -35,12 +36,14 @@ export async function getProfile(user: { id: string; name: string }): Promise<Pr
 		'insert into profile (user_id, nickname) values ($1, $2) on conflict (user_id) do nothing',
 		[user.id, user.name.trim().slice(0, NICKNAME_MAX) || 'Ninja']
 	);
-	const { rows } = await pool.query<{ nickname: string; bio: string; avatar: unknown }>(
-		'select nickname, bio, avatar from profile where user_id = $1',
-		[user.id]
-	);
+	const { rows } = await pool.query<{
+		nickname: string;
+		bio: string;
+		avatar: unknown;
+		motion: unknown;
+	}>('select nickname, bio, avatar, motion from profile where user_id = $1', [user.id]);
 	// A new profile has an empty avatar in the database, so we fill it in with the default parts
-	return { ...rows[0], avatar: cleanAvatar(rows[0].avatar) };
+	return { ...rows[0], avatar: cleanAvatar(rows[0].avatar), motion: cleanMotion(rows[0].motion) };
 }
 
 // Saves the nickname and bio. The caller has already run checkProfileText.
@@ -56,5 +59,13 @@ export async function saveAvatar(userId: string, avatar: AvatarConfig): Promise<
 	await getPool().query(
 		'update profile set avatar = $2::jsonb, updated_at = now() where user_id = $1',
 		[userId, JSON.stringify(avatar)]
+	);
+}
+
+// Saves the motion settings. The caller has already run them through cleanMotion.
+export async function saveMotion(userId: string, motion: Motion): Promise<void> {
+	await getPool().query(
+		'update profile set motion = $2::jsonb, updated_at = now() where user_id = $1',
+		[userId, JSON.stringify(motion)]
 	);
 }

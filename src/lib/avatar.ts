@@ -40,13 +40,20 @@ export const FACES = [
 	{ id: 'tongue', label: 'Cheeky' }
 ] as const;
 
-// An avatar: one choice from each list
+// An avatar: one choice from each list. If `pixelId` is there, the member's own pixel art avatar
+// (saved on the Avatar page) is shown instead, and the four parts are kept as the fall back.
 export type AvatarConfig = {
 	body: (typeof BODIES)[number]['id'];
 	colour: (typeof COLOURS)[number]['id'];
 	hat: (typeof HATS)[number]['id'];
 	face: (typeof FACES)[number]['id'];
+	// True when that pixel art avatar has more than one frame, so there is a GIF to show
+	animated?: boolean;
+	pixelId?: string;
 };
+
+// A saved pixel avatar's ID is a UUID. Checking the shape means nothing else can be put in its place.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // What a new member gets
 export const DEFAULT_AVATAR: AvatarConfig = {
@@ -66,12 +73,18 @@ function pick<T extends { id: string }>(list: readonly T[], value: unknown, fall
 export function cleanAvatar(input: unknown): AvatarConfig {
 	const value =
 		typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {};
-	return {
+	const parts = {
 		body: pick(BODIES, value.body, DEFAULT_AVATAR.body),
 		colour: pick(COLOURS, value.colour, DEFAULT_AVATAR.colour),
 		hat: pick(HATS, value.hat, DEFAULT_AVATAR.hat),
 		face: pick(FACES, value.face, DEFAULT_AVATAR.face)
 	};
+	const pixelId =
+		typeof value.pixelId === 'string' && UUID.test(value.pixelId)
+			? value.pixelId.toLowerCase()
+			: undefined;
+	if (!pixelId) return parts;
+	return value.animated === true ? { ...parts, pixelId, animated: true } : { ...parts, pixelId };
 }
 
 // A random avatar, for the "Randomise" button

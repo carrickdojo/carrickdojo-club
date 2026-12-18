@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The footer along the bottom of every page. On the left: Privacy, Site information and About,
 	// as icons with their names in tooltips. In the middle: the copyright, which links home. On the
-	// right: the theme button, and the build, with its short commit number above a button that opens
+	// right: the robot switch, the full screen button, the theme button, and the build, with its short commit number above a button that opens
 	// the commit on GitHub.
 	import { resolve } from '$app/paths';
 	import BotIcon from '@lucide/svelte/icons/bot';
@@ -12,6 +12,7 @@
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import { buildInfo } from '#lib/build-info.ts';
 	import FooterButton from '#lib/components/FooterButton.svelte';
+	import FullscreenToggle from '#lib/components/FullscreenToggle.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { mascot } from '#lib/mascot/mascot.svelte.ts';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
@@ -63,6 +64,7 @@
 						<BotOffIcon class="size-5" />
 					{/if}
 				</FooterButton>
+				<FullscreenToggle />
 				<ThemeToggle />
 				{#if commitUrl}
 					<FooterButton label="Build {buildInfo.commit} on GitHub" href={commitUrl}>

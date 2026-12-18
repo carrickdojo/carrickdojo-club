@@ -77,6 +77,30 @@
 			"category": "coding",
 			"icon": "code",
 			"secret": true
+		},
+		{
+			"id": "pixel-artist",
+			"title": "Pixel artist",
+			"description": "Saved your first pixel art avatar.",
+			"category": "creativity",
+			"icon": "star",
+			"auto": "avatar-saved"
+		},
+		{
+			"id": "sharing-is-caring",
+			"title": "Sharing is caring",
+			"description": "Shared a project with other members.",
+			"category": "helping",
+			"icon": "heart",
+			"auto": "project-shared"
+		},
+		{
+			"id": "web-page-maker",
+			"title": "Web page maker",
+			"description": "Saved your first web page.",
+			"category": "coding",
+			"icon": "code",
+			"auto": "web-page-saved"
 		}
 	]
 }

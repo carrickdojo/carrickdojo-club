@@ -5,6 +5,8 @@ import { APIError } from 'better-auth/api';
 import { getAuth } from '#lib/server/auth.ts';
 import { cancelDeletion, GRACE_DAYS, getDeletion, requestDeletion } from '#lib/server/deletion.ts';
 import { formText } from '#lib/server/helpers.ts';
+import { cleanMotion } from '#lib/motion.ts';
+import { getProfile, saveMotion } from '#lib/server/profile.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // Not signed in? Go to the sign-in page. Otherwise show the account.
@@ -13,6 +15,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	return {
 		user: locals.user,
 		graceDays: GRACE_DAYS,
+		motion: (await getProfile(locals.user)).motion,
 		deletion: (await getDeletion(locals.user.id))?.toISOString() ?? null
 	};
 };
@@ -26,6 +29,18 @@ export const actions = {
 	signout: async ({ request }) => {
 		await getAuth().api.signOut({ headers: request.headers });
 		redirect(303, '/signin');
+	},
+
+	// Saves the motion settings. Anything that is not one of the known choices becomes "follow my
+	// browser" (see cleanMotion).
+	motion: async ({ request, locals }) => {
+		if (!locals.user) redirect(303, '/signin');
+		const data = await request.formData();
+		const motion = cleanMotion(
+			Object.fromEntries([...data.entries()].map(([k, v]) => [k, typeof v === 'string' ? v : '']))
+		);
+		await saveMotion(locals.user.id, motion);
+		return { motionSaved: true, motion };
 	},
 
 	// Ends every session, on every device. Better Auth does this for the signed-in person only.

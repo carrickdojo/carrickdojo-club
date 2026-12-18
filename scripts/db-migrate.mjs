@@ -4,6 +4,7 @@
 // at Better Auth's "user" table)
 //
 // It needs DATABASE_URL (the direct address) in .env.local.
+import { readFileSync } from 'node:fs';
 import pg from 'pg';
 
 const connectionString = process.env.DATABASE_URL;
@@ -99,12 +100,157 @@ const statements = [
 
 	// The commit the site was built from when the review was made, so a reviewer can be shown what
 	// changed since. It is empty for imported reviews, and when the site runs on a laptop.
-	`alter table doc_review add column if not exists commit text`
+	`alter table doc_review add column if not exists commit text`,
+
+	// Members' saved projects (a web page, pixel art, and so on). `data` is the project's content as
+	// JSON, kept to 256 KB by the check below. Projects are private unless shared: `shared_all` means
+	// every member can open it, `allow_clone` lets those who can open it make their own copy.
+	// `cloned_from` points at the original (it is emptied if the original is deleted), and
+	// `cloned_from_nickname` keeps the original owner's nickname, so the credit survives.
+	// A project is deleted with its owner's account.
+	`create table if not exists project (
+		id uuid primary key default gen_random_uuid(),
+		user_id text not null references "user" (id) on delete cascade,
+		kind text not null,
+		title text not null,
+		data jsonb not null default '{}'::jsonb,
+		shared_all boolean not null default false,
+		allow_clone boolean not null default false,
+		cloned_from uuid references project (id) on delete set null,
+		cloned_from_nickname text,
+		created_at timestamptz not null default now(),
+		updated_at timestamptz not null default now(),
+		check (octet_length(data::text) <= 262144)
+	)`,
+	`create index if not exists project_owner on project (user_id, updated_at)`,
+	// The licence the owner chose (an ID from src/lib/projects.ts). 'unset' means not chosen yet.
+	`alter table project add column if not exists license text not null default 'unset'`,
+
+	// The member's motion settings (see src/lib/motion.ts): one choice for each part of the site that
+	// moves. Empty means "follow my browser" for all of them.
+	`alter table profile add column if not exists motion jsonb not null default '{}'::jsonb`,
+
+	// Members' pixel art avatars: pictures they drew in the pixel art tool and saved as avatars (never
+	// uploaded files). `data` is the picture in the pixel tool's format. An avatar can't be changed
+	// once saved, only renamed or deleted, so its picture can be cached for good. A member's current
+	// avatar is chosen in `profile.avatar` (its `pixelId`). Avatars go with the member's account.
+	`create table if not exists avatar (
+		id uuid primary key default gen_random_uuid(),
+		user_id text not null references "user" (id) on delete cascade,
+		title text not null,
+		data jsonb not null,
+		created_at timestamptz not null default now(),
+		check (octet_length(data::text) <= 262144)
+	)`,
+	`create index if not exists avatar_owner on avatar (user_id, created_at)`,
+
+	// One row for each member a project is shared with one by one. It goes when either side is deleted.
+	`create table if not exists project_share (
+		project_id uuid not null references project (id) on delete cascade,
+		member_id text not null references "user" (id) on delete cascade,
+		created_at timestamptz not null default now(),
+		primary key (project_id, member_id)
+	)`,
+	`create index if not exists project_share_member on project_share (member_id)`,
+
+	// A project a member has handed in: for an achievement, a belt, or to present to the room. `data`
+	// is a copy (snapshot) of the project as it was handed in, so what the mentor looks at can't change
+	// afterwards. `status` is pending, approved, changes (sent back), presented or withdrawn.
+	// `project_id` is emptied if the project is deleted, and the whole row goes with the member's account.
+	`create table if not exists project_submission (
+		id uuid primary key default gen_random_uuid(),
+		user_id text not null references "user" (id) on delete cascade,
+		project_id uuid references project (id) on delete set null,
+		title text not null,
+		kind text not null,
+		data jsonb not null,
+		target text not null,
+		target_id text,
+		note text not null default '',
+		status text not null default 'pending',
+		decided_by text references "user" (id) on delete set null,
+		decided_at timestamptz,
+		decision_note text not null default '',
+		created_at timestamptz not null default now()
+	)`,
+	`create index if not exists project_submission_member on project_submission (user_id, created_at)`,
+	`create index if not exists project_submission_queue on project_submission (status, created_at)`,
+	`create index if not exists project_submission_project on project_submission (project_id)`,
+
+	// Pictures that mentors added to the picture library (the ones built into the site are in
+	// src/content/images.json). The file itself is in the Cloudflare R2 bucket under the name in
+	// 'file', which is made up of the title and a random ending, so a name is never used twice.
+	// 'added_by' is emptied if that mentor's account is deleted: the picture belongs to the club.
+	`create table if not exists library_image (
+		id uuid primary key default gen_random_uuid(),
+		title text not null,
+		alt text not null,
+		file text not null unique,
+		category text not null,
+		width integer not null,
+		height integer not null,
+		licence text not null,
+		credit text not null,
+		bytes integer not null,
+		added_by text references "user" (id) on delete set null,
+		created_at timestamptz not null default now()
+	)`,
+
+	// The picture library grows: a small copy (thumbnail) for lists, tags for finding pictures, whether
+	// a picture is one built into the site (from src/content/images.json), and groups (categories) that
+	// mentors can add and rename. The built-in pictures and groups are copied in below.
+	`alter table library_image add column if not exists thumb text`,
+	`alter table library_image add column if not exists thumb_w integer not null default 0`,
+	`alter table library_image add column if not exists thumb_h integer not null default 0`,
+	`alter table library_image add column if not exists tags text[] not null default '{}'`,
+	`alter table library_image add column if not exists builtin boolean not null default false`,
+	`create index if not exists library_image_tags on library_image using gin (tags)`,
+	`create index if not exists library_image_newest on library_image (created_at desc)`,
+	`create table if not exists image_category (
+		id text primary key,
+		label text not null,
+		position integer not null default 0
+	)`
 ];
+
+// Copies the groups and pictures built into the site (src/content/images.json) into the database,
+// so the gallery can search them with the rest. Safe to run again: a group is only added if it is
+// missing (a mentor may have renamed it), and a built-in picture is brought up to date with the file.
+async function seedLibrary(pool) {
+	const library = JSON.parse(
+		readFileSync(new URL('../src/content/images.json', import.meta.url), 'utf8')
+	);
+	for (const [position, category] of library.categories.entries()) {
+		await pool.query(
+			'insert into image_category (id, label, position) values ($1, $2, $3) on conflict (id) do nothing',
+			[category.id, category.label, position]
+		);
+	}
+	for (const image of library.images) {
+		await pool.query(
+			`insert into library_image (title, alt, file, category, width, height, licence, credit, bytes, tags, builtin)
+			 values ($1, $2, $3, $4, $5, $6, $7, $8, 0, $9, true)
+			 on conflict (file) do update set title = $1, alt = $2, category = $4, width = $5, height = $6,
+			   licence = $7, credit = $8, tags = $9, builtin = true`,
+			[
+				image.title,
+				image.alt,
+				image.file,
+				image.category,
+				image.width,
+				image.height,
+				image.licence,
+				image.credit,
+				image.tags
+			]
+		);
+	}
+}
 
 const pool = new pg.Pool({ connectionString, max: 1 });
 try {
 	for (const statement of statements) await pool.query(statement);
+	await seedLibrary(pool);
 	console.log('DB migrate: done. The tables are up to date.');
 } catch (err) {
 	// The message never holds the database password

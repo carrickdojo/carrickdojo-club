@@ -81,6 +81,24 @@ function unpublishedPages(): Plugin {
 }
 
 /**
+ * In `pnpm run dev`, sends the CORS header with the font files in `static/fonts`. The preview frames
+ * in the web page tool are sandboxed, so a browser only loads a font for them if the response says
+ * any address may. On the live site `vercel.json` does the same job.
+ */
+function fontHeaders(): Plugin {
+	return {
+		name: 'font-headers',
+		apply: 'serve',
+		configureServer(server) {
+			server.middlewares.use('/fonts', (_request, response, next) => {
+				response.setHeader('Access-Control-Allow-Origin', '*');
+				next();
+			});
+		}
+	};
+}
+
+/**
  * A fingerprint of every content page, as the module 'virtual:page-hashes': an object from the
  * page's file (such as 'src/content/docs/how-to/add-a-poll.md') to a hash of its text below the
  * front matter. A review is saved with the hash, so an edit made afterwards is noticed. The hash
@@ -126,9 +144,13 @@ export default defineConfig({
 	define: {
 		__BUILD_INFO__: JSON.stringify(buildInfo)
 	},
+	server: {
+		host: '127.0.0.1'
+	},
 	plugins: [
 		unpublishedPages(),
 		pageHashes(),
+		fontHeaders(),
 		// The mdsvex plugins add features to Markdown pages, such as callouts and tabs
 		mdsvex({
 			extensions: ['.md'],

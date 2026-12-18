@@ -12,6 +12,9 @@ node_modules
 .DS_Store
 Thumbs.db
 
+# A local backup of the built-in picture files (the master copies are in the R2 bucket)
+/images-source
+
 # Env
 .env
 .env.*

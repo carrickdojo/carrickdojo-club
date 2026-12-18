@@ -52,7 +52,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 		: await resolve(event);
 
 	// Never cache anything personal: a cached page could show one child's sign-in to another
-	if (event.locals.user || accountRoute || path.startsWith('/api/auth')) {
+	// (except an avatar's picture, which never changes: its own `private` setting lets the browser
+	// keep it, and it is only ever sent to someone allowed to see it)
+	const avatarPicture = routeId === '/(member)/avatars/[file]' && response.status === 200;
+	if (!avatarPicture && (event.locals.user || accountRoute || path.startsWith('/api/auth'))) {
 		response.headers.set('Cache-Control', 'private, no-store');
 	}
 

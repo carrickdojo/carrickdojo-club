@@ -31,6 +31,25 @@ export const variables = defineEnvVars({
 		// Optional, so a missing value can't break the build. The site just can't send email.
 		schema: (value: string | undefined) => value || undefined
 	},
+	R2_ENDPOINT: {
+		description:
+			'Cloudflare R2 address for the picture library, such as https://<account>.eu.r2.cloudflarestorage.com (no slash at the end).',
+		// Optional. Without the four R2 settings, mentors cannot upload pictures (the page says so).
+		schema: (value: string | undefined) => (value ? value.replace(/\/$/, '') : undefined)
+	},
+	R2_BUCKET: {
+		description: 'The R2 bucket that holds the pictures, such as carrickdojo-images.',
+		schema: (value: string | undefined) => value || undefined
+	},
+	R2_ACCESS_KEY_ID: {
+		description:
+			'Access key ID of an R2 API token limited to that one bucket (Object Read & Write).',
+		schema: (value: string | undefined) => value || undefined
+	},
+	R2_SECRET_ACCESS_KEY: {
+		description: 'The secret for that R2 token. Keep it secret: only in .env.local and Vercel.',
+		schema: (value: string | undefined) => value || undefined
+	},
 	EMAIL_FROM: {
 		description: 'Who email comes from, such as: CarrickDojo <no-reply@updates.carrickdojo.com>.',
 		// The domain must be verified in Resend

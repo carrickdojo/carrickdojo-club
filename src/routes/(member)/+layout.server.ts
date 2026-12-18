@@ -5,7 +5,8 @@
 import { redirect } from '@sveltejs/kit';
 import { getDeletion } from '#lib/server/deletion.ts';
 import { canReviewAny } from '#lib/server/doc-review.ts';
-import { canAward } from '#lib/server/rules.ts';
+import { isStaff } from '#lib/server/avatars.ts';
+import { canAward, canManageImages } from '#lib/server/rules.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals, cookies }) => {
@@ -15,6 +16,10 @@ export const load: LayoutServerLoad = async ({ locals, cookies }) => {
 		// Does the sidebar show the Award entry? (The award pages check the role again themselves.)
 		canAward: await canAward(locals.user.id),
 		canReview: await canReviewAny(locals.user.id),
+		// Image curators see Manage pictures (the pages check the role again themselves)
+		canManageImages: await canManageImages(locals.user.id),
+		// Champions and Safeguarding Officers see the staff entry (the staff pages check again)
+		isStaff: await isStaff(locals.user.id),
 		// The date the account will be deleted, if the member has asked for that (shown as a banner)
 		deletion: (await getDeletion(locals.user.id))?.toISOString() ?? null
 	};

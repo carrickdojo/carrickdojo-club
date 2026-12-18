@@ -6,6 +6,7 @@
 	import { resolve } from '$app/paths';
 	import { fly } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
+	import { motion } from '#lib/motion.svelte.ts';
 	import roundel from '#lib/assets/coderdojo-roundel.svg';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -29,13 +30,23 @@
 		const controller = new AbortController();
 		fetch(resolve('/api/session'), { signal: controller.signal })
 			.then((response) => (response.ok ? response.json() : null))
-			.then((answer: { signedIn: boolean; nickname?: string; avatar?: AvatarConfig } | null) => {
-				if (!answer) return;
-				signedIn = answer.signedIn;
-				if (answer.nickname && answer.avatar) {
-					me = { nickname: answer.nickname, avatar: answer.avatar };
+			.then(
+				(
+					answer: {
+						signedIn: boolean;
+						nickname?: string;
+						avatar?: AvatarConfig;
+						motion?: unknown;
+					} | null
+				) => {
+					if (!answer) return;
+					signedIn = answer.signedIn;
+					if (answer.motion) motion.set(answer.motion);
+					if (answer.nickname && answer.avatar) {
+						me = { nickname: answer.nickname, avatar: answer.avatar };
+					}
 				}
-			})
+			)
 			.catch(() => {});
 		// If the header goes away before the answer arrives, stop waiting
 		return () => controller.abort();

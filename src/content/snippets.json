@@ -1,0 +1,400 @@
+{
+	"categories": [
+		{
+			"id": "starter",
+			"label": "Whole pages"
+		},
+		{
+			"id": "main",
+			"label": "From our site"
+		},
+		{
+			"id": "parts",
+			"label": "Page parts"
+		},
+		{
+			"id": "style",
+			"label": "Style"
+		},
+		{
+			"id": "interactive",
+			"label": "Interactive"
+		},
+		{
+			"id": "animation",
+			"label": "Animations"
+		},
+		{
+			"id": "fonts",
+			"label": "Fonts"
+		}
+	],
+	"snippets": [
+		{
+			"id": "blank",
+			"title": "Blank page",
+			"description": "A heading and a paragraph, nothing else.",
+			"category": "starter",
+			"kind": "example",
+			"html": "<h1>My page</h1>\n<p>Write something here.</p>",
+			"css": "body {\n  font-family: sans-serif;\n  max-width: 40rem;\n  margin: 2rem auto;\n  padding: 0 1rem;\n}"
+		},
+		{
+			"id": "about-me",
+			"title": "About me",
+			"description": "A page about you with a list of things you like.",
+			"category": "starter",
+			"kind": "example",
+			"html": "<header>\n  <h1>About me</h1>\n  <p>Hi! I am learning to code.</p>\n</header>\n<main>\n  <h2>Things I like</h2>\n  <ul>\n    <li>Making games</li>\n    <li>Drawing pixel art</li>\n    <li>Pizza</li>\n  </ul>\n</main>",
+			"css": "body {\n  font-family: sans-serif;\n  background: #fff7ed;\n  color: #1c1917;\n  max-width: 40rem;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\nheader {\n  background: #fb923c;\n  padding: 1rem 1.5rem;\n  border-radius: 0.75rem;\n}\n\nh2 {\n  color: #c2410c;\n}"
+		},
+		{
+			"id": "click-counter",
+			"title": "Click counter",
+			"description": "A button that counts how many times you press it.",
+			"category": "starter",
+			"kind": "example",
+			"html": "<h1>Click counter</h1>\n<p>Clicks: <span id=\"count\">0</span></p>\n<button id=\"add\">Click me</button>\n<button id=\"reset\">Start again</button>",
+			"css": "body {\n  font-family: sans-serif;\n  text-align: center;\n  padding: 2rem;\n}\n\nbutton {\n  font-size: 1.2rem;\n  padding: 0.5rem 1rem;\n  margin: 0.25rem;\n}\n\n#count {\n  font-size: 3rem;\n  font-weight: bold;\n}",
+			"js": "let count = 0;\nconst show = document.getElementById('count');\n\ndocument.getElementById('add').addEventListener('click', () => {\n  count = count + 1;\n  show.textContent = count;\n});\n\ndocument.getElementById('reset').addEventListener('click', () => {\n  count = 0;\n  show.textContent = count;\n});"
+		},
+		{
+			"id": "colour-changer",
+			"title": "Colour changer",
+			"description": "Buttons that change the colour of the page.",
+			"category": "starter",
+			"kind": "example",
+			"html": "<h1>Pick a colour</h1>\n<button data-colour=\"#fecaca\">Red</button>\n<button data-colour=\"#bbf7d0\">Green</button>\n<button data-colour=\"#bfdbfe\">Blue</button>",
+			"css": "body {\n  font-family: sans-serif;\n  text-align: center;\n  padding: 2rem;\n  transition: background 0.3s;\n}\n\nbutton {\n  font-size: 1.2rem;\n  padding: 0.5rem 1rem;\n}",
+			"js": "const buttons = document.querySelectorAll('button');\n\nbuttons.forEach((button) => {\n  button.addEventListener('click', () => {\n    document.body.style.background = button.dataset.colour;\n  });\n});"
+		},
+		{
+			"id": "guess-number",
+			"title": "Guess the number",
+			"description": "A number guessing game.",
+			"category": "starter",
+			"kind": "example",
+			"html": "<h1>Guess the number</h1>\n<p>I am thinking of a number from 1 to 10.</p>\n<input id=\"guess\" type=\"number\" min=\"1\" max=\"10\">\n<button id=\"try\">Guess</button>\n<p id=\"answer\"></p>",
+			"css": "body {\n  font-family: sans-serif;\n  text-align: center;\n  padding: 2rem;\n}\n\ninput,\nbutton {\n  font-size: 1.2rem;\n  padding: 0.4rem 0.8rem;\n}\n\n#answer {\n  font-size: 1.5rem;\n  font-weight: bold;\n}",
+			"js": "const secret = Math.floor(Math.random() * 10) + 1;\nconst answer = document.getElementById('answer');\n\ndocument.getElementById('try').addEventListener('click', () => {\n  const guess = Number(document.getElementById('guess').value);\n  if (guess === secret) {\n    answer.textContent = 'Yes! You got it!';\n  } else if (guess < secret) {\n    answer.textContent = 'Too low. Try again.';\n  } else {\n    answer.textContent = 'Too high. Try again.';\n  }\n});"
+		},
+		{
+			"id": "link-list",
+			"title": "List of links",
+			"description": "A bulleted list of links.",
+			"category": "parts",
+			"kind": "snippet",
+			"html": "<ul>\n  <li><a href=\"#one\">First link</a></li>\n  <li><a href=\"#two\">Second link</a></li>\n  <li><a href=\"#three\">Third link</a></li>\n</ul>"
+		},
+		{
+			"id": "table",
+			"title": "Table",
+			"description": "Rows and columns with a header.",
+			"category": "parts",
+			"kind": "snippet",
+			"html": "<table class=\"grid\">\n  <tr><th>Name</th><th>Score</th></tr>\n  <tr><td>Ada</td><td>10</td></tr>\n  <tr><td>Alan</td><td>8</td></tr>\n</table>",
+			"css": ".grid {\n  border-collapse: collapse;\n}\n\n.grid th,\n.grid td {\n  border: 1px solid #a8a29e;\n  padding: 0.4rem 0.8rem;\n}\n\n.grid th {\n  background: #fed7aa;\n}"
+		},
+		{
+			"id": "drawing",
+			"title": "Picture drawn in code",
+			"description": "A picture made with SVG, so it needs no picture file.",
+			"category": "parts",
+			"kind": "snippet",
+			"html": "<svg width=\"120\" height=\"120\" viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"A smiley face\">\n  <circle cx=\"60\" cy=\"60\" r=\"50\" fill=\"#facc15\" stroke=\"#1c1917\" stroke-width=\"4\" />\n  <circle cx=\"42\" cy=\"48\" r=\"6\" fill=\"#1c1917\" />\n  <circle cx=\"78\" cy=\"48\" r=\"6\" fill=\"#1c1917\" />\n  <path d=\"M36 74 Q60 100 84 74\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"4\" />\n</svg>"
+		},
+		{
+			"id": "centre",
+			"title": "Centre things",
+			"description": "Put something in the middle of the screen.",
+			"category": "style",
+			"kind": "snippet",
+			"css": ".middle {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n}"
+		},
+		{
+			"id": "phone-friendly",
+			"title": "Phone friendly",
+			"description": "Different style on a small screen.",
+			"category": "style",
+			"kind": "snippet",
+			"css": "@media (max-width: 600px) {\n  body {\n    font-size: 1.1rem;\n    padding: 0.5rem;\n  }\n\n  .menu {\n    flex-direction: column;\n    align-items: flex-start;\n  }\n}"
+		},
+		{
+			"id": "click-text",
+			"title": "Button that changes text",
+			"description": "Press the button and the words change.",
+			"category": "interactive",
+			"kind": "snippet",
+			"html": "<p id=\"message\">Press the button.</p>\n<button id=\"change\">Change it</button>",
+			"js": "document.getElementById('change').addEventListener('click', () => {\n  document.getElementById('message').textContent = 'You pressed it!';\n});"
+		},
+		{
+			"id": "random-number",
+			"title": "Random number",
+			"description": "Show a random number from 1 to 6, like a dice.",
+			"category": "interactive",
+			"kind": "snippet",
+			"html": "<p>Dice: <span id=\"dice\">?</span></p>\n<button id=\"roll\">Roll</button>",
+			"js": "document.getElementById('roll').addEventListener('click', () => {\n  const number = Math.floor(Math.random() * 6) + 1;\n  document.getElementById('dice').textContent = number;\n});"
+		},
+		{
+			"id": "show-time",
+			"title": "Show the time",
+			"description": "A clock that updates every second.",
+			"category": "interactive",
+			"kind": "snippet",
+			"html": "<p>The time is <span id=\"clock\"></span></p>",
+			"js": "const clock = document.getElementById('clock');\n\nfunction tick() {\n  clock.textContent = new Date().toLocaleTimeString();\n}\n\ntick();\nsetInterval(tick, 1000);"
+		},
+		{
+			"id": "show-hide",
+			"title": "Show and hide",
+			"description": "A button that shows or hides a box.",
+			"category": "interactive",
+			"kind": "snippet",
+			"html": "<button id=\"toggle\">Show or hide</button>\n<p id=\"secret\">Surprise! You found me.</p>",
+			"js": "const secret = document.getElementById('secret');\n\ndocument.getElementById('toggle').addEventListener('click', () => {\n  secret.hidden = !secret.hidden;\n});"
+		},
+		{
+			"id": "carrickdojo-colours",
+			"title": "Our colours",
+			"description": "The colour names we use on carrickdojo.com, kept in one place.",
+			"category": "main",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"css": ":root {\n  --coder-main: #642580;\n  --coder-main-light: #71458c;\n  --coder-main-dark: #57206f;\n  --coder-secondary: #41bac1;\n  --coder-accent: #ed684a;\n  --coder-accent-light: #f0836a;\n  --coder-white: #f5f5f5;\n  --coder-white-darker: #f8f9fa;\n  --coder-white-dark: #e9ecef;\n  --coder-black: #1a1a1a;\n  --coder-black-light: #141414;\n  --coder-black-lighter: #1f1f1f;\n  --coder-gold: rgba(233, 199, 9, 0.878);\n  --coder-leitrim-green: #4fc979;\n  --coder-leitrim-gold: #ffd800;\n\n  --coder-pink: #ed70b5;\n  --coder-blue: #492994;\n  --coder-red: #dc2f02;\n\n  --coder-pink-grad: radial-gradient(\n    at top left,\n    var(--coder-pink),\n    var(--coder-pink),\n    var(--coder-main-light)\n  );\n  --coder-main-grad: radial-gradient(\n    var(--coder-main-light),\n    var(--coder-main)\n  );\n  --coder-main-grad-dark: radial-gradient(\n    var(--coder-main),\n    var(--coder-main-dark)\n  );\n  --coder-accent-grad: radial-gradient(var(--coder-red), var(--coder-accent));\n  --coder-accent-grad-dark: radial-gradient(\n    var(--coder-accent),\n    var(--coder-red)\n  );\n}"
+		},
+		{
+			"id": "carrickdojo-page",
+			"title": "Page basics",
+			"description": "Our page colours, and the reset we start every page with.",
+			"category": "main",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"css": "html,\nbody {\n  background-color: var(--coder-main);\n  color: var(--coder-white);\n  font-family: ourMainText, sans-serif;\n  padding: 0;\n  margin: 0;\n}\n\nbody {\n  background-color: var(--coder-main);\n  color: var(--coder-white);\n  font-family: ourMainText, sans-serif;\n  padding: 0;\n  margin: 0;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\n.colours-main {\n  background-color: var(--coder-main);\n  color: var(--coder-white);\n}\n\n.colours-accent {\n  background-color: var(--coder-accent);\n  color: var(--coder-white);\n}"
+		},
+		{
+			"id": "carrickdojo-banner",
+			"title": "Top banner",
+			"description": "The strip across the top of our pages.",
+			"category": "main",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"page-heading colours-accent font-writing\">\n  <span>Hi! If you want to join our Dojo, please <a href=\"#\" class=\"text-leitrim\">get in touch</a>.</span>\n</div>",
+			"css": ".page-heading {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  padding: 0.2rem;\n  text-align: center;\n  height: var(--height, 4rem);\n  font-size: var(--font-size, small);\n\n  @media (min-width: 720px) {\n    --height: 2.5rem;\n    --font-size: smaller;\n  }\n  @media (min-width: 960px) {\n    --height: 2rem;\n    --font-size: small;\n  }\n}\n\n.page-heading a {\n  color: var(--coder-white);\n  text-decoration: underline;\n}\n\n.font-writing {\n  font-family: schoolbell, cursive;\n  letter-spacing: 0rem;\n  font-weight: 100;\n}\n\n.text-leitrim {\n  background-image: linear-gradient(\n    to right,\n    var(--coder-leitrim-green),\n    var(--coder-leitrim-gold)\n  );\n  -webkit-background-clip: text;\n  -webkit-text-fill-color: transparent;\n}\n\n.colours-main {\n  background-color: var(--coder-main);\n  color: var(--coder-white);\n}\n\n.colours-accent {\n  background-color: var(--coder-accent);\n  color: var(--coder-white);\n}"
+		},
+		{
+			"id": "carrickdojo-nav",
+			"title": "Menu bar",
+			"description": "Our menu: full links on a big screen, a button on a small one. No JavaScript.",
+			"category": "main",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<nav>\n  <div class=\"nav-bar\">\n    <a class=\"navbar-logo\" href=\"#\"><span class=\"logo-text text-leitrim\">CarrickDojo</span></a>\n\n    <!-- The large screen links -->\n    <div class=\"navbar-links\">\n      <a href=\"#\">Projects</a>\n      <a href=\"#\">Ninjas</a>\n      <a href=\"#\">Mentors</a>\n      <a href=\"#\">Resources</a>\n      <a href=\"#\" class=\"active\">About Our Dojo</a>\n    </div>\n\n    <!-- The small screen menu button: no JavaScript! -->\n    <!-- Clicking it adds #mobile-nav to the address, and the CSS :target rule shows the menu -->\n    <div class=\"navbar-mobile-icon\"><a href=\"#mobile-nav\">&#9776; Menu</a></div>\n\n    <div class=\"navbar-button\"><a href=\"#\"><span class=\"text-leitrim\">Get in Touch</span></a></div>\n  </div>\n\n  <!-- The small screen links -->\n  <div class=\"mobile-nav\" id=\"mobile-nav\">\n    <a href=\"#close\">&times; Close</a>\n    <a href=\"#\" class=\"active\">Home</a>\n    <a href=\"#\">Projects</a>\n    <a href=\"#\">Ninjas</a>\n    <a href=\"#\">Mentors</a>\n  </div>\n</nav>",
+			"css": "nav {\n  width: 100%;\n  height: 5rem;\n  background-color: var(--coder-main-light);\n}\n\n.mobile-nav {\n  z-index: 100;\n  display: none;\n  overflow: hidden;\n  background-color: var(--coder-main-light);\n}\n\n.mobile-nav a {\n  float: left;\n  display: block;\n  color: var(--coder-white);\n  text-align: center;\n  padding: 0.5rem;\n  text-decoration: none;\n  font-size: 1.5rem;\n  font-family: schoolbell, cursive;\n}\n\n.mobile-nav a:hover {\n  background-color: var(--coder-white);\n  color: var(--coder-black);\n}\n\n.mobile-nav a.active {\n  background-color: var(--coder-main);\n  color: var(--coder-white);\n}\n\n.mobile-nav:target {\n  display: block;\n  position: relative;\n}\n\n.mobile-nav:target a {\n  float: none;\n  display: block;\n  text-align: left;\n}\n\n.nav-bar {\n  max-width: 90%;\n  height: 5rem;\n  align-items: center;\n  margin: 0 auto;\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  grid-template-areas: \"logo mobile\";\n}\n\n.navbar-mobile-icon {\n  grid-area: mobile;\n  margin-left: auto;\n}\n.navbar-mobile-icon img {\n  height: 2.5rem;\n  width: 2.5rem;\n}\n\n.navbar-logo {\n  grid-area: logo;\n}\n.navbar-links {\n  background-color: var(--coder-main-light);\n  height: 5rem;\n  grid-area: links;\n  display: none;\n  align-items: center;\n  justify-content: flex-start;\n}\n\n.navbar-links a {\n  color: var(--coder-white);\n  text-decoration: none;\n  box-shadow: 0px 5px var(--coder-main-light);\n  transition: box-shadow 0.6s linear;\n  margin: 0.5em;\n}\n\n.navbar-links a:hover {\n  box-shadow: 0px 10px var(--coder-accent);\n}\n\n.navbar-links a.active {\n  color: var(--coder-accent);\n  box-shadow: 0px 10px var(--coder-accent);\n}\n\n.navbar-button {\n  grid-area: button;\n  background-color: var(--coder-main-light);\n  display: none;\n}\n.navbar-button > a {\n  background-color: var(--coder-white);\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  max-height: 2.5rem;\n  padding: 0.2rem;\n  border: 0.2rem solid var(--coder-main-dark);\n  border-radius: 0.5rem;\n  text-decoration: none;\n  font-size: large;\n}\n.navbar-button > a:hover {\n  border: 0.2rem solid var(--coder-secondary);\n}\n\n.navbar-button > a > img {\n  height: 2.5rem;\n  margin-right: 0.2rem;\n}\n\n@media only screen and (min-width: 720px) {\n  nav {\n    background-image: linear-gradient(\n      to right,\n      var(--coder-white),\n      var(--coder-white),\n      var(--coder-white),\n      var(--coder-main-light),\n      var(--coder-main-light)\n    );\n  }\n  .nav-bar {\n    max-width: 90%;\n    grid-template-columns: 1fr 3fr 1fr;\n    grid-template-areas: \"logo links button\";\n  }\n  .navbar-links {\n    display: flex;\n    font-size: small;\n  }\n  .navbar-button {\n    display: block;\n  }\n  .navbar-mobile-icon {\n    display: none;\n  }\n}\n\n@media only screen and (min-width: 960px) {\n  nav {\n    background-image: linear-gradient(\n      to right,\n      var(--coder-white),\n      var(--coder-white),\n      var(--coder-white),\n      var(--coder-main-light),\n      var(--coder-main-light),\n      var(--coder-main-light)\n    );\n  }\n  .nav-bar {\n    max-width: 70%;\n    grid-template-columns: 1fr 4fr 1fr;\n    grid-template-areas: \"logo links button\";\n  }\n  .navbar-links {\n    display: flex;\n    font-size: larger;\n  }\n  .navbar-button {\n    display: block;\n  }\n  .navbar-mobile-icon {\n    display: none;\n  }\n}\n\n\n\n.font-writing {\n  font-family: schoolbell, cursive;\n  letter-spacing: 0rem;\n  font-weight: 100;\n}\n\n.text-leitrim {\n  background-image: linear-gradient(\n    to right,\n    var(--coder-leitrim-green),\n    var(--coder-leitrim-gold)\n  );\n  -webkit-background-clip: text;\n  -webkit-text-fill-color: transparent;\n}\n\n.navbar-mobile-icon a {\n  color: var(--coder-white);\n  text-decoration: none;\n}\n\n.logo-text {\n  font-size: 1.5rem;\n  font-weight: bold;\n}"
+		},
+		{
+			"id": "carrickdojo-button",
+			"title": "Action button",
+			"description": "A button that fills in with colour when you point at it.",
+			"category": "main",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"on-purple\">\n  <div class=\"button-action\"><a href=\"#\">Join our Dojo</a></div>\n</div>",
+			"css": ".button-action {\n  --colour: var(--coder-secondary);\n  border-radius: 0.5rem;\n  padding: 0.5rem 1rem;\n  min-height: var(--min-height, 5rem);\n  white-space: nowrap;\n  width: fit-content;\n  font-family: schoolbell, cursive;\n  font-size: var(--font-size, 2rem);\n  box-shadow: 0 0 0 0.25rem inset var(--colour);\n  --background: linear-gradient(var(--colour) 0 0) no-repeat;\n  background: var(--background) calc(var(--position, 0%) - 100%) 0%,\n    var(--background) calc(200% - var(--position, 0%)) 0%,\n    var(--background) calc(var(--position, 0%) - 100%) 100%,\n    var(--background) calc(200% - var(--position, 0%)) 100%;\n  background-size: 50.5% calc(var(--position, 0%) / 2 + 0.5%);\n  outline-offset: 0.1em;\n  transition: background-size 0.4s, background-position 0s 0.4s;\n  margin: 0 auto;\n\n  @media (min-width: 720px) {\n    --font-size: 1.5rem;\n    --min-height: 4rem;\n  }\n  @media (min-width: 960px) {\n    --font-size: 2rem;\n    --min-height: 5rem;\n  }\n}\n\n.button-action a {\n  text-decoration: none;\n  color: var(--coder-white);\n}\n\n.button-action:hover {\n  --position: 100%;\n  transition: background-position 0.4s, background-size 0s;\n}\n\n.button-action:active {\n  box-shadow: 0 0 9e9Q inset var(--coder-main-dark);\n  background-color: var(--colour);\n  color: var(--coder-main);\n}\n\n.on-purple {\n  background: var(--coder-main);\n  padding: 1rem;\n}"
+		},
+		{
+			"id": "carrickdojo-speech",
+			"title": "Speech bubble",
+			"description": "A picture that is talking. Draw your own picture with SVG.",
+			"category": "main",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"on-purple\">\n  <div class=\"wrapper-image-speech\">\n    <div class=\"box-speech\">Welcome to our Dojo!</div>\n    <svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"A friendly robot\"><rect x=\"20\" y=\"25\" width=\"60\" height=\"55\" rx=\"10\" fill=\"#41bac1\"/><rect x=\"30\" y=\"38\" width=\"40\" height=\"22\" rx=\"6\" fill=\"#f5f5f5\"/><circle cx=\"42\" cy=\"49\" r=\"5\" fill=\"#1a1a1a\"/><circle cx=\"58\" cy=\"49\" r=\"5\" fill=\"#1a1a1a\"/><rect x=\"38\" y=\"68\" width=\"24\" height=\"5\" rx=\"2\" fill=\"#1a1a1a\"/><line x1=\"50\" y1=\"25\" x2=\"50\" y2=\"12\" stroke=\"#ed684a\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"10\" r=\"5\" fill=\"#ed684a\"/></svg>\n  </div>\n</div>",
+			"css": ".wrapper-image-speech {\n  position: relative;\n  display: inline-flex;\n  margin: 0 auto;\n  align-items: center;\n  justify-items: end;\n  width: fit-content;\n  max-width: 100%;\n}\n\n.wrapper-image-speech .box-speech {\n  width: var(--width, 15rem);\n  background: var(--coder-secondary);\n  padding: var(--padding, 0.2rem);\n  text-align: center;\n  color: var(--coder-white);\n\n  line-height: var(--line-height, 0.75rem);\n  position: relative;\n  border-radius: 0.25rem;\n  font-family: schoolbell, cursive;\n  font-size: var(--font-size, 0.75rem);\n\n  @media (min-width: 720px) {\n    --font-size: 1rem;\n    --line-height: 1rem;\n    --width: 16rem;\n    --padding: 0.25rem;\n  }\n\n  @media (min-width: 960px) {\n    --font-size: 1.2rem;\n    --line-height: 1.2rem;\n    --width: 20rem;\n    --padding: 0.4rem;\n  }\n}\n\n.wrapper-image-speech .box-speech::before {\n  content: \"\";\n  width: 0px;\n  height: 0px;\n  position: absolute;\n  border-left: 0.75rem solid transparent;\n  border-right: 0.75rem solid var(--coder-secondary);\n  border-top: 0.75rem solid var(--coder-secondary);\n  border-bottom: 0.75rem solid transparent;\n  left: -1rem;\n  top: 40%;\n}\n\n.wrapper-image-speech svg {\n  height: 8rem;\n  width: auto;\n}\n\n.on-purple {\n  background: var(--coder-main);\n  padding: 1rem;\n}"
+		},
+		{
+			"id": "carrickdojo-footer",
+			"title": "Footer",
+			"description": "Our footer: links in columns that fit big and small screens.",
+			"category": "main",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<footer>\n  <div class=\"footer-content\">\n    <div class=\"footer-links\">\n      <div><h3>About us</h3><a href=\"#\">Our Dojo</a><a href=\"#\">Mentors</a><a href=\"#\">Ninjas</a></div>\n      <div><h3>Projects</h3><a href=\"#\">Games</a><a href=\"#\">Websites</a></div>\n      <div><h3>Policies</h3><a href=\"#\">Privacy</a><a href=\"#\">Safeguarding</a></div>\n    </div>\n    <div class=\"footer-social\"><a href=\"#\">&#9993;</a></div>\n    <div class=\"footer-licence\">This site is open source and a public project. Feel free to examine the code and reuse any bits you like.</div>\n    <div class=\"footer-about\">CarrickDojo is a coding club in Carrick-on-Shannon, County Leitrim.</div>\n  </div>\n</footer>",
+			"css": "/* -------------------------------  */\n/* CSS for the parts of our footer  */\n/* -------------------------------  */\nfooter {\n  background-color: var(--coder-black);\n  color: var(--coder-white);\n  padding-top: 2.5rem;\n  padding-bottom: 2.5rem;\n}\n\n/* Inside the footer is a CSS grid */\n/* It should be responsive across small, medium and large screens */\n/* It is mobile first, meaning it is written for mobile and media queries deal with larger screens */\n.footer-content {\n  max-width: 100%;\n  margin: 0 auto;\n  display: grid;\n  grid-template-columns: 0.2rem 1fr 0.2rem;\n  gap: 1rem;\n  grid-template-areas:\n    \". footer-social .\"\n    \". footer-links .\"\n    \". footer-foundation .\"\n    \". footer-licence .\"\n    \". footer-about .\";\n}\n\n.footer-links {\n  grid-area: footer-links;\n  display: flex;\n  flex-direction: column;\n  gap: 0.5rem;\n  width: 100%;\n  justify-content: space-between;\n}\n\n.footer-links > div {\n  display: flex;\n  flex-direction: column;\n}\n\n.footer-links h3 {\n  font-weight: bolder;\n  border-bottom: 0.1rem solid var(--coder-white);\n  font-size: smaller;\n  margin: 0.2rem 0;\n}\n.footer-links a {\n  color: var(--coder-white);\n  font-size: small;\n  text-decoration: none;\n}\n.footer-links a:hover {\n  color: var(--coder-accent);\n}\n\n.footer-social {\n  grid-area: footer-social;\n  display: flex;\n\n  justify-content: center;\n  gap: 1rem;\n  margin: auto;\n}\n.footer-social a {\n  background-color: var(--coder-main);\n  padding: 1rem;\n  border-radius: 100%;\n  border: 0.2rem solid var(--coder-white);\n}\n.footer-social a:hover {\n  background-color: var(--coder-main-dark);\n  padding: 1rem;\n  border-radius: 100%;\n  border: 0.2rem solid var(--coder-secondary);\n}\n\n.footer-foundation {\n  grid-area: footer-foundation;\n  display: flex;\n  gap: 1rem;\n  padding: 1rem 0;\n  justify-content: center;\n  align-items: center;\n  flex-direction: column;\n  border: 0.1rem solid white;\n  border-radius: 0.25rem;\n  text-align: center;\n  margin: 1rem;\n}\n\n.footer-licence {\n  grid-area: footer-licence;\n  font-size: smaller;\n}\n\n.footer-about {\n  grid-area: footer-about;\n  font-size: small;\n}\n\n@media only screen and (min-width: 720px) {\n  .footer-content {\n    max-width: 70%;\n    grid-template-columns: 1fr 1fr;\n    grid-template-areas:\n      \"footer-links footer-social\"\n      \"footer-links footer-foundation\"\n      \"footer-licence footer-licence\"\n      \"footer-about  footer-about\";\n  }\n}\n\n@media only screen and (min-width: 960px) {\n  .footer-content {\n    max-width: 70%;\n    grid-template-columns: 1fr 1fr 1fr;\n    grid-template-areas:\n      \"footer-links footer-links footer-social\"\n      \"footer-links footer-links footer-foundation\"\n      \"footer-licence footer-licence footer-foundation\"\n      \"footer-about footer-about footer-foundation\";\n  }\n  .footer-links {\n    flex-direction: row;\n  }\n}"
+		},
+		{
+			"id": "anim-spaceship",
+			"title": "Spaceship flying in",
+			"description": "A spaceship flies in and lands. (Press Run again to watch again.)",
+			"category": "animation",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"sky\">\n  <svg class=\"spaceship animate-spaceship\" width=\"80\" height=\"80\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"A spaceship\"><path d=\"M50 5 C70 25 72 55 65 80 L35 80 C28 55 30 25 50 5Z\" fill=\"#f5f5f5\" stroke=\"#1a1a1a\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"38\" r=\"9\" fill=\"#41bac1\" stroke=\"#1a1a1a\" stroke-width=\"3\"/><path d=\"M35 62 L18 85 L36 80Z M65 62 L82 85 L64 80Z\" fill=\"#ed684a\" stroke=\"#1a1a1a\" stroke-width=\"3\"/><path d=\"M42 82 Q50 100 58 82Z\" fill=\"#ffd800\"/></svg>\n</div>",
+			"css": "@keyframes animate-spaceship {\n  0% {\n    transform: translateX(-50rem) translateY(50rem) rotate(0deg) scale(0.2);\n  }\n  25% {\n    transform: translateX(-30rem) translateY(20rem) rotate(0deg) scale(0.6);\n  }\n  50% {\n    transform: translateX(-10rem) translateY(0rem) rotate(40deg) scale(0.9);\n  }\n  75% {\n    transform: translateX(0rem) translateY(0em) rotate(50deg) scale(1.1);\n  }\n  100% {\n    transform: translateX(0rem) translateY(0rem) rotate(0deg) scale(1);\n  }\n}\n\n.animate-spaceship {\n  animation-name: animate-spaceship;\n  animation-duration: 10s;\n  animation-iteration-count: 1;\n  animation-fill-mode: forwards;\n}\n\n.sky {\n  height: 14rem;\n  overflow: hidden;\n  background: #1a1a1a;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n@media screen and (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n  }\n}"
+		},
+		{
+			"id": "anim-spin",
+			"title": "Spinner",
+			"description": "Something that turns round and round.",
+			"category": "animation",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"demo spinner\">Spin!</div>",
+			"css": "@keyframes spin {\n  from {\n    transform: rotate(0deg);\n  }\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n.spinner {\n  animation-name: spin;\n  animation-duration: 3s;\n  animation-iteration-count: infinite;\n}\n\n.demo {\n  display: inline-block;\n  padding: 1rem 1.5rem;\n  border-radius: 0.5rem;\n  background: var(--coder-main);\n  color: var(--coder-white);\n  font-family: sans-serif;\n  font-size: 1.5rem;\n}\n\n@media screen and (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n  }\n}"
+		},
+		{
+			"id": "anim-jelly",
+			"title": "Jelly",
+			"description": "Wobbles like jelly.",
+			"category": "animation",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"demo animate-jelly\">Jelly!</div>",
+			"css": "@keyframes jelly {\n  from,\n  to {\n    transform: scale(1, 1);\n  }\n  25% {\n    transform: scale(0.9, 1.1);\n  }\n  50% {\n    transform: scale(1.1, 0.9);\n  }\n  75% {\n    transform: scale(0.95, 1.05);\n  }\n}\n\n.animate-jelly {\n  animation: jelly 2s infinite;\n}\n\n.demo {\n  display: inline-block;\n  padding: 1rem 1.5rem;\n  border-radius: 0.5rem;\n  background: var(--coder-main);\n  color: var(--coder-white);\n  font-family: sans-serif;\n  font-size: 1.5rem;\n}\n\n@media screen and (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n  }\n}"
+		},
+		{
+			"id": "anim-grow",
+			"title": "Grow",
+			"description": "Grows bigger.",
+			"category": "animation",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"demo animate-grow\">Grow!</div>",
+			"css": "@keyframes grow {\n  from,\n  to {\n    transform: scale(1, 1);\n  }\n  25% {\n    transform: scale(0.99, 1.05);\n  }\n  50% {\n    transform: scale(1.01, 0.95);\n  }\n  75% {\n    transform: scale(0.99, 1.05);\n  }\n}\n\n.animate-grow {\n  animation: grow 2s infinite;\n}\n\n.demo {\n  display: inline-block;\n  padding: 1rem 1.5rem;\n  border-radius: 0.5rem;\n  background: var(--coder-main);\n  color: var(--coder-white);\n  font-family: sans-serif;\n  font-size: 1.5rem;\n}\n\n@media screen and (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n  }\n}"
+		},
+		{
+			"id": "anim-shake",
+			"title": "Shake",
+			"description": "A quick shake.",
+			"category": "animation",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"demo animate-shake\">Shake!</div>",
+			"css": "@keyframes shake {\n  0%,\n  100% {\n    transform: translateX(0);\n  }\n  10%,\n  30%,\n  50%,\n  70%,\n  90% {\n    transform: translateX(-5px);\n  }\n  20%,\n  40%,\n  60%,\n  80% {\n    transform: translateX(5px);\n  }\n}\n\n.animate-shake {\n  animation: shake 10s ease infinite;\n}\n\n.demo {\n  display: inline-block;\n  padding: 1rem 1.5rem;\n  border-radius: 0.5rem;\n  background: var(--coder-main);\n  color: var(--coder-white);\n  font-family: sans-serif;\n  font-size: 1.5rem;\n}\n\n@media screen and (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n  }\n}"
+		},
+		{
+			"id": "anim-bounce-in",
+			"title": "Bounce in",
+			"description": "Bounces in from the top.",
+			"category": "animation",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"demo animate-bounce-in\">Boing!</div>",
+			"css": "@keyframes bounce-in {\n  0% {\n    opacity: 0;\n    transform: scale(0.3);\n  }\n  50% {\n    opacity: 1;\n    transform: scale(1.05);\n  }\n  70% {\n    transform: scale(0.9);\n  }\n  100% {\n    transform: scale(1);\n  }\n}\n\n.animate-bounce-in {\n  animation: bounce-in 3s ease infinite;\n}\n\n.demo {\n  display: inline-block;\n  padding: 1rem 1.5rem;\n  border-radius: 0.5rem;\n  background: var(--coder-main);\n  color: var(--coder-white);\n  font-family: sans-serif;\n  font-size: 1.5rem;\n}\n\n@media screen and (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n  }\n}"
+		},
+		{
+			"id": "anim-heartbeat",
+			"title": "Heartbeat",
+			"description": "Beats like a heart.",
+			"category": "animation",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<div class=\"demo animate-heartbeat\">&#9829; Beat</div>",
+			"css": "@keyframes heartbeat {\n  from {\n    -webkit-transform: scale(1);\n    transform: scale(1);\n    -webkit-transform-origin: center center;\n    transform-origin: center center;\n    -webkit-animation-timing-function: ease-out;\n    animation-timing-function: ease-out;\n  }\n  10% {\n    -webkit-transform: scale(0.91);\n    transform: scale(0.91);\n    -webkit-animation-timing-function: ease-in;\n    animation-timing-function: ease-in;\n  }\n  17% {\n    -webkit-transform: scale(0.98);\n    transform: scale(0.98);\n    -webkit-animation-timing-function: ease-out;\n    animation-timing-function: ease-out;\n  }\n  33% {\n    -webkit-transform: scale(0.87);\n    transform: scale(0.87);\n    -webkit-animation-timing-function: ease-in;\n    animation-timing-function: ease-in;\n  }\n  45% {\n    -webkit-transform: scale(1);\n    transform: scale(1);\n    -webkit-animation-timing-function: ease-out;\n    animation-timing-function: ease-out;\n  }\n}\n\n.animate-heartbeat {\n  -webkit-animation: heartbeat 1.5s ease-in-out infinite both;\n  animation: heartbeat 1.5s ease-in-out infinite both;\n}\n\n.demo {\n  display: inline-block;\n  padding: 1rem 1.5rem;\n  border-radius: 0.5rem;\n  background: var(--coder-main);\n  color: var(--coder-white);\n  font-family: sans-serif;\n  font-size: 1.5rem;\n}\n\n@media screen and (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n  }\n}"
+		},
+		{
+			"id": "anim-colour-text",
+			"title": "Colour changing text",
+			"description": "Text that slowly changes colour.",
+			"category": "animation",
+			"kind": "snippet",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"needs": "carrickdojo-colours",
+			"html": "<h1 class=\"myCoolText\">Cool text</h1>",
+			"css": "@keyframes colorChanger {\n  0% {\n    color: var(--coder-gold);\n  }\n  25% {\n    color: var(--coder-pink);\n  }\n  50% {\n    color: var(--coder-red);\n  }\n  75% {\n    color: var(--coder-secondary);\n  }\n\n  100% {\n    color: var(--coder-gold);\n  }\n}\n\n.myCoolText {\n  animation-name: colorChanger;\n  animation-duration: 3s;\n  animation-iteration-count: infinite;\n  text-shadow: 1px 1px var(--coder-white);\n}\n\n@media screen and (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.001ms !important;\n  }\n}"
+		},
+		{
+			"id": "carrickdojo-page-example",
+			"title": "A page like carrickdojo.com",
+			"description": "Banner, menu, a button and a footer, built from our own site's code.",
+			"category": "starter",
+			"kind": "example",
+			"credit": "From carrickdojo.com (open source, Creative Commons)",
+			"html": "<div class=\"page-heading colours-accent font-writing\">\n  <span>Hi! If you want to join our Dojo, please <a href=\"#\" class=\"text-leitrim\">get in touch</a>.</span>\n</div>\n<nav>\n  <div class=\"nav-bar\">\n    <a class=\"navbar-logo\" href=\"#\"><span class=\"logo-text text-leitrim\">CarrickDojo</span></a>\n\n    <!-- The large screen links -->\n    <div class=\"navbar-links\">\n      <a href=\"#\">Projects</a>\n      <a href=\"#\">Ninjas</a>\n      <a href=\"#\">Mentors</a>\n      <a href=\"#\">Resources</a>\n      <a href=\"#\" class=\"active\">About Our Dojo</a>\n    </div>\n\n    <!-- The small screen menu button: no JavaScript! -->\n    <!-- Clicking it adds #mobile-nav to the address, and the CSS :target rule shows the menu -->\n    <div class=\"navbar-mobile-icon\"><a href=\"#mobile-nav\">&#9776; Menu</a></div>\n\n    <div class=\"navbar-button\"><a href=\"#\"><span class=\"text-leitrim\">Get in Touch</span></a></div>\n  </div>\n\n  <!-- The small screen links -->\n  <div class=\"mobile-nav\" id=\"mobile-nav\">\n    <a href=\"#close\">&times; Close</a>\n    <a href=\"#\" class=\"active\">Home</a>\n    <a href=\"#\">Projects</a>\n    <a href=\"#\">Ninjas</a>\n    <a href=\"#\">Mentors</a>\n  </div>\n</nav>\n<main class=\"colours-main pad-all\">\n  <h1>Anyone can learn to code</h1>\n  <p>Our club is free for children from 7 to 17. Come and make something!</p>\n  <div class=\"button-action\"><a href=\"#\">Join our Dojo</a></div>\n</main>\n<footer>\n  <div class=\"footer-content\">\n    <div class=\"footer-links\">\n      <div><h3>About us</h3><a href=\"#\">Our Dojo</a><a href=\"#\">Mentors</a><a href=\"#\">Ninjas</a></div>\n      <div><h3>Projects</h3><a href=\"#\">Games</a><a href=\"#\">Websites</a></div>\n      <div><h3>Policies</h3><a href=\"#\">Privacy</a><a href=\"#\">Safeguarding</a></div>\n    </div>\n    <div class=\"footer-social\"><a href=\"#\">&#9993;</a></div>\n    <div class=\"footer-licence\">This site is open source and a public project. Feel free to examine the code and reuse any bits you like.</div>\n    <div class=\"footer-about\">CarrickDojo is a coding club in Carrick-on-Shannon, County Leitrim.</div>\n  </div>\n</footer>",
+			"css": ":root {\n  --coder-main: #642580;\n  --coder-main-light: #71458c;\n  --coder-main-dark: #57206f;\n  --coder-secondary: #41bac1;\n  --coder-accent: #ed684a;\n  --coder-accent-light: #f0836a;\n  --coder-white: #f5f5f5;\n  --coder-white-darker: #f8f9fa;\n  --coder-white-dark: #e9ecef;\n  --coder-black: #1a1a1a;\n  --coder-black-light: #141414;\n  --coder-black-lighter: #1f1f1f;\n  --coder-gold: rgba(233, 199, 9, 0.878);\n  --coder-leitrim-green: #4fc979;\n  --coder-leitrim-gold: #ffd800;\n\n  --coder-pink: #ed70b5;\n  --coder-blue: #492994;\n  --coder-red: #dc2f02;\n\n  --coder-pink-grad: radial-gradient(\n    at top left,\n    var(--coder-pink),\n    var(--coder-pink),\n    var(--coder-main-light)\n  );\n  --coder-main-grad: radial-gradient(\n    var(--coder-main-light),\n    var(--coder-main)\n  );\n  --coder-main-grad-dark: radial-gradient(\n    var(--coder-main),\n    var(--coder-main-dark)\n  );\n  --coder-accent-grad: radial-gradient(var(--coder-red), var(--coder-accent));\n  --coder-accent-grad-dark: radial-gradient(\n    var(--coder-accent),\n    var(--coder-red)\n  );\n}\n\nhtml,\nbody {\n  background-color: var(--coder-main);\n  color: var(--coder-white);\n  font-family: ourMainText, sans-serif;\n  padding: 0;\n  margin: 0;\n}\n\nbody {\n  background-color: var(--coder-main);\n  color: var(--coder-white);\n  font-family: ourMainText, sans-serif;\n  padding: 0;\n  margin: 0;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\n.colours-main {\n  background-color: var(--coder-main);\n  color: var(--coder-white);\n}\n\n.colours-accent {\n  background-color: var(--coder-accent);\n  color: var(--coder-white);\n}\n\n.page-heading {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  padding: 0.2rem;\n  text-align: center;\n  height: var(--height, 4rem);\n  font-size: var(--font-size, small);\n\n  @media (min-width: 720px) {\n    --height: 2.5rem;\n    --font-size: smaller;\n  }\n  @media (min-width: 960px) {\n    --height: 2rem;\n    --font-size: small;\n  }\n}\n\n.page-heading a {\n  color: var(--coder-white);\n  text-decoration: underline;\n}\n\n.font-writing {\n  font-family: schoolbell, cursive;\n  letter-spacing: 0rem;\n  font-weight: 100;\n}\n\n.text-leitrim {\n  background-image: linear-gradient(\n    to right,\n    var(--coder-leitrim-green),\n    var(--coder-leitrim-gold)\n  );\n  -webkit-background-clip: text;\n  -webkit-text-fill-color: transparent;\n}\n\nnav {\n  width: 100%;\n  height: 5rem;\n  background-color: var(--coder-main-light);\n}\n\n.mobile-nav {\n  z-index: 100;\n  display: none;\n  overflow: hidden;\n  background-color: var(--coder-main-light);\n}\n\n.mobile-nav a {\n  float: left;\n  display: block;\n  color: var(--coder-white);\n  text-align: center;\n  padding: 0.5rem;\n  text-decoration: none;\n  font-size: 1.5rem;\n  font-family: schoolbell, cursive;\n}\n\n.mobile-nav a:hover {\n  background-color: var(--coder-white);\n  color: var(--coder-black);\n}\n\n.mobile-nav a.active {\n  background-color: var(--coder-main);\n  color: var(--coder-white);\n}\n\n.mobile-nav:target {\n  display: block;\n  position: relative;\n}\n\n.mobile-nav:target a {\n  float: none;\n  display: block;\n  text-align: left;\n}\n\n.nav-bar {\n  max-width: 90%;\n  height: 5rem;\n  align-items: center;\n  margin: 0 auto;\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  grid-template-areas: \"logo mobile\";\n}\n\n.navbar-mobile-icon {\n  grid-area: mobile;\n  margin-left: auto;\n}\n.navbar-mobile-icon img {\n  height: 2.5rem;\n  width: 2.5rem;\n}\n\n.navbar-logo {\n  grid-area: logo;\n}\n.navbar-links {\n  background-color: var(--coder-main-light);\n  height: 5rem;\n  grid-area: links;\n  display: none;\n  align-items: center;\n  justify-content: flex-start;\n}\n\n.navbar-links a {\n  color: var(--coder-white);\n  text-decoration: none;\n  box-shadow: 0px 5px var(--coder-main-light);\n  transition: box-shadow 0.6s linear;\n  margin: 0.5em;\n}\n\n.navbar-links a:hover {\n  box-shadow: 0px 10px var(--coder-accent);\n}\n\n.navbar-links a.active {\n  color: var(--coder-accent);\n  box-shadow: 0px 10px var(--coder-accent);\n}\n\n.navbar-button {\n  grid-area: button;\n  background-color: var(--coder-main-light);\n  display: none;\n}\n.navbar-button > a {\n  background-color: var(--coder-white);\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  max-height: 2.5rem;\n  padding: 0.2rem;\n  border: 0.2rem solid var(--coder-main-dark);\n  border-radius: 0.5rem;\n  text-decoration: none;\n  font-size: large;\n}\n.navbar-button > a:hover {\n  border: 0.2rem solid var(--coder-secondary);\n}\n\n.navbar-button > a > img {\n  height: 2.5rem;\n  margin-right: 0.2rem;\n}\n\n@media only screen and (min-width: 720px) {\n  nav {\n    background-image: linear-gradient(\n      to right,\n      var(--coder-white),\n      var(--coder-white),\n      var(--coder-white),\n      var(--coder-main-light),\n      var(--coder-main-light)\n    );\n  }\n  .nav-bar {\n    max-width: 90%;\n    grid-template-columns: 1fr 3fr 1fr;\n    grid-template-areas: \"logo links button\";\n  }\n  .navbar-links {\n    display: flex;\n    font-size: small;\n  }\n  .navbar-button {\n    display: block;\n  }\n  .navbar-mobile-icon {\n    display: none;\n  }\n}\n\n@media only screen and (min-width: 960px) {\n  nav {\n    background-image: linear-gradient(\n      to right,\n      var(--coder-white),\n      var(--coder-white),\n      var(--coder-white),\n      var(--coder-main-light),\n      var(--coder-main-light),\n      var(--coder-main-light)\n    );\n  }\n  .nav-bar {\n    max-width: 70%;\n    grid-template-columns: 1fr 4fr 1fr;\n    grid-template-areas: \"logo links button\";\n  }\n  .navbar-links {\n    display: flex;\n    font-size: larger;\n  }\n  .navbar-button {\n    display: block;\n  }\n  .navbar-mobile-icon {\n    display: none;\n  }\n}\n\n\n\n.navbar-mobile-icon a {\n  color: var(--coder-white);\n  text-decoration: none;\n}\n\n.logo-text {\n  font-size: 1.5rem;\n  font-weight: bold;\n}\n\n/* -------------------------------  */\n/* CSS for the parts of our footer  */\n/* -------------------------------  */\nfooter {\n  background-color: var(--coder-black);\n  color: var(--coder-white);\n  padding-top: 2.5rem;\n  padding-bottom: 2.5rem;\n}\n\n/* Inside the footer is a CSS grid */\n/* It should be responsive across small, medium and large screens */\n/* It is mobile first, meaning it is written for mobile and media queries deal with larger screens */\n.footer-content {\n  max-width: 100%;\n  margin: 0 auto;\n  display: grid;\n  grid-template-columns: 0.2rem 1fr 0.2rem;\n  gap: 1rem;\n  grid-template-areas:\n    \". footer-social .\"\n    \". footer-links .\"\n    \". footer-foundation .\"\n    \". footer-licence .\"\n    \". footer-about .\";\n}\n\n.footer-links {\n  grid-area: footer-links;\n  display: flex;\n  flex-direction: column;\n  gap: 0.5rem;\n  width: 100%;\n  justify-content: space-between;\n}\n\n.footer-links > div {\n  display: flex;\n  flex-direction: column;\n}\n\n.footer-links h3 {\n  font-weight: bolder;\n  border-bottom: 0.1rem solid var(--coder-white);\n  font-size: smaller;\n  margin: 0.2rem 0;\n}\n.footer-links a {\n  color: var(--coder-white);\n  font-size: small;\n  text-decoration: none;\n}\n.footer-links a:hover {\n  color: var(--coder-accent);\n}\n\n.footer-social {\n  grid-area: footer-social;\n  display: flex;\n\n  justify-content: center;\n  gap: 1rem;\n  margin: auto;\n}\n.footer-social a {\n  background-color: var(--coder-main);\n  padding: 1rem;\n  border-radius: 100%;\n  border: 0.2rem solid var(--coder-white);\n}\n.footer-social a:hover {\n  background-color: var(--coder-main-dark);\n  padding: 1rem;\n  border-radius: 100%;\n  border: 0.2rem solid var(--coder-secondary);\n}\n\n.footer-foundation {\n  grid-area: footer-foundation;\n  display: flex;\n  gap: 1rem;\n  padding: 1rem 0;\n  justify-content: center;\n  align-items: center;\n  flex-direction: column;\n  border: 0.1rem solid white;\n  border-radius: 0.25rem;\n  text-align: center;\n  margin: 1rem;\n}\n\n.footer-licence {\n  grid-area: footer-licence;\n  font-size: smaller;\n}\n\n.footer-about {\n  grid-area: footer-about;\n  font-size: small;\n}\n\n@media only screen and (min-width: 720px) {\n  .footer-content {\n    max-width: 70%;\n    grid-template-columns: 1fr 1fr;\n    grid-template-areas:\n      \"footer-links footer-social\"\n      \"footer-links footer-foundation\"\n      \"footer-licence footer-licence\"\n      \"footer-about  footer-about\";\n  }\n}\n\n@media only screen and (min-width: 960px) {\n  .footer-content {\n    max-width: 70%;\n    grid-template-columns: 1fr 1fr 1fr;\n    grid-template-areas:\n      \"footer-links footer-links footer-social\"\n      \"footer-links footer-links footer-foundation\"\n      \"footer-licence footer-licence footer-foundation\"\n      \"footer-about footer-about footer-foundation\";\n  }\n  .footer-links {\n    flex-direction: row;\n  }\n}\n\n.button-action {\n  --colour: var(--coder-secondary);\n  border-radius: 0.5rem;\n  padding: 0.5rem 1rem;\n  min-height: var(--min-height, 5rem);\n  white-space: nowrap;\n  width: fit-content;\n  font-family: schoolbell, cursive;\n  font-size: var(--font-size, 2rem);\n  box-shadow: 0 0 0 0.25rem inset var(--colour);\n  --background: linear-gradient(var(--colour) 0 0) no-repeat;\n  background: var(--background) calc(var(--position, 0%) - 100%) 0%,\n    var(--background) calc(200% - var(--position, 0%)) 0%,\n    var(--background) calc(var(--position, 0%) - 100%) 100%,\n    var(--background) calc(200% - var(--position, 0%)) 100%;\n  background-size: 50.5% calc(var(--position, 0%) / 2 + 0.5%);\n  outline-offset: 0.1em;\n  transition: background-size 0.4s, background-position 0s 0.4s;\n  margin: 0 auto;\n\n  @media (min-width: 720px) {\n    --font-size: 1.5rem;\n    --min-height: 4rem;\n  }\n  @media (min-width: 960px) {\n    --font-size: 2rem;\n    --min-height: 5rem;\n  }\n}\n\n.button-action a {\n  text-decoration: none;\n  color: var(--coder-white);\n}\n\n.button-action:hover {\n  --position: 100%;\n  transition: background-position 0.4s, background-size 0s;\n}\n\n.button-action:active {\n  box-shadow: 0 0 9e9Q inset var(--coder-main-dark);\n  background-color: var(--colour);\n  color: var(--coder-main);\n}\n\n.pad-all {\n  padding: 1rem;\n}"
+		},
+		{
+			"id": "asteroid",
+			"title": "Asteroids game",
+			"description": "A space game: fly, turn and shoot. Click the page first, then use the arrow keys and space.",
+			"category": "starter",
+			"kind": "example",
+			"credit": "From carrickdojo.com. The game is by lirawx on CodePen.",
+			"html": "<div id=\"info\">\n      <h1>Canvas Asteroids:</h1>\n      <p>Use [A][S][W][D] or [&larr;][&uarr;][&darr;][&rarr;] to MOVE</p>\n      <p>Use [SPACE] or [K] to SHOOT</p>\n\n      <hr />\n\n      \n    </div>\n\n    <canvas id=\"canvas\"></canvas>",
+			"css": "* {\n  margin: 0;\n}\n\ncanvas {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  background: #262626;\n}\n\n#info {\n  color: #fff;\n  font-family: \"Lucida Sans Typewriter\", \"Lucida Console\", Monaco,\n    \"Bitstream Vera Sans Mono\", monospace;\n  margin: 10px 10px 0;\n  padding: 8px;\n  background: #161616;\n  position: absolute;\n  z-index: 1;\n}\n\n#info h1 {\n  font-size: 18px;\n}\n\n#info p {\n  font-size: 11px;\n}",
+			"js": "//pool.js ...........................................................\n\nvar Pool = (function () {\n  //exposed methods:\n\n  var create = function (type, size) {\n    var obj = Object.create(def)\n    obj.init(type, size)\n\n    return obj\n  }\n\n  //Ship definition:\n\n  var def = {\n    _type: null,\n    _size: null,\n    _pointer: null,\n    _elements: null,\n\n    init: function (type, size) {\n      this._type = type\n      this._size = size\n      this._pointer = size\n      this._elements = []\n\n      var i = 0\n      var length = this._size\n\n      for (i; i < length; ++i) {\n        this._elements[i] = this._type.create()\n      }\n    },\n\n    getElement: function () {\n      if (this._pointer > 0) return this._elements[--this._pointer]\n\n      return null\n    },\n\n    disposeElement: function (obj) {\n      this._elements[this._pointer++] = obj\n    },\n  }\n\n  return { create: create }\n})()\n\n//vec2d.js ...........................................................\n\nvar Vec2D = (function () {\n  //exposed methods:\n\n  var create = function (x, y) {\n    var obj = Object.create(def)\n    obj.setXY(x, y)\n\n    return obj\n  }\n\n  //Vec2D definition:\n\n  var def = {\n    _x: 1,\n    _y: 0,\n\n    getX: function () {\n      return this._x\n    },\n\n    setX: function (value) {\n      this._x = value\n    },\n\n    getY: function () {\n      return this._y\n    },\n\n    setY: function (value) {\n      this._y = value\n    },\n\n    setXY: function (x, y) {\n      this._x = x\n      this._y = y\n    },\n\n    getLength: function () {\n      return Math.sqrt(this._x * this._x + this._y * this._y)\n    },\n\n    setLength: function (length) {\n      var angle = this.getAngle()\n      this._x = Math.cos(angle) * length\n      this._y = Math.sin(angle) * length\n    },\n\n    getAngle: function () {\n      return Math.atan2(this._y, this._x)\n    },\n\n    setAngle: function (angle) {\n      var length = this.getLength()\n      this._x = Math.cos(angle) * length\n      this._y = Math.sin(angle) * length\n    },\n\n    add: function (vector) {\n      this._x += vector.getX()\n      this._y += vector.getY()\n    },\n\n    sub: function (vector) {\n      this._x -= vector.getX()\n      this._y -= vector.getY()\n    },\n\n    mul: function (value) {\n      this._x *= value\n      this._y *= value\n    },\n\n    div: function (value) {\n      this._x /= value\n      this._y /= value\n    },\n  }\n\n  return { create: create }\n})()\n\n//particle.js ...........................................................\n\nvar Particle = (function () {\n  //exposed methods:\n\n  var create = function () {\n    var obj = Object.create(def)\n    obj.radius = 2\n    obj.color = \"#FFF\"\n    obj.lifeSpan = 0\n    obj.fric = 0.98\n    obj.pos = Vec2D.create(0, 0)\n    obj.vel = Vec2D.create(0, 0)\n    obj.blacklisted = false\n\n    return obj\n  }\n\n  //Ship definition:\n\n  var def = {\n    radius: null,\n    color: null,\n    lifeSpan: null,\n    fric: null,\n    pos: null,\n    vel: null,\n    blacklisted: null,\n\n    update: function () {\n      this.pos.add(this.vel)\n      this.vel.mul(this.fric)\n      this.radius -= 0.1\n\n      if (this.radius < 0.1) this.radius = 0.1\n\n      if (this.lifeSpan-- < 0) {\n        this.blacklisted = true\n      }\n    },\n\n    reset: function () {\n      this.blacklisted = false\n    },\n  }\n\n  return { create: create }\n})()\n\n//bullet.js ...........................................................\n\nvar Bullet = (function () {\n  //exposed methods:\n\n  var create = function () {\n    var obj = Object.create(def)\n    obj.radius = 4\n    obj.color = \"#FFF\"\n    obj.pos = Vec2D.create(0, 0)\n    obj.vel = Vec2D.create(0, 0)\n    obj.blacklisted = false\n\n    return obj\n  }\n\n  //Bullet definition:\n\n  var def = {\n    radius: null,\n    color: null,\n    pos: null,\n    vel: null,\n    blacklisted: null,\n\n    update: function () {\n      this.pos.add(this.vel)\n    },\n\n    reset: function () {\n      this.blacklisted = false\n    },\n  }\n\n  return { create: create }\n})()\n\n//asteroid.js ...........................................................\n\nvar Asteroid = (function () {\n  //exposed methods:\n\n  var create = function () {\n    var obj = Object.create(def)\n    obj.radius = 40\n    obj.color = \"#FF5900\"\n    obj.pos = Vec2D.create(0, 0)\n    obj.vel = Vec2D.create(0, 0)\n    obj.blacklisted = false\n    obj.type = \"b\"\n    obj.sides = (Math.random() * 2 + 7) >> 0\n    obj.angle = 0\n    obj.angleVel = (1 - Math.random() * 2) * 0.01\n\n    return obj\n  }\n\n  //Ship definition:\n\n  var def = {\n    radius: null,\n    color: null,\n    pos: null,\n    vel: null,\n    blacklisted: null,\n    type: null,\n    sides: null,\n    angle: null,\n    angleVel: null,\n\n    update: function () {\n      this.pos.add(this.vel)\n      this.angle += this.angleVel\n    },\n\n    reset: function () {\n      this.blacklisted = false\n    },\n  }\n\n  return { create: create }\n})()\n\n//ship.js ...........................................................\n\nvar Ship = (function () {\n  //exposed methods:\n\n  var create = function (x, y, ref) {\n    var obj = Object.create(def)\n    obj.ref = ref\n    obj.angle = 0\n    obj.pos = Vec2D.create(x, y)\n    obj.vel = Vec2D.create(0, 0)\n    obj.thrust = Vec2D.create(0, 0)\n    obj.idle = false\n    obj.radius = 8\n    obj.idleDelay = 0\n\n    return obj\n  }\n\n  //Ship definition:\n\n  var def = {\n    angle: null,\n    pos: null,\n    vel: null,\n    thrust: null,\n    ref: null,\n    bulletDelay: null,\n    idle: null,\n    radius: null,\n\n    update: function () {\n      this.vel.add(this.thrust)\n      this.pos.add(this.vel)\n\n      if (this.vel.getLength() > 5) this.vel.setLength(5)\n\n      ++this.bulletDelay\n\n      if (this.idle) {\n        if (++this.idleDelay > 120) {\n          this.idleDelay = 0\n          this.idle = false\n\n          this.ref.resetGame()\n        }\n      }\n    },\n\n    shoot: function () {\n      if (this.bulletDelay > 8) {\n        this.ref.generateShot()\n        this.bulletDelay = 0\n      }\n    },\n  }\n\n  return { create: create }\n})()\n\n//canvas-asteroids.js ...........................................................\n\n//common vars\n\nvar canvas\nvar context\nvar screenWidth\nvar screenHeight\nvar doublePI = Math.PI * 2\n\n//game vars\n\nvar ship\n\nvar particlePool\nvar particles\n\nvar bulletPool\nvar bullets\n\nvar asteroidPool\nvar asteroids\n\nvar hScan\nvar asteroidVelFactor = 0\n\n//keyboard vars\n\nvar keyLeft = false\nvar keyUp = false\nvar keyRight = false\nvar keyDown = false\nvar keySpace = false\n\nwindow.getAnimationFrame =\n  window.requestAnimationFrame ||\n  window.webkitRequestAnimationFrame ||\n  window.mozRequestAnimationFrame ||\n  window.oRequestAnimationFrame ||\n  window.msRequestAnimationFrame ||\n  function (callback) {\n    window.setTimeout(callback, 16.6)\n  }\n\nwindow.onload = function () {\n  canvas = document.getElementById(\"canvas\")\n  context = canvas.getContext(\"2d\")\n\n  window.onresize()\n\n  keyboardInit()\n  particleInit()\n  bulletInit()\n  asteroidInit()\n  shipInit()\n\n  loop()\n}\n\nwindow.onresize = function () {\n  if (!canvas) return\n\n  screenWidth = canvas.clientWidth\n  screenHeight = canvas.clientHeight\n\n  canvas.width = screenWidth\n  canvas.height = screenHeight\n\n  hScan = (screenHeight / 4) >> 0\n}\n\nfunction keyboardInit() {\n  window.onkeydown = function (e) {\n    switch (e.keyCode) {\n      //key A or LEFT\n      case 65:\n      case 37:\n        keyLeft = true\n\n        break\n\n      //key W or UP\n      case 87:\n      case 38:\n        keyUp = true\n\n        break\n\n      //key D or RIGHT\n      case 68:\n      case 39:\n        keyRight = true\n\n        break\n\n      //key S or DOWN\n      case 83:\n      case 40:\n        keyDown = true\n\n        break\n\n      //key Space\n      case 32:\n      case 75:\n        keySpace = true\n\n        break\n    }\n\n    e.preventDefault()\n  }\n\n  window.onkeyup = function (e) {\n    switch (e.keyCode) {\n      //key A or LEFT\n      case 65:\n      case 37:\n        keyLeft = false\n\n        break\n\n      //key W or UP\n      case 87:\n      case 38:\n        keyUp = false\n\n        break\n\n      //key D or RIGHT\n      case 68:\n      case 39:\n        keyRight = false\n\n        break\n\n      //key S or DOWN\n      case 83:\n      case 40:\n        keyDown = false\n\n        break\n\n      //key Space\n      case 75:\n      case 32:\n        keySpace = false\n\n        break\n    }\n\n    e.preventDefault()\n  }\n}\n\nfunction particleInit() {\n  particlePool = Pool.create(Particle, 100)\n  particles = []\n}\n\nfunction bulletInit() {\n  bulletPool = Pool.create(Bullet, 40)\n  bullets = []\n}\n\nfunction asteroidInit() {\n  asteroidPool = Pool.create(Asteroid, 30)\n  asteroids = []\n}\n\nfunction shipInit() {\n  ship = Ship.create(screenWidth >> 1, screenHeight >> 1, this)\n}\n\nfunction loop() {\n  updateShip()\n  updateParticles()\n  updateBullets()\n  updateAsteroids()\n\n  checkCollisions()\n\n  render()\n\n  getAnimationFrame(loop)\n}\n\nfunction updateShip() {\n  ship.update()\n\n  if (ship.idle) return\n\n  if (keySpace) ship.shoot()\n  if (keyLeft) ship.angle -= 0.1\n  if (keyRight) ship.angle += 0.1\n\n  if (keyUp) {\n    ship.thrust.setLength(0.1)\n    ship.thrust.setAngle(ship.angle)\n\n    generateThrustParticle()\n  } else {\n    ship.vel.mul(0.94)\n    ship.thrust.setLength(0)\n  }\n\n  if (ship.pos.getX() > screenWidth) ship.pos.setX(0)\n  else if (ship.pos.getX() < 0) ship.pos.setX(screenWidth)\n\n  if (ship.pos.getY() > screenHeight) ship.pos.setY(0)\n  else if (ship.pos.getY() < 0) ship.pos.setY(screenHeight)\n}\n\nfunction generateThrustParticle() {\n  var p = particlePool.getElement()\n\n  //if the particle pool doesn't have more elements, will return 'null'.\n\n  if (!p) return\n\n  p.radius = Math.random() * 3 + 2\n  p.color = \"#FFF\"\n  p.lifeSpan = 80\n  p.pos.setXY(\n    ship.pos.getX() + Math.cos(ship.angle) * -14,\n    ship.pos.getY() + Math.sin(ship.angle) * -14\n  )\n  p.vel.setLength(8 / p.radius)\n  p.vel.setAngle(ship.angle + (1 - Math.random() * 2) * (Math.PI / 18))\n  p.vel.mul(-1)\n\n  //particles[particles.length] = p; same as: particles.push(p);\n\n  particles[particles.length] = p\n}\n\nfunction updateParticles() {\n  var i = particles.length - 1\n\n  for (i; i > -1; --i) {\n    var p = particles[i]\n\n    if (p.blacklisted) {\n      p.reset()\n\n      particles.splice(particles.indexOf(p), 1)\n      particlePool.disposeElement(p)\n\n      continue\n    }\n\n    p.update()\n  }\n}\n\nfunction updateBullets() {\n  var i = bullets.length - 1\n\n  for (i; i > -1; --i) {\n    var b = bullets[i]\n\n    if (b.blacklisted) {\n      b.reset()\n\n      bullets.splice(bullets.indexOf(b), 1)\n      bulletPool.disposeElement(b)\n\n      continue\n    }\n\n    b.update()\n\n    if (b.pos.getX() > screenWidth) b.blacklisted = true\n    else if (b.pos.getX() < 0) b.blacklisted = true\n\n    if (b.pos.getY() > screenHeight) b.blacklisted = true\n    else if (b.pos.getY() < 0) b.blacklisted = true\n  }\n}\n\nfunction updateAsteroids() {\n  var i = asteroids.length - 1\n\n  for (i; i > -1; --i) {\n    var a = asteroids[i]\n\n    if (a.blacklisted) {\n      a.reset()\n\n      asteroids.splice(asteroids.indexOf(a), 1)\n      asteroidPool.disposeElement(a)\n\n      continue\n    }\n\n    a.update()\n\n    if (a.pos.getX() > screenWidth + a.radius) a.pos.setX(-a.radius)\n    else if (a.pos.getX() < -a.radius) a.pos.setX(screenWidth + a.radius)\n\n    if (a.pos.getY() > screenHeight + a.radius) a.pos.setY(-a.radius)\n    else if (a.pos.getY() < -a.radius) a.pos.setY(screenHeight + a.radius)\n  }\n\n  if (asteroids.length < 5) {\n    var factor = (Math.random() * 2) >> 0\n\n    generateAsteroid(screenWidth * factor, screenHeight * factor, 60, \"b\")\n  }\n}\n\nfunction generateAsteroid(x, y, radius, type) {\n  var a = asteroidPool.getElement()\n\n  //if the bullet pool doesn't have more elements, will return 'null'.\n\n  if (!a) return\n\n  a.radius = radius\n  a.type = type\n  a.pos.setXY(x, y)\n  a.vel.setLength(1 + asteroidVelFactor)\n  a.vel.setAngle(Math.random() * (Math.PI * 2))\n\n  //bullets[bullets.length] = b; same as: bullets.push(b);\n\n  asteroids[asteroids.length] = a\n  asteroidVelFactor += 0.025\n}\n\nfunction checkCollisions() {\n  checkBulletAsteroidCollisions()\n  checkShipAsteroidCollisions()\n}\n\nfunction checkBulletAsteroidCollisions() {\n  var i = bullets.length - 1\n  var j\n\n  for (i; i > -1; --i) {\n    j = asteroids.length - 1\n\n    for (j; j > -1; --j) {\n      var b = bullets[i]\n      var a = asteroids[j]\n\n      if (checkDistanceCollision(b, a)) {\n        b.blacklisted = true\n\n        destroyAsteroid(a)\n      }\n    }\n  }\n}\n\nfunction checkShipAsteroidCollisions() {\n  var i = asteroids.length - 1\n\n  for (i; i > -1; --i) {\n    var a = asteroids[i]\n    var s = ship\n\n    if (checkDistanceCollision(a, s)) {\n      if (s.idle) return\n\n      s.idle = true\n\n      generateShipExplosion()\n      destroyAsteroid(a)\n    }\n  }\n}\n\nfunction generateShipExplosion() {\n  var i = 18\n\n  for (i; i > -1; --i) {\n    var p = particlePool.getElement()\n\n    //if the particle pool doesn't have more elements, will return 'null'.\n\n    if (!p) return\n\n    p.radius = Math.random() * 6 + 2\n    p.lifeSpan = 80\n    p.color = \"#FFF\"\n    p.vel.setLength(20 / p.radius)\n    p.vel.setAngle(ship.angle + (1 - Math.random() * 2) * doublePI)\n    p.pos.setXY(\n      ship.pos.getX() + Math.cos(p.vel.getAngle()) * (ship.radius * 0.8),\n      ship.pos.getY() + Math.sin(p.vel.getAngle()) * (ship.radius * 0.8)\n    )\n\n    //particles[particles.length] = p; same as: particles.push(p);\n\n    particles[particles.length] = p\n  }\n}\n\nfunction checkDistanceCollision(obj1, obj2) {\n  var vx = obj1.pos.getX() - obj2.pos.getX()\n  var vy = obj1.pos.getY() - obj2.pos.getY()\n  var vec = Vec2D.create(vx, vy)\n\n  if (vec.getLength() < obj1.radius + obj2.radius) {\n    return true\n  }\n\n  return false\n}\n\nfunction destroyAsteroid(asteroid) {\n  asteroid.blacklisted = true\n\n  generateAsteroidExplosion(asteroid)\n  resolveAsteroidType(asteroid)\n}\n\nfunction generateAsteroidExplosion(asteroid) {\n  var i = 18\n\n  for (i; i > -1; --i) {\n    var p = particlePool.getElement()\n\n    //if the particle pool doesn't have more elements, will return 'null'.\n\n    if (!p) return\n\n    p.radius = Math.random() * (asteroid.radius >> 2) + 2\n    p.lifeSpan = 80\n    p.color = \"#FF5900\"\n    p.vel.setLength(20 / p.radius)\n    p.vel.setAngle(ship.angle + (1 - Math.random() * 2) * doublePI)\n    p.pos.setXY(\n      asteroid.pos.getX() +\n        Math.cos(p.vel.getAngle()) * (asteroid.radius * 0.8),\n      asteroid.pos.getY() + Math.sin(p.vel.getAngle()) * (asteroid.radius * 0.8)\n    )\n\n    //particles[particles.length] = p; same as: particles.push(p);\n\n    particles[particles.length] = p\n  }\n}\n\nfunction resolveAsteroidType(asteroid) {\n  switch (asteroid.type) {\n    case \"b\":\n      generateAsteroid(asteroid.pos.getX(), asteroid.pos.getY(), 40, \"m\")\n      generateAsteroid(asteroid.pos.getX(), asteroid.pos.getY(), 40, \"m\")\n\n      break\n\n    case \"m\":\n      generateAsteroid(asteroid.pos.getX(), asteroid.pos.getY(), 20, \"s\")\n      generateAsteroid(asteroid.pos.getX(), asteroid.pos.getY(), 20, \"s\")\n\n      break\n  }\n}\n\nfunction render() {\n  context.fillStyle = \"#262626\"\n  context.globalAlpha = 0.4\n  context.fillRect(0, 0, screenWidth, screenHeight)\n  context.globalAlpha = 1\n\n  renderShip()\n  renderParticles()\n  renderBullets()\n  renderAsteroids()\n  renderScanlines()\n}\n\nfunction renderShip() {\n  if (ship.idle) return\n\n  context.save()\n  context.translate(ship.pos.getX() >> 0, ship.pos.getY() >> 0)\n  context.rotate(ship.angle)\n\n  context.strokeStyle = \"#FFF\"\n  context.lineWidth = Math.random() > 0.9 ? 2 : 1\n  context.beginPath()\n  context.moveTo(10, 0)\n  context.lineTo(-10, -10)\n  context.lineTo(-10, 10)\n  context.lineTo(10, 0)\n  context.stroke()\n  context.closePath()\n\n  context.restore()\n}\n\nfunction renderParticles() {\n  //inverse for loop = more performance.\n\n  var i = particles.length - 1\n\n  for (i; i > -1; --i) {\n    var p = particles[i]\n\n    context.beginPath()\n    context.strokeStyle = p.color\n    context.arc(p.pos.getX() >> 0, p.pos.getY() >> 0, p.radius, 0, doublePI)\n    if (Math.random() > 0.4) context.stroke()\n    context.closePath()\n  }\n}\n\nfunction renderBullets() {\n  //inverse for loop = more performance.\n\n  var i = bullets.length - 1\n\n  for (i; i > -1; --i) {\n    var b = bullets[i]\n\n    context.beginPath()\n    context.strokeStyle = b.color\n    context.arc(b.pos.getX() >> 0, b.pos.getY() >> 0, b.radius, 0, doublePI)\n    if (Math.random() > 0.2) context.stroke()\n    context.closePath()\n  }\n}\n\nfunction renderAsteroids() {\n  //inverse for loop = more performance.\n\n  var i = asteroids.length - 1\n\n  for (i; i > -1; --i) {\n    var a = asteroids[i]\n\n    context.beginPath()\n    context.lineWidth = Math.random() > 0.2 ? 4 : 3\n    context.strokeStyle = a.color\n\n    var j = a.sides\n\n    context.moveTo(\n      (a.pos.getX() +\n        Math.cos(doublePI * (j / a.sides) + a.angle) * a.radius) >>\n        0,\n      (a.pos.getY() +\n        Math.sin(doublePI * (j / a.sides) + a.angle) * a.radius) >>\n        0\n    )\n\n    for (j; j > -1; --j) {\n      context.lineTo(\n        (a.pos.getX() +\n          Math.cos(doublePI * (j / a.sides) + a.angle) * a.radius) >>\n          0,\n        (a.pos.getY() +\n          Math.sin(doublePI * (j / a.sides) + a.angle) * a.radius) >>\n          0\n      )\n    }\n\n    if (Math.random() > 0.2) context.stroke()\n\n    context.closePath()\n  }\n}\n\nfunction renderScanlines() {\n  //inverse for loop = more performance.\n\n  var i = hScan\n\n  context.globalAlpha = 0.05\n  context.lineWidth = 1\n\n  for (i; i > -1; --i) {\n    context.beginPath()\n    context.moveTo(0, i * 4)\n    context.lineTo(screenWidth, i * 4)\n    context.strokeStyle = Math.random() > 0.0001 ? \"#FFF\" : \"#222\"\n    context.stroke()\n  }\n\n  context.globalAlpha = 1\n}\n\nfunction generateShot() {\n  var b = bulletPool.getElement()\n\n  //if the bullet pool doesn't have more elements, will return 'null'.\n\n  if (!b) return\n\n  b.radius = 1\n  b.pos.setXY(\n    ship.pos.getX() + Math.cos(ship.angle) * 14,\n    ship.pos.getY() + Math.sin(ship.angle) * 14\n  )\n  b.vel.setLength(10)\n  b.vel.setAngle(ship.angle)\n\n  //bullets[bullets.length] = b; same as: bullets.push(b);\n\n  bullets[bullets.length] = b\n}\n\nfunction resetGame() {\n  asteroidVelFactor = 0\n\n  ship.pos.setXY(screenWidth >> 1, screenHeight >> 1)\n  ship.vel.setXY(0, 0)\n\n  resetAsteroids()\n}\n\nfunction resetAsteroids() {\n  var i = asteroids.length - 1\n\n  for (i; i > -1; --i) {\n    var a = asteroids[i]\n    a.blacklisted = true\n  }\n}\n"
+		},
+		{
+			"id": "picture",
+			"title": "Picture",
+			"description": "A picture from our image library. Use Pictures to pick another.",
+			"category": "parts",
+			"kind": "snippet",
+			"html": "<img src=\"https://images.carrickdojo.com/robot.svg\" alt=\"A friendly purple robot\" width=\"120\" height=\"120\">"
+		},
+		{
+			"id": "font-main-text",
+			"title": "Main text font (Lato)",
+			"description": "The font we use for the text on carrickdojo.com. It has a regular and a bold style.",
+			"category": "fonts",
+			"kind": "snippet",
+			"credit": "Lato by tyPoland, SIL Open Font Licence 1.1 (carrickdojo.com)",
+			"html": "<p class=\"main-text\">The quick brown fox jumps over the lazy dog. <strong>Bold looks like this.</strong></p>",
+			"css": "@font-face {\n  font-family: ourMainText;\n  src: url(https://club.carrickdojo.com/fonts/lato-regular.woff2) format('woff2');\n  font-weight: 400;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: ourMainText;\n  src: url(https://club.carrickdojo.com/fonts/lato-bold.woff2) format('woff2');\n  font-weight: 700;\n  font-display: swap;\n}\n\n.main-text {\n  font-family: ourMainText, sans-serif;\n}"
+		},
+		{
+			"id": "font-brand",
+			"title": "Brand font (League Gothic)",
+			"description": "The tall, narrow font for the CoderDojo name and big headings.",
+			"category": "fonts",
+			"kind": "snippet",
+			"credit": "League Gothic, SIL Open Font Licence 1.1 (carrickdojo.com)",
+			"html": "<p class=\"brand\">CarrickDojo</p>",
+			"css": "@font-face {\n  font-family: coderDojoBrandLogo;\n  src: url(https://club.carrickdojo.com/fonts/league-gothic.woff2) format('woff2');\n  font-display: swap;\n}\n\n.brand {\n  font-family: coderDojoBrandLogo, sans-serif;\n  font-size: 3rem;\n}"
+		},
+		{
+			"id": "font-handwriting",
+			"title": "Handwriting font (Schoolbell)",
+			"description": "A friendly handwriting font for notes and fun headings.",
+			"category": "fonts",
+			"kind": "snippet",
+			"credit": "Schoolbell by Font Diner, Apache Licence 2.0 (carrickdojo.com)",
+			"html": "<p class=\"handwriting\">Hello ninjas! Let us make something cool.</p>",
+			"css": "@font-face {\n  font-family: schoolbell;\n  src: url(https://club.carrickdojo.com/fonts/schoolbell.woff2) format('woff2');\n  font-display: swap;\n}\n\n.handwriting {\n  font-family: schoolbell, cursive;\n  font-size: 1.5rem;\n}"
+		},
+		{
+			"id": "font-terminal",
+			"title": "Terminal font (VT323)",
+			"description": "An old computer screen font, good for games and code-style text.",
+			"category": "fonts",
+			"kind": "snippet",
+			"credit": "VT323, SIL Open Font Licence 1.1 (carrickdojo.com)",
+			"html": "<p class=\"terminal\">&gt; run game.exe</p>",
+			"css": "@font-face {\n  font-family: terminal;\n  src: url(https://club.carrickdojo.com/fonts/vt323.woff2) format('woff2');\n  font-display: swap;\n}\n\n.terminal {\n  font-family: terminal, monospace;\n  font-size: 1.75rem;\n}"
+		},
+		{
+			"id": "font-code",
+			"title": "Code font (iA Writer Mono)",
+			"description": "A clear font where every letter is the same width, made for code.",
+			"category": "fonts",
+			"kind": "snippet",
+			"credit": "iA Writer Mono, SIL Open Font Licence 1.1 (carrickdojo.com)",
+			"html": "<p class=\"code\">let score = 0;</p>",
+			"css": "@font-face {\n  font-family: \"iA Writer Mono\";\n  src: url(https://club.carrickdojo.com/fonts/ia-writer-mono.woff2) format('woff2');\n  font-display: swap;\n}\n\n.code {\n  font-family: \"iA Writer Mono\", monospace;\n}"
+		}
+	]
+}

@@ -12,8 +12,8 @@ appliesTo: '3.4'
 tags: [tooling, accessibility]
 icon: '✅'
 created: '2026-11-29'
-updated: '2026-12-17'
-revisions: 14
+updated: '2026-12-18'
+revisions: 15
 ---
 
 ## The checks
@@ -75,7 +75,7 @@ const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 - Every page has a skip link, and the current page is marked with `aria-current`.
 - Don't use colour alone to carry meaning.
-- Respect reduced motion: switch animations off when the computer asks for that.
+- Respect reduced motion: switch animations off when the computer asks for that. Anything that moves for its own sake (not a button pressed to play something) asks `motion.allowed('<part>')` from `src/lib/motion.svelte.ts`, so a member's own motion settings are followed too. Add the part to `MOTION_ASPECTS` in `src/lib/motion.ts`.
 - Nothing flashes.
 - Text must be easy to read in both the day and night themes.
 - Buttons and links must work with a keyboard.

@@ -1,5 +1,5 @@
 // The achievements a member has unlocked. Server code only, because it talks to the database.
-import { findAchievement } from '#lib/achievements.ts';
+import { ACHIEVEMENTS, findAchievement } from '#lib/achievements.ts';
 import { getPool } from '#lib/server/db.ts';
 
 export type Unlocked = { id: string; awardedAt: string };
@@ -21,11 +21,24 @@ export async function getAchievements(userId: string): Promise<Unlocked[]> {
 export async function awardAchievement(
 	userId: string,
 	achievement: string,
-	awardedBy: string
+	awardedBy: string | null
 ): Promise<boolean> {
 	const result = await getPool().query(
 		'insert into achievement_award (user_id, achievement, awarded_by) values ($1, $2, $3) on conflict do nothing',
 		[userId, achievement, awardedBy]
 	);
 	return (result.rowCount ?? 0) > 0;
+}
+
+// Gives a member the achievements the site awards on its own for something they just did (the
+// ones with this `auto` trigger in src/content/achievements.json). Safe to call every time: each is
+// given only once. Never throws, because an award must never break what the member was doing.
+export async function awardAuto(userId: string, trigger: string): Promise<void> {
+	try {
+		for (const achievement of ACHIEVEMENTS.filter((item) => item.auto === trigger)) {
+			await awardAchievement(userId, achievement.id, null);
+		}
+	} catch {
+		// Nothing to do: they will get it next time
+	}
 }
