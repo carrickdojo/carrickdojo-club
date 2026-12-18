@@ -2,7 +2,13 @@
 // saves a new one. Only for members who can review this page, and "not found" for anyone else.
 import { error, fail } from '@sveltejs/kit';
 import { OUTCOMES } from '#lib/content-schema.ts';
-import { recordReview, requireReviewer, reviewScreen } from '#lib/server/doc-review.ts';
+import {
+	recordReview,
+	requireReviewer,
+	reviewQueue,
+	reviewScreen
+} from '#lib/server/doc-review.ts';
+import { reviewDocument } from '#lib/server/review-source.ts';
 import { formText } from '#lib/server/helpers.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -13,7 +19,9 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	const user = await requireReviewer(locals.user);
 	const screen = await reviewScreen(user.id, params.slug);
 	if (!screen) error(404, 'Not found');
-	return screen;
+	// The page text and its changes come as a promise, so the screen shows at once and the document
+	// fills in when GitHub answers
+	return { ...screen, document: reviewDocument(screen.file, screen.beforeCommit) };
 };
 
 export const actions = {
@@ -38,6 +46,9 @@ export const actions = {
 
 		const result = await recordReview(user.id, params.slug, outcome, note);
 		if (result !== 'saved') error(404, 'Not found');
-		return { saved: true };
+		// The next page waiting for this reviewer, so they can carry straight on
+		const { items } = await reviewQueue(user.id);
+		const next = items.find((item) => item.slug !== params.slug && item.state !== 'needs-work');
+		return { saved: true, next: next ? { slug: next.slug, title: next.title } : undefined };
 	}
 } satisfies Actions;

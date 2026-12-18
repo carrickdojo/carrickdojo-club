@@ -41,6 +41,21 @@ reviews:
     role: mentor
     outcome: ok
     hash: d6f202eb9898f9c0eb6a9b207b63c9f35912c49ad7bf3c2b7fa46e6293c3fd20
+  - page: about/about-the-club
+    date: '2026-12-18'
+    role: mentor
+    outcome: ok
+    hash: e4247b65b72604d84f623856bcdce2330b415f8c807ad8d6cbdabd53007eb528
+  - page: how-it-works/contact-form
+    date: '2026-12-18'
+    role: mentor
+    outcome: ok
+    hash: 40e379f26d966303045014b0e6a908a57229403af675426a2ffc44d51e4f7294
+  - page: home/welcome-message
+    date: '2026-12-18'
+    role: mentor
+    outcome: ok
+    hash: 2f086920e2a2cdf059dd50faad33a930c84293178dea25de5cd70c41c5887ea1
 ---
 
 This file is the log of every docs review. The site reads it when it is built.

@@ -10,7 +10,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-12-18'
-revisions: 40
+revisions: 41
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -19,6 +19,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-12-18
 
+- **Medium:** The **Review** pages are redesigned. The queue is a grid of cards with icons and filter chips by reason (not reviewed, needs work, edited, overdue, due soon), and cards rise in. The review screen now shows the page itself beside your review, in two panes that fit the screen: tabs for **Page**, **Changes** (what changed since the last review, in red and green) and **History**, and big icon choices for the outcome. After saving, **Next page to review** carries straight on. The page text, even for a page that is not published, is fetched on the server from our public GitHub repository at the commit the site was built from (or read from the local folder on a laptop) and shown only to reviewers, so nothing from unpublished pages enters the build. A small safe converter (`src/lib/review/markdown.ts`) turns the text into HTML, escaping everything first. On a phone the two panes become two tabs.
 - **Medium:** The **About** page is redesigned (still a draft until the mentors publish it). It is a grid of tiles like the front page, with purple as its own accent colour in both themes: where and when we meet (Tuesdays, 19:00 to 20:00, at The Hive), ages 7 to 17, free and volunteer-run, founded in 2015, what ninjas make, the belts, questions parents ask, a volunteer link, safeguarding and privacy links, and a thank-you to The Hive. Tiles rise in on scroll, and everything stops moving for visitors who asked for less movement. The **Contact** page can now start on a topic: `/contact?topic=volunteering`.
 - **Low:** The menu bar now reads **About**, **Docs**, **Courses**, **Contact**, then **Sign in**. The **Home** link is gone (the logo still goes home), and About and Contact are new, each with an icon.
 - **Low:** The **Contact us** page is tidier. The topic is now a set of icon tiles instead of a dropdown, the boxes for a topic slide in once it is chosen, name and email (and phone and best time) sit side by side, and a side card explains the call option. It still works in both themes and stops moving for visitors who asked for less motion. The form text and rules are unchanged.

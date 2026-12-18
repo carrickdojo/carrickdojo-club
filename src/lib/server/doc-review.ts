@@ -262,6 +262,9 @@ export async function reviewScreen(userId: string, slug: string) {
 		approver: page.approver,
 		published: page.published,
 		reviews,
+		// The page's file in the repository, and the commit of the last review that counted
+		file: page.file,
+		beforeCommit: before?.commit,
 		// Links to GitHub. They are empty on a laptop, where the commit is not known.
 		source: commit ? `${REPO}/blob/${commit}/${page.file}` : undefined,
 		history: commit ? `${REPO}/commits/${commit}/${page.file}` : undefined,
