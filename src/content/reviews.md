@@ -276,6 +276,11 @@ reviews:
     role: translator
     outcome: ok
     hash: 578893dcc0682ee431fc33cd40dd5870a06cfff9b47226cd845fb4d0bbef42d5
+  - page: how-it-works/accounts
+    date: '2026-12-19'
+    role: mentor
+    outcome: ok
+    hash: 734d1d52c9be9a4757de840e9b69e23b80dbf522694defe258dcf76a9699c531
 ---
 
 This file is the log of every docs review. The site reads it when it is built.
