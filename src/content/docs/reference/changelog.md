@@ -10,12 +10,24 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-12-19'
-revisions: 43
+revisions: 44
 ---
 
 Each entry records what changed, why, and how important it was.
 
 Impact levels: **Critical** (security or site down) · **High** (broken feature) · **Medium** (new feature or improvement) · **Low** (cosmetic, tidy-up)
+
+## 2026-12-19
+
+- **Medium:** Publishing is now done in **batches**, only on the **Publish** screen. The webmaster ticks pages in the "Ready to publish" list (or **Select all**), confirms, and one commit to `main` holds every page and all their review log lines, so the site is built once. It is all or nothing: every page is checked again first, and if one fails nothing is written and the screen says which page and why. The per-page **Publish to main** button and **Publish this page** button are gone; the review screen's **Publish** tab is a preview only, with a link to the Publish screen. No database change.
+- **Medium:** New **Publish** screen for the webmaster (`/publish`, in the sidebar). It shows counts of pages (live, not live, ready to publish, not reviewed, needs work, edited since review, overdue, due soon, open drafts), a list of pages **ready to publish** that opens each one's Publish tab, the approvals not yet in the review log, and a table by area. After saving a review, the webmaster also gets a **Publish this page** button. A review screen can now open on a tab with `?tab=publish`. The review queue and this screen share one calculation of where each page stands (`pageStatuses`); the queue should look the same as before. It holds no page text and nothing about members. No database change.
+- **Low:** Publish now refuses to write anything except a Markdown page inside `src/content/` (the page and the review log). GitHub can't limit a token to a folder, so this only guards against a bug in the site, not a leaked token. No database change.
+- **Medium:** The webmaster's **Publish** tab now has a **Publish to main** button. When the checks pass, it makes one commit to the `main` branch through the GitHub API with the page file (`published: true` and the approved text) and the review log line, and closes the draft; Vercel then deploys it. It refuses if the page file in git changed since the draft was started, or if main moved meanwhile. It needs a new variable, `GITHUB_CONTENT_TOKEN` (a fine-grained token for this repository only, Contents read and write; set it in Vercel for Production only). Without it, the tab only previews. No database change.
+- **Medium:** The review screen has a **Publish** tab for the webmaster. It is a preview and writes nothing: it checks that a review of the page's exact text by its approver stands, and that the page file in git has not changed since the draft was started. It then shows the change to the page file (`published: true` and the approved text) and the line that would be added to the review log. The webmaster can now open the review screen for any page, but can only review or edit a page with a reviewer role. The Publish button comes later. No database change.
+- **Medium:** The review screen has an **Edit** tab. Anyone who can review a page can change the text below its front matter and **Save draft**. The draft is private to the site and nothing goes live, and the Page and Changes tabs and the review then cover the draft. **Discard the draft** throws it away. Two people can't overwrite each other's edits: saving is refused if the draft changed since the editor opened it. The settings (front matter) can't be edited yet, and there is no Publish button yet. No database change.
+- **Medium:** The review screen now shows a page's **draft** when it has one, and a review of it covers the draft (the draft's fingerprint is saved, with no commit). The review form also sends back the fingerprint of the text it showed, and saving is refused if the text changed while the reviewer was reading, so a review can never cover text the reviewer did not see. This also protects against a new build arriving during a review. Run `pnpm run db:migrate` (it adds `doc_review.draft_id`). Nothing creates drafts yet, so nothing else changes.
+- **Low:** Behind the scenes, the site can now keep a private **draft** of a content page in the database (the `content_draft` table, made by `pnpm run db:migrate`), with a fingerprint worked out the same way as the build's. Nothing uses it yet, so nothing on the site changes. This is the first part of editing content online: drafts stay private until they are reviewed, and publishing will later write the approved text into git.
+- **Low:** The review screen has a new **Details** tab. It lists every front-matter setting of the page with its value, whether changing it sends the page back to review (is part of the fingerprint), and who is meant to be able to change it. It is read-only for now: editing and the roles that control each setting come in later steps. No database change. _Why:_ the first step towards editing and reviewing content on the site.
 
 ## 2026-12-18
 

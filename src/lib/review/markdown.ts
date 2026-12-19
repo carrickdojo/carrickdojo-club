@@ -48,7 +48,7 @@ function inline(text: string): string {
 }
 
 // Takes the `---` block off the top of a page
-function withoutFrontMatter(source: string): string {
+export function withoutFrontMatter(source: string): string {
 	const match = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(source);
 	return match ? source.slice(match[0].length) : source;
 }
@@ -215,7 +215,12 @@ function blocks(lines: string[]): string {
 	return html.join('\n');
 }
 
-/** Turns the markdown source of a page into safe HTML for the review screen */
+/** Turns the text of a page (the text below its front matter) into safe HTML */
+export function renderBody(body: string): string {
+	return blocks(body.replaceAll('\r\n', '\n').split('\n'));
+}
+
+/** Turns the markdown source of a whole page file into safe HTML for the review screen */
 export function renderMarkdown(source: string): string {
-	return blocks(withoutFrontMatter(source).replaceAll('\r\n', '\n').split('\n'));
+	return renderBody(withoutFrontMatter(source));
 }

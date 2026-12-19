@@ -7,6 +7,7 @@
 	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import CheckIcon from '@lucide/svelte/icons/check';
@@ -18,7 +19,9 @@
 	import FileTextIcon from '@lucide/svelte/icons/file-text';
 	import FileWarningIcon from '@lucide/svelte/icons/file-warning';
 	import GitCompareIcon from '@lucide/svelte/icons/git-compare';
+	import ListIcon from '@lucide/svelte/icons/list';
 	import PencilIcon from '@lucide/svelte/icons/pencil';
+	import SendIcon from '@lucide/svelte/icons/send';
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import type { PageProps } from './$types';
@@ -62,12 +65,24 @@
 
 	// Which pane shows on a phone, and which tab shows on the left
 	let pane = $state<'document' | 'review'>('document');
-	let tab = $state<'page' | 'changes' | 'history'>('page');
-	const tabs = [
+	type TabId = 'page' | 'edit' | 'changes' | 'details' | 'history' | 'publish';
+	const allTabs: { id: TabId; label: string; icon: typeof FileTextIcon }[] = [
 		{ id: 'page', label: 'Page', icon: FileTextIcon },
+		{ id: 'edit', label: 'Edit', icon: PencilIcon },
 		{ id: 'changes', label: 'Changes', icon: GitCompareIcon },
-		{ id: 'history', label: 'History', icon: FileClockIcon }
-	] as const;
+		{ id: 'details', label: 'Details', icon: ListIcon },
+		{ id: 'history', label: 'History', icon: FileClockIcon },
+		{ id: 'publish', label: 'Publish', icon: SendIcon }
+	];
+	// The Edit tab is for those who may review the page, and the Publish tab for the webmaster
+	const shown = (item: { id: TabId }) =>
+		(item.id !== 'edit' || data.mayReview) && (item.id !== 'publish' || data.canPublish);
+	const tabs = $derived(allTabs.filter(shown));
+	// The address can open a tab, such as ?tab=publish (the Publish screen links to it that way)
+	let tab = $state<TabId>(
+		allTabs.find((item) => item.id === page.url.searchParams.get('tab') && shown(item))?.id ??
+			'page'
+	);
 
 	// What the reviewer has chosen so far, and the note they are typing
 	// svelte-ignore state_referenced_locally
@@ -208,6 +223,130 @@
 							</ol>
 						{/if}
 					</div>
+				{:else if tab === 'publish' && data.publish}
+					<div class="fade space-y-4">
+						<p class="rounded-xl border border-muted/40 p-3 text-sm text-muted">
+							What publishing this page would change. This is only a preview. Pages are published
+							together, in one batch, from the
+							<a href={resolve('/(member)/publish')} class="font-semibold text-accent underline">
+								Publish screen
+							</a>.
+						</p>
+						{#await data.publish}
+							<div class="space-y-3" aria-busy="true" aria-label="Working out the preview">
+								{#each [60, 90, 75] as width, index (index)}
+									<div class="h-4 animate-pulse rounded bg-muted/25" style:width="{width}%"></div>
+								{/each}
+							</div>
+						{:then preview}
+							{#if preview.problems.length > 0}
+								<div role="alert" class="space-y-2 rounded-xl border-2 border-accent p-3">
+									<p class="font-semibold text-accent">It can not be published yet:</p>
+									<ul class="list-disc space-y-1 pl-5">
+										{#each preview.problems as problem (problem)}
+											<li>{problem}</li>
+										{/each}
+									</ul>
+								</div>
+							{:else}
+								<p role="status" class="font-semibold text-accent">
+									Ready: the checks pass for this text.
+								</p>
+							{/if}
+							{#each preview.notes as note (note)}
+								<p class="text-sm text-muted">{note}</p>
+							{/each}
+							{#if preview.fileChanges}
+								<h2 class="font-heading text-sm font-bold tracking-widest text-accent uppercase">
+									The page file
+								</h2>
+								<div class="overflow-x-auto rounded-xl border border-muted/30 font-mono text-sm">
+									{#each preview.fileChanges as line, index (index)}
+										{#if line.kind === 'gap'}
+											<p class="bg-muted/10 px-3 py-1 text-center text-xs text-muted">
+												{line.text}
+											</p>
+										{:else}
+											<p
+												class="flex gap-3 px-3 py-0.5 whitespace-pre-wrap {line.kind === 'added'
+													? 'bg-green-600/15'
+													: line.kind === 'removed'
+														? 'bg-red-600/15'
+														: ''}"
+											>
+												<span class="w-3 shrink-0 text-muted select-none" aria-hidden="true">
+													{line.kind === 'added' ? '+' : line.kind === 'removed' ? '−' : ' '}
+												</span>
+												<span>
+													{#if line.kind === 'added'}<span class="sr-only">Added: </span>{/if}
+													{#if line.kind === 'removed'}<span class="sr-only">Removed: </span>{/if}
+													{line.text}
+												</span>
+											</p>
+										{/if}
+									{/each}
+								</div>
+							{/if}
+							{#if preview.logLines}
+								<h2 class="font-heading text-sm font-bold tracking-widest text-accent uppercase">
+									Added to the review log
+								</h2>
+								<pre
+									class="overflow-x-auto rounded-xl border border-muted/30 bg-green-600/15 p-3 font-mono text-sm">{preview.logLines.join(
+										'\n'
+									)}</pre>
+							{/if}
+						{/await}
+					</div>
+				{:else if tab === 'details'}
+					<div class="fade space-y-6">
+						<p class="rounded-xl border border-muted/40 p-3 text-sm text-muted">
+							Every setting in this page's front matter. This tab is read-only for now. "In the
+							fingerprint" means that changing it sends the page back to review. "Who can change it"
+							is the plan, and is not enforced yet.
+							{#if data.draftSavedAt}
+								The settings shown are those of the page as built, not of its draft.
+							{/if}
+						</p>
+						{#each data.details as group, index (group.name)}
+							<section aria-labelledby="details-{index}">
+								<h2
+									id="details-{index}"
+									class="font-heading text-sm font-bold tracking-widest text-accent uppercase"
+								>
+									{group.name}
+								</h2>
+								<div class="mt-2 overflow-x-auto">
+									<table class="w-full text-left text-sm">
+										<thead>
+											<tr class="border-b border-muted/30">
+												<th scope="col" class="py-1 pr-4 font-semibold">Setting</th>
+												<th scope="col" class="py-1 pr-4 font-semibold">Value</th>
+												<th scope="col" class="py-1 pr-4 font-semibold">In the fingerprint</th>
+												<th scope="col" class="py-1 font-semibold">Who can change it</th>
+											</tr>
+										</thead>
+										<tbody>
+											{#each group.rows as row (row.key)}
+												<tr class="border-b border-muted/15 align-top">
+													<th scope="row" class="py-1.5 pr-4 font-mono font-normal">{row.key}</th>
+													<td
+														class="py-1.5 pr-4 wrap-break-word {row.value === 'not set'
+															? 'text-muted'
+															: ''}"
+													>
+														{row.value}
+													</td>
+													<td class="py-1.5 pr-4">{row.fingerprint ? 'Yes' : 'No'}</td>
+													<td class="py-1.5">{row.control}</td>
+												</tr>
+											{/each}
+										</tbody>
+									</table>
+								</div>
+							</section>
+						{/each}
+					</div>
 				{:else}
 					{#await data.document}
 						<div class="space-y-3" aria-busy="true" aria-label="Loading the page">
@@ -216,7 +355,66 @@
 							{/each}
 						</div>
 					{:then doc}
-						{#if tab === 'page'}
+						{#if tab === 'edit'}
+							<div class="fade space-y-4">
+								<p class="rounded-xl border border-muted/40 p-3 text-sm text-muted">
+									Edit the text of the page (the part below its front matter). Saving keeps a
+									private draft on the site, and nothing goes live. The page's links, callouts and
+									diagrams are only fully checked when the page is built, so a draft can still fail
+									those checks later.
+									{#if data.draftSavedAt}
+										This page has a draft, and it is the text below.
+									{/if}
+								</p>
+								{#if form?.draftError}
+									<p role="alert" class="text-sm font-semibold text-accent">{form.draftError}</p>
+								{/if}
+								{#if form?.draftSaved}
+									<p role="status" class="text-sm font-semibold text-accent">
+										Draft saved. The Page and Changes tabs now show it, and a review covers it.
+									</p>
+								{/if}
+								{#if form?.draftDiscarded}
+									<p role="status" class="text-sm font-semibold text-accent">Draft discarded.</p>
+								{/if}
+								{#if doc.body === undefined}
+									<p>The page text could not be fetched just now, so it can not be edited here.</p>
+								{:else}
+									<form
+										method="POST"
+										action="?/saveDraft"
+										class="space-y-3"
+										use:enhance={() =>
+											async ({ update }) => {
+												await update({ reset: false });
+											}}
+									>
+										<!-- The fingerprint of the text shown, so an edit can't overwrite a newer one -->
+										<input type="hidden" name="basis" value={data.fingerprint ?? ''} />
+										<label for="body" class="sr-only">Page text</label>
+										<textarea
+											id="body"
+											name="body"
+											rows="24"
+											spellcheck="true"
+											value={doc.body}
+											class="w-full rounded-xl border border-muted/50 bg-bg px-3 py-2 font-mono text-sm"
+										></textarea>
+										<button
+											type="submit"
+											class="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-bg transition duration-200 hover:-translate-y-0.5 hover:opacity-90 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+										>
+											<CheckIcon class="size-5" aria-hidden="true" /> Save draft
+										</button>
+									</form>
+									{#if data.draftSavedAt}
+										<form method="POST" action="?/discardDraft" use:enhance>
+											<button type="submit" class={linkClass}>Discard the draft</button>
+										</form>
+									{/if}
+								{/if}
+							</div>
+						{:else if tab === 'page'}
 							<div class="fade">
 								{#if doc.sourceNote}
 									<p class="mb-4 rounded-xl border border-muted/40 p-3 text-sm text-muted">
@@ -305,10 +503,20 @@
 							/>
 						</a>
 					{/if}
+					{#if data.canPublish}
+						<a href={resolve('/(member)/publish')} class={linkClass}>
+							<SendIcon class="size-4" aria-hidden="true" /> Go to the Publish screen
+						</a>
+					{/if}
 					<a href={resolve('/(member)/review')} class={linkClass}>
 						<ArrowLeftIcon class="size-4" aria-hidden="true" /> Back to the queue
 					</a>
 				</div>
+			{:else if !data.mayReview}
+				<p class="rounded-xl border border-muted/40 p-3 text-sm text-muted">
+					You can open this page to publish it, but you are not a reviewer for it, so you can not
+					review or edit it.
+				</p>
 			{:else}
 				<form
 					method="POST"
@@ -319,6 +527,13 @@
 							await update({ reset: false, invalidateAll: false });
 						}}
 				>
+					<!-- The fingerprint of the text that was shown, so the review can't cover newer text -->
+					<input type="hidden" name="seen" value={data.fingerprint ?? ''} />
+					{#if data.draftSavedAt}
+						<p class="rounded-xl border border-muted/40 p-3 text-sm text-muted">
+							This page has a draft that is not on the live site yet. Your review covers the draft.
+						</p>
+					{/if}
 					<fieldset class="space-y-2">
 						<legend class="sr-only">Outcome</legend>
 						{#each outcomes as item (item.id)}

@@ -5,6 +5,7 @@
 import { redirect } from '@sveltejs/kit';
 import { getDeletion } from '#lib/server/deletion.ts';
 import { canReviewAny } from '#lib/server/doc-review.ts';
+import { isWebmaster } from '#lib/server/publish.ts';
 import { isStaff } from '#lib/server/avatars.ts';
 import { canAward, canManageImages } from '#lib/server/rules.ts';
 import type { LayoutServerLoad } from './$types';
@@ -16,6 +17,8 @@ export const load: LayoutServerLoad = async ({ locals, cookies }) => {
 		// Does the sidebar show the Award entry? (The award pages check the role again themselves.)
 		canAward: await canAward(locals.user.id),
 		canReview: await canReviewAny(locals.user.id),
+		// The webmaster sees the Publish entry (the Publish pages check the role again themselves)
+		canPublish: await isWebmaster(locals.user.id),
 		// Image curators see Manage pictures (the pages check the role again themselves)
 		canManageImages: await canManageImages(locals.user.id),
 		// Champions and Safeguarding Officers see the staff entry (the staff pages check again)

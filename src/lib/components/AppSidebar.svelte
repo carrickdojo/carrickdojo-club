@@ -11,6 +11,7 @@
 	import KeyboardIcon from '@lucide/svelte/icons/keyboard';
 	import ImageIcon from '@lucide/svelte/icons/image';
 	import ImagesIcon from '@lucide/svelte/icons/images';
+	import SendIcon from '@lucide/svelte/icons/send';
 	import PresentationIcon from '@lucide/svelte/icons/presentation';
 	import MedalIcon from '@lucide/svelte/icons/medal';
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
@@ -24,14 +25,20 @@
 	let {
 		canAward,
 		canReview,
+		canPublish,
 		isStaff,
 		canManageImages
-	}: { canAward: boolean; canReview: boolean; isStaff: boolean; canManageImages: boolean } =
-		$props();
+	}: {
+		canAward: boolean;
+		canReview: boolean;
+		canPublish: boolean;
+		isStaff: boolean;
+		canManageImages: boolean;
+	} = $props();
 
 	// The pages in the sidebar. To add one, add a line here: its name, an icon and the route.
 	// `forAwarders` shows it only to people who may give out awards, `forReviewers` only to
-	// people who can review pages, and `forCurators` only to Image curators. `nested` also highlights it on
+	// people who can review pages, `forPublishers` only to the webmaster, and `forCurators` only to Image curators. `nested` also highlights it on
 	// the pages inside it (such as the page for one member).
 	const items = [
 		{
@@ -41,6 +48,7 @@
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: false
 		},
@@ -51,6 +59,7 @@
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: false
 		},
@@ -61,6 +70,7 @@
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: false
 		},
@@ -71,6 +81,7 @@
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: false
 		},
@@ -81,6 +92,7 @@
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: true
 		},
@@ -91,6 +103,7 @@
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: true
 		},
@@ -101,6 +114,7 @@
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: true
 		},
@@ -111,6 +125,7 @@
 			forAwarders: true,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: true
 		},
@@ -121,6 +136,7 @@
 			forAwarders: true,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: true
 		},
@@ -131,6 +147,7 @@
 			forAwarders: true,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: false,
 			nested: true
 		},
@@ -141,6 +158,7 @@
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: false,
+			forPublishers: false,
 			forCurators: true,
 			nested: true
 		},
@@ -151,6 +169,7 @@
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: true,
+			forPublishers: false,
 			forCurators: false,
 			nested: true
 		},
@@ -161,6 +180,18 @@
 			forAwarders: false,
 			forReviewers: true,
 			forStaff: false,
+			forPublishers: false,
+			forCurators: false,
+			nested: true
+		},
+		{
+			title: 'Publish',
+			icon: SendIcon,
+			route: '/(member)/publish',
+			forAwarders: false,
+			forReviewers: false,
+			forStaff: false,
+			forPublishers: true,
 			forCurators: false,
 			nested: true
 		}
@@ -172,6 +203,7 @@
 				(!item.forAwarders || canAward) &&
 				(!item.forReviewers || canReview) &&
 				(!item.forStaff || isStaff) &&
+				(!item.forPublishers || canPublish) &&
 				(!item.forCurators || canManageImages)
 		)
 	);

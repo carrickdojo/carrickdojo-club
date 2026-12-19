@@ -31,6 +31,12 @@ export const variables = defineEnvVars({
 		// Optional, so a missing value can't break the build. The site just can't send email.
 		schema: (value: string | undefined) => value || undefined
 	},
+	GITHUB_CONTENT_TOKEN: {
+		description:
+			'GitHub fine-grained token for carrickdojo-club only (Contents: read and write). The webmaster Publish button uses it to commit to main. Set it for Production only.',
+		// Optional. Without it the Publish tab only previews, and the build is not affected.
+		schema: (value: string | undefined) => value || undefined
+	},
 	R2_ENDPOINT: {
 		description:
 			'Cloudflare R2 address for the picture library, such as https://<account>.eu.r2.cloudflarestorage.com (no slash at the end).',

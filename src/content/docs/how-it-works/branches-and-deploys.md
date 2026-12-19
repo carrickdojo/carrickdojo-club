@@ -10,8 +10,8 @@ assisted: true
 tags: [deploys, tooling]
 icon: '🚀'
 created: '2026-11-29'
-updated: '2026-12-18'
-revisions: 22
+updated: '2026-12-19'
+revisions: 23
 ---
 
 ## The branches
@@ -56,12 +56,15 @@ A production build is stricter than `pnpm run dev`. For example, a published pag
 | `ACCOUNTS_ENABLED`     | `true` opens email accounts on a deployed site                          | off       |
 | `RESEND_API_KEY`       | Key for sending email through Resend. Without it no email is sent       | none      |
 | `EMAIL_FROM`           | Who email comes from. The domain must be verified in Resend             | see below |
+| `GITHUB_CONTENT_TOKEN` | GitHub token for the Publish screen. Never commit it                    | none      |
 | `R2_ENDPOINT`          | Cloudflare R2 address (EU) for the picture library, no slash at the end | none      |
 | `R2_BUCKET`            | The R2 bucket that holds the pictures, `carrickdojo-images`             | none      |
 | `R2_ACCESS_KEY_ID`     | Key ID of an R2 token limited to that bucket (Object Read & Write)      | none      |
 | `R2_SECRET_ACCESS_KEY` | The secret of that token. Never commit it                               | none      |
 
 These variables are for email accounts and have no default: without them accounts stay off, and the build still passes. On Vercel, set them for **Production** and **Preview** only when the Safeguarding Officer has agreed that accounts can open. See the page "Accounts and email sign-in", which is not published yet.
+
+`GITHUB_CONTENT_TOKEN` is only for the **Publish** screen (`/publish`), which publishes the ticked pages together in one commit. Make it as a GitHub fine-grained token for the `carrickdojo-club` repository only, with **Contents: read and write** and nothing else, and set it in Vercel for **Production only** (not Preview) and in `.env.local` if you want to publish from a laptop (a laptop cannot publish: it needs the live site's commit). Without it the Publish tab shows the preview and no button, and everything else works. If the main branch is protected so that only pull requests may change it, GitHub refuses the commit and the tab says so: the token's owner must then be allowed to bypass that rule. A token can't be limited to a folder or a branch, so keep **Workflows** and every other permission off, and see the accounts page for how the site limits what it writes. The token expires on the date chosen when it was made, so note that date and make a new one in time.
 
 The four `R2_` variables are only for mentors uploading pictures (see Members' projects, Pictures): without any of them the Pictures page says uploads are not set up, and everything else works. Put them in `.env.local` and in Vercel's settings, and mark the secret as sensitive.
 

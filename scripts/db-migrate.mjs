@@ -258,7 +258,35 @@ const statements = [
 		data jsonb not null,
 		updated_at timestamptz not null default now(),
 		check (octet_length(data::text) <= 65536)
-	)`
+	)`,
+	// A draft of a content page, kept here until it is reviewed and published (drafts are private,
+	// unlike branches in our public GitHub repository). `page` is the page's slug, `body` is the
+	// text below the front matter and `fields` holds the front matter settings as JSON. `fingerprint`
+	// is worked out from `body` the same way the build does it, so it can be compared with a review.
+	// `base_commit` is the commit the site was built from when the draft was started. A page has one
+	// open draft at a time: closing it (published or discarded) sets `closed_at`, and the row stays.
+	// `editor_id` is emptied if the editor's account is deleted.
+	`create table if not exists content_draft (
+		id uuid primary key default gen_random_uuid(),
+		page text not null,
+		body text not null,
+		fields jsonb not null default '{}'::jsonb,
+		fingerprint text not null,
+		base_commit text,
+		editor_id text references "user" (id) on delete set null,
+		created_at timestamptz not null default now(),
+		updated_at timestamptz not null default now(),
+		closed_at timestamptz,
+		closed_as text check (closed_as in ('published', 'discarded')),
+		check (octet_length(body) <= 400000),
+		check (octet_length(fields::text) <= 16384),
+		check ((closed_at is null) = (closed_as is null))
+	)`,
+	`create unique index if not exists content_draft_open on content_draft (page) where closed_at is null`,
+
+	// A review made on a draft points at it, so the draft's text can be told apart from the text of
+	// the site's build. It is empty for reviews made on the built page, and if the draft row is deleted.
+	`alter table doc_review add column if not exists draft_id uuid references content_draft (id) on delete set null`
 ];
 
 // Copies the groups and pictures built into the site (src/content/images.json) into the database,

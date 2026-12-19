@@ -11,8 +11,8 @@ related: [how-to/add-a-docs-page, reference/docs-front-matter]
 tags: [content]
 icon: '🔍'
 created: '2026-11-29'
-updated: '2026-12-18'
-revisions: 14
+updated: '2026-12-19'
+revisions: 15
 ---
 
 Anyone can write a docs page, but only a person can say it is correct. Pages written with help from AI start as `needs-review`. They show as not yet checked until a mentor reviews them.
@@ -38,8 +38,8 @@ Volatility sets how long a review stays fresh:
 Reviewing is done on the site by a member with the `reviewer` role (or the Safeguarding Officer for any page). The webmaster gives the role with `pnpm run roles:grant <email> reviewer`.
 
 1. Sign in and open **Review** in the sidebar. The queue lists the pages that need a review, most urgent first, as cards. The chips at the top filter them by reason.
-2. Open a page. The screen has two panes: the page on the left, and your review on the right. Read the page and **do** what it says: run the commands, click the links, follow the steps. The text is fetched from GitHub for the commit the site was built from, so it works for pages that are not published too. The **History** tab has the earlier reviews and the GitHub links.
-3. Check it against the code or the live site. Is anything wrong, missing or out of date? If a page was reviewed before, the **Changes** tab shows what changed since, in red and green.
+2. Open a page. The screen has two panes: the page on the left, and your review on the right. Read the page and **do** what it says: run the commands, click the links, follow the steps. The text is fetched from GitHub for the commit the site was built from, so it works for pages that are not published too. If the page has a draft saved on the site, the screen shows the draft instead, says so, and your review covers the draft. The **Edit** tab lets you change the text of the page and save it as a draft (nothing goes live); you can discard the draft there too. The webmaster also has a **Publish** tab, which shows what publishing would change and what stops it. Publishing itself is done on the **Publish** screen, where the webmaster ticks pages and publishes them together in one commit (the approved texts and the review log lines), and Vercel then deploys it. The **History** tab has the earlier reviews and the GitHub links.
+3. Check it against the code or the live site. Is anything wrong, missing or out of date? If a page was reviewed before, the **Changes** tab shows what changed since, in red and green. The **Details** tab lists every front-matter setting of the page (read-only for now), and says which ones count as an edit.
 4. Fix problems in the page itself (a change in git, like any other).
 5. Choose an outcome and save: **Approve** (nothing wrong), **Approve, after I fixed it**, or **Needs work** (with a note saying what to fix). After saving, **Next page to review** takes you straight on.
 6. Add a changelog entry if you changed what the page says.

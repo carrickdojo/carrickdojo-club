@@ -29,6 +29,7 @@
 	<AppSidebar
 		canAward={data.canAward}
 		canReview={data.canReview}
+		canPublish={data.canPublish}
 		isStaff={data.isStaff}
 		canManageImages={data.canManageImages}
 	/>
