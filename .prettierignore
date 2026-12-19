@@ -13,3 +13,6 @@ bun.lockb
 /src/lib/hooks/
 /src/lib/utils.ts
 /components.json
+
+# Typing code snippets: the spaces in them are typed by ninjas, so Prettier must not change them.
+/src/content/typing-texts/*-code-*.md

@@ -1,0 +1,180 @@
+{
+	"tracks": [
+		{
+			"id": "home-row",
+			"label": "Home row",
+			"description": "Where your fingers rest: a s d f and j k l ;",
+			"code": false
+		},
+		{
+			"id": "top-row",
+			"label": "Top row",
+			"description": "Reach up for q w e r t y u i o p.",
+			"code": false
+		},
+		{
+			"id": "bottom-row",
+			"label": "Bottom row",
+			"description": "Reach down for z x c v b n m.",
+			"code": false
+		},
+		{
+			"id": "numbers",
+			"label": "Numbers",
+			"description": "The number row, 1 to 0.",
+			"code": false
+		},
+		{
+			"id": "symbols",
+			"label": "Code symbols",
+			"description": "Brackets, quotes and the signs code is made of.",
+			"code": true
+		},
+		{
+			"id": "html",
+			"label": "HTML",
+			"description": "Type real web page tags.",
+			"code": true
+		},
+		{
+			"id": "css",
+			"label": "CSS",
+			"description": "Type real style rules.",
+			"code": true
+		},
+		{
+			"id": "javascript",
+			"label": "JavaScript",
+			"description": "Type real JavaScript.",
+			"code": true
+		},
+		{
+			"id": "python",
+			"label": "Python",
+			"description": "Type real Python.",
+			"code": true
+		}
+	],
+	"lessons": [
+		{
+			"id": "home-row-1",
+			"title": "Home row: the basics",
+			"track": "home-row",
+			"level": 1,
+			"lines": [
+				"asdf jkl; asdf jkl;",
+				"fff jjj ddd kkk sss lll aaa ;;;",
+				"a sad lad asks dad;",
+				"all fall; ask a lass;"
+			]
+		},
+		{
+			"id": "home-row-2",
+			"title": "Home row: g and h",
+			"track": "home-row",
+			"level": 2,
+			"lines": [
+				"fgf jhj fgf jhj gh gh gh",
+				"a glass; a flag; half a salad;",
+				"dash, flash, hash, slash;",
+				"he had a shall; she has a hall;"
+			]
+		},
+		{
+			"id": "top-row-1",
+			"title": "Top row: reach up",
+			"track": "top-row",
+			"level": 1,
+			"lines": [
+				"qwert yuiop qwert yuiop",
+				"type your quiet poem",
+				"we write a top pretty tower",
+				"power, quote, pewter, report"
+			]
+		},
+		{
+			"id": "bottom-row-1",
+			"title": "Bottom row: reach down",
+			"track": "bottom-row",
+			"level": 1,
+			"lines": [
+				"zxcvb nm,. zxcvb nm,.",
+				"a van can zoom, zoom, zoom.",
+				"mix some cubes, then box them.",
+				"excuse me, can you move the box?"
+			]
+		},
+		{
+			"id": "numbers-1",
+			"title": "Numbers: the top row",
+			"track": "numbers",
+			"level": 1,
+			"lines": ["1234567890 1234567890", "12 + 34 = 46", "2026 12 18", "10 20 30 40 50 60 70 80 90"]
+		},
+		{
+			"id": "symbols-1",
+			"title": "Code symbols: brackets and quotes",
+			"track": "symbols",
+			"level": 2,
+			"lines": [
+				"{ } [ ] ( ) < >",
+				"() [] {} <> ();",
+				"x = 1; y = 2; z = x + y;",
+				"\"hello\" 'world' \"ninja\"",
+				"a => b; a != b; a == b;"
+			]
+		},
+		{
+			"id": "html-1",
+			"title": "HTML: tags",
+			"track": "html",
+			"level": 2,
+			"lines": [
+				"<h1>Hello</h1>",
+				"<p class=\"intro\">Hi there!</p>",
+				"<a href=\"/about\">About</a>",
+				"<img src=\"cat.png\" alt=\"A cat\">",
+				"<ul><li>One</li><li>Two</li></ul>"
+			]
+		},
+		{
+			"id": "css-1",
+			"title": "CSS: rules",
+			"track": "css",
+			"level": 2,
+			"lines": [
+				"body { color: navy; }",
+				"h1 { font-size: 2rem; }",
+				".box { margin: 0 auto; }",
+				"a:hover { color: red; }",
+				"p { line-height: 1.5; }"
+			]
+		},
+		{
+			"id": "javascript-1",
+			"title": "JavaScript: the basics",
+			"track": "javascript",
+			"level": 3,
+			"lines": [
+				"let score = 0;",
+				"const name = \"Ninja\";",
+				"function add(a, b) { return a + b; }",
+				"console.log(\"Hello!\");",
+				"if (score > 10) { win(); }"
+			]
+		},
+		{
+			"id": "python-1",
+			"title": "Python: the basics",
+			"track": "python",
+			"level": 3,
+			"lines": [
+				"name = \"Ninja\"",
+				"print(\"Hello!\")",
+				"for i in range(5):",
+				"def add(a, b):",
+				"if score > 10:"
+			]
+		}
+	]
+}

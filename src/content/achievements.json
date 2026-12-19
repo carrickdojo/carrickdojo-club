@@ -4,7 +4,8 @@
 		{ "id": "creativity", "label": "Creativity" },
 		{ "id": "teamwork", "label": "Teamwork" },
 		{ "id": "helping", "label": "Helping others" },
-		{ "id": "club", "label": "Club life" }
+		{ "id": "club", "label": "Club life" },
+		{ "id": "typing", "label": "Typing" }
 	],
 	"achievements": [
 		{
@@ -101,6 +102,46 @@
 			"category": "coding",
 			"icon": "code",
 			"auto": "web-page-saved"
+		},
+		{
+			"id": "first-keys",
+			"title": "First keys",
+			"description": "Saved your first typing session.",
+			"category": "typing",
+			"icon": "star",
+			"auto": "typing-first"
+		},
+		{
+			"id": "sharp-fingers",
+			"title": "Sharp fingers",
+			"description": "Finished a typing lesson with at least 95% right.",
+			"category": "typing",
+			"icon": "shield",
+			"auto": "typing-accurate"
+		},
+		{
+			"id": "getting-better",
+			"title": "Getting better",
+			"description": "Beat your own best speed on a lesson, and stayed careful.",
+			"category": "typing",
+			"icon": "rocket",
+			"auto": "typing-improved"
+		},
+		{
+			"id": "three-days-running",
+			"title": "Three days running",
+			"description": "Saved a typing session on three days in a row.",
+			"category": "typing",
+			"icon": "heart",
+			"auto": "typing-streak"
+		},
+		{
+			"id": "code-typist",
+			"title": "Code typist",
+			"description": "Finished a typing lesson made of real code.",
+			"category": "typing",
+			"icon": "code",
+			"auto": "typing-code"
 		}
 	]
 }

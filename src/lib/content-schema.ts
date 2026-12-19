@@ -8,8 +8,15 @@ export const VOLATILITIES = ['low', 'medium', 'high'] as const;
 export const STATUSES = ['needs-review', 'reviewed', 'deprecated'] as const;
 export const OUTCOMES = ['ok', 'updated', 'needs-work'] as const;
 // Who can write a review. A page is only 'reviewed' by its approver.
-export const ROLES = ['mentor', 'ninja', 'safeguarding-officer'] as const;
-export const APPROVERS = ['mentor', 'safeguarding-officer'] as const;
+export const ROLES = ['mentor', 'ninja', 'safeguarding-officer', 'translator'] as const;
+// A translator approves the texts in one language (see TEXT_LANGUAGES). Which language is the page's
+// own `language`, and the member needs the role `translator-<language>`.
+export const APPROVERS = ['mentor', 'safeguarding-officer', 'translator'] as const;
+
+// The typing texts (src/content/typing-texts): the languages, and the kinds of text
+export const TEXT_LANGUAGES = ['en', 'ga', 'fr', 'uk'] as const;
+export const TEXT_KINDS = ['poem', 'quote', 'code'] as const;
+export const CODE_LANGUAGES = ['html', 'css', 'javascript', 'python', 'yaml'] as const;
 
 // Who a page is for. It is a label, never a lock: the whole site is public.
 export const AUDIENCES = ['ninja', 'parent', 'mentor', 'web-team', 'everyone'] as const;

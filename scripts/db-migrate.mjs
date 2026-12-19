@@ -89,13 +89,18 @@ const statements = [
 		id bigint generated always as identity primary key,
 		page text not null,
 		page_hash text,
-		role text not null check (role in ('mentor', 'ninja', 'safeguarding-officer')),
+		role text not null check (role in ('mentor', 'ninja', 'safeguarding-officer', 'translator')),
 		outcome text not null check (outcome in ('ok', 'updated', 'needs-work')),
 		note text,
 		reviewer_id text references "user" (id) on delete set null,
 		source text not null default 'site' check (source in ('site', 'reviews.md')),
 		reviewed_at timestamptz not null default now()
 	)`,
+	// Tables made before translators existed only allow three roles, so the rule is replaced with the
+	// longer list (it does nothing new on a table that already has it)
+	`alter table doc_review drop constraint if exists doc_review_role_check`,
+	`alter table doc_review add constraint doc_review_role_check
+		check (role in ('mentor', 'ninja', 'safeguarding-officer', 'translator'))`,
 	`create index if not exists doc_review_page on doc_review (page, reviewed_at)`,
 
 	// The commit the site was built from when the review was made, so a reviewer can be shown what
@@ -221,7 +226,39 @@ const statements = [
 		topic text not null,
 		created_at timestamptz not null default now()
 	)`,
-	`create index if not exists contact_attempt_visitor on contact_attempt (visitor, created_at desc)`
+	`create index if not exists contact_attempt_visitor on contact_attempt (visitor, created_at desc)`,
+
+	// A typing practice session the member chose to save (one that is not saved is forgotten, and
+	// never reaches the database). `detail` holds the per-key numbers and the mix-ups, as JSON, kept
+	// to 16 KB by the check below. It never holds what was typed. The speed and accuracy are worked
+	// out by the server from the counts, not taken from the browser. A session is deleted by its
+	// owner, or with the owner's account.
+	`create table if not exists typing_session (
+		id uuid primary key default gen_random_uuid(),
+		user_id text not null references "user" (id) on delete cascade,
+		lesson text not null,
+		track text not null,
+		level integer not null,
+		duration_ms integer not null,
+		chars integer not null,
+		errors integer not null,
+		wpm real not null,
+		accuracy real not null,
+		detail jsonb not null,
+		created_at timestamptz not null default now(),
+		check (octet_length(detail::text) <= 16384)
+	)`,
+	`create index if not exists typing_session_owner on typing_session (user_id, created_at desc)`,
+
+	// A member's typing totals, in one small row, so the stats page needs one read and not one for
+	// every session. It is updated each time a session is saved, and worked out again from the
+	// sessions when one is deleted. It goes with the member's account.
+	`create table if not exists typing_summary (
+		user_id text primary key references "user" (id) on delete cascade,
+		data jsonb not null,
+		updated_at timestamptz not null default now(),
+		check (octet_length(data::text) <= 65536)
+	)`
 ];
 
 // Copies the groups and pictures built into the site (src/content/images.json) into the database,

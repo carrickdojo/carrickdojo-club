@@ -8,6 +8,7 @@
 	import ClipboardCheckIcon from '@lucide/svelte/icons/clipboard-check';
 	import FolderIcon from '@lucide/svelte/icons/folder';
 	import InboxIcon from '@lucide/svelte/icons/inbox';
+	import KeyboardIcon from '@lucide/svelte/icons/keyboard';
 	import ImageIcon from '@lucide/svelte/icons/image';
 	import ImagesIcon from '@lucide/svelte/icons/images';
 	import PresentationIcon from '@lucide/svelte/icons/presentation';
@@ -77,6 +78,16 @@
 			title: 'Projects',
 			icon: FolderIcon,
 			route: '/(member)/projects',
+			forAwarders: false,
+			forReviewers: false,
+			forStaff: false,
+			forCurators: false,
+			nested: true
+		},
+		{
+			title: 'Typing',
+			icon: KeyboardIcon,
+			route: '/(member)/typing',
 			forAwarders: false,
 			forReviewers: false,
 			forStaff: false,

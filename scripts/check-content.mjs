@@ -6,11 +6,15 @@
 // - A page's image and imageAlt go together, and the picture file must exist
 // - The achievements file (src/content/achievements.json) is valid: known icons and categories,
 //   no repeated IDs
+// - The typing word lists (src/content/typing-words.json) are valid: four languages, plain words.
+// - The typing lessons file (src/content/typing.json) is valid: known tracks, plain keyboard
+//   characters, short lines, no repeated IDs
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { ICONS } from '../src/lib/achievement-icons.js';
 import { FONT_ADDRESS } from '../src/lib/fonts.ts';
 import { cleanTags, IMAGE_TYPES } from '../src/lib/image-rules.js';
+import { CODE_LANGUAGES, TEXT_KINDS, TEXT_LANGUAGES } from '../src/lib/content-schema.ts';
 import { contentFiles, getValue, readPage } from './content-files.mjs';
 
 const PLACEHOLDER = /\bTODO\b|\bXXX\b|\[PLACEHOLDER\]|TO BE COMPLETED/;
@@ -20,6 +24,61 @@ const PICTURE = /!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g;
 // Problems are collected and shown together at the end, so you can fix them in one go
 const problems = [];
 const problem = (file, message) => problems.push(`${file}: ${message}`);
+
+// A typing text (src/content/typing-texts): a poem, quote or piece of code that the typing tool types
+// out. The file is named <language>-<kind>-<name>.md, and its front matter says where the text comes
+// from and who allowed it. The text has to be typeable on a keyboard, so the curly quotes and long
+// dashes that word processors make are not allowed.
+function checkTypingText(file, page) {
+	const language = getValue(page.lines, 'language');
+	const kind = getValue(page.lines, 'kind');
+	if (!TEXT_LANGUAGES.includes(language)) {
+		problem(file, `language must be one of: ${TEXT_LANGUAGES.join(', ')}`);
+	}
+	if (!TEXT_KINDS.includes(kind)) problem(file, `kind must be one of: ${TEXT_KINDS.join(', ')}`);
+	if (!basename(file).startsWith(`${language}-${kind}-`)) {
+		problem(file, `the file name must start with ${language}-${kind}-`);
+	}
+	if (!getValue(page.lines, 'permission')) problem(file, 'needs permission');
+	if (kind === 'quote') {
+		// A file of quotes holds one block for each quote, with a blank line between blocks. The first
+		// line is exactly what is typed, "Quote" - Name. Then a Source: line, and a Permission: line
+		// only when it differs from the file's own permission.
+		if (!getValue(page.lines, 'topic')) problem(file, 'a file of quotes needs a topic');
+		for (const block of page.rest.trim().split(/\n\s*\n/)) {
+			const [line, ...notes] = block.split('\n');
+			if (!/^".+" - \S.*$/.test(line))
+				problem(file, `the quote must look like "Quote" - Name: ${line}`);
+			if (!notes.some((note) => /^Source: \S/.test(note)))
+				problem(file, `needs a Source: line: ${line}`);
+			for (const note of notes) {
+				if (!/^(Source|Permission): \S/.test(note))
+					problem(file, `unknown line in a quote: ${note}`);
+			}
+		}
+	} else {
+		if (!getValue(page.lines, 'citation')) problem(file, 'needs citation');
+		if (kind === 'poem' && !getValue(page.lines, 'author')) problem(file, 'needs author');
+	}
+	if (kind === 'code') {
+		if (!CODE_LANGUAGES.includes(getValue(page.lines, 'code'))) {
+			problem(file, `a code text needs code: ${CODE_LANGUAGES.join(', ')}`);
+		}
+		if (getValue(page.lines, 'approver') !== 'mentor')
+			problem(file, 'code is approved by a mentor');
+		// A file of code holds snippets: a ## title, then the code in a fenced block. Spaces, not tabs.
+		const titles = (page.rest.match(/^## .+$/gm) ?? []).length;
+		const snippets = [...page.rest.matchAll(/^## .+\n+```[a-z]*\n[\s\S]*?\n```/gm)].length;
+		if (snippets === 0 || snippets !== titles) {
+			problem(file, 'each ## title needs a fenced code block under it');
+		}
+		if (page.rest.includes('\t')) problem(file, 'code must use spaces, not tabs');
+	}
+	if (page.rest.trim() === '') problem(file, 'has no text');
+	const odd = /[\u2018\u2019\u201c\u201d\u2013\u2014\u2026\u00a0]/.exec(page.rest);
+	if (odd)
+		problem(file, `the text has a character that is not on a keyboard: ${odd[0]} (use ' " - ...)`);
+}
 
 // Check every content page in turn
 for (const file of contentFiles()) {
@@ -41,6 +100,8 @@ for (const file of contentFiles()) {
 	if (image && !/^https?:\/\//.test(image) && !existsSync(join(dirname(file), image))) {
 		problem(file, `image "${image}" is not in the page's folder`);
 	}
+
+	if (file.startsWith('src/content/typing-texts/')) checkTypingText(file, page);
 
 	// Code, in blocks or inline, is allowed to mention the words, so remove it before looking
 	// for placeholders. The first expression removes ``` blocks, the second removes `inline code`.
@@ -94,6 +155,77 @@ try {
 } catch (err) {
 	problem(
 		ACHIEVEMENTS_FILE,
+		`could not be read: ${err instanceof Error ? err.message : 'unknown error'}`
+	);
+}
+
+// The words for the typing tests (src/content/typing-words.json): one list per language, each with
+// enough different words, and only plain words (no spaces, no digits, no marks) so the tests can add
+// punctuation and numbers themselves.
+const WORDS_FILE = 'src/content/typing-words.json';
+try {
+	const lists = JSON.parse(readFileSync(WORDS_FILE, 'utf8'));
+	for (const language of ['en', 'ga', 'fr', 'uk']) {
+		const words = lists[language];
+		if (!Array.isArray(words) || words.length < 50) {
+			problem(WORDS_FILE, `"${language}" needs a list of at least 50 words`);
+			continue;
+		}
+		if (new Set(words).size !== words.length) problem(WORDS_FILE, `"${language}" repeats a word`);
+		for (const word of words) {
+			if (typeof word !== 'string' || !/^[\p{L}']{1,20}$/u.test(word))
+				problem(WORDS_FILE, `"${language}": "${word}" is not a plain word (letters only, 1 to 20)`);
+		}
+	}
+} catch (error) {
+	problem(WORDS_FILE, `could not be read as JSON: ${error.message}`);
+}
+
+// The typing lessons (src/content/typing.json). It is data, not a page, so it is checked here on its
+// own. Lessons use only plain keyboard characters (letters, numbers, symbols and spaces), so every
+// character can be typed on any keyboard, and lines are short enough to read at a glance.
+const TYPING_FILE = 'src/content/typing.json';
+try {
+	const { tracks, lessons } = JSON.parse(readFileSync(TYPING_FILE, 'utf8'));
+	const trackIds = new Set();
+	for (const track of tracks) {
+		if (!/^[a-z][a-z0-9-]*$/.test(track.id ?? ''))
+			problem(TYPING_FILE, `a track id needs lowercase letters, numbers and dashes`);
+		if (trackIds.has(track.id)) problem(TYPING_FILE, `track "${track.id}" is repeated`);
+		trackIds.add(track.id);
+		if (!track.label || track.label.length > 30)
+			problem(TYPING_FILE, `track "${track.id}": the label needs 1 to 30 characters`);
+		if (!track.description || track.description.length > 100)
+			problem(TYPING_FILE, `track "${track.id}": the description needs 1 to 100 characters`);
+		if (typeof track.code !== 'boolean')
+			problem(TYPING_FILE, `track "${track.id}": code must be true or false`);
+	}
+	const lessonIds = new Set();
+	for (const lesson of lessons) {
+		const name = `lesson "${lesson.id}"`;
+		if (!/^[a-z][a-z0-9-]*$/.test(lesson.id ?? ''))
+			problem(TYPING_FILE, `${name}: the id needs lowercase letters, numbers and dashes`);
+		if (lessonIds.has(lesson.id)) problem(TYPING_FILE, `${name} is repeated`);
+		lessonIds.add(lesson.id);
+		if (!lesson.title || lesson.title.length > 50)
+			problem(TYPING_FILE, `${name}: the title needs 1 to 50 characters`);
+		if (!trackIds.has(lesson.track))
+			problem(TYPING_FILE, `${name}: track "${lesson.track}" is not in the list`);
+		if (![1, 2, 3].includes(lesson.level))
+			problem(TYPING_FILE, `${name}: the level must be 1, 2 or 3`);
+		if (!Array.isArray(lesson.lines) || lesson.lines.length < 1 || lesson.lines.length > 12)
+			problem(TYPING_FILE, `${name}: it needs 1 to 12 lines`);
+		for (const line of lesson.lines ?? []) {
+			// Printable ASCII only: a space up to a tilde. No tabs, no letters with accents.
+			if (typeof line !== 'string' || !/^[ -~]{1,60}$/.test(line))
+				problem(TYPING_FILE, `${name}: each line needs 1 to 60 plain keyboard characters`);
+			else if (line !== line.trim())
+				problem(TYPING_FILE, `${name}: a line must not start or end with a space`);
+		}
+	}
+} catch (err) {
+	problem(
+		TYPING_FILE,
 		`could not be read: ${err instanceof Error ? err.message : 'unknown error'}`
 	);
 }

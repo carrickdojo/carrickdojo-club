@@ -10,6 +10,7 @@ import { buildInfo } from '#lib/build-info.ts';
 import {
 	APPROVERS,
 	AUDIENCES,
+	CODE_LANGUAGES,
 	LEVELS,
 	OUTCOMES,
 	pageInfo,
@@ -17,6 +18,8 @@ import {
 	ROLES,
 	sectionArea,
 	STATUSES,
+	TEXT_KINDS,
+	TEXT_LANGUAGES,
 	VOLATILITIES,
 	type Approver,
 	type Audience,
@@ -52,7 +55,14 @@ const KEYS = [
 	'appliesTo',
 	'assisted',
 	'related',
-	'replacedBy'
+	'replacedBy',
+	'author',
+	'language',
+	'kind',
+	'citation',
+	'permission',
+	'code',
+	'topic'
 ];
 
 export interface ContentMeta {
@@ -96,6 +106,17 @@ export interface ContentMeta {
 	related?: string[];
 	// For a deprecated page: the slug of the page that replaces it
 	replacedBy?: string;
+	// Typing texts only (src/content/typing-texts): who wrote it, its language, the kind of text, where
+	// it comes from, who allowed us to use it, and (for code) the programming language. The review
+	// system uses `language` to find the right translator.
+	author?: string;
+	language?: (typeof TEXT_LANGUAGES)[number];
+	kind?: (typeof TEXT_KINDS)[number];
+	citation?: string;
+	permission?: string;
+	code?: (typeof CODE_LANGUAGES)[number];
+	// For a file of quotes: the category, such as computing
+	topic?: string;
 }
 
 export interface Review {
@@ -170,6 +191,9 @@ function parsePage(slug: string, meta: unknown, section: SectionConfig): Content
 		record.approver === undefined
 			? (section.approver ?? 'mentor')
 			: oneOf(slug, 'approver', record.approver, APPROVERS);
+	if (approver === 'translator' && record.language === undefined) {
+		fail(slug, 'a page approved by a translator needs a language (en, ga, fr or uk)');
+	}
 	const audience =
 		record.audience === undefined
 			? (section.audience ?? 'everyone')
@@ -289,7 +313,17 @@ function parsePage(slug: string, meta: unknown, section: SectionConfig): Content
 		appliesTo,
 		assisted: record.assisted,
 		related,
-		replacedBy: text(slug, 'replacedBy', record.replacedBy)
+		replacedBy: text(slug, 'replacedBy', record.replacedBy),
+		author: text(slug, 'author', record.author),
+		language:
+			record.language === undefined
+				? undefined
+				: oneOf(slug, 'language', record.language, TEXT_LANGUAGES),
+		kind: record.kind === undefined ? undefined : oneOf(slug, 'kind', record.kind, TEXT_KINDS),
+		citation: text(slug, 'citation', record.citation),
+		permission: text(slug, 'permission', record.permission),
+		topic: text(slug, 'topic', record.topic),
+		code: record.code === undefined ? undefined : oneOf(slug, 'code', record.code, CODE_LANGUAGES)
 	};
 }
 

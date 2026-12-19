@@ -138,6 +138,120 @@ function pageHashes(): Plugin {
 	};
 }
 
+/**
+ * The typing texts the tool can type, as the module 'virtual:typing-texts': a list of quotes, poems
+ * and pieces of code, each with its language, the exact text to type and where it comes from. They are read from the files in
+ * src/content/typing-texts (see the typing docs page for the layout of a file).
+ *
+ * Only published texts are put in the module when the site is built, so a text that has not been
+ * reviewed never reaches a browser (the build check looks for that too). In `pnpm run dev` every
+ * text is included, so a new text can be tried before it is reviewed.
+ */
+function typingTexts(): Plugin {
+	const id = 'virtual:typing-texts';
+	let dev = false;
+	return {
+		name: 'typing-texts',
+		configResolved(config) {
+			dev = config.command === 'serve';
+		},
+		resolveId(source) {
+			return source === id ? `\0${id}` : null;
+		},
+		// An edited text makes the list out of date, so it is made again on the next request
+		configureServer(server) {
+			server.watcher.on('change', (file) => {
+				if (!file.includes('/src/content/typing-texts/')) return;
+				const module = server.moduleGraph.getModuleById(`\0${id}`);
+				if (module) server.moduleGraph.invalidateModule(module);
+			});
+		},
+		load(loaded) {
+			if (loaded !== `\0${id}`) return null;
+			// One entry for each text the tool can type. A quote has a topic, a poem a title and author,
+			// and code a category and title.
+			const texts: {
+				id: string;
+				kind: 'quote' | 'poem' | 'code';
+				language: string;
+				topic: string;
+				title: string;
+				author: string;
+				text: string;
+				source: string;
+			}[] = [];
+			for (const name of readdirSync('src/content/typing-texts').sort()) {
+				if (!name.endsWith('.md')) continue;
+				const stem = name.replace(/\.md$/, '');
+				const file = readFileSync(`src/content/typing-texts/${name}`, 'utf8').replaceAll(
+					'\r\n',
+					'\n'
+				);
+				const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(file);
+				if (!match) continue;
+				// The front matter lines look like `key: value`
+				const front: Record<string, string> = {};
+				for (const line of match[1].split('\n')) {
+					const colon = line.indexOf(':');
+					if (colon > 0) front[line.slice(0, colon).trim()] = line.slice(colon + 1).trim();
+				}
+				const kind = front.kind;
+				if (
+					(kind !== 'quote' && kind !== 'poem' && kind !== 'code') ||
+					(!dev && front.published !== 'true')
+				) {
+					continue;
+				}
+				const body = match[2].trim();
+				const base = { language: front.language, topic: front.topic ?? '' };
+				if (kind === 'poem') {
+					// A poem is the whole body, one line of the poem to a line of the file
+					texts.push({
+						...base,
+						id: stem,
+						kind,
+						title: front.title.replace(/^'(.*)'$/, '$1'),
+						author: front.author,
+						text: body,
+						source: front.citation ?? ''
+					});
+				} else if (kind === 'code') {
+					// Code is a ## title and a fenced block for each snippet (see check-content.mjs)
+					let index = 0;
+					for (const snippet of body.matchAll(/^## (.+)\n+```[a-z]*\n([\s\S]*?)\n```/gm)) {
+						texts.push({
+							...base,
+							id: `${stem}#${++index}`,
+							kind,
+							topic: front.code,
+							title: snippet[1],
+							author: '',
+							text: snippet[2],
+							source: ''
+						});
+					}
+				} else {
+					// Each quote is a block: the line to type, then a Source: line (see check-content.mjs)
+					body.split(/\n\s*\n/).forEach((block, index) => {
+						const [line, ...notes] = block.split('\n');
+						const source = notes.find((note) => note.startsWith('Source: '))?.slice(8) ?? '';
+						texts.push({
+							...base,
+							id: `${stem}#${index + 1}`,
+							kind,
+							title: '',
+							author: '',
+							text: line,
+							source
+						});
+					});
+				}
+			}
+			return `export default ${JSON.stringify(texts)};`;
+		}
+	};
+}
+
 // The build settings. `plugins` run in order: ours first, then mdsvex (turns Markdown into
 // Svelte pages), Tailwind (styles) and SvelteKit itself.
 export default defineConfig({
@@ -150,6 +264,7 @@ export default defineConfig({
 	plugins: [
 		unpublishedPages(),
 		pageHashes(),
+		typingTexts(),
 		fontHeaders(),
 		// The mdsvex plugins add features to Markdown pages, such as callouts and tabs
 		mdsvex({

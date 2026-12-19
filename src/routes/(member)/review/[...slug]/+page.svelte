@@ -4,6 +4,7 @@
 	// right, they choose an outcome and save it. On a phone the two panes become two tabs. The
 	// page text comes from GitHub and arrives a moment after the screen (see +page.server.ts), so
 	// the left pane shows a placeholder until it is there. Colours come from the theme.
+	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
@@ -99,6 +100,8 @@
 			<span class="flex items-center gap-1 rounded-full border border-muted/40 px-2 py-0.5">
 				{#if data.approver === 'mentor'}
 					<UsersIcon class="size-3" aria-hidden="true" /> Mentor approves
+				{:else if data.approver === 'translator'}
+					<LanguagesIcon class="size-3" aria-hidden="true" /> Translator approves
 				{:else}
 					<ShieldCheckIcon class="size-3" aria-hidden="true" /> Safeguarding Officer approves
 				{/if}
@@ -191,7 +194,9 @@
 											? 'a mentor'
 											: review.role === 'ninja'
 												? 'a ninja'
-												: 'the Safeguarding Officer'}.
+												: review.role === 'translator'
+													? 'a translator'
+													: 'the Safeguarding Officer'}.
 										{#if review.current === false}
 											<span class="font-semibold">The page has been edited since.</span>
 										{/if}

@@ -11,6 +11,12 @@ export const ROLES = [
 	{ id: 'committee', label: 'Committee' },
 	{ id: 'safeguarding-officer', label: 'Safeguarding Officer' },
 	{ id: 'reviewer', label: 'Reviewer' },
+	// One role for each language of the typing texts (see TEXT_LANGUAGES in content-schema.ts). A
+	// translator reviews the texts in that language only.
+	{ id: 'translator-en', label: 'Translator (English)' },
+	{ id: 'translator-ga', label: 'Translator (Irish)' },
+	{ id: 'translator-fr', label: 'Translator (French)' },
+	{ id: 'translator-uk', label: 'Translator (Ukrainian)' },
 	{ id: 'champion', label: 'Champion' },
 	{ id: 'webmaster', label: 'Webmaster' },
 	{ id: 'image-curator', label: 'Image curator' },

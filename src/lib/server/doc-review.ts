@@ -19,7 +19,7 @@ import type { RoleId } from '#lib/roles.ts';
 
 export type ReviewOutcome = (typeof OUTCOMES)[number];
 
-// The kind of approver a review counts as: 'mentor', 'safeguarding-officer', or 'ninja' (old log only)
+// The kind of approver a review counts as: 'mentor', 'safeguarding-officer', 'translator', or 'ninja' (old log only)
 export type ReviewRole = (typeof REVIEW_ROLES)[number];
 
 // One saved review
@@ -44,9 +44,13 @@ export function currentHash(slug: string): string | undefined {
 }
 
 // Can a member with these roles review this page? A Safeguarding Officer can review any page. A
-// Reviewer can review the pages that a mentor approves. Nobody else can, ninjas included.
+// Reviewer can review the pages that a mentor approves. A Translator can review the pages that a
+// translator approves, but only in their own language (the role translator-ga for a page whose
+// language is ga). Nobody else can, ninjas included.
 function mayReview(roles: RoleId[], page: Page): boolean {
 	if (roles.includes('safeguarding-officer')) return true;
+	if (page.approver === 'translator')
+		return roles.some((role) => role === `translator-${page.language}`);
 	return page.approver === 'mentor' && roles.includes('reviewer');
 }
 
@@ -58,7 +62,11 @@ export async function canReview(userId: string, page: Page): Promise<boolean> {
 // Can this member review any page at all? This decides who sees the Review entry in the sidebar.
 export async function canReviewAny(userId: string): Promise<boolean> {
 	const roles = await getRoles(userId);
-	return roles.includes('safeguarding-officer') || roles.includes('reviewer');
+	return (
+		roles.includes('safeguarding-officer') ||
+		roles.includes('reviewer') ||
+		roles.some((role) => role.startsWith('translator-'))
+	);
 }
 
 // Stops the request with "not found" unless the member can review pages. Every review page calls
@@ -82,9 +90,13 @@ export async function recordReview(
 	if (!(await canReview(userId, page))) return 'not-allowed';
 
 	// The review counts as the role it was made under: a Safeguarding Officer's review of any page
-	// counts as theirs, a Reviewer's as a mentor's.
+	// counts as theirs, a Translator's as a translator's, a Reviewer's as a mentor's.
 	const roles = await getRoles(userId);
-	const role = roles.includes('safeguarding-officer') ? 'safeguarding-officer' : 'mentor';
+	const role = roles.includes('safeguarding-officer')
+		? 'safeguarding-officer'
+		: page.approver === 'translator'
+			? 'translator'
+			: 'mentor';
 
 	// On a laptop the commit is 'local', which is no use to anyone, so it is not kept
 	const commit = buildInfo.commitFull === 'local' ? null : buildInfo.commitFull;

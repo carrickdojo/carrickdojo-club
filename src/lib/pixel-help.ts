@@ -107,3 +107,31 @@ export const WEB_HELP = {
 	previewOnly: 'Page only: hide the code and show just the page.',
 	fullscreen: 'Full screen: use the whole window. Press Esc to leave.'
 } as const;
+
+// The help text for the typing tool, the same way.
+export const TYPING_HELP = {
+	punctuation: 'Punctuation: add commas, full stops and other marks to the random words.',
+	numbers: 'Numbers: mix some numbers into the random words.',
+	time: 'Time: type as much as you can before the clock runs out.',
+	quote: 'Quote: type one quote, from the first mark to the name at the end.',
+	poem: 'Poem: type a whole poem. Press Enter at the end of each line.',
+	poemPick: 'Pick a poem to type, or leave it on any poem.',
+	codePick: 'Pick the kind of code to type, or leave it on any code.',
+	chooseTexts: 'Choose texts: switch quote categories, poems and kinds of code on or off.',
+	quoteLength: 'How long the quote is: short, medium or long.',
+	sourceWords: 'Text: random words. Press to switch to quotes.',
+	sourceQuotes: 'Text: quotes. Press to switch to random words.',
+	fixedText: 'This text is fixed, so punctuation and numbers are off.',
+	words: 'Words: type a set number of words, as fast as you can.',
+	code: 'Code: type real lines of HTML, CSS, JavaScript or Python.',
+	learn: 'Learn: short drills that teach the keys a few at a time.',
+	zen: 'Zen: type for as long as you like. No clock and no score.',
+	seconds: 'How many seconds the test lasts.',
+	wordCount: 'How many words are in the test.',
+	language: 'Language: pick the language of the text. The keyboard it is typed on is shown below.',
+	restart: 'Start again: new words, and the clock goes back. Esc does the same.',
+	again: 'Try again: a new test with the same settings. Enter does the same.',
+	save: "Save this session: keep the result in your typing stats. If you don't, it is forgotten.",
+	fullscreen: 'Full screen: use the whole window. Press Esc to leave.',
+	help: 'Help: turn this help line on or off.'
+} as const;

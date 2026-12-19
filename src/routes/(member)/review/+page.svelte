@@ -2,6 +2,7 @@
 	// The review queue. It lists the pages that need a review, most urgent first, as cards you can
 	// filter by why they are waiting, and links to the screen where each is reviewed. Colours come
 	// from the theme, so it works by day and by night.
+	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import { resolve } from '$app/paths';
 	import AlarmClockIcon from '@lucide/svelte/icons/alarm-clock';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
@@ -131,6 +132,8 @@
 							<span class="flex items-center gap-1 rounded-full border border-muted/40 px-2 py-0.5">
 								{#if item.approver === 'mentor'}
 									<UsersIcon class="size-3" aria-hidden="true" /> Mentor approves
+								{:else if item.approver === 'translator'}
+									<LanguagesIcon class="size-3" aria-hidden="true" /> Translator approves
 								{:else}
 									<ShieldCheckIcon class="size-3" aria-hidden="true" /> Safeguarding Officer approves
 								{/if}
