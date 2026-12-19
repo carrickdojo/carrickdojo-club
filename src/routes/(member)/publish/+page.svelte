@@ -7,6 +7,7 @@
 	import { resolve } from '$app/paths';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
+	import CircleXIcon from '@lucide/svelte/icons/circle-x';
 	import SendIcon from '@lucide/svelte/icons/send';
 	import type { PageProps } from './$types';
 
@@ -15,6 +16,8 @@
 	// The pages ticked for publishing, and whether the "are you sure" panel is open
 	let selected = $state<string[]>([]);
 	let confirming = $state(false);
+	// Which job is running ('' when none), so the screen says so and the buttons can't be pressed twice
+	let running = $state<'' | 'check' | 'publish'>('');
 	const chosen = $derived(data.ready.filter((item) => selected.includes(item.slug)));
 
 	// The counts at the top, each with a short plain explanation
@@ -69,27 +72,47 @@
 			Pages are published together, in one commit, so the site is built once. Tick the pages to
 			publish. If any of them fails its checks, nothing is published.
 		</p>
-		{#if form?.publishError}
-			<div role="alert" class="space-y-2 rounded-xl border-2 border-accent p-3">
-				<p class="font-semibold text-accent">{form.publishError}</p>
-				{#if form.problems && form.problems.length > 0}
-					<ul class="list-disc space-y-1 pl-5">
-						{#each form.problems as problem (problem)}
-							<li>{problem}</li>
+		{#if form?.result}
+			<div
+				role={form.result.ok ? 'status' : 'alert'}
+				class="space-y-3 rounded-xl border-2 border-accent p-3"
+			>
+				<p class="font-semibold text-accent">
+					{form.wrote ? 'Publish' : 'Check'}: {form.result.message}
+				</p>
+				{#if form.result.pages.length > 0}
+					<ul class="space-y-2">
+						{#each form.result.pages as check (check.slug)}
+							<li class="flex items-start gap-2">
+								{#if check.problems.length === 0}
+									<CircleCheckIcon class="mt-0.5 size-5 shrink-0 text-accent" aria-label="Passes" />
+								{:else}
+									<CircleXIcon class="mt-0.5 size-5 shrink-0 text-accent" aria-label="Fails" />
+								{/if}
+								<span>
+									<span class="font-semibold">{check.title}</span>
+									{#each check.problems as problem (problem)}
+										<span class="block text-sm">{problem}</span>
+									{/each}
+								</span>
+							</li>
 						{/each}
 					</ul>
 				{/if}
+				{#if form.result.commitUrl}
+					<p>
+						They go live when Vercel has deployed the commit, and until then they may still be
+						listed here.
+						<a
+							href={form.result.commitUrl}
+							rel="external noreferrer"
+							class="underline underline-offset-4"
+						>
+							The commit on GitHub
+						</a>
+					</p>
+				{/if}
 			</div>
-		{/if}
-		{#if form?.published}
-			<p role="status" class="font-semibold text-accent">
-				Published {form.count}
-				{form.count === 1 ? 'page' : 'pages'} in one commit. They go live when Vercel has deployed it,
-				and until then they may still be listed here.
-				<a href={form.published} rel="external noreferrer" class="underline underline-offset-4">
-					The commit on GitHub
-				</a>
-			</p>
 		{/if}
 		{#if data.ready.length === 0}
 			<p class="flex items-center gap-2 text-muted">
@@ -100,12 +123,16 @@
 				method="POST"
 				action="?/publish"
 				class="space-y-3"
-				use:enhance={() =>
-					async ({ update, result }) => {
+				use:enhance={({ action }) => {
+					running = action.search.includes('check') ? 'check' : 'publish';
+					return async ({ update, result }) => {
 						await update({ reset: false });
+						running = '';
 						confirming = false;
-						if (result.type === 'success') selected = [];
-					}}
+						// Only a real publish clears the ticks. A check keeps them.
+						if (result.type === 'success' && result.data?.wrote === true) selected = [];
+					};
+				}}
 			>
 				<label class="flex items-center gap-3 px-3 font-semibold">
 					<input
@@ -143,16 +170,33 @@
 				</ul>
 				{#if !data.canCommit}
 					<p class="text-sm text-muted">
-						Publishing is not set up on this site yet (it needs the GitHub token).
+						Checking and publishing are not set up on this site yet (they need the GitHub token).
+					</p>
+				{:else if running !== ''}
+					<p role="status" class="font-semibold text-accent">
+						{running === 'check' ? 'Checking' : 'Publishing'}: looking at each page, then GitHub.
+						This can take up to a minute. Please wait.
 					</p>
 				{:else if selected.length > 0 && !confirming}
-					<button
-						type="button"
-						onclick={() => (confirming = true)}
-						class="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-bg transition duration-200 hover:-translate-y-0.5 hover:opacity-90 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-					>
-						<SendIcon class="size-5" aria-hidden="true" /> Publish selected ({selected.length})
-					</button>
+					<div class="flex flex-wrap items-center gap-3">
+						<button
+							type="submit"
+							formaction="?/check"
+							class="flex items-center gap-2 rounded-full border-2 border-accent px-5 py-2 font-semibold text-accent transition duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+						>
+							<CircleCheckIcon class="size-5" aria-hidden="true" /> Check selected ({selected.length})
+						</button>
+						<button
+							type="button"
+							onclick={() => (confirming = true)}
+							class="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-bg transition duration-200 hover:-translate-y-0.5 hover:opacity-90 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+						>
+							<SendIcon class="size-5" aria-hidden="true" /> Publish selected ({selected.length})
+						</button>
+					</div>
+					<p class="text-sm text-muted">
+						Check runs every check and reads GitHub, and writes nothing.
+					</p>
 				{:else if selected.length > 0}
 					<div class="space-y-3 rounded-2xl border-2 border-accent p-4">
 						<p class="font-semibold">

@@ -1,7 +1,7 @@
 // The Publish screen: where every page stands, and the one place pages are published, together in
 // one commit. For the webmaster.
-import { error, fail } from '@sveltejs/kit';
-import { canCommit, publishBatch, requireWebmaster } from '#lib/server/publish.ts';
+import { error } from '@sveltejs/kit';
+import { canCommit, checkBatch, publishBatch, requireWebmaster } from '#lib/server/publish.ts';
 import { siteStatus } from '#lib/server/publish-status.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -14,14 +14,24 @@ export const load: PageServerLoad = async ({ locals }) => {
 };
 
 export const actions = {
-	// Publishes the chosen pages in one commit to main (see publishBatch). All or nothing.
+	// Runs every check and GitHub read for the ticked pages, and writes nothing (see checkBatch)
+	check: async ({ request, locals }) => {
+		if (!locals.user) error(404, 'Not found');
+		await requireWebmaster(locals.user.id);
+		const result = await checkBatch(await chosenPages(request));
+		return { result, wrote: false };
+	},
+	// Publishes the ticked pages in one commit to main (see publishBatch). All or nothing.
 	publish: async ({ request, locals }) => {
 		if (!locals.user) error(404, 'Not found');
 		await requireWebmaster(locals.user.id);
-		const data = await request.formData();
-		const slugs = data.getAll('page').filter((value) => typeof value === 'string');
-		const result = await publishBatch(slugs);
-		if (!result.ok) return fail(400, { publishError: result.message, problems: result.problems });
-		return { published: result.commitUrl, count: result.count };
+		const result = await publishBatch(await chosenPages(request));
+		return { result, wrote: true };
 	}
 } satisfies Actions;
+
+// The slugs of the ticked pages
+async function chosenPages(request: Request): Promise<string[]> {
+	const data = await request.formData();
+	return data.getAll('page').filter((value) => typeof value === 'string');
+}

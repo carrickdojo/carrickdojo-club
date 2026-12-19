@@ -115,7 +115,12 @@ async function work(slug: string, draft: ContentDraft | undefined): Promise<Work
 	if (local) original = await readLocal(page.file);
 	else if (baseRef) original = await fetchAt(baseRef, page.file);
 	if (original === undefined) {
-		problems.push('The page file could not be fetched from GitHub just now.');
+		// Say which it is: no commit to fetch from, or GitHub did not give the file
+		problems.push(
+			baseRef || local
+				? `The page file could not be fetched from GitHub at commit ${baseRef?.slice(0, 7) ?? 'local'} (file ${page.file}).`
+				: 'This draft has no base commit (it was saved on a laptop). Discard the draft and edit the page again on the live site.'
+		);
 	} else if (!local && draft) {
 		// The file in git must not have changed since the draft was started, or the commit would
 		// overwrite that change
@@ -182,18 +187,52 @@ export function isContentPath(path: string): boolean {
 	);
 }
 
-export type PublishResult =
-	| { ok: true; commitUrl: string; count: number }
-	| { ok: false; message: string; problems: string[] };
+// What one page came to in a check or a publish: its title and what stops it (empty means it is fine)
+export interface PageCheck {
+	slug: string;
+	title: string;
+	problems: string[];
+}
+
+// The result of checking or publishing a batch
+export interface BatchResult {
+	ok: boolean;
+	// One line saying how it went
+	message: string;
+	// Every page that was looked at, with its own problems
+	pages: PageCheck[];
+	// True only if a commit was made
+	published: boolean;
+	// The commit on GitHub, when one was made
+	commitUrl: string | undefined;
+}
 
 const REPO = 'carrickdojo/carrickdojo-club';
 const LOG_FILE = 'src/content/reviews.md';
 
-// A refusal from GitHub. It holds only the status, never the token or anything we sent.
+// A refusal from GitHub. It holds the status and GitHub's own short reason, never the token or
+// anything we sent.
 class GitHubError extends Error {
-	constructor(readonly status: number) {
+	constructor(
+		readonly status: number,
+		readonly reason: string
+	) {
 		super(`GitHub answered ${status}`);
 	}
+}
+
+// What a GitHub status most likely means here, in plain words
+function githubHint(status: number): string {
+	if (status === 401) return 'The token is wrong or has expired. Make a new one.';
+	if (status === 403) {
+		return 'The token may lack Contents: read and write, or main may be protected, or GitHub is limiting requests.';
+	}
+	if (status === 404)
+		return 'The token can not see the repository, or the file or branch is missing.';
+	if (status === 409 || status === 422) {
+		return 'The main branch moved or the change conflicts. Run Check again.';
+	}
+	return 'GitHub refused the request.';
 }
 
 // One call to GitHub's API with the token. `accept` asks for the file's own text when it is raw.
@@ -215,7 +254,14 @@ async function github(
 		body: body ? JSON.stringify(body) : undefined,
 		signal: AbortSignal.timeout(15_000)
 	});
-	if (!response.ok) throw new GitHubError(response.status);
+	if (!response.ok) {
+		// GitHub's own reason is a short message, such as "Resource not accessible by personal access token"
+		const reason = await response
+			.json()
+			.then((answer) => textAt(answer, 'message') ?? '')
+			.catch(() => '');
+		throw new GitHubError(response.status, reason.slice(0, 200));
+	}
 	return response;
 }
 
@@ -257,84 +303,106 @@ export function addToLog(log: string, lines: string[]): string | undefined {
 const MAX_BATCH = 50;
 
 /**
- * Publishes pages together: ONE commit to the main branch with every page file (`published: true`
- * and the approved text) and the review log lines, so the site is deployed once. Every page is
- * checked again first, against the latest main branch. If any page fails, nothing is written, and
- * the result says which pages and why. The commit is also refused if main moved while it worked.
- * @param slugs the slugs of the pages to publish
+ * Checks, or publishes, a batch of pages. With `write` false it is a dry run: every check and every
+ * GitHub read runs, but nothing is written. With `write` true and every page passing, it makes ONE
+ * commit to the main branch with every page file (`published: true` and the approved text) and the
+ * review log lines, so the site is deployed once. If any page fails, nothing is written, and each
+ * page's own problems are returned. The commit is also refused if main moved while it worked.
+ * @param slugs the slugs of the pages
+ * @param write whether to make the commit
  */
-export async function publishBatch(slugs: string[]): Promise<PublishResult> {
-	const fail = (message: string, problems: string[] = []): PublishResult => ({
-		ok: false,
+async function runBatch(slugs: string[], write: boolean): Promise<BatchResult> {
+	const pages: PageCheck[] = [];
+	const done = (ok: boolean, message: string, commitUrl?: string): BatchResult => ({
+		ok,
 		message,
-		problems
+		pages,
+		published: ok && write,
+		commitUrl
 	});
 	if (!GITHUB_CONTENT_TOKEN)
-		return fail('Publishing is not set up: GITHUB_CONTENT_TOKEN is missing.');
+		return done(false, 'Publishing is not set up: GITHUB_CONTENT_TOKEN is missing.');
 	if (buildInfo.commitFull === 'local') {
-		return fail('Publishing works only on the live site, where the commit is known.');
+		return done(
+			false,
+			'Checking and publishing work only on the live site, where the commit is known.'
+		);
 	}
 	const chosen = [...new Set(slugs)];
-	if (chosen.length === 0) return fail('No pages were chosen.');
-	if (chosen.length > MAX_BATCH) return fail(`Please publish at most ${MAX_BATCH} pages at once.`);
+	if (chosen.length === 0) return done(false, 'No pages were chosen.');
+	if (chosen.length > MAX_BATCH)
+		return done(false, `Please use at most ${MAX_BATCH} pages at once.`);
 	try {
 		// Check every page. Nothing is written unless all of them pass.
-		const ready: { page: Page; draft: ContentDraft | undefined; worked: Worked }[] = [];
-		const problems: string[] = [];
+		const ready: {
+			page: Page;
+			draft: ContentDraft | undefined;
+			worked: Worked;
+			check: PageCheck;
+		}[] = [];
 		for (const slug of chosen) {
 			const page = pageBySlug(slug);
+			const check: PageCheck = { slug, title: page?.title ?? slug, problems: [] };
+			pages.push(check);
 			if (!page) {
-				problems.push(`${slug}: there is no such page.`);
+				check.problems.push('There is no such page.');
 				continue;
 			}
 			const draft = await getDraft(slug);
 			const worked = await work(slug, draft);
+			check.problems.push(...worked.problems);
 			if (
 				worked.problems.length === 0 &&
 				(worked.original === undefined || worked.after === undefined)
 			) {
-				worked.problems.push('There is nothing to publish.');
+				check.problems.push('There is nothing to publish.');
 			}
-			for (const problem of worked.problems) problems.push(`${page.title}: ${problem}`);
-			if (worked.problems.length === 0) ready.push({ page, draft, worked });
+			if (check.problems.length === 0) ready.push({ page, draft, worked, check });
 		}
-		if (problems.length > 0)
-			return fail('Nothing was published, because some pages can not be.', problems);
 
-		// The latest main branch: its commit and its tree
+		// The latest main branch: its commit and its tree. This also tests the token.
 		const head = textAt(await (await github('GET', '/git/ref/heads/main')).json(), 'object', 'sha');
-		if (!head) return fail('GitHub did not say where the main branch is.');
+		if (!head) return done(false, 'GitHub did not say where the main branch is.');
 		const tree = textAt(await (await github('GET', `/git/commits/${head}`)).json(), 'tree', 'sha');
-		if (!tree) return fail('GitHub did not say what the main branch holds.');
+		if (!tree) return done(false, 'GitHub did not say what the main branch holds.');
 
 		// Each page file in git must be exactly what its draft started from, and every path must be
 		// a Markdown page in the content folder
 		const files: { path: string; content: string }[] = [];
-		for (const { page, worked } of ready) {
+		for (const { page, worked, check } of ready) {
 			if (!isContentPath(page.file)) {
-				problems.push(
-					`${page.title}: publishing only writes Markdown pages in the content folder.`
-				);
+				check.problems.push('Publishing only writes Markdown pages in the content folder.');
 			} else if ((await fileAt(page.file, head)) !== worked.original) {
-				problems.push(
-					`${page.title}: the page file in git has changed since this draft was started.`
-				);
+				check.problems.push('The page file in git has changed since this draft was started.');
 			} else if (worked.after !== undefined) {
 				files.push({ path: page.file, content: worked.after });
 			}
 		}
-		if (problems.length > 0)
-			return fail('Nothing was published, because some pages can not be.', problems);
 
 		// The review log gets every page's line, once
-		if (!isContentPath(LOG_FILE)) return fail('The review log path is not allowed.');
+		if (!isContentPath(LOG_FILE)) return done(false, 'The review log path is not allowed.');
 		const log = await fileAt(LOG_FILE, head);
 		let nextLog: string | undefined = log;
 		for (const { worked } of ready) {
 			if (worked.logLines && nextLog !== undefined) nextLog = addToLog(nextLog, worked.logLines);
 		}
-		if (nextLog === undefined) return fail('The review log is not in the expected shape.');
+		if (nextLog === undefined) return done(false, 'The review log is not in the expected shape.');
 		if (nextLog !== log) files.push({ path: LOG_FILE, content: nextLog });
+
+		if (pages.some((check) => check.problems.length > 0)) {
+			return done(
+				false,
+				write
+					? 'Nothing was published, because some pages can not be.'
+					: 'Some pages can not be published yet. Nothing was written.'
+			);
+		}
+		if (!write) {
+			return done(
+				true,
+				`All ${pages.length} ${pages.length === 1 ? 'page passes' : 'pages pass'} every check. Nothing was written.`
+			);
+		}
 
 		const newTree = textAt(
 			await (
@@ -345,7 +413,7 @@ export async function publishBatch(slugs: string[]): Promise<PublishResult> {
 			).json(),
 			'sha'
 		);
-		if (!newTree) return fail('GitHub did not make the new tree.');
+		if (!newTree) return done(false, 'GitHub did not make the new tree.');
 		const title =
 			ready.length === 1 ? `Publish ${ready[0]?.page.slug}` : `Publish ${ready.length} pages`;
 		const commit = textAt(
@@ -358,21 +426,32 @@ export async function publishBatch(slugs: string[]): Promise<PublishResult> {
 			).json(),
 			'sha'
 		);
-		if (!commit) return fail('GitHub did not make the commit.');
+		if (!commit) return done(false, 'GitHub did not make the commit.');
 		// Not forced: if main has moved on since we read it, GitHub refuses and nothing changes
 		await github('PATCH', '/git/refs/heads/main', { sha: commit, force: false });
 		for (const { draft } of ready) if (draft) await closeDraftPublished(draft.id);
-		return {
-			ok: true,
-			commitUrl: `https://github.com/${REPO}/commit/${commit}`,
-			count: ready.length
-		};
+		return done(
+			true,
+			`Published ${ready.length} ${ready.length === 1 ? 'page' : 'pages'} in one commit.`,
+			`https://github.com/${REPO}/commit/${commit}`
+		);
 	} catch (caught) {
 		if (caught instanceof GitHubError) {
-			return fail(
-				`GitHub refused (status ${caught.status}). Check the token and the main branch settings, then try again.`
+			return done(
+				false,
+				`GitHub refused (status ${caught.status}${caught.reason ? `: ${caught.reason}` : ''}). ${githubHint(caught.status)}${write ? ' Nothing was published.' : ''}`
 			);
 		}
-		return fail('Publishing failed just now. Nothing was changed. Please try again.');
+		return done(false, 'It failed just now. Nothing was changed. Please try again.');
 	}
+}
+
+/** Runs every check and every GitHub read for the pages, and writes nothing. */
+export function checkBatch(slugs: string[]): Promise<BatchResult> {
+	return runBatch(slugs, false);
+}
+
+/** Checks the pages again, and if all pass, publishes them in one commit. All or nothing. */
+export function publishBatch(slugs: string[]): Promise<BatchResult> {
+	return runBatch(slugs, true);
 }
