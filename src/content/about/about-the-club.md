@@ -1,7 +1,7 @@
 ---
 title: About
 description: About CarrickDojo and this site.
-published: false
+published: true
 status: needs-review
 created: '2026-12-17'
 updated: '2026-12-18'
