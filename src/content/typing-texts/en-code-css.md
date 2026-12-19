@@ -8,11 +8,11 @@ permission: original, written for CarrickDojo
 approver: mentor
 volatility: low
 status: needs-review
-published: false
+published: true
 assisted: true
-created: '2026-12-18'
-updated: '2026-12-18'
-revisions: 1
+created: '2026-12-19'
+updated: '2026-12-19'
+revisions: 2
 ---
 
 ## Style a heading

@@ -6,11 +6,11 @@ topic: computing
 permission: short quotation, with the author and source named
 volatility: low
 status: needs-review
-published: false
+published: true
 assisted: true
-created: '2026-12-18'
-updated: '2026-12-18'
-revisions: 1
+created: '2026-12-19'
+updated: '2026-12-19'
+revisions: 2
 ---
 
 "Premature optimization is the root of all evil." - Donald Knuth

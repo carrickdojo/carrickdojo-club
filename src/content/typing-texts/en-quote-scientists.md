@@ -6,18 +6,15 @@ topic: science
 permission: short quotation, with the author and source named
 volatility: low
 status: needs-review
-published: false
+published: true
 assisted: true
-created: '2026-12-18'
-updated: '2026-12-18'
-revisions: 1
+created: '2026-12-19'
+updated: '2026-12-19'
+revisions: 2
 ---
 
 "Imagination is more important than knowledge." - Albert Einstein
 Source: Interview with G. S. Viereck, The Saturday Evening Post, 26 October 1929
-
-"God does not play dice with the universe." - Albert Einstein
-Source: Paraphrase of his letter to Max Born, 4 December 1926
 
 "Everything should be made as simple as possible, but not simpler." - Albert Einstein
 Source: Paraphrase of his Herbert Spencer Lecture, Oxford, 1933
@@ -84,9 +81,6 @@ Source: Attributed; probably an older Danish saying
 
 "An expert has made all the mistakes that can be made in a very narrow field." - Niels Bohr
 Source: Attributed, no verified source
-
-"Now I am become Death, the destroyer of worlds." - J. Robert Oppenheimer
-Source: The Decision to Drop the Bomb (NBC documentary), 1965, quoting the Bhagavad Gita
 
 "Genius is one percent inspiration and ninety-nine percent perspiration." - Thomas Edison
 Source: Attributed; reported in Harper's Monthly, September 1932

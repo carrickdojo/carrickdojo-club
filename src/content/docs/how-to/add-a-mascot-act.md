@@ -5,14 +5,14 @@ order: 6
 level: beginner
 volatility: medium
 status: needs-review
-published: false
+published: true
 assisted: true
 related: [how-it-works/architecture, how-to/add-a-docs-page]
 tags: [content]
 icon: '🤖'
 created: '2026-12-17'
-updated: '2026-12-18'
-revisions: 2
+updated: '2026-12-19'
+revisions: 3
 ---
 
 Sionna (SHIN-uh) is the CarrickDojo robot. From time to time she runs in along the bottom of the page, stops in the middle, does something, and runs away. Everything she does is an **act**, and every act is one small file. You can add your own.

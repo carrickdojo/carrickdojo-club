@@ -5,14 +5,14 @@ order: 8
 level: intermediate
 volatility: medium
 status: needs-review
-published: false
+published: true
 assisted: true
 related: [how-it-works/projects, how-it-works/architecture]
 tags: [privacy, sign-in]
 icon: '🙂'
 created: '2026-12-18'
-updated: '2026-12-18'
-revisions: 3
+updated: '2026-12-19'
+revisions: 4
 ---
 
 An **avatar** is the small picture shown next to a member's nickname. There are two kinds.

@@ -10,8 +10,8 @@ assisted: true
 tags: [content, wordpress]
 icon: '🏗️'
 created: '2026-11-29'
-updated: '2026-12-18'
-revisions: 22
+updated: '2026-12-19'
+revisions: 23
 ---
 
 The club site has two parts that work together.
