@@ -7,11 +7,11 @@ citation: The Children of the Night, 1897
 permission: public domain (author died 1935)
 volatility: low
 status: needs-review
-published: false
+published: true
 assisted: true
 created: '2026-12-19'
 updated: '2026-12-19'
-revisions: 1
+revisions: 3
 ---
 
 Because he was a butcher and thereby

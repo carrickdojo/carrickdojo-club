@@ -7,11 +7,11 @@ citation: The Countess Kathleen and Various Legends and Lyrics, 1893
 permission: public domain (author died 1939)
 volatility: low
 status: needs-review
-published: false
+published: true
 assisted: true
 created: '2026-12-19'
 updated: '2026-12-19'
-revisions: 1
+revisions: 3
 ---
 
 I will arise and go now, and go to Innisfree,

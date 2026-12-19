@@ -7,11 +7,11 @@ citation: The Examiner, 1818
 permission: public domain (author died 1822)
 volatility: low
 status: needs-review
-published: false
+published: true
 assisted: true
 created: '2026-12-19'
 updated: '2026-12-19'
-revisions: 1
+revisions: 3
 ---
 
 I met a traveller from an antique land,

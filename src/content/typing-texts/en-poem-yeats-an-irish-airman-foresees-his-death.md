@@ -7,11 +7,11 @@ citation: The Wild Swans at Coole, 1919
 permission: public domain (author died 1939)
 volatility: low
 status: needs-review
-published: false
+published: true
 assisted: true
 created: '2026-12-19'
 updated: '2026-12-19'
-revisions: 1
+revisions: 3
 ---
 
 I know that I shall meet my fate

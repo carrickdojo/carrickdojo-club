@@ -7,11 +7,11 @@ citation: Poems, Series 1, 1890 (dashes as in the Johnson edition)
 permission: public domain (author died 1886)
 volatility: low
 status: needs-review
-published: false
+published: true
 assisted: true
 created: '2026-12-19'
 updated: '2026-12-19'
-revisions: 1
+revisions: 3
 ---
 
 I felt a Funeral, in my Brain,

@@ -7,11 +7,11 @@ citation: Songs and Sonnets, 1633
 permission: public domain (author died 1631)
 volatility: low
 status: needs-review
-published: false
+published: true
 assisted: true
 created: '2026-12-19'
 updated: '2026-12-19'
-revisions: 1
+revisions: 3
 ---
 
 Go and catch a falling star,
