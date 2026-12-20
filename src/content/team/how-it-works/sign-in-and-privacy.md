@@ -12,7 +12,7 @@ tags: [sign-in, privacy]
 icon: '🔑'
 created: '2026-11-29'
 updated: '2026-12-20'
-revisions: 1
+revisions: 24
 ---
 
 The club site is for children, so we collect as little as possible.

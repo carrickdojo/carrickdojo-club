@@ -11,7 +11,7 @@ tags: [content]
 icon: '🏗️'
 created: '2026-11-29'
 updated: '2026-12-20'
-revisions: 1
+revisions: 26
 ---
 
 The club site has two parts that work together.

@@ -29,7 +29,7 @@
 <!-- When printing, the fixed height is dropped so the whole page prints, not just what fits -->
 <div class="flex h-dvh flex-col print:block print:h-auto">
 	<AutoHide hidden={focus.on}>
-		<Header accounts={data.accounts} />
+		<Header accounts={data.accounts} learn={data.learn} />
 	</AutoHide>
 	<div class="flex min-h-0 flex-1 print:block">
 		{@render children()}

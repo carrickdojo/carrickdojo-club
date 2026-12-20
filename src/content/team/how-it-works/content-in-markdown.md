@@ -11,7 +11,7 @@ tags: [content]
 icon: '📝'
 created: '2026-11-29'
 updated: '2026-12-20'
-revisions: 1
+revisions: 15
 ---
 
 Most of our content is Markdown (`.md`) files. The web team edits them like any other file, and the site reads them. This is done with [mdsvex](https://mdsvex.pages.dev/).

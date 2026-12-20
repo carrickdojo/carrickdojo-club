@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The menu bar across the top of every page: About, Docs, Courses and Contact (the logo goes home). The current section is marked with
+	// The menu bar across the top of every page: About, Learn, Courses and Contact (the logo goes home). The current section is marked with
 	// aria-current, which highlights it and tells screen readers where the reader is. When email
 	// accounts are on, the right-hand side offers Sign in and Sign up, or Account once signed in.
 	import { page } from '$app/state';
@@ -12,8 +12,9 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import type { AvatarConfig } from '#lib/avatar.ts';
 
-	// Are email accounts switched on? The layout tells us (see src/routes/+layout.server.ts).
-	let { accounts }: { accounts: boolean } = $props();
+	// Are email accounts switched on, and does Learn have a page to show? The layout tells us (see
+	// src/routes/+layout.server.ts).
+	let { accounts, learn }: { accounts: boolean; learn: boolean } = $props();
 
 	// Is someone signed in? 'unknown' until the site answers. We show nothing while it is unknown,
 	// so a signed-in person never sees "Sign in" flash up first.
@@ -100,6 +101,18 @@
 					About
 				</a>
 			</li>
+			{#if learn}
+				<li>
+					<a
+						href={resolve('/(public)/learn/[...slug]', { slug: '' })}
+						aria-current={isActive('/learn') ? 'page' : undefined}
+						class={linkClass}
+					>
+						<Icon name="learn" class={iconClass} />
+						Learn
+					</a>
+				</li>
+			{/if}
 			<li>
 				<a
 					href={resolve('/(public)/courses')}

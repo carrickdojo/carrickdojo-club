@@ -17,7 +17,7 @@ tags: [sign-in, privacy]
 icon: '🔐'
 created: '2026-12-16'
 updated: '2026-12-20'
-revisions: 1
+revisions: 17
 ---
 
 This page is about **email accounts**, the only way to sign in now. The old code from a slip of paper, and the polls that used it, have been removed (see [Sign-in and privacy](/team/how-it-works/sign-in-and-privacy)).

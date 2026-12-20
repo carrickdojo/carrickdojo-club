@@ -12,7 +12,7 @@ tags: [privacy, sign-in]
 icon: '🙂'
 created: '2026-12-18'
 updated: '2026-12-20'
-revisions: 1
+revisions: 7
 ---
 
 An **avatar** is the small picture shown next to a member's nickname. There are two kinds.

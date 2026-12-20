@@ -13,7 +13,7 @@ tags: [privacy, accessibility]
 icon: '⌨️'
 created: '2026-12-19'
 updated: '2026-12-20'
-revisions: 1
+revisions: 5
 ---
 
 The **Typing** page (`/typing`, in the sidebar for signed-in members) is where ninjas learn and practise typing, from the home row to real HTML, CSS, JavaScript and Python. It also keeps personal stats, such as the keys a ninja misses most, which we use to teach how personal data works.

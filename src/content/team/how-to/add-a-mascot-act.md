@@ -12,7 +12,7 @@ tags: [content]
 icon: '🤖'
 created: '2026-12-17'
 updated: '2026-12-20'
-revisions: 1
+revisions: 6
 ---
 
 Sionna (SHIN-uh) is the CarrickDojo robot. From time to time she runs in along the bottom of the page, stops in the middle, does something, and runs away. Everything she does is an **act**, and every act is one small file. You can add your own.

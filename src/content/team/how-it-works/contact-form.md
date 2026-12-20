@@ -12,7 +12,7 @@ tags: [privacy]
 icon: '✉️'
 created: '2026-12-18'
 updated: '2026-12-20'
-revisions: 1
+revisions: 6
 ---
 
 The **Contact us** page is at `/contact`. Anyone can use it, and it needs no account. It sends an email through Resend (the same way as the other emails from the site) and then forgets the message.

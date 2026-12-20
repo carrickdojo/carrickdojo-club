@@ -17,7 +17,7 @@ tags: [content]
 icon: '🎓'
 created: '2026-12-16'
 updated: '2026-12-20'
-revisions: 1
+revisions: 6
 ---
 
 Courses are public pages at `/courses`, for ninjas and mentors. They are [content pages](/team/how-it-works/content-pages): kept apart from the docs, but with the same front matter, review log and badges.

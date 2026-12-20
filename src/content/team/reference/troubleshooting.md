@@ -13,7 +13,7 @@ tags: [troubleshooting, tooling]
 icon: '🩹'
 created: '2026-11-23'
 updated: '2026-12-20'
-revisions: 1
+revisions: 26
 ---
 
 ## `Module '"$app/env/private"' has no exported member 'X'`

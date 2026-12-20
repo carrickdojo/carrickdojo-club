@@ -6,6 +6,6 @@
 	let { data }: PageProps = $props();
 </script>
 
-<ContentPage page={data.page} sectionTitle="Docs" image={data.image}>
+<ContentPage page={data.page} sectionTitle="Team docs" image={data.image}>
 	<data.content />
 </ContentPage>
