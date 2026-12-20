@@ -7,12 +7,12 @@ volatility: medium
 status: needs-review
 published: true
 assisted: true
-related: [standards/privacy-for-kids, how-it-works/branches-and-deploys]
+related: [docs/standards/privacy-for-kids, docs/how-it-works/branches-and-deploys]
 tags: [sign-in, privacy]
 icon: '🔑'
 created: '2026-11-29'
 updated: '2026-12-20'
-revisions: 21
+revisions: 22
 ---
 
 The club site is for children, so we collect as little as possible.

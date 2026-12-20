@@ -44,12 +44,21 @@ export interface SectionConfig {
 	requireReview?: boolean;
 }
 
+// A section folder of an area that groups its pages, listed in the area's sections.ts
+export interface AreaSection {
+	slug: string;
+	title: string;
+}
+
 export interface PageInfo {
 	// The folder in src/content the page belongs to, e.g. 'docs' or 'safeguarding'
 	area: string;
-	// The name used by `related`, `replacedBy` and the review log. Docs leave out the 'docs/' part.
+	// The folder inside the area, for an area that has sections. Otherwise undefined.
+	section?: string;
+	// The name used by `related`, `replacedBy` and the review log: the area, then the name
 	slug: string;
-	// The name in the address: 'reporting' for /safeguarding/reporting. Docs use the slug.
+	// The rest of the slug, which is also the address after the area: 'reporting' for
+	// /safeguarding/reporting, 'how-to/add-a-docs-page' for /docs/how-to/add-a-docs-page
 	name: string;
 	// The file, from the project folder
 	file: string;
@@ -58,24 +67,19 @@ export interface PageInfo {
 /**
  * Works out what a content file is from its path, or returns null if it is not in a valid place.
  *
- * /src/content/docs/how-to/add-a-docs-page.md   docs, slug 'how-to/add-a-docs-page'
  * /src/content/safeguarding/reporting.md        slug 'safeguarding/reporting', name 'reporting'
  * /src/content/home/welcome-message.md          slug 'home/welcome-message'
+ * /src/content/docs/how-to/add-a-docs-page.md   section 'how-to', slug 'docs/how-to/add-a-docs-page'
  *
- * The docs have a section folder inside. Every other area keeps its files straight in its folder.
+ * A page is straight in its area's folder, or in a section folder inside it. Whether the area has
+ * sections is checked where the pages are loaded, because only its sections.ts knows.
  */
 export function pageInfo(path: string): PageInfo | null {
-	const file = path.replace(/^\//, '');
-
-	const docs = /^\/src\/content\/docs\/([^/]+\/[^/]+)\.md$/.exec(path);
-	if (docs) return { area: 'docs', slug: docs[1], name: docs[1], file };
-
-	const page = /^\/src\/content\/([^/]+)\/([^/]+)\.md$/.exec(path);
-	if (page && page[1] !== 'docs') {
-		return { area: page[1], slug: `${page[1]}/${page[2]}`, name: page[2], file };
-	}
-
-	return null;
+	const found = /^\/src\/content\/([^/]+)\/(?:([^/]+)\/)?([^/]+)\.md$/.exec(path);
+	if (!found) return null;
+	const [, area, section, page] = found;
+	const name = section ? `${section}/${page}` : page;
+	return { area, section, slug: `${area}/${name}`, name, file: path.replace(/^\//, '') };
 }
 
 // The area that a section.ts file belongs to, or null if it is somewhere else

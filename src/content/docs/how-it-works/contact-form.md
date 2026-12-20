@@ -7,12 +7,12 @@ volatility: low
 status: needs-review
 published: true
 assisted: true
-related: [how-it-works/sign-in-and-privacy, how-it-works/architecture]
+related: [docs/how-it-works/sign-in-and-privacy, docs/how-it-works/architecture]
 tags: [privacy]
 icon: '✉️'
 created: '2026-12-18'
-updated: '2026-12-19'
-revisions: 3
+updated: '2026-12-20'
+revisions: 4
 ---
 
 The **Contact us** page is at `/contact`. Anyone can use it, and it needs no account. It sends an email through Resend (the same way as the other emails from the site) and then forgets the message.

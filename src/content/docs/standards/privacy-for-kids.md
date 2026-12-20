@@ -7,12 +7,12 @@ volatility: low
 status: needs-review
 published: true
 assisted: true
-related: [how-it-works/sign-in-and-privacy, standards/code-standards]
+related: [docs/how-it-works/sign-in-and-privacy, docs/standards/code-standards]
 tags: [privacy]
 icon: '🔒'
 created: '2026-11-29'
-updated: '2026-12-16'
-revisions: 14
+updated: '2026-12-20'
+revisions: 15
 ---
 
 Our members are children. Privacy comes before every feature. If a feature can't be built safely, we don't build it.

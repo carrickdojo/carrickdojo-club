@@ -7,44 +7,44 @@ volatility: medium
 status: needs-review
 published: true
 assisted: true
-related: [how-to/add-a-docs-page, how-to/review-a-docs-page]
+related: [docs/how-to/add-a-docs-page, docs/how-to/review-a-docs-page]
 tags: [content]
 icon: '📋'
 created: '2026-11-29'
 updated: '2026-12-20'
-revisions: 14
+revisions: 15
 ---
 
 The front matter is the block between the two `---` lines at the top of a docs page. Only `title` is needed. Everything else has a good default. The build checks all of it and reports mistakes.
 
 ## The settings
 
-| Setting       | What it is                                                                | Default        |
-| ------------- | ------------------------------------------------------------------------- | -------------- |
-| `title`       | The page title. **Required**                                              |                |
-| `description` | One line saying what the page is for                                      | none           |
-| `order`       | Sorts the page inside its section. Lower comes first                      | `99`           |
-| `level`       | `beginner`, `intermediate` or `advanced`                                  | none           |
-| `volatility`  | How quickly the page goes out of date: `low`, `medium` or `high`          | `medium`       |
-| `status`      | `needs-review`, `reviewed` or `deprecated`                                | `needs-review` |
-| `published`   | `true` to show the page on the live site. `pnpm run dev` shows every page | `false`        |
-| `approver`    | Who must review it: `mentor` or `safeguarding-officer`                    | the section's  |
-| `audience`    | Who it is for: `ninja`, `parent`, `mentor`, `web-team` or `everyone`      | the section's  |
-| `menuTitle`   | A shorter name for the menu                                               | the `title`    |
-| `image`       | A picture in the page's folder, such as `./photo.webp`                    | none           |
-| `imageAlt`    | What the picture shows, for people who can't see it. Needed with `image`  | none           |
-| `source`      | The address the text comes from, if it is not ours                        | none           |
-| `license`     | The permission to use that text, and the date it was given                | none           |
-| `tags`        | A list of tags from `src/content/docs/tags.ts`                            | none           |
-| `icon`        | One emoji shown with the page                                             | none           |
-| `tracks`      | The tool the page is written against. See `src/content/docs/tracks.ts`    | none           |
-| `appliesTo`   | The version of that tool, as `'major.minor'` such as `'3.4'`, quoted      | none           |
-| `assisted`    | `true` if AI helped write the page                                        | `false`        |
-| `related`     | A list of other pages to link to, as slugs like `how-it-works/typing`     | none           |
-| `replacedBy`  | For a `deprecated` page: the slug of the page that replaces it            | none           |
-| `created`     | The date the page was created. Filled in for you                          | from git       |
-| `updated`     | The date the page last changed. Filled in for you                         | from git       |
-| `revisions`   | How many times the page has changed. Filled in for you                    | from git       |
+| Setting       | What it is                                                                                         | Default        |
+| ------------- | -------------------------------------------------------------------------------------------------- | -------------- |
+| `title`       | The page title. **Required**                                                                       |                |
+| `description` | One line saying what the page is for                                                               | none           |
+| `order`       | Sorts the page inside its section. Lower comes first                                               | `99`           |
+| `level`       | `beginner`, `intermediate` or `advanced`                                                           | none           |
+| `volatility`  | How quickly the page goes out of date: `low`, `medium` or `high`                                   | `medium`       |
+| `status`      | `needs-review`, `reviewed` or `deprecated`                                                         | `needs-review` |
+| `published`   | `true` to show the page on the live site. `pnpm run dev` shows every page                          | `false`        |
+| `approver`    | Who must review it: `mentor` or `safeguarding-officer`                                             | the section's  |
+| `audience`    | Who it is for: `ninja`, `parent`, `mentor`, `web-team` or `everyone`                               | the section's  |
+| `menuTitle`   | A shorter name for the menu                                                                        | the `title`    |
+| `image`       | A picture in the page's folder, such as `./photo.webp`                                             | none           |
+| `imageAlt`    | What the picture shows, for people who can't see it. Needed with `image`                           | none           |
+| `source`      | The address the text comes from, if it is not ours                                                 | none           |
+| `license`     | The permission to use that text, and the date it was given                                         | none           |
+| `tags`        | A list of tags from `src/content/docs/tags.ts`                                                     | none           |
+| `icon`        | One emoji shown with the page                                                                      | none           |
+| `tracks`      | The tool the page is written against. See `src/content/docs/tracks.ts`                             | none           |
+| `appliesTo`   | The version of that tool, as `'major.minor'` such as `'3.4'`, quoted                               | none           |
+| `assisted`    | `true` if AI helped write the page                                                                 | `false`        |
+| `related`     | A list of other pages to link to, as slugs like `docs/how-it-works/typing`                         | none           |
+| `replacedBy`  | For a `deprecated` page: the slug of the page that replaces it, such as `docs/how-it-works/typing` | none           |
+| `created`     | The date the page was created. Filled in for you                                                   | from git       |
+| `updated`     | The date the page last changed. Filled in for you                                                  | from git       |
+| `revisions`   | How many times the page has changed. Filled in for you                                             | from git       |
 
 ## Dates
 
@@ -100,7 +100,7 @@ status: reviewed
 assisted: true
 tracks: sveltekit
 appliesTo: '3.4'
-related: [how-it-works/typing, how-it-works/avatars]
+related: [docs/how-it-works/typing, docs/how-it-works/avatars]
 tags: [polls, content]
 icon: '➕'
 ---

@@ -51,7 +51,7 @@
 
 	// The address of a published page, which depends on the area it is in (as on the docs health page)
 	const link = (item: { area: string; slug: string; name: string }) => {
-		if (item.area === 'docs') return resolve('/(public)/docs/[...slug]', { slug: item.slug });
+		if (item.area === 'docs') return resolve('/(public)/docs/[...slug]', { slug: item.name });
 		if (item.area === 'safeguarding') {
 			return resolve('/(public)/safeguarding/[slug]', { slug: item.name });
 		}

@@ -2,7 +2,6 @@
 // defaults, joins each page to its reviews, and works out its status and freshness. A mistake in
 // a page's front matter stops the build, so it can never reach the live site. Routes and
 // components use the functions exported near the bottom of this file.
-import { sections as docSections } from '../content/docs/sections';
 import { tags } from '../content/docs/tags';
 import { tracks } from '../content/docs/tracks';
 import hashes from 'virtual:page-hashes';
@@ -23,6 +22,7 @@ import {
 	VOLATILITIES,
 	type Approver,
 	type Audience,
+	type AreaSection,
 	type SectionConfig
 } from '#lib/content-schema.ts';
 
@@ -393,6 +393,19 @@ for (const [path, config] of Object.entries(sectionFiles)) {
 	if (area) areas.set(area, config);
 }
 
+// The sections of each area that groups its pages into section folders, from the sections.ts file
+// in its folder (such as src/content/docs). An area with no sections.ts keeps its pages straight
+// in its folder.
+const sectionListFiles = import.meta.glob<readonly AreaSection[]>('/src/content/*/sections.ts', {
+	eager: true,
+	import: 'sections'
+});
+const areaSections = new Map<string, readonly AreaSection[]>();
+for (const [path, list] of Object.entries(sectionListFiles)) {
+	const area = /^\/src\/content\/([^/]+)\/sections\.ts$/.exec(path)?.[1];
+	if (area) areaSections.set(area, list);
+}
+
 /** The title, description and defaults of an area such as 'safeguarding', from its section.ts */
 export function sectionConfig(area: string): SectionConfig | undefined {
 	return areas.get(area);
@@ -421,7 +434,7 @@ const parsedReviews: Review[] = reviewList
 
 const today = new Date().toISOString().slice(0, 10);
 
-// e.g. '/src/content/docs/reference/changelog.md' becomes slug 'reference/changelog'
+// e.g. '/src/content/docs/reference/changelog.md' becomes slug 'docs/reference/changelog'
 const parsed = Object.entries(metadata).map(([path, meta]) => {
 	const info = pageInfo(path);
 	if (!info) {
@@ -430,14 +443,19 @@ const parsed = Object.entries(metadata).map(([path, meta]) => {
 	const config = areas.get(info.area);
 	if (!config) fail(info.slug, `the folder "${info.area}" needs a section.ts file`);
 
-	// Docs pages sit in a section listed in sections.ts. Other areas are a section of their own.
-	let section = info.area;
-	if (info.area === 'docs') {
-		section = info.slug.split('/')[0];
-		if (!docSections.some((s) => s.slug === section)) {
-			fail(info.slug, `the folder "${section}" is not listed in sections.ts`);
-		}
+	// An area with a sections.ts keeps each page in one of its section folders. Any other area keeps
+	// its pages straight in its folder, and is a section of its own.
+	const listed = areaSections.get(info.area);
+	if (listed && !info.section) {
+		fail(info.slug, `a page in "${info.area}" goes in one of the section folders in sections.ts`);
 	}
+	if (!listed && info.section) {
+		fail(info.slug, `"${info.area}" has no sections.ts, so its pages go straight in its folder`);
+	}
+	if (listed && info.section && !listed.some((s) => s.slug === info.section)) {
+		fail(info.slug, `the folder "${info.section}" is not listed in sections.ts`);
+	}
+	const section = info.section ?? info.area;
 	return { ...parsePage(info.slug, meta, config), ...info, section, config };
 });
 
@@ -552,11 +570,19 @@ export function sectionPages(area: string): Page[] {
 
 /**
  * The page with this slug, published or not. The route decides what to show for one that isn't
- * published (a 404 on the live site). Slugs: 'safeguarding/reporting', 'docs' ones leave out
- * 'docs/', such as 'how-to/add-a-docs-page'.
+ * published (a 404 on the live site). Slugs start with the area: 'safeguarding/reporting',
+ * 'docs/how-to/add-a-docs-page'.
  */
 export function pageBySlug(slug: string | null | undefined): Page | undefined {
 	return slug ? everyPage.find((page) => page.slug === slug) : undefined;
+}
+
+/**
+ * The page of an area with this name, which is the slug without the area and is also the address
+ * after the area, such as 'how-to/add-a-docs-page' for the docs.
+ */
+export function pageByName(area: string, name: string | null | undefined): Page | undefined {
+	return name ? pageBySlug(`${area}/${name}`) : undefined;
 }
 
 // Pictures beside the Markdown files. Only the address is used, the file is not read.
@@ -579,7 +605,16 @@ export const reviews: Review[] = parsedReviews.filter((review) => {
 	return exists;
 });
 
-// Sections in the order set in sections.ts, skipping any with no pages yet
-export const docsNav = docSections
-	.map((section) => ({ ...section, pages: docs.filter((doc) => doc.section === section.slug) }))
-	.filter((section) => section.pages.length > 0);
+/**
+ * The sections of an area that has them, with their pages, in the order set in its sections.ts.
+ * A section with no pages yet is left out.
+ */
+export function sectionNav(area: string) {
+	const pages = sectionPages(area);
+	return (areaSections.get(area) ?? [])
+		.map((section) => ({
+			...section,
+			pages: pages.filter((page) => page.section === section.slug)
+		}))
+		.filter((section) => section.pages.length > 0);
+}

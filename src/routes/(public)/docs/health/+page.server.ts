@@ -25,8 +25,10 @@ const day = (date: string) =>
 // Which pages link to which: `related` lists, plus links like (/docs/how-it-works/typing) in the text
 const linked = new Set<string>();
 for (const doc of docs) {
-	const body = text[`/src/content/docs/${doc.slug}.md`] ?? '';
-	const found = [...body.matchAll(/\]\(\/docs\/([a-z0-9/-]+)(?:#[^)]*)?\)/g)].map((m) => m[1]);
+	const body = text[`/src/content/docs/${doc.name}.md`] ?? '';
+	const found = [...body.matchAll(/\]\(\/docs\/([a-z0-9/-]+)(?:#[^)]*)?\)/g)].map(
+		(m) => `docs/${m[1]}`
+	);
 	for (const slug of [...found, ...doc.related]) {
 		if (slug !== doc.slug) linked.add(slug);
 	}

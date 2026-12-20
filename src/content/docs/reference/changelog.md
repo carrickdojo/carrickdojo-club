@@ -10,7 +10,7 @@ assisted: true
 icon: '📜'
 created: '2026-11-23'
 updated: '2026-12-20'
-revisions: 46
+revisions: 47
 ---
 
 Each entry records what changed, why, and how important it was.
@@ -19,6 +19,7 @@ Impact levels: **Critical** (security or site down) · **High** (broken feature)
 
 ## 2026-12-20
 
+- **Medium:** Every page's slug now starts with its area, and any area can have section folders. The docs were the one exception: their slug had no area (`how-to/add-a-docs-page`), and the code had special cases for them. Now the slug is `docs/how-to/add-a-docs-page`, and `related`, `replacedBy` and the review log use that form. An area with a `sections.ts` beside its `section.ts` (today only the docs) keeps its pages in the section folders listed there, and the loader checks it; the docs menu is built by a function that works for any area. Addresses do not change: the page is still at `/docs/how-to/add-a-docs-page`. Run `pnpm run db:migrate`: it renames the old docs slugs in `doc_review.page` and `content_draft.page`, and running it again changes nothing. _Why:_ one rule for every area, before the docs are split into separate areas.
 - **Low:** Six deprecated docs pages are removed (Polls, Sessions, Projector screen, Add a poll, Run a session and Local test session), and the WordPress leftovers in the docs are gone: the `wordpress` tag, the "no longer used" notes in Architecture and `AGENTS.md`, the "old code sign-in" section of Sign-in and privacy, and the WordPress mention in Code standards. Examples in the docs and in code comments that named a removed page now name a page that exists. The pages stay in git history, and the 16 December entry below still records why polls and sessions were removed. No database change. _Why:_ tidy the docs before they are reorganised into separate areas.
 
 ## 2026-12-19

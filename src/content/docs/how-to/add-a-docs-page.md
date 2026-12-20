@@ -7,12 +7,12 @@ volatility: medium
 status: needs-review
 published: true
 assisted: true
-related: [how-to/review-a-docs-page, reference/docs-front-matter]
+related: [docs/how-to/review-a-docs-page, docs/reference/docs-front-matter]
 tags: [content]
 icon: '📄'
 created: '2026-11-29'
 updated: '2026-12-20'
-revisions: 19
+revisions: 20
 ---
 
 Docs pages are Markdown files. Adding one needs no code.

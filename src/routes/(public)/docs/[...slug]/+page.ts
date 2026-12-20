@@ -2,14 +2,14 @@
 // built into the live site. An unpublished page shows "not found" there.
 import { error, redirect } from '@sveltejs/kit';
 import type { Component } from 'svelte';
-import { docs, imageFor, isVisible, pageBySlug } from '#lib/content.ts';
+import { docs, imageFor, isVisible, pageByName } from '#lib/content.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 
 // Only published docs are built. One that isn't published has no address on the live site.
 export const prerender = true;
 export const entries: EntryGenerator = () => [
 	{ slug: '' },
-	...docs.map((doc) => ({ slug: doc.slug }))
+	...docs.map((doc) => ({ slug: doc.name }))
 ];
 
 // The text of each doc, loaded one at a time
@@ -19,8 +19,8 @@ export const load: PageLoad = async ({ params }) => {
 	// There is no page at /docs itself: send readers to the welcome page
 	if (params.slug === '') redirect(307, '/docs/start-here/welcome');
 
-	const page = pageBySlug(params.slug);
+	const page = pageByName('docs', params.slug);
 	const body = bodies[`/src/content/docs/${params.slug}.md`];
-	if (!page || page.area !== 'docs' || !isVisible(page) || !body) error(404, 'Not found');
+	if (!page || !isVisible(page) || !body) error(404, 'Not found');
 	return { page, image: imageFor(page), content: (await body()).default };
 };

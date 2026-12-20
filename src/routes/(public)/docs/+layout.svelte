@@ -3,14 +3,15 @@
 	// the page. The page itself is shown by [...slug]/+page.svelte.
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { docsNav, pageBySlug } from '#lib/content.ts';
+	import { pageByName, sectionNav } from '#lib/content.ts';
 	import { menuHeading, menuLink } from '#lib/ui.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
 	// The doc and section we're on, worked out from the address
-	const current = $derived(pageBySlug(page.params.slug));
+	const docsNav = sectionNav('docs');
+	const current = $derived(pageByName('docs', page.params.slug));
 	const section = $derived(docsNav.find((s) => s.slug === current?.section));
 
 	// Tailwind classes that put a '/' before each breadcrumb after the first
@@ -26,7 +27,7 @@
 					{#each s.pages as doc (doc.slug)}
 						<li>
 							<a
-								href={resolve('/(public)/docs/[...slug]', { slug: doc.slug })}
+								href={resolve('/(public)/docs/[...slug]', { slug: doc.name })}
 								aria-current={doc.slug === current?.slug ? 'page' : undefined}
 								class={menuLink}
 							>

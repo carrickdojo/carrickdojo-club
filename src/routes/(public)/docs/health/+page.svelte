@@ -7,7 +7,7 @@
 
 	// Each area has its own address for a page
 	const link = (item: { area: string; slug: string; name: string }) => {
-		if (item.area === 'docs') return resolve('/(public)/docs/[...slug]', { slug: item.slug });
+		if (item.area === 'docs') return resolve('/(public)/docs/[...slug]', { slug: item.name });
 		if (item.area === 'safeguarding')
 			return resolve('/(public)/safeguarding/[slug]', { slug: item.name });
 		if (item.area === 'charter') return resolve('/(public)/charter');

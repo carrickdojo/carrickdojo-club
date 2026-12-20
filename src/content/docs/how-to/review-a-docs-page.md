@@ -7,12 +7,12 @@ volatility: low
 status: needs-review
 published: true
 assisted: true
-related: [how-to/add-a-docs-page, reference/docs-front-matter]
+related: [docs/how-to/add-a-docs-page, docs/reference/docs-front-matter]
 tags: [content]
 icon: '🔍'
 created: '2026-11-29'
 updated: '2026-12-20'
-revisions: 16
+revisions: 17
 ---
 
 Anyone can write a docs page, but only a person can say it is correct. Pages written with help from AI start as `needs-review`. They show as not yet checked until a mentor reviews them.
@@ -60,7 +60,7 @@ The review applies to the exact text it was made on. Each review has a fingerpri
 
 | Setting   | Meaning                                                                    |
 | --------- | -------------------------------------------------------------------------- |
-| `page`    | The page's address without `/docs/`, such as `how-it-works/typing`         |
+| `page`    | The page's slug, such as `docs/how-it-works/typing`                        |
 | `date`    | The date of the review, quoted                                             |
 | `role`    | `mentor`, `safeguarding-officer`, or `ninja` for an older ninja review     |
 | `outcome` | `ok` (nothing wrong), `updated` (you fixed it) or `needs-work` (not fixed) |
@@ -75,7 +75,7 @@ The review applies to the exact text it was made on. Each review has a fingerpri
 
 ## When a review runs out
 
-If a `reviewed` page has gone past its fresh time, the build prints a warning, for example `docs: "how-it-works/typing" is due for review`. Nothing breaks. Review the page again on the site and publish the approval, and the warning goes away.
+If a `reviewed` page has gone past its fresh time, the build prints a warning, for example `docs: "docs/how-it-works/typing" is due for review`. Nothing breaks. Review the page again on the site and publish the approval, and the warning goes away.
 
 ## Finding pages that need review
 

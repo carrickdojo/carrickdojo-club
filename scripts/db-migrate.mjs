@@ -286,7 +286,15 @@ const statements = [
 
 	// A review made on a draft points at it, so the draft's text can be told apart from the text of
 	// the site's build. It is empty for reviews made on the built page, and if the draft row is deleted.
-	`alter table doc_review add column if not exists draft_id uuid references content_draft (id) on delete set null`
+	`alter table doc_review add column if not exists draft_id uuid references content_draft (id) on delete set null`,
+
+	// Page slugs now start with their area. Before 20 December 2026 the docs had none ('how-to/x'
+	// is now 'docs/how-to/x'). This one-off rename of the old docs slugs only touches slugs that
+	// still lack the prefix, so running it again changes nothing. The history is not otherwise changed.
+	`update doc_review set page = 'docs/' || page
+	 where page ~ '^(start-here|getting-set-up|how-it-works|technologies|how-to|standards|reference)/'`,
+	`update content_draft set page = 'docs/' || page
+	 where page ~ '^(start-here|getting-set-up|how-it-works|technologies|how-to|standards|reference)/'`
 ];
 
 // Copies the groups and pictures built into the site (src/content/images.json) into the database,

@@ -7,12 +7,17 @@ volatility: low
 status: needs-review
 published: true
 assisted: true
-related: [how-it-works/content-pages, how-to/review-a-docs-page, how-to/add-a-safeguarding-page]
+related:
+  [
+    docs/how-it-works/content-pages,
+    docs/how-to/review-a-docs-page,
+    docs/how-to/add-a-safeguarding-page
+  ]
 tags: [content]
 icon: '🎓'
 created: '2026-12-16'
-updated: '2026-12-17'
-revisions: 3
+updated: '2026-12-20'
+revisions: 4
 ---
 
 Courses are public pages at `/courses`, for ninjas and mentors. They are [content pages](/docs/how-it-works/content-pages): kept apart from the docs, but with the same front matter, review log and badges.
