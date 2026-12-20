@@ -11,8 +11,8 @@ related: [how-to/review-a-docs-page, reference/docs-front-matter]
 tags: [content]
 icon: '📄'
 created: '2026-11-29'
-updated: '2026-12-17'
-revisions: 18
+updated: '2026-12-20'
+revisions: 19
 ---
 
 Docs pages are Markdown files. Adding one needs no code.
@@ -78,7 +78,7 @@ Dates matter for technical docs. A reader needs to know how old a page is.
 - Start with what the reader will be able to do.
 - Use short sentences and plain words. Many readers are young.
 - Give every command a one-line description, and say which folder to run it in.
-- Link to related pages with paths like `/docs/how-it-works/polls`.
+- Link to related pages with paths like `/docs/how-it-works/typing`.
 - Don't put curly braces in normal text. Inside a code block they are fine.
 
 ## Add a section

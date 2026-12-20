@@ -22,7 +22,7 @@ const day = (date: string) =>
 		timeZone: 'UTC'
 	});
 
-// Which pages link to which: `related` lists, plus links like (/docs/how-to/add-a-poll) in the text
+// Which pages link to which: `related` lists, plus links like (/docs/how-it-works/typing) in the text
 const linked = new Set<string>();
 for (const doc of docs) {
 	const body = text[`/src/content/docs/${doc.slug}.md`] ?? '';

@@ -12,8 +12,8 @@ appliesTo: '3.4'
 tags: [tooling, accessibility]
 icon: '✅'
 created: '2026-11-29'
-updated: '2026-12-18'
-revisions: 15
+updated: '2026-12-20'
+revisions: 16
 ---
 
 ## The checks
@@ -41,7 +41,7 @@ Prettier decides. The settings are in `prettier.config.js`: tabs for indenting, 
 
 ## Where code goes
 
-- Anything that talks to WordPress or uses a secret goes in `src/lib/server/`. That folder can never reach the browser.
+- Anything that uses a secret or talks to the database goes in `src/lib/server/`. That folder can never reach the browser.
 - Shared pieces of page go in `src/lib/components/`.
 - Don't repeat code. If two pages need it, make it a component or helper.
 

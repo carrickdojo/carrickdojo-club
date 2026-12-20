@@ -9,16 +9,21 @@ published: true
 assisted: true
 icon: '📜'
 created: '2026-11-23'
-updated: '2026-12-19'
-revisions: 45
+updated: '2026-12-20'
+revisions: 46
 ---
 
 Each entry records what changed, why, and how important it was.
 
 Impact levels: **Critical** (security or site down) · **High** (broken feature) · **Medium** (new feature or improvement) · **Low** (cosmetic, tidy-up)
 
+## 2026-12-20
+
+- **Low:** Six deprecated docs pages are removed (Polls, Sessions, Projector screen, Add a poll, Run a session and Local test session), and the WordPress leftovers in the docs are gone: the `wordpress` tag, the "no longer used" notes in Architecture and `AGENTS.md`, the "old code sign-in" section of Sign-in and privacy, and the WordPress mention in Code standards. Examples in the docs and in code comments that named a removed page now name a page that exists. The pages stay in git history, and the 16 December entry below still records why polls and sessions were removed. No database change. _Why:_ tidy the docs before they are reorganised into separate areas.
+
 ## 2026-12-19
 
+- **Medium:** The Publish screen now has one list of everything ready to publish. Review log lines for pages that are already live (approvals the log in git does not have yet) are in the same list as page changes, marked "Review log line only", and go out in the same one-commit batch. The separate "Approvals not in the review log yet" section, and the need to run `pnpm run reviews:export` and commit by hand, are gone. A batch that holds only log lines changes only `src/content/reviews.md`. No database change.
 - **Medium:** The Publish screen has a **Check selected** button. It runs every check and every GitHub read (token, `main`, each page file, the review log) for the ticked pages and writes nothing, so it is safe to repeat. After a check or a publish, every page is listed with a pass or fail and its own reasons, not just the first failure. A GitHub refusal now shows its status, GitHub's own short reason and a plain hint (for example: the token has expired). No database change.
 - **Low:** The Publish screen now says "Publishing…" while a publish is running and disables the button so it can't be pressed twice. When a page's file can't be fetched from GitHub, the message now says why: the draft has no base commit (it was saved on a laptop), or GitHub did not give the file at that commit. No database change.
 - **Medium:** Publishing is now done in **batches**, only on the **Publish** screen. The webmaster ticks pages in the "Ready to publish" list (or **Select all**), confirms, and one commit to `main` holds every page and all their review log lines, so the site is built once. It is all or nothing: every page is checked again first, and if one fails nothing is written and the screen says which page and why. The per-page **Publish to main** button and **Publish this page** button are gone; the review screen's **Publish** tab is a preview only, with a link to the Publish screen. No database change.

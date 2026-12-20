@@ -10,7 +10,6 @@ export const tags = [
 	{ slug: 'deploys', title: 'Deploys', icon: '🚀' },
 	{ slug: 'setup', title: 'Setup', icon: '🛠️' },
 	{ slug: 'testing', title: 'Testing', icon: '🧪' },
-	{ slug: 'wordpress', title: 'WordPress', icon: '🔌' },
 	{ slug: 'tooling', title: 'Tooling', icon: '🧰' },
 	{ slug: 'troubleshooting', title: 'Troubleshooting', icon: '🩹' }
 ] as const;

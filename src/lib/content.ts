@@ -102,7 +102,7 @@ export interface ContentMeta {
 	appliesTo?: string;
 	// True if AI helped write the page
 	assisted?: boolean;
-	// Other pages to link to, as slugs like 'how-it-works/polls'
+	// Other pages to link to, as slugs like 'how-it-works/typing'
 	related?: string[];
 	// For a deprecated page: the slug of the page that replaces it
 	replacedBy?: string;
@@ -553,7 +553,7 @@ export function sectionPages(area: string): Page[] {
 /**
  * The page with this slug, published or not. The route decides what to show for one that isn't
  * published (a 404 on the live site). Slugs: 'safeguarding/reporting', 'docs' ones leave out
- * 'docs/', such as 'how-to/add-a-poll'.
+ * 'docs/', such as 'how-to/add-a-docs-page'.
  */
 export function pageBySlug(slug: string | null | undefined): Page | undefined {
 	return slug ? everyPage.find((page) => page.slug === slug) : undefined;

@@ -12,8 +12,8 @@ related:
 tags: [content]
 icon: '🗂️'
 created: '2026-11-29'
-updated: '2026-12-17'
-revisions: 8
+updated: '2026-12-20'
+revisions: 9
 ---
 
 All the content lives in `src/content/`, in a folder for each area. Each page is a Markdown file, and its picture sits beside it. The routes are made by hand, only for the areas the site uses, and each one shows its Markdown. The docs, the safeguarding pages, the courses, the welcome message and the charter share the same front matter, review log, badges and dates.
@@ -55,7 +55,7 @@ Because the repository is public, anyone can read an unpublished page on GitHub.
 
 ## Review
 
-Log a review in `src/content/reviews.md` with the page name: `safeguarding/reporting` for a safeguarding page, or `how-to/add-a-poll` for a docs page. The role must be the page's approver. See [Review a docs page](/docs/how-to/review-a-docs-page).
+Log a review in `src/content/reviews.md` with the page name: `safeguarding/reporting` for a safeguarding page, or `how-to/add-a-docs-page` for a docs page. The role must be the page's approver. See [Review a docs page](/docs/how-to/review-a-docs-page).
 
 ## Add an area
 

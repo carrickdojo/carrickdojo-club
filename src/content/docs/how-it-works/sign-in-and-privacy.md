@@ -11,8 +11,8 @@ related: [standards/privacy-for-kids, how-it-works/branches-and-deploys]
 tags: [sign-in, privacy]
 icon: '🔑'
 created: '2026-11-29'
-updated: '2026-12-18'
-revisions: 20
+updated: '2026-12-20'
+revisions: 21
 ---
 
 The club site is for children, so we collect as little as possible.
@@ -41,10 +41,6 @@ Nothing about visitors who don't make an account. With accounts switched on, the
 - Pages for a signed-in person are never cached.
 
 If you change anything that touches sign-in or logs, check it against this list first.
-
-## The old code sign-in
-
-Until 16 December 2026 ninjas signed in with a code made in WordPress, to vote in polls. That code was removed. It is still in git history, and the poll questions are still in `src/content/polls/`. The old pages about it are marked deprecated: [Polls](/docs/how-it-works/polls), [Sessions](/docs/how-it-works/sessions) and [Projector screen](/docs/how-it-works/projector-screen).
 
 ## If something fails
 

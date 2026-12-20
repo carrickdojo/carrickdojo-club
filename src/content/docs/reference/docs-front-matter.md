@@ -11,8 +11,8 @@ related: [how-to/add-a-docs-page, how-to/review-a-docs-page]
 tags: [content]
 icon: '📋'
 created: '2026-11-29'
-updated: '2026-12-17'
-revisions: 13
+updated: '2026-12-20'
+revisions: 14
 ---
 
 The front matter is the block between the two `---` lines at the top of a docs page. Only `title` is needed. Everything else has a good default. The build checks all of it and reports mistakes.
@@ -40,7 +40,7 @@ The front matter is the block between the two `---` lines at the top of a docs p
 | `tracks`      | The tool the page is written against. See `src/content/docs/tracks.ts`    | none           |
 | `appliesTo`   | The version of that tool, as `'major.minor'` such as `'3.4'`, quoted      | none           |
 | `assisted`    | `true` if AI helped write the page                                        | `false`        |
-| `related`     | A list of other pages to link to, as slugs like `how-it-works/polls`      | none           |
+| `related`     | A list of other pages to link to, as slugs like `how-it-works/typing`     | none           |
 | `replacedBy`  | For a `deprecated` page: the slug of the page that replaces it            | none           |
 | `created`     | The date the page was created. Filled in for you                          | from git       |
 | `updated`     | The date the page last changed. Filled in for you                         | from git       |
@@ -100,7 +100,7 @@ status: reviewed
 assisted: true
 tracks: sveltekit
 appliesTo: '3.4'
-related: [how-it-works/polls, how-it-works/sessions]
+related: [how-it-works/typing, how-it-works/avatars]
 tags: [polls, content]
 icon: '➕'
 ---

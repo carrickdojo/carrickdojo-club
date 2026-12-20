@@ -7,8 +7,9 @@ export interface ListedPage {
 	slug: string;
 	title: string;
 	area: string;
-	// The day of the approval, for the list of approvals that are not in the log yet
-	day: string | undefined;
+	// What publishing it adds to the commit: the page file, the page file and a review log line, or
+	// only a review log line (a live page whose approval the log in git does not have yet)
+	adds: 'page' | 'page-and-log' | 'log';
 }
 
 // One row of the table by area
@@ -28,10 +29,9 @@ export interface SiteStatus {
 	unpublished: number;
 	deprecated: number;
 	drafts: number;
-	// Approved for the text as it is now, and not live yet (or live with a new draft)
+	// Everything that can be published now: pages approved for the text as it is (not live yet, or
+	// live with a new draft), and approvals the review log in git does not have yet
 	ready: ListedPage[];
-	// Approvals saved on the site that the review log in git does not have yet
-	pendingLog: ListedPage[];
 	// How many pages are in each queue state
 	never: number;
 	needsWork: number;
@@ -49,7 +49,6 @@ export async function siteStatus(): Promise<SiteStatus> {
 		deprecated: 0,
 		drafts: 0,
 		ready: [],
-		pendingLog: [],
 		never: 0,
 		needsWork: 0,
 		edited: 0,
@@ -72,7 +71,7 @@ export async function siteStatus(): Promise<SiteStatus> {
 			ready: 0,
 			waiting: 0
 		});
-		const listed = { slug: page.slug, title: page.title, area: page.area, day: undefined };
+		const listed = { slug: page.slug, title: page.title, area: page.area };
 		status.total++;
 		row.total++;
 		if (page.published) {
@@ -84,10 +83,13 @@ export async function siteStatus(): Promise<SiteStatus> {
 		}
 		if (item.hasDraft) status.drafts++;
 		if (item.approved && (!page.published || item.hasDraft)) {
-			status.ready.push(listed);
+			status.ready.push({ ...listed, adds: item.pendingLogOn ? 'page-and-log' : 'page' });
+			row.ready++;
+		} else if (item.pendingLogOn) {
+			// Live, no draft, approved: only the review log line is missing from git
+			status.ready.push({ ...listed, adds: 'log' });
 			row.ready++;
 		}
-		if (item.pendingLogOn) status.pendingLog.push({ ...listed, day: item.pendingLogOn });
 		if (item.state === 'never') status.never++;
 		else if (item.state === 'needs-work') status.needsWork++;
 		else if (item.state === 'edited') status.edited++;

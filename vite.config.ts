@@ -100,7 +100,7 @@ function fontHeaders(): Plugin {
 
 /**
  * A fingerprint of every content page, as the module 'virtual:page-hashes': an object from the
- * page's file (such as 'src/content/docs/how-to/add-a-poll.md') to a hash of its text below the
+ * page's file (such as 'src/content/docs/how-to/add-a-docs-page.md') to a hash of its text below the
  * front matter. A review is saved with the hash, so an edit made afterwards is noticed. The hash
  * leaves out the front matter, because `pnpm run docs:dates` changes its dates on every commit.
  * Only hashes are in the module, never any text, so unpublished pages stay private.

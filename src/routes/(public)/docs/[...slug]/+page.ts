@@ -1,4 +1,4 @@
-// Loads one docs page for the address, such as /docs/how-to/add-a-poll. Only published pages are
+// Loads one docs page for the address, such as /docs/how-it-works/typing. Only published pages are
 // built into the live site. An unpublished page shows "not found" there.
 import { error, redirect } from '@sveltejs/kit';
 import type { Component } from 'svelte';

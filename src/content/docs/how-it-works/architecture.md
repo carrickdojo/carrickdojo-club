@@ -7,11 +7,11 @@ volatility: medium
 status: needs-review
 published: true
 assisted: true
-tags: [content, wordpress]
+tags: [content]
 icon: '🏗️'
 created: '2026-11-29'
-updated: '2026-12-19'
-revisions: 23
+updated: '2026-12-20'
+revisions: 24
 ---
 
 The club site has two parts that work together.
@@ -20,8 +20,6 @@ The club site has two parts that work together.
 | ----------------- | ------------------------------------------------------------------- | ---------------------------------------- |
 | **The club site** | The SvelteKit website you are reading, running on Vercel            | `carrickdojo/carrickdojo-club` on GitHub |
 | **The database**  | Neon Postgres in the EU (Frankfurt). It holds email accounts, if on | Neon                                     |
-
-WordPress and its polls plugin are **no longer used** by the site. Polls, session codes and the projector screen were removed on 16 December 2026.
 
 ## How a request flows
 

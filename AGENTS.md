@@ -41,7 +41,7 @@ Run all of these in the project folder.
 
 ## Stack
 
-SvelteKit 3, Svelte 5 (runes), Tailwind 4 with the typography plugin, mdsvex 1.0, TypeScript, deployed to Vercel with `adapter-vercel`. Email accounts use Better Auth with a Neon Postgres database in the EU. WordPress and the polling plugin are no longer used by the site.
+SvelteKit 3, Svelte 5 (runes), Tailwind 4 with the typography plugin, mdsvex 1.0, TypeScript, deployed to Vercel with `adapter-vercel`. Email accounts use Better Auth with a Neon Postgres database in the EU.
 
 ## Branches and deploys
 

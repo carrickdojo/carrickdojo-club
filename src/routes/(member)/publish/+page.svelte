@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The Publish screen, for the webmaster: where every page of the club's content stands. It shows
-	// counts, the pages that are approved and ready to publish (each links to its Publish tab), the
-	// approvals the review log does not have yet, and a table by area. It holds no page text and
+	// counts, everything ready to publish in one list (pages, and review log lines for live pages;
+	// each links to its Publish tab), and a table by area. It holds no page text and
 	// nothing about members. Colours come from the theme.
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
@@ -25,7 +25,11 @@
 		{ label: 'Pages', value: data.total, hint: 'All pages, not counting retired ones' },
 		{ label: 'Live', value: data.live, hint: 'Published on the site' },
 		{ label: 'Not live', value: data.unpublished, hint: 'Not published yet' },
-		{ label: 'Ready to publish', value: data.ready.length, hint: 'Approved for the text as it is' },
+		{
+			label: 'Ready to publish',
+			value: data.ready.length,
+			hint: 'Pages and review log lines to commit'
+		},
 		{ label: 'Not reviewed yet', value: data.never, hint: 'No review counts yet' },
 		{ label: 'Needs work', value: data.needsWork, hint: 'The latest review says so' },
 		{ label: 'Edited since review', value: data.edited, hint: 'The text changed after approval' },
@@ -69,8 +73,9 @@
 	<section aria-labelledby="ready-heading" class="space-y-3">
 		<h2 id="ready-heading" class="text-xl font-bold">Ready to publish</h2>
 		<p class="text-sm text-muted">
-			Pages are published together, in one commit, so the site is built once. Tick the pages to
-			publish. If any of them fails its checks, nothing is published.
+			Everything here goes into one commit, so the site is built once: pages, and review log lines
+			for pages that are already live. Tick what to publish. If any item fails its checks, nothing
+			is published.
 		</p>
 		{#if form?.result}
 			<div
@@ -157,7 +162,14 @@
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="block font-semibold">{item.title}</span>
-								<span class="block text-sm text-muted capitalize">{item.area}</span>
+								<span class="block text-sm text-muted">
+									<span class="capitalize">{item.area}</span>
+									· {item.adds === 'log'
+										? 'Review log line only'
+										: item.adds === 'page-and-log'
+											? 'Page and review log line'
+											: 'Page'}
+								</span>
 							</span>
 							<a
 								href="{link(item.slug)}?tab=publish"
@@ -229,31 +241,6 @@
 			</form>
 		{/if}
 	</section>
-
-	{#if data.pendingLog.length > 0}
-		<section aria-labelledby="log-heading" class="space-y-3">
-			<h2 id="log-heading" class="text-xl font-bold">Approvals not in the review log yet</h2>
-			<p class="text-sm text-muted">
-				These approvals are saved on the site, but the log in git (<code>reviews.md</code>) does not
-				have them. Publishing a page adds its line. For the others, run
-				<code>pnpm run reviews:export</code>
-				from the project folder, which writes the log from the site's reviews, then commit it.
-			</p>
-			<ul class="divide-y divide-muted/30 rounded-2xl border border-muted/30">
-				{#each data.pendingLog as item (item.slug)}
-					<li>
-						<a
-							href={link(item.slug)}
-							class="flex items-center justify-between gap-3 p-3 hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent"
-						>
-							<span class="font-semibold">{item.title}</span>
-							<span class="text-sm text-muted">approved {item.day}</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</section>
-	{/if}
 
 	<section aria-labelledby="areas-heading" class="space-y-3">
 		<h2 id="areas-heading" class="text-xl font-bold">By area</h2>

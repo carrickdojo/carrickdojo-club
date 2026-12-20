@@ -58,7 +58,7 @@ export interface PageInfo {
 /**
  * Works out what a content file is from its path, or returns null if it is not in a valid place.
  *
- * /src/content/docs/how-to/add-a-poll.md        docs, slug 'how-to/add-a-poll'
+ * /src/content/docs/how-to/add-a-docs-page.md   docs, slug 'how-to/add-a-docs-page'
  * /src/content/safeguarding/reporting.md        slug 'safeguarding/reporting', name 'reporting'
  * /src/content/home/welcome-message.md          slug 'home/welcome-message'
  *

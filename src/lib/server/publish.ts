@@ -86,7 +86,6 @@ async function work(slug: string, draft: ContentDraft | undefined): Promise<Work
 			after: undefined
 		};
 	}
-	if (page.published && !draft) problems.push('The page is already published and has no draft.');
 
 	// The text that would be published: the draft's, or the page as built
 	const hash = draft?.fingerprint ?? currentHash(slug);
@@ -161,6 +160,12 @@ async function work(slug: string, draft: ContentDraft | undefined): Promise<Work
 				`    hash: ${hash}`
 			];
 		}
+	}
+	// A live page with no draft changes nothing, so only a missing review log line can be published
+	if (page.published && !draft && !logLines) {
+		problems.push(
+			'Nothing to publish: the page is live and the review log already has its approval.'
+		);
 	}
 	return { problems, fileChanges, logLines, notes, original, after };
 }
@@ -370,6 +375,8 @@ async function runBatch(slugs: string[], write: boolean): Promise<BatchResult> {
 		// a Markdown page in the content folder
 		const files: { path: string; content: string }[] = [];
 		for (const { page, worked, check } of ready) {
+			// Only a review log line to add: the page file does not change, so it is left out
+			if (worked.after === worked.original) continue;
 			if (!isContentPath(page.file)) {
 				check.problems.push('Publishing only writes Markdown pages in the content folder.');
 			} else if ((await fileAt(page.file, head)) !== worked.original) {
@@ -419,7 +426,7 @@ async function runBatch(slugs: string[], write: boolean): Promise<BatchResult> {
 		const commit = textAt(
 			await (
 				await github('POST', '/git/commits', {
-					message: `${title}\n\n${ready.map((item) => `- ${item.page.slug}`).join('\n')}\n\nPublished from the Publish screen.`,
+					message: `${title}\n\n${ready.map((item) => `- ${item.page.slug}${item.worked.after === item.worked.original ? ' (review log only)' : ''}`).join('\n')}\n\nPublished from the Publish screen.`,
 					tree: newTree,
 					parents: [head]
 				})
