@@ -188,7 +188,7 @@
 			explain each part in plain words.
 		</p>
 		<p class="mt-3">
-			<a href={resolve('/(public)/docs/[...slug]', { slug: 'start-here/welcome' })} class={link}>
+			<a href={resolve('/(public)/team/[...slug]', { slug: 'start-here/welcome' })} class={link}>
 				Start with Welcome
 			</a>
 			·

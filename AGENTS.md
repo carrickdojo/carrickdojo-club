@@ -53,12 +53,12 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 - `Handle` comes from `@sveltejs/kit/hooks`.
 - Imports use `#lib/...` and include the `.ts` extension.
 - Pages use `PageProps` / `LayoutProps` from `./$types`, or ESLint can't resolve the types.
-- Internal links must use `resolve()` from `$app/paths` with real route IDs, e.g. `resolve('/docs/tags/[tag]', { tag })`. A link to a content page uses its area's route, e.g. `resolve('/docs/[...slug]', { slug: page.slug })` or `resolve('/safeguarding/[slug]', { slug: page.name })`.
+- Internal links must use `resolve()` from `$app/paths` with real route IDs, e.g. `resolve('/team/tags/[tag]', { tag })`. A link to a content page uses its area's route, e.g. `resolve('/team/[...slug]', { slug: page.slug })` or `resolve('/safeguarding/[slug]', { slug: page.name })`.
 - If the editor shows errors but `pnpm run check` and `pnpm run lint` pass, restart the ESLint and Svelte language servers.
 
 ## Content (Markdown with mdsvex)
 
-- All content is in `src/content/<area>/`, one Markdown file per page, with its picture beside it (`image` and `imageAlt` in the front matter). Docs: `src/content/docs/<section>/<page>.md`, with front matter `title`, `description`, `order`, `level`; sections are listed in `src/content/docs/sections.ts`. A page's slug is its area and path (`safeguarding/reporting`, `docs/how-to/add-a-docs-page`), used by `related`, `replacedBy` and the review log; only an area with a `sections.ts` has section folders. Safeguarding: `src/content/safeguarding/<page>.md`. Front page: `src/content/home/welcome-message.md`. Charter: `src/content/charter/club-charter.md`. Each area has a `section.ts` with its defaults. Routes are made by hand in `src/routes/`, only for the areas in use, and each shows its Markdown. No content goes in `src/routes`.
+- All content is in `src/content/<area>/`, one Markdown file per page, with its picture beside it (`image` and `imageAlt` in the front matter). Docs: `src/content/team/<section>/<page>.md`, with front matter `title`, `description`, `order`, `level`; sections are listed in `src/content/team/sections.ts`. A page's slug is its area and path (`safeguarding/reporting`, `team/how-to/add-a-docs-page`), used by `related`, `replacedBy` and the review log; only an area with a `sections.ts` has section folders. Safeguarding: `src/content/safeguarding/<page>.md`. Front page: `src/content/home/welcome-message.md`. Charter: `src/content/charter/club-charter.md`. Each area has a `section.ts` with its defaults. Routes are made by hand in `src/routes/`, only for the areas in use, and each shows its Markdown. No content goes in `src/routes`.
 - **Pages are unpublished unless they say `published: true`.** Only a published page is on the live site, and a section can require a review first. Never publish a page for the user. The repository is public, so `published` is not privacy.
 - The front page is a grid of `Tile`s (`src/lib/components/home/`, `+page.svelte`). News is `src/content/news.md` (items with a quoted `date` and `text`; read by `src/lib/news.ts`, which reports bad items and never stops the build). Motion is CSS only and must respect `prefers-reduced-motion`. `/register` is a holding page; `/our-approach` holds the data protection text.
 - Web page playground (`WebPagePlayground.svelte`, `CodeEditor.svelte`, `src/lib/webpage.ts`, `src/lib/code-editor.ts`): CodeMirror is loaded only by dynamic import in `CodeEditor`. A web page project's `data` is `{ html, css, js }`; always pass saved data through `cleanWebPage`, and the `save` action checks owner, kind and size. Never run it outside `SandboxFrame`. For a new kind of tool, copy this pattern.
@@ -100,6 +100,6 @@ Work happens on `dev`. `main` goes live. A GitHub Action (`.github/workflows/mai
 
 ## Documentation
 
-Nothing ships without documentation. Every new feature needs a docs page (or an update to one) and a changelog entry in `src/content/docs/reference/changelog.md`. See the docs in `src/content/docs/` for how pages are written.
+Nothing ships without documentation. Every new feature needs a docs page (or an update to one) and a changelog entry in `src/content/team/reference/changelog.md`. See the docs in `src/content/team/` for how pages are written.
 
 Every docs page has `created` and `updated` dates. After editing any docs page, run `pnpm run docs:dates` so `updated` is today. Make new pages with `pnpm run docs:new`.

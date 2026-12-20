@@ -289,12 +289,17 @@ const statements = [
 	`alter table doc_review add column if not exists draft_id uuid references content_draft (id) on delete set null`,
 
 	// Page slugs now start with their area. Before 20 December 2026 the docs had none ('how-to/x'
-	// is now 'docs/how-to/x'). This one-off rename of the old docs slugs only touches slugs that
+	// is now 'team/how-to/x'). This one-off rename of the old docs slugs only touches slugs that
 	// still lack the prefix, so running it again changes nothing. The history is not otherwise changed.
 	`update doc_review set page = 'docs/' || page
 	 where page ~ '^(start-here|getting-set-up|how-it-works|technologies|how-to|standards|reference)/'`,
 	`update content_draft set page = 'docs/' || page
-	 where page ~ '^(start-here|getting-set-up|how-it-works|technologies|how-to|standards|reference)/'`
+	 where page ~ '^(start-here|getting-set-up|how-it-works|technologies|how-to|standards|reference)/'`,
+
+	// The docs area was then renamed 'team' (also 20 December 2026). Same idea: only slugs that
+	// still start with 'docs/' change.
+	`update doc_review set page = 'team/' || substr(page, 6) where page like 'docs/%'`,
+	`update content_draft set page = 'team/' || substr(page, 6) where page like 'docs/%'`
 ];
 
 // Copies the groups and pictures built into the site (src/content/images.json) into the database,

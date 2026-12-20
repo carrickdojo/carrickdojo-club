@@ -4,7 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { AUDIENCE_LABELS } from '#lib/content-schema.ts';
 	import type { Page } from '#lib/content.ts';
-	import { tags } from '../../content/docs/tags';
+	import { tags } from '../../content/team/tags';
 
 	let { doc }: { doc: Page } = $props();
 
@@ -75,7 +75,7 @@
 	{/if}
 	{#each doc.tags ?? [] as slug (slug)}
 		<li class={quiet}>
-			<a href={resolve('/(public)/docs/tags/[tag]', { tag: slug })} class="hover:text-accent">
+			<a href={resolve('/(public)/team/tags/[tag]', { tag: slug })} class="hover:text-accent">
 				{tagInfo(slug)?.icon ?? '🏷️'}
 				{tagInfo(slug)?.title ?? slug}
 			</a>

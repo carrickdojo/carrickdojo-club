@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { contentFiles, getValue, readPage } from './content-files.mjs';
 
 // Where the docs pages live. `docs:new` makes new pages here.
-const DOCS = 'src/content/docs';
+const DOCS = 'src/content/team';
 // Today's date as YYYY-MM-DD, in Dublin time, so a late-night run still gets the right day
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date());
 

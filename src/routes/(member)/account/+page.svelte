@@ -68,7 +68,7 @@
 				<a href={resolve('/(public)/privacy')} class="underline">our privacy page</a>.
 			{:else}
 				<a
-					href={resolve('/(public)/docs/[...slug]', { slug: 'standards/privacy-for-kids' })}
+					href={resolve('/(public)/team/[...slug]', { slug: 'standards/privacy-for-kids' })}
 					class="underline"
 				>
 					Privacy for kids

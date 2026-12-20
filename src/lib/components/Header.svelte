@@ -102,16 +102,6 @@
 			</li>
 			<li>
 				<a
-					href={resolve('/(public)/docs/[...slug]', { slug: 'start-here/welcome' })}
-					aria-current={isActive('/docs') ? 'page' : undefined}
-					class={linkClass}
-				>
-					<Icon name="docs" class={iconClass} />
-					Docs
-				</a>
-			</li>
-			<li>
-				<a
 					href={resolve('/(public)/courses')}
 					aria-current={isActive('/courses') ? 'page' : undefined}
 					class={linkClass}

@@ -49,7 +49,7 @@
 	<p class="mt-3 text-muted">
 		Want to make an act? Read
 		<a
-			href="https://github.com/carrickdojo/carrickdojo-club/blob/main/src/content/docs/how-to/add-a-mascot-act.md"
+			href="https://github.com/carrickdojo/carrickdojo-club/blob/main/src/content/team/how-to/add-a-mascot-act.md"
 			rel="external noreferrer"
 			class="font-semibold text-accent underline underline-offset-4"
 		>

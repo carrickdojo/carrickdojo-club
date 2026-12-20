@@ -2,8 +2,8 @@
 // defaults, joins each page to its reviews, and works out its status and freshness. A mistake in
 // a page's front matter stops the build, so it can never reach the live site. Routes and
 // components use the functions exported near the bottom of this file.
-import { tags } from '../content/docs/tags';
-import { tracks } from '../content/docs/tracks';
+import { tags } from '../content/team/tags';
+import { tracks } from '../content/team/tracks';
 import hashes from 'virtual:page-hashes';
 import { buildInfo } from '#lib/build-info.ts';
 import {
@@ -394,7 +394,7 @@ for (const [path, config] of Object.entries(sectionFiles)) {
 }
 
 // The sections of each area that groups its pages into section folders, from the sections.ts file
-// in its folder (such as src/content/docs). An area with no sections.ts keeps its pages straight
+// in its folder (such as src/content/team). An area with no sections.ts keeps its pages straight
 // in its folder.
 const sectionListFiles = import.meta.glob<readonly AreaSection[]>('/src/content/*/sections.ts', {
 	eager: true,
@@ -434,7 +434,7 @@ const parsedReviews: Review[] = reviewList
 
 const today = new Date().toISOString().slice(0, 10);
 
-// e.g. '/src/content/docs/reference/changelog.md' becomes slug 'docs/reference/changelog'
+// e.g. '/src/content/team/reference/changelog.md' becomes slug 'team/reference/changelog'
 const parsed = Object.entries(metadata).map(([path, meta]) => {
 	const info = pageInfo(path);
 	if (!info) {
@@ -560,9 +560,6 @@ export const allPages = everyPage;
 
 const visible = everyPage.filter(isVisible);
 
-// The docs, and the pages of the other areas kept apart from them
-export const docs = visible.filter((page) => page.area === 'docs');
-
 /** The pages of one area, such as 'safeguarding' or 'home' */
 export function sectionPages(area: string): Page[] {
 	return visible.filter((page) => page.area === area);
@@ -571,7 +568,7 @@ export function sectionPages(area: string): Page[] {
 /**
  * The page with this slug, published or not. The route decides what to show for one that isn't
  * published (a 404 on the live site). Slugs start with the area: 'safeguarding/reporting',
- * 'docs/how-to/add-a-docs-page'.
+ * 'team/how-to/add-a-docs-page'.
  */
 export function pageBySlug(slug: string | null | undefined): Page | undefined {
 	return slug ? everyPage.find((page) => page.slug === slug) : undefined;

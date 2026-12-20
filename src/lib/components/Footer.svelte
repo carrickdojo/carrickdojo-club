@@ -1,9 +1,10 @@
 <script lang="ts">
-	// The footer along the bottom of every page. On the left: Privacy, Site information, About and Contact us,
+	// The footer along the bottom of every page. On the left: Privacy, Team docs, Site information, About and Contact us,
 	// as icons with their names in tooltips. In the middle: the copyright, which links home. On the
 	// right: the robot switch, the full screen button, the theme button, and the build, with its short commit number above a button that opens
 	// the commit on GitHub.
 	import { resolve } from '$app/paths';
+	import BookOpenIcon from '@lucide/svelte/icons/book-open';
 	import BotIcon from '@lucide/svelte/icons/bot';
 	import BotOffIcon from '@lucide/svelte/icons/bot-off';
 	import GitCommitIcon from '@lucide/svelte/icons/git-commit-horizontal';
@@ -40,8 +41,14 @@
 					</FooterButton>
 				{/if}
 				<FooterButton
+					label="Team docs"
+					href={resolve('/(public)/team/[...slug]', { slug: 'start-here/welcome' })}
+				>
+					<BookOpenIcon class="size-5" />
+				</FooterButton>
+				<FooterButton
 					label="Site information"
-					href={resolve('/(public)/docs/[...slug]', { slug: 'reference/site-information' })}
+					href={resolve('/(public)/team/[...slug]', { slug: 'reference/site-information' })}
 				>
 					<InfoIcon class="size-5" />
 				</FooterButton>

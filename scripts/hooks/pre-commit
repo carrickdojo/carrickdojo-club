@@ -9,7 +9,7 @@
 # the GitHub scan (.github/workflows/gitleaks.yml) will still catch a secret after you push.
 if ! command -v gitleaks >/dev/null 2>&1; then
 	echo "gitleaks is not installed, so this commit was not scanned for secrets."
-	echo "See the docs page 'Secrets scanning' (/docs/standards/secrets-scanning) to install it."
+	echo "See the docs page 'Secrets scanning' (/team/standards/secrets-scanning) to install it."
 	exit 0
 fi
 

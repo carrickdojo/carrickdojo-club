@@ -83,7 +83,7 @@ async function draftDocument(
 
 /**
  * Gets the page's text and the changes since the last review.
- * @param file the page's file in the repository, such as `src/content/docs/start-here/welcome.md`
+ * @param file the page's file in the repository, such as `src/content/team/start-here/welcome.md`
  * @param beforeCommit the commit of the last review that counted, if there was one
  * @param draft the page's open draft, if it has one. Its text is shown in place of the built page,
  *   and the changes are those since the commit the draft was started from.

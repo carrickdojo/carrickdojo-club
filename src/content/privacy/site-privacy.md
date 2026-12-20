@@ -4,8 +4,8 @@ description: What this site keeps about you, in plain words.
 published: false
 status: needs-review
 created: '2026-12-17'
-updated: '2026-12-18'
-revisions: 2
+updated: '2026-12-20'
+revisions: 3
 ---
 
 **DRAFT for the Safeguarding Officer to read before anything is published.**
@@ -34,6 +34,6 @@ None of these are used to track you.
 
 ## Read more
 
-- [Privacy for kids](/docs/standards/privacy-for-kids): the rules we follow for a site used by children.
-- [Sign-in and privacy](/docs/how-it-works/sign-in-and-privacy): how the code keeps to them.
-- [Site information](/docs/reference/site-information): which version of the site you are looking at.
+- [Privacy for kids](/team/standards/privacy-for-kids): the rules we follow for a site used by children.
+- [Sign-in and privacy](/team/how-it-works/sign-in-and-privacy): how the code keeps to them.
+- [Site information](/team/reference/site-information): which version of the site you are looking at.

@@ -51,14 +51,14 @@ export interface AreaSection {
 }
 
 export interface PageInfo {
-	// The folder in src/content the page belongs to, e.g. 'docs' or 'safeguarding'
+	// The folder in src/content the page belongs to, e.g. 'team' or 'safeguarding'
 	area: string;
 	// The folder inside the area, for an area that has sections. Otherwise undefined.
 	section?: string;
 	// The name used by `related`, `replacedBy` and the review log: the area, then the name
 	slug: string;
 	// The rest of the slug, which is also the address after the area: 'reporting' for
-	// /safeguarding/reporting, 'how-to/add-a-docs-page' for /docs/how-to/add-a-docs-page
+	// /safeguarding/reporting, 'how-to/add-a-docs-page' for /team/how-to/add-a-docs-page
 	name: string;
 	// The file, from the project folder
 	file: string;
@@ -69,7 +69,7 @@ export interface PageInfo {
  *
  * /src/content/safeguarding/reporting.md        slug 'safeguarding/reporting', name 'reporting'
  * /src/content/home/welcome-message.md          slug 'home/welcome-message'
- * /src/content/docs/how-to/add-a-docs-page.md   section 'how-to', slug 'docs/how-to/add-a-docs-page'
+ * /src/content/team/how-to/add-a-docs-page.md   section 'how-to', slug 'team/how-to/add-a-docs-page'
  *
  * A page is straight in its area's folder, or in a section folder inside it. Whether the area has
  * sections is checked where the pages are loaded, because only its sections.ts knows.

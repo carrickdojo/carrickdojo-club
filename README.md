@@ -39,9 +39,9 @@ Work on `dev`. `main` goes live, and a GitHub Action copies `main` to `prod`.
 
 ## Documentation
 
-All content lives in `src/content/`, in a folder for each area. The docs are in `src/content/docs/` and are shown on the site at `/docs`. Each page is a Markdown file, with a `title`, `description`, `order` and `level` in its front matter. Start with `src/content/docs/start-here/welcome.md`.
+All content lives in `src/content/`, in a folder for each area. The docs are in `src/content/team/` and are shown on the site at `/team`. Each page is a Markdown file, with a `title`, `description`, `order` and `level` in its front matter. Start with `src/content/team/start-here/welcome.md`.
 
-Every change needs a docs update and a [changelog](src/content/docs/reference/changelog.md) entry.
+Every change needs a docs update and a [changelog](src/content/team/reference/changelog.md) entry.
 
 ## For AI agents
 

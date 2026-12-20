@@ -18,11 +18,11 @@ reviews:
     date: '2026-12-17'
     role: mentor
     outcome: ok
-  - page: docs/getting-set-up/laptop-setup
+  - page: team/getting-set-up/laptop-setup
     date: '2026-12-17'
     role: mentor
     outcome: ok
-  - page: docs/start-here/welcome
+  - page: team/start-here/welcome
     date: '2026-12-17'
     role: mentor
     outcome: ok
@@ -31,12 +31,12 @@ reviews:
     role: mentor
     outcome: ok
     hash: 8e1452a1cf2113fe0ac021598bcce2db150262184aa86bb3f9be69a5ab519936
-  - page: docs/getting-set-up/laptop-setup
+  - page: team/getting-set-up/laptop-setup
     date: '2026-12-17'
     role: mentor
     outcome: ok
     hash: 24ed2f80f1ae46ffdc00554343b786ce62baf2cff3b3074d38a36162e90a0443
-  - page: docs/start-here/welcome
+  - page: team/start-here/welcome
     date: '2026-12-17'
     role: mentor
     outcome: ok
@@ -46,7 +46,7 @@ reviews:
     role: mentor
     outcome: ok
     hash: e4247b65b72604d84f623856bcdce2330b415f8c807ad8d6cbdabd53007eb528
-  - page: docs/how-it-works/contact-form
+  - page: team/how-it-works/contact-form
     date: '2026-12-18'
     role: mentor
     outcome: ok
@@ -56,57 +56,57 @@ reviews:
     role: mentor
     outcome: ok
     hash: 2f086920e2a2cdf059dd50faad33a930c84293178dea25de5cd70c41c5887ea1
-  - page: docs/how-it-works/accounts
+  - page: team/how-it-works/accounts
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: a2619f765384e0d0d64b7e9ae1e227b5db5c225b276d686e6a8204071acced11
-  - page: docs/how-it-works/content-in-markdown
+  - page: team/how-it-works/content-in-markdown
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: cbaa48c859a6568c158035bd081c88edcfa73f8b74ef38412b5248f91e93b68b
-  - page: docs/how-it-works/architecture
+  - page: team/how-it-works/architecture
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 91c7bd4a2f2f3d373871030c6a0860647cce5638fe8d97992d23615e411cc99a
-  - page: docs/how-it-works/projects
+  - page: team/how-it-works/projects
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: cfc8f45fbbd315fd859f181d3dadf9c1b67d37617aef918ef3e6c5c1a30b99c3
-  - page: docs/how-it-works/typing
+  - page: team/how-it-works/typing
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: e4cfe9ced45e2275dc0d1f30ea74f0991f11cc59089251b94809d134439a96d9
-  - page: docs/how-it-works/content-pages
+  - page: team/how-it-works/content-pages
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: b732b87a1cbe321fa67171d3854d43c9ae98d4132280093de191fea387d25ac1
-  - page: docs/how-it-works/sign-in-and-privacy
+  - page: team/how-it-works/sign-in-and-privacy
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: e4dc5f54cd4f8c367068685ced33b7e5dd9b28f7be27ef82a86cf9f7aad23db0
-  - page: docs/how-it-works/sandbox
+  - page: team/how-it-works/sandbox
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 179e8e646496242e16eaa173a8ed74804975156bdcc10eef11cb55224d1d50e4
-  - page: docs/how-to/add-a-docs-page
+  - page: team/how-to/add-a-docs-page
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 9c2bf72b762cc66d9deb315e520ea46a6c0067b4df7f0b55a42f1c62f55073b4
-  - page: docs/reference/changelog
+  - page: team/reference/changelog
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 930050b9cf784da4bbf7bf290443b38153a9dc293e2ec95699b4df15f808ae57
-  - page: docs/reference/change-proposals
+  - page: team/reference/change-proposals
     date: '2026-12-19'
     role: mentor
     outcome: ok
@@ -116,27 +116,27 @@ reviews:
     role: mentor
     outcome: ok
     hash: aa09f28fba6d890805cf7a7b87480ca26dd9dbce0020b2a04b71fb68865fc1b4
-  - page: docs/how-to/add-a-course-page
+  - page: team/how-to/add-a-course-page
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 0d70da4f5d4eb232b2e213d9e5de78bad7c1a5747a0db38f688ed46fd73d90b5
-  - page: docs/reference/docs-front-matter
+  - page: team/reference/docs-front-matter
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: c7269d1c3fe0d5826fdfdc77695d9e0459f30eba05456714bbce90472f1ed08a
-  - page: docs/how-to/review-a-docs-page
+  - page: team/how-to/review-a-docs-page
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 67b531c8d0c1492b8c53b47ff90b82f21e2693c3ca251b41258fd06822eb7855
-  - page: docs/reference/troubleshooting
+  - page: team/reference/troubleshooting
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 79622c234df3f9b5aad5f3cdc937290ee6c6d21372b76f3216eaa9847c76d278
-  - page: docs/standards/code-standards
+  - page: team/standards/code-standards
     date: '2026-12-19'
     role: mentor
     outcome: ok
@@ -151,42 +151,42 @@ reviews:
     role: mentor
     outcome: ok
     hash: 0aa8e41627678eae80995b86e4d4e3c6c13175204f7f692922c71fe556c28bbc
-  - page: docs/how-it-works/avatars
+  - page: team/how-it-works/avatars
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: b887ef325a43d677d513d3bebf63da46abce63c48a0b20421166cb7c2e99486b
-  - page: docs/how-it-works/branches-and-deploys
+  - page: team/how-it-works/branches-and-deploys
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 38884a9ef66dfe4de9e6d660cde41e8c97c2f8d9afcbe127f2a2a70e6da9a856
-  - page: docs/how-to/add-a-mascot-act
+  - page: team/how-to/add-a-mascot-act
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 30d84139700b0310fb90fe6ac7e895b2850c218a91ef2f1aa228eea6288cb9c6
-  - page: docs/standards/privacy-for-kids
+  - page: team/standards/privacy-for-kids
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 9a53d716b172edec56e08dbc22ad8981d4256529dfe8768f55c43ad42dc80a7a
-  - page: docs/how-to/add-a-safeguarding-page
+  - page: team/how-to/add-a-safeguarding-page
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: b562eb93a394dc4a630e97f3096b0d04d1123300de3d05f0ba9239b637bd5758
-  - page: docs/reference/site-information
+  - page: team/reference/site-information
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 1e5356696a866d255fca701f13ad745319c24690241c6ca9c74f7d2b3f385c43
-  - page: docs/standards/secrets-scanning
+  - page: team/standards/secrets-scanning
     date: '2026-12-19'
     role: mentor
     outcome: ok
     hash: 09cbe9aae9057d84335fb6e72d56eae3c4fa8bea50d8ce938c67b5d217000382
-  - page: docs/technologies/technologies
+  - page: team/technologies/technologies
     date: '2026-12-19'
     role: mentor
     outcome: ok
