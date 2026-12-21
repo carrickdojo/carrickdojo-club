@@ -15,6 +15,11 @@ export const SOUND_ASPECTS = [
 		help: 'A fanfare when you earn an achievement. The rarer it is, the bigger the fanfare.'
 	},
 	{
+		id: 'menus',
+		label: 'Menu sounds',
+		help: 'A soft tick when you press an item in the menu bar or the sidebar.'
+	},
+	{
 		id: 'stats',
 		label: 'My stats sounds',
 		help: 'A tick when you press an outcome, and a chime when a topic or strand is complete.'
@@ -25,7 +30,13 @@ export type SoundAspect = (typeof SOUND_ASPECTS)[number]['id'];
 export type SoundChoice = 'on' | 'off';
 export type SoundSettings = { volume: number } & Record<SoundAspect, SoundChoice>;
 
-export const DEFAULT_SOUND: SoundSettings = { volume: 60, cards: 'on', fanfare: 'on', stats: 'on' };
+export const DEFAULT_SOUND: SoundSettings = {
+	volume: 60,
+	cards: 'on',
+	fanfare: 'on',
+	stats: 'on',
+	menus: 'on'
+};
 
 // Makes anything into valid settings: unknown names are dropped, a bad volume becomes the default
 // and a bad choice becomes "on" (the default)

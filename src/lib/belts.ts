@@ -15,6 +15,11 @@ export const BELTS = [
 
 export type BeltId = (typeof BELTS)[number]['id'];
 
+// The highest belt in a list (they are in the order a ninja earns them), or undefined if there are none
+export function topBelt(held: BeltId[]): BeltId | undefined {
+	return BELTS.findLast((belt) => held.includes(belt.id))?.id;
+}
+
 // True if the text is the ID of a belt on our list. The `value is BeltId` part tells TypeScript
 // that after this check the text can be used as a belt.
 export function isBelt(value: unknown): value is BeltId {

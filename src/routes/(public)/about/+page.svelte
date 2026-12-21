@@ -58,7 +58,7 @@
 	{/if}
 </svelte:head>
 
-<div class="about mx-auto grid w-full max-w-6xl gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
+<div class="about mx-auto grid w-full max-w-page gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
 	<Tile
 		order={0}
 		class="justify-center gap-4 border-accent/30 bg-accent/10 sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-8"

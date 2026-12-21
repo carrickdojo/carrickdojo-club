@@ -3,7 +3,9 @@
 	// for each kind; each of your projects is a card with its picture, its status, and icons to share,
 	// hand in or delete it.
 	import { enhance } from '$app/forms';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import FilmIcon from '@lucide/svelte/icons/film';
 	import GlobeIcon from '@lucide/svelte/icons/globe';
 	import PaletteIcon from '@lucide/svelte/icons/palette';
@@ -30,6 +32,7 @@
 	} from '#lib/projects.ts';
 	import { NOTE_MAX, statusLabel, SUBMIT_ACHIEVEMENTS, TARGETS } from '#lib/submissions.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -52,7 +55,21 @@
 	let newKind = $state<ProjectKind | undefined>(
 		KIND_CARDS.find((card) => card.id === form?.kind)?.id
 	);
+	// The sidebar's Pixel art and Web page entries open this page with the panel already open
+	// (`?new=pixel` or `?new=html`)
+	$effect(() => {
+		const asked = page.url.searchParams.get('new');
+		if (asked === 'pixel' || asked === 'html') newKind = asked;
+	});
 	let newOpen = $derived(newKind !== undefined);
+
+	// Closing the panel also takes `?new=...` out of the address, so the same sidebar entry works again
+	function closeNew() {
+		newKind = undefined;
+		if (page.url.searchParams.has('new')) {
+			void goto(resolve('/(member)/projects'), { replace: true, reset: false });
+		}
+	}
 	let newCard = $derived(KIND_CARDS.find((card) => card.id === newKind));
 
 	// ---- my projects: search and filter ----
@@ -104,7 +121,7 @@
 	<title>Projects | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-5xl space-y-8 p-6">
+<Page class="space-y-8">
 	<h1 class="text-3xl font-bold">Projects</h1>
 
 	<section aria-labelledby="new-heading">
@@ -323,10 +340,10 @@
 			</ul>
 		{/if}
 	</section>
-</div>
+</Page>
 
 <!-- New project: just a title (it can be left empty) and, for pixel art, the size -->
-<Sheet.Root open={newOpen} onOpenChange={(open) => !open && (newKind = undefined)}>
+<Sheet.Root open={newOpen} onOpenChange={(open) => !open && closeNew()}>
 	<Sheet.Content side="right" class="gap-0 overflow-y-auto p-5 {panelMotion}">
 		<Sheet.Header class="p-0 pb-4">
 			<Sheet.Title class="text-xl font-bold">New {newCard?.label.toLowerCase()}</Sheet.Title>

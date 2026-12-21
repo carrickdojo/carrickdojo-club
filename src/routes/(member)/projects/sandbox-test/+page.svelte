@@ -4,6 +4,7 @@
 	import SandboxFrame from '#lib/components/SandboxFrame.svelte';
 	import { SANDBOX_TEST } from '#lib/sandbox-test.ts';
 	import type { SandboxLine } from '#lib/sandbox.ts';
+	import Page from '#lib/components/Page.svelte';
 
 	let code = $state(SANDBOX_TEST);
 	let lines = $state<SandboxLine[]>([]);
@@ -23,7 +24,7 @@
 	<title>Sandbox check | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-3xl space-y-4 p-6">
+<Page class="space-y-4">
 	<h1 class="text-3xl font-bold">Sandbox check</h1>
 	<p>
 		This runs code in the safe box that members' projects will use. Press Run: every line below
@@ -63,4 +64,4 @@
 					: ''}
 				>{line.text}
 </span>{:else}Nothing yet.{/each}</pre>
-</div>
+</Page>

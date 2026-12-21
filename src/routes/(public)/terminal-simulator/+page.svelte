@@ -2,6 +2,7 @@
 	// A public page with the terminal simulator. It is a tool, not a lesson: it has no server code and
 	// no database, so it costs nothing to run. See src/lib/terminal-simulator/README.md.
 	import TerminalWithChallenges from '#lib/components/TerminalWithChallenges.svelte';
+	import Page from '#lib/components/Page.svelte';
 </script>
 
 <svelte:head>
@@ -12,7 +13,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto max-w-5xl px-4 py-8">
+<Page>
 	<h1 class="mb-2 text-3xl font-bold">🖥️ Terminal simulator</h1>
 	<p class="mb-4">
 		A pretend Linux terminal for practising. It runs in your browser and
@@ -56,4 +57,4 @@
 			<code>history</code> lists what you typed
 		</li>
 	</ul>
-</div>
+</Page>

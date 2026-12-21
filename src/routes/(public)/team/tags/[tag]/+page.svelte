@@ -11,7 +11,7 @@
 	<meta name="description" content="Docs pages about {data.tag.title}." />
 </svelte:head>
 
-<article class="mx-auto prose w-full p-6">
+<article class="prose w-full p-6">
 	<p class="mb-0 text-sm">
 		<a href={resolve('/(public)/team/tags')}>← All tags</a>
 	</p>

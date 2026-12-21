@@ -24,7 +24,7 @@
 	<meta name="description" content="Which docs pages need a person's attention." />
 </svelte:head>
 
-<article class="mx-auto prose w-full p-6">
+<article class="prose w-full p-6">
 	<h1 class="mb-4 text-3xl font-bold">🩺 Docs health</h1>
 	<p>Which of our {data.total} pages need a person's attention.</p>
 

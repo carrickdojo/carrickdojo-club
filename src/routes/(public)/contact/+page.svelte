@@ -17,6 +17,7 @@
 	import QuestionIcon from '@lucide/svelte/icons/circle-question-mark';
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import UserPlusIcon from '@lucide/svelte/icons/user-plus';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -51,7 +52,7 @@
 	<title>Contact us | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-4xl p-6">
+<Page>
 	<header class="mb-5 flex items-center gap-3">
 		<MailIcon class="size-8 text-accent" aria-hidden="true" />
 		<div>
@@ -263,7 +264,7 @@
 			</aside>
 		</div>
 	{/if}
-</div>
+</Page>
 
 <style>
 	/* The boxes for a chosen topic slide in gently. Not for people who asked for less movement. */

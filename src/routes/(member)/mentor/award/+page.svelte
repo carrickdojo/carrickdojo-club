@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data }: PageProps = $props();
 
@@ -19,7 +20,7 @@
 	<title>Give an award | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-3xl p-6">
+<Page>
 	<h1 class="mb-4 text-3xl font-bold">Give an award</h1>
 
 	<label for="search" class="mb-1 block font-semibold">Who is it for?</label>
@@ -50,4 +51,4 @@
 			{/each}
 		</ul>
 	{/if}
-</div>
+</Page>

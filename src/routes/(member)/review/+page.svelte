@@ -17,6 +17,7 @@
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data }: PageProps = $props();
 
@@ -50,7 +51,7 @@
 	<title>Review queue | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-5xl p-4 sm:p-6">
+<Page>
 	<header class="mb-4 flex items-center gap-3">
 		<ClipboardCheckIcon class="size-8 shrink-0 text-accent" aria-hidden="true" />
 		<div>
@@ -177,7 +178,7 @@
 			</ul>
 		</details>
 	{/if}
-</div>
+</Page>
 
 <style>
 	/* The cards rise in one after another */

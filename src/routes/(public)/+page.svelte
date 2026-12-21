@@ -52,7 +52,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto grid w-full max-w-6xl gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
+<div class="mx-auto grid w-full max-w-page gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
 	<Hero />
 
 	<Tile order={1} class="sm:col-span-2 lg:col-span-1 lg:row-span-2">

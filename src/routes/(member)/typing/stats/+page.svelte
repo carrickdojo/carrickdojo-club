@@ -15,6 +15,7 @@
 		testLabel
 	} from '#lib/typing.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -131,7 +132,7 @@
 	<title>Your typing stats | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-5xl space-y-6 p-6">
+<Page class="space-y-6">
 	<div>
 		<h1 class="mb-2 text-3xl font-bold">Your typing stats</h1>
 		<p class="text-sm">
@@ -390,7 +391,7 @@
 			</form>
 		{/if}
 	</section>
-</div>
+</Page>
 
 <!-- One tile in the row at the top: a small label, the number, and an optional unit -->
 {#snippet tile(label: string, value: string, unit?: string)}

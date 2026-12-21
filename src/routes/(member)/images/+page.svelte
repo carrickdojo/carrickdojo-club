@@ -5,6 +5,7 @@
 	import { resolve } from '$app/paths';
 	import { imageUrl, thumbUrl, type LibraryImage } from '#lib/images.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data }: PageProps = $props();
 
@@ -48,7 +49,7 @@
 	<title>Images | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-6xl space-y-5 p-6">
+<Page class="space-y-5">
 	<div>
 		<h1 class="text-3xl font-bold">Images</h1>
 		<p>
@@ -184,7 +185,7 @@
 			{/if}
 		</nav>
 	{/if}
-</div>
+</Page>
 
 <dialog
 	bind:this={dialog}

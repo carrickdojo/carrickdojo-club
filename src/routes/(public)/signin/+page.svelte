@@ -2,6 +2,7 @@
 	// The email sign-in form. `form` holds the error message and the email if the last try failed.
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 </script>
@@ -10,7 +11,7 @@
 	<title>Sign in with email | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-sm p-6">
+<Page width="narrow">
 	<h1 class="mb-4 text-3xl font-bold">Sign in with email</h1>
 
 	{#if data.reset}
@@ -58,4 +59,4 @@
 	<p class="mt-6 text-sm">
 		<a href={resolve('/(public)/forgot-password')} class="underline">Forgot your password?</a>
 	</p>
-</div>
+</Page>

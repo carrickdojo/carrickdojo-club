@@ -2,6 +2,7 @@
 	// Choose a new password. The link's token is kept in a hidden field and sent with the form.
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -17,7 +18,7 @@
 	<meta name="referrer" content="no-referrer" />
 </svelte:head>
 
-<div class="mx-auto w-full max-w-sm p-6">
+<Page width="narrow">
 	<h1 class="mb-4 text-3xl font-bold">Choose a new password</h1>
 
 	{#if unusable}
@@ -66,4 +67,4 @@
 			</button>
 		</form>
 	{/if}
-</div>
+</Page>

@@ -7,6 +7,7 @@
 	import { BELTS } from '#lib/belts.ts';
 	import { NOTE_MAX } from '#lib/submissions.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 	let entry = $derived(data.submission);
@@ -22,7 +23,7 @@
 	<title>{entry.title} | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-4xl space-y-4 p-6">
+<Page class="space-y-4">
 	<p>
 		<a href={resolve('/(member)/mentor/submissions')} class="text-accent underline">
 			Back to handed in
@@ -75,4 +76,4 @@
 			</div>
 		</form>
 	{/if}
-</div>
+</Page>

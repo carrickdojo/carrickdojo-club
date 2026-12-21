@@ -21,6 +21,7 @@
 	import { motion } from '#lib/motion.svelte.ts';
 	import { kindLabel, LICENSES, licenseInfo, TITLE_MAX } from '#lib/projects.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 	let project = $derived(data.project);
@@ -113,7 +114,7 @@
 	{/if}
 {/snippet}
 
-<div class="mx-auto w-full {compact ? 'space-y-4 p-3' : `max-w-3xl space-y-8 p-6`}">
+<Page padded={!compact} class={compact ? 'space-y-4 p-3' : 'space-y-8'}>
 	{#if !compact}
 		<p><a href={resolve('/(member)/projects')} class="underline">All projects</a></p>
 	{/if}
@@ -394,7 +395,7 @@
 			</form>
 		</section>
 	{/if}
-</div>
+</Page>
 
 {#if compact && project.access === 'owner'}
 	<!-- Share panel -->

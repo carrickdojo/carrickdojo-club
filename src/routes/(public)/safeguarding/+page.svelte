@@ -16,7 +16,7 @@
 	<meta name="description" content={config?.description} />
 </svelte:head>
 
-<article class="mx-auto prose w-full p-6">
+<article class="prose w-full p-6">
 	<h1 class="mb-4 text-3xl font-bold">{config?.title}</h1>
 	<p>{config?.description}</p>
 	{#if items.length > 0}

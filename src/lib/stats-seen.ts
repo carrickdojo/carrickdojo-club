@@ -18,3 +18,13 @@ export function claimCelebration(id: string): boolean {
 		return false;
 	}
 }
+
+// Forgets which celebrations were shown, so they can happen again (the account page's "Clear saved
+// settings" does this)
+export function forgetCelebrations(): void {
+	try {
+		localStorage.removeItem(KEY);
+	} catch {
+		// nothing to forget
+	}
+}

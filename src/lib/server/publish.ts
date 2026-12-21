@@ -5,6 +5,7 @@
 // Publish button uses.
 import { GITHUB_CONTENT_TOKEN } from '$app/env/private';
 import { error } from '@sveltejs/kit';
+import type { RoleId } from '#lib/roles.ts';
 import { buildInfo } from '#lib/build-info.ts';
 import { pageBySlug, reviews as builtReviews, type Page } from '#lib/content.ts';
 import { diffLines, type DiffLine } from '#lib/review/diff.ts';
@@ -172,8 +173,10 @@ async function work(slug: string, draft: ContentDraft | undefined): Promise<Work
 
 // Is this member the webmaster? The Publish screen and the Publish button are only for them.
 export async function isWebmaster(userId: string): Promise<boolean> {
-	return (await getRoles(userId)).includes('webmaster');
+	return rolesAreWebmaster(await getRoles(userId));
 }
+
+export const rolesAreWebmaster = (roles: RoleId[]): boolean => roles.includes('webmaster');
 
 // Stops the request with "not found" unless the member is the webmaster
 export async function requireWebmaster(userId: string): Promise<void> {

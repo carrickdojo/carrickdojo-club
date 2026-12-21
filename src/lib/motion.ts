@@ -28,7 +28,7 @@ export const MOTION_ASPECTS = [
 	{
 		id: 'screens',
 		label: 'Sliding panels',
-		help: 'Panels that slide in from the side, and small movements when you press things.'
+		help: 'Pages that slide in with a coloured bar, panels that slide in from the side, and small movements when you press things.'
 	}
 ] as const;
 

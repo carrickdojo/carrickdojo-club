@@ -12,6 +12,16 @@
 				if (theme === 'day' || theme === 'night') document.documentElement.dataset.theme = theme;
 			} catch (error) {}
 		</script>
+		<script>
+			// Was this browser signed in last time? A hint only (saved by src/lib/session.svelte.ts, never
+			// sent anywhere): it lets the sidebar and header hold their place as grey skeletons while the
+			// site is asked, so the page doesn't jump. The sidebar's own cookie says whether it was open.
+			try {
+				var root = document.documentElement;
+				if (localStorage.getItem('member-hint') === '1') root.dataset.memberHint = '';
+				if (/(^|; )sidebar_state=true/.test(document.cookie)) root.dataset.sidebarOpen = '';
+			} catch (error) {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

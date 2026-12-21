@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { avatarFile } from '#lib/avatars.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 </script>
@@ -12,7 +13,7 @@
 	<title>All avatars · CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto max-w-4xl space-y-6 p-4">
+<Page class="space-y-6">
 	<header>
 		<h1 class="text-3xl font-bold">All avatars</h1>
 		<p class="text-muted">
@@ -61,4 +62,4 @@
 			{/each}
 		</ul>
 	{/if}
-</div>
+</Page>

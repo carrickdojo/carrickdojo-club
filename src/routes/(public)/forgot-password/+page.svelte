@@ -2,6 +2,7 @@
 	// Asks for the email address, then says that a link has been sent (if there is an account).
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { form }: PageProps = $props();
 </script>
@@ -10,7 +11,7 @@
 	<title>Forgot your password? | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-sm p-6">
+<Page width="narrow">
 	<h1 class="mb-4 text-3xl font-bold">Forgot your password?</h1>
 
 	{#if form?.sent}
@@ -48,4 +49,4 @@
 	<p class="mt-6 text-sm">
 		<a href={resolve('/(public)/signin')} class="underline">Back to sign in</a>
 	</p>
-</div>
+</Page>

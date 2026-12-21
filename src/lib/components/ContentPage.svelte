@@ -36,7 +36,7 @@
 	{/if}
 </svelte:head>
 
-<article class="mx-auto prose w-full p-6">
+<article class="prose w-full p-6">
 	<h1 class="mb-4 text-3xl font-bold">{page.title}</h1>
 	<ContentBadges doc={page} />
 	{#if image}
@@ -45,7 +45,7 @@
 	{@render children()}
 </article>
 
-<footer class="mx-auto w-full max-w-prose border-t border-muted/30 p-6 text-sm text-muted">
+<footer class="w-full max-w-prose border-t border-muted/30 p-6 text-sm text-muted">
 	<p class="flex flex-wrap gap-x-4 gap-y-1">
 		{#if page.created}
 			<span>Written <time datetime={page.created}>{day(page.created)}</time></span>

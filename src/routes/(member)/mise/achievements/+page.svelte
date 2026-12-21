@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import AchievementList from '#lib/components/AchievementList.svelte';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data }: PageProps = $props();
 </script>
@@ -11,10 +12,10 @@
 	<title>Achievements | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-3xl p-6">
+<Page>
 	<h1 class="mb-2 text-3xl font-bold">Achievements</h1>
 	<AchievementList unlocked={data.achievements} showLocked />
 	<p class="mt-6 text-sm">
 		<a href={resolve('/(member)/mise')} class="underline">Back to your profile</a>
 	</p>
-</div>
+</Page>

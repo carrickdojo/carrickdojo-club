@@ -6,6 +6,7 @@
 	import ProjectThumb from '#lib/components/ProjectThumb.svelte';
 	import { kindLabel } from '#lib/projects.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data }: PageProps = $props();
 </script>
@@ -14,7 +15,7 @@
 	<title>Present | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-5xl space-y-6 p-6">
+<Page class="space-y-6">
 	<h1 class="text-3xl font-bold">Present</h1>
 	<p>
 		Projects waiting to be shown on the big screen, oldest first. Test each one before the room sees
@@ -44,4 +45,4 @@
 			{/each}
 		</ol>
 	{/if}
-</div>
+</Page>

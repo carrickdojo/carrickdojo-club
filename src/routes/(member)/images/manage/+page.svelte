@@ -7,6 +7,7 @@
 	import { thumbUrl } from '#lib/images.ts';
 	import { shrinkImage } from '#lib/shrink-image.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -59,7 +60,7 @@
 
 <svelte:window onpaste={paste} />
 
-<div class="mx-auto w-full max-w-5xl space-y-8 p-6">
+<Page class="space-y-8">
 	<div>
 		<h1 class="text-3xl font-bold">Manage pictures</h1>
 		<p>
@@ -362,4 +363,4 @@
 			</ul>
 		{/if}
 	</section>
-</div>
+</Page>

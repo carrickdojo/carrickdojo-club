@@ -7,6 +7,7 @@
 	import { BELTS } from '#lib/belts.ts';
 	import { kindLabel } from '#lib/projects.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data }: PageProps = $props();
 </script>
@@ -15,7 +16,7 @@
 	<title>Handed in | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-5xl space-y-6 p-6">
+<Page class="space-y-6">
 	<h1 class="text-3xl font-bold">Handed in</h1>
 	<p>
 		Projects members handed in for an achievement or a belt. Presentations are on the
@@ -53,4 +54,4 @@
 			{/each}
 		</ul>
 	{/if}
-</div>
+</Page>

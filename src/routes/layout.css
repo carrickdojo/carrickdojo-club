@@ -12,10 +12,29 @@
 
 /* Day theme (default). Tailwind turns these into bg-bg, text-fg, text-accent etc. */
 @theme {
+	/* The widest a page, the header and the footer get (`max-w-page`, see Page.svelte) */
+	--container-page: 1800px;
 	--color-bg: #faf8f3;
 	--color-fg: #1c1917;
 	--color-muted: #57534e;
 	--color-accent: #c2410c;
+	/* The sidebar's and header's category colours (Me, Make, Learn, Sessions, Mentor, Club and Recent):
+	   `cat-<name>` is a fill (with black on top), `cat-<name>-text` a colour for words and icons, which
+	   changes with the night theme. They are tokens, not fixed Tailwind colours, so a theme can change them. */
+	--color-cat-me: #a78bfa;
+	--color-cat-make: #4ade80;
+	--color-cat-learn: #38bdf8;
+	--color-cat-sessions: #fb923c;
+	--color-cat-mentor: #f87171;
+	--color-cat-club: #2dd4bf;
+	--color-cat-recent: #a8a29e;
+	--color-cat-me-text: #6d28d9;
+	--color-cat-make-text: #15803d;
+	--color-cat-learn-text: #0369a1;
+	--color-cat-sessions-text: #c2410c;
+	--color-cat-mentor-text: #b91c1c;
+	--color-cat-club-text: #0f766e;
+	--color-cat-recent-text: #44403c;
 	--font-sans: 'Montserrat Variable', sans-serif;
 	--font-heading: 'Geist Mono Variable', monospace;
 	--color-sidebar-ring: var(--sidebar-ring);
@@ -62,6 +81,13 @@
 	--color-fg: #f5f5f4;
 	--color-muted: #a8a29e;
 	--color-accent: #fb923c;
+	--color-cat-me-text: #c4b5fd;
+	--color-cat-make-text: #86efac;
+	--color-cat-learn-text: #7dd3fc;
+	--color-cat-sessions-text: #fdba74;
+	--color-cat-mentor-text: #fca5a5;
+	--color-cat-club-text: #5eead4;
+	--color-cat-recent-text: #d6d3d1;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -70,6 +96,13 @@
 		--color-fg: #f5f5f4;
 		--color-muted: #a8a29e;
 		--color-accent: #fb923c;
+		--color-cat-me-text: #c4b5fd;
+		--color-cat-make-text: #86efac;
+		--color-cat-learn-text: #7dd3fc;
+		--color-cat-sessions-text: #fdba74;
+		--color-cat-mentor-text: #fca5a5;
+		--color-cat-club-text: #5eead4;
+		--color-cat-recent-text: #d6d3d1;
 	}
 }
 
@@ -206,5 +239,81 @@ body {
 	}
 	html {
 		@apply font-sans;
+	}
+}
+
+/* Page transitions (see ScrollMain.svelte): only the page box slides, the rest of the window stays
+   still. The box is named so the browser snapshots it on its own. */
+#content {
+	view-transition-name: page;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+}
+::view-transition-old(page) {
+	animation: page-out 160ms ease-in both;
+}
+::view-transition-new(page) {
+	animation: page-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes page-out {
+	to {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+}
+/* The thin bar in the colour of the place you are going to */
+.page-sweep {
+	transform-origin: left;
+	animation: page-sweep 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes page-sweep {
+	from {
+		transform: scaleX(0);
+		opacity: 1;
+	}
+	70% {
+		transform: scaleX(1);
+		opacity: 1;
+	}
+	to {
+		transform: scaleX(1);
+		opacity: 0;
+	}
+}
+
+/* Skeletons that hold the place of the sidebar and the account link while the site is asked who is
+   signed in (see src/lib/session.svelte.ts). They only show when this browser was signed in last
+   time (the hint set by a line in src/app.html), so a visitor never sees them. */
+.member-rail,
+.member-bar,
+.member-chip {
+	display: none;
+}
+html[data-member-hint] .member-chip {
+	display: block;
+}
+html[data-member-hint] .member-bar {
+	display: flex;
+}
+html[data-member-hint] .member-rail {
+	width: 3rem;
+}
+html[data-member-hint][data-sidebar-open] .member-rail {
+	width: 16rem;
+}
+@media (min-width: 48rem) {
+	html[data-member-hint] .member-rail {
+		display: flex;
+	}
+	html[data-member-hint] .member-bar {
+		display: none;
 	}
 }

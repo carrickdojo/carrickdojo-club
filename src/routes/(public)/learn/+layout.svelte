@@ -18,7 +18,7 @@
 	const crumb = "before:mr-2 before:content-['/']";
 </script>
 
-<div class="mx-auto flex w-full max-w-6xl flex-1 flex-col md:flex-row">
+<div class="mx-auto flex w-full max-w-page flex-1 flex-col md:flex-row">
 	<aside class="border-b border-muted/30 p-6 md:w-60 md:shrink-0 md:border-r md:border-b-0">
 		<nav aria-label="Learn">
 			{#each learnNav as s (s.slug)}

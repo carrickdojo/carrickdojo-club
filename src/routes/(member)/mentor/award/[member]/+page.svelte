@@ -5,6 +5,7 @@
 	import Avatar from '#lib/components/Avatar.svelte';
 	import BeltShelf from '#lib/components/BeltShelf.svelte';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -24,7 +25,7 @@
 	<title>Give an award to {data.member.nickname} | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-3xl p-6">
+<Page>
 	<div class="mb-6 flex items-center gap-4">
 		<Avatar avatar={data.member.avatar} class="size-20" />
 		<h1 class="text-3xl font-bold">{data.member.nickname}</h1>
@@ -80,4 +81,4 @@
 	<p class="mt-8 text-sm">
 		<a href={resolve('/(member)/mentor/award')} class="underline">Choose someone else</a>
 	</p>
-</div>
+</Page>

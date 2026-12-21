@@ -4,18 +4,34 @@
 	// button when it has an `onclick`. The name is also the accessible label, because the icon
 	// alone says nothing to a screen reader.
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+	import { COLOURS, type ColourId } from '#lib/nav.ts';
 	import type { Snippet } from 'svelte';
 
 	let {
 		label,
 		href,
 		onclick,
+		colour = 'recent',
+		round = true,
 		children
-	}: { label: string; href?: string; onclick?: () => void; children: Snippet } = $props();
+	}: {
+		label: string;
+		href?: string;
+		onclick?: () => void;
+		// The category colour of the round button (see COLOURS in nav.ts)
+		colour?: ColourId;
+		// False for a button that holds more than an icon (such as the build number)
+		round?: boolean;
+		children: Snippet;
+	} = $props();
 
-	// Shared by links and buttons
-	const look =
-		'flex flex-col items-center rounded-md p-1.5 text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent';
+	// Shared by links and buttons: a round coloured button (like the sidebar's), or for the build
+	// number a plain one
+	const look = $derived(
+		round
+			? `flex size-8 items-center justify-center rounded-full ${COLOURS[colour].dot} transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:scale-100`
+			: 'flex flex-col items-center rounded-md p-1.5 text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent'
+	);
 </script>
 
 <Tooltip.Root>

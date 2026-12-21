@@ -11,7 +11,7 @@
 	<meta name="description" content="Find docs pages by topic." />
 </svelte:head>
 
-<article class="mx-auto prose w-full p-6">
+<article class="prose w-full p-6">
 	<h1 class="mb-4 text-3xl font-bold">🏷️ Tags</h1>
 	<p>Sections group pages by where they belong. Tags group them by topic, across sections.</p>
 	<ul>

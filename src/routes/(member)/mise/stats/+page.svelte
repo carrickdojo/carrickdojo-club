@@ -14,6 +14,7 @@
 	import { closest } from '#lib/stats.ts';
 	import { styleOf } from '#lib/stats-style.ts';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data }: PageProps = $props();
 	const stats = $derived(data.stats);
@@ -35,7 +36,7 @@
 	<title>My stats | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-4xl space-y-10 p-6">
+<Page class="space-y-10">
 	<header>
 		<h1 class="text-4xl font-bold">My stats</h1>
 		<p class="mt-2 text-2xl font-semibold">
@@ -169,4 +170,4 @@
 			</a>. The outcome wording is ours; the numbers are the specification's.
 		</p>
 	</footer>
-</div>
+</Page>

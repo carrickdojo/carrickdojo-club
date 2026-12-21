@@ -39,17 +39,24 @@ export function checkProfileText(nickname: string, bio: string): string | null {
 // the nickname. "on conflict do nothing" keeps this safe if two requests arrive together.
 export async function getProfile(user: { id: string; name: string }): Promise<Profile> {
 	const pool = getPool();
-	await pool.query(
-		'insert into profile (user_id, nickname) values ($1, $2) on conflict (user_id) do nothing',
-		[user.id, user.name.trim().slice(0, NICKNAME_MAX) || 'Ninja']
-	);
-	const { rows } = await pool.query<{
-		nickname: string;
-		bio: string;
-		avatar: unknown;
-		motion: unknown;
-		sound: unknown;
-	}>('select nickname, bio, avatar, motion, sound from profile where user_id = $1', [user.id]);
+	const read = () =>
+		pool.query<{
+			nickname: string;
+			bio: string;
+			avatar: unknown;
+			motion: unknown;
+			sound: unknown;
+		}>('select nickname, bio, avatar, motion, sound from profile where user_id = $1', [user.id]);
+	// Read first: the profile exists for everyone but a brand new member, so this is one query, not a
+	// write and a read on every page load
+	let { rows } = await read();
+	if (rows.length === 0) {
+		await pool.query(
+			'insert into profile (user_id, nickname) values ($1, $2) on conflict (user_id) do nothing',
+			[user.id, user.name.trim().slice(0, NICKNAME_MAX) || 'Ninja']
+		);
+		({ rows } = await read());
+	}
 	// A new profile has an empty avatar in the database, so we fill it in with the default parts
 	return {
 		...rows[0],

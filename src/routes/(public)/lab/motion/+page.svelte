@@ -5,6 +5,7 @@
 	import { onMount } from 'svelte';
 	import { loadMotion, loadMotionMini, SPRING } from '#lib/animate.ts';
 	import { motion } from '#lib/motion.svelte.ts';
+	import Page from '#lib/components/Page.svelte';
 
 	onMount(() => motion.init());
 
@@ -71,7 +72,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<div class="mx-auto max-w-3xl space-y-8 px-4 py-8">
+<Page class="space-y-8">
 	<div>
 		<h1 class="mb-2 text-3xl font-bold">🧪 Motion test</h1>
 		<p>
@@ -125,4 +126,4 @@
 			</button>
 		</div>
 	</section>
-</div>
+</Page>

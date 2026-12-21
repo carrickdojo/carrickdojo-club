@@ -25,12 +25,13 @@ Nothing about visitors who don't make an account. With accounts switched on, the
 
 ## Cache rules
 
-`src/hooks.server.ts` sends `Cache-Control: private, no-store` for any signed-in request, for the account pages (everything in `(member)`, sign-in, forgot-password, reset-password and `/api/session`) and for `/api/auth`. This stops a browser or proxy keeping one person's page and showing it to another.
+`src/hooks.server.ts` sends `Cache-Control: private, no-store` for any signed-in request, for the account pages (everything in `(member)`, sign-in, forgot-password, reset-password `/api/session`) and for `/api/auth`. This stops a browser or proxy keeping one person's page and showing it to another.
 
 ## Privacy rules
 
-- `/api/session` gives the header the signed-in member's nickname and avatar, and nothing else (no real name, no email). It needs the sign-in cookie and is never cached.
+- `/api/session` gives the header and sidebar the signed-in member's nickname, avatar, belt, settings and what the sidebar shows (which entries, open or closed, any waiting deletion), and nothing else (no real name, no email). It needs the sign-in cookie and is never cached.
 - Deleting an account is a request that waits 28 days, kept in the `account_deletion` table (who and when, nothing else). After that the account and its profile, projects (and the shares of them), roles, belts, achievements and sign-ins are deleted by script. **Clear saved settings** on the account page forgets the theme and sidebar choices in the browser.
+- The browser keeps one small note in `localStorage`, `member-hint` (`1` when it was signed in last time). It is never sent to the site; it only lets the page hold the sidebar's place while the site is asked, so nothing jumps. It is removed when the site says nobody is signed in.
 - The sidebar remembers whether it is open in a small cookie called `sidebar_state`. It holds only `true` or `false`, lasts 7 days, and is set only when a signed-in member opens or closes the sidebar.
 - The theme button remembers day or night in the browser's own storage, under the name `theme`. It holds only `day` or `night`, stays on that browser, and is never sent to the site.
 - The site never logs a name, email address, password or sign-in cookie. Error logs say only that something failed.

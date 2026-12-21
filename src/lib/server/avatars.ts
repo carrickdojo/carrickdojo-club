@@ -17,6 +17,7 @@ import { encodeGif } from '#lib/server/gif.ts';
 import { encodePng } from '#lib/server/png.ts';
 import { createProject } from '#lib/server/projects.ts';
 import { error } from '@sveltejs/kit';
+import type { RoleId } from '#lib/roles.ts';
 import { getRoles } from '#lib/server/roles.ts';
 import type { PixelData } from '#lib/pixel.ts';
 
@@ -195,9 +196,11 @@ export async function avatarGif(viewerId: string, id: string): Promise<Buffer | 
 
 // Is this member a Champion or Safeguarding Officer?
 export async function isStaff(userId: string): Promise<boolean> {
-	const roles = await getRoles(userId);
-	return roles.includes('champion') || roles.includes('safeguarding-officer');
+	return rolesAreStaff(await getRoles(userId));
 }
+
+export const rolesAreStaff = (roles: RoleId[]): boolean =>
+	roles.includes('champion') || roles.includes('safeguarding-officer');
 
 // Stops the request with "not found" unless the member is staff. The staff pages and actions all call
 // this, because an action runs on its own, not only after the layout.

@@ -3,6 +3,7 @@
 	// src/content/achievements.json and nothing else, so it has no server code and costs nothing.
 	import { resolve } from '$app/paths';
 	import AchievementList from '#lib/components/AchievementList.svelte';
+	import Page from '#lib/components/Page.svelte';
 </script>
 
 <svelte:head>
@@ -13,7 +14,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto max-w-3xl px-4 py-8">
+<Page>
 	<h1 class="mb-2 text-3xl font-bold">🏅 Achievements</h1>
 	<p class="mb-4">
 		Ninjas earn these for coding, making things, helping others and more. Members collect them on
@@ -23,4 +24,4 @@
 	<p class="mt-6">
 		<a href={resolve('/(public)/register')} class="underline">See what to expect when you join</a>
 	</p>
-</div>
+</Page>

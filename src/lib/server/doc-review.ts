@@ -64,7 +64,11 @@ export async function canReview(userId: string, page: Page): Promise<boolean> {
 // Can this member open the review pages at all? This decides who sees the Review entry in the
 // sidebar. The webmaster can, to publish pages, but can only review a page if a reviewer role allows it.
 export async function canReviewAny(userId: string): Promise<boolean> {
-	const roles = await getRoles(userId);
+	return rolesCanReview(await getRoles(userId));
+}
+
+// The same question for someone whose roles are already known
+export function rolesCanReview(roles: RoleId[]): boolean {
 	return (
 		roles.includes('webmaster') ||
 		roles.includes('safeguarding-officer') ||

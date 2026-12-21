@@ -7,6 +7,7 @@
 	import BeltShelf from '#lib/components/BeltShelf.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -19,7 +20,7 @@
 	<title>Your profile | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto grid w-full max-w-3xl gap-6 p-6 md:grid-cols-[14rem_1fr]">
+<Page class="grid gap-6 md:grid-cols-[14rem_1fr]">
 	<aside class="space-y-3 text-center md:text-left">
 		<Avatar avatar={data.profile.avatar} class="mx-auto size-28 md:mx-0" />
 		<p class="text-2xl font-bold">{data.profile.nickname}</p>
@@ -91,4 +92,4 @@
 			</a>
 		</p>
 	</section>
-</div>
+</Page>

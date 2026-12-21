@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import TypingPractice from '#lib/components/TypingPractice.svelte';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { form }: PageProps = $props();
 </script>
@@ -11,10 +12,10 @@
 	<title>Typing | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-4xl p-6">
+<Page>
 	<h1 class="mb-2 text-3xl font-bold">Typing</h1>
 	<p class="mb-4 text-sm">
 		<a href={resolve('/(member)/typing/stats')} class="underline">Your typing stats</a>
 	</p>
 	<TypingPractice {form} />
-</div>
+</Page>

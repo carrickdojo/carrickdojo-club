@@ -6,6 +6,7 @@
 	import { mascot } from '#lib/mascot/mascot.svelte.ts';
 	import { motion } from '#lib/motion.svelte.ts';
 	import { KINDS, type ActKind } from '#lib/mascot/types.ts';
+	import Page from '#lib/components/Page.svelte';
 
 	// Said in plain words, in the order they happen
 	const kinds: Record<ActKind, { title: string; text: string }> = {
@@ -28,7 +29,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-4xl p-6">
+<Page>
 	<h1 class="font-heading text-3xl font-bold">Sionna the robot</h1>
 	<p class="mt-3 max-w-prose text-lg">
 		Sionna (SHIN-uh) is named after the river Shannon. She runs along the bottom of every page,
@@ -85,4 +86,4 @@
 			</ul>
 		</section>
 	{/each}
-</div>
+</Page>

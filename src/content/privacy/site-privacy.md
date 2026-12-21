@@ -29,6 +29,7 @@ The form at `/contact` sends an email to us. It asks for a first name (you can l
 - A sign-in cookie, only while you are signed in.
 - A small cookie called `sidebar_state`, which remembers whether the sidebar is open.
 - Your choice of day or night theme, kept in your browser's own storage under the name `theme`.
+- While you are signed in, a few notes in your browser's own storage that never leave your device: `member-hint` (so the page can hold the menu's place while it loads), `nav:recent` (the places you visited lately, shown in the sidebar) and `stats:celebrated` (which celebrations you have already seen).
 
 None of these are used to track you.
 

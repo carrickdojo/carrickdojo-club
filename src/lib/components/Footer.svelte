@@ -14,6 +14,7 @@
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import { buildInfo } from '#lib/build-info.ts';
 	import FooterButton from '#lib/components/FooterButton.svelte';
+	import RainbowStrip from '#lib/components/RainbowStrip.svelte';
 	import FullscreenToggle from '#lib/components/FullscreenToggle.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { mascot } from '#lib/mascot/mascot.svelte.ts';
@@ -31,33 +32,36 @@
 			: `https://github.com/carrickdojo/carrickdojo-club/commit/${buildInfo.commitFull}`;
 </script>
 
-<footer class="shrink-0 border-t border-muted/30 bg-bg text-sm print:hidden">
+<footer class="shrink-0 bg-bg text-sm print:hidden">
+	<RainbowStrip />
 	<Tooltip.Provider delayDuration={0}>
-		<div class="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-1.5">
+		<div class="mx-auto grid max-w-page grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-1.5">
 			<nav aria-label="About this site" class="flex items-center gap-1">
 				{#if privacy}
-					<FooterButton label="Privacy" href={resolve('/(public)/privacy')}>
+					<FooterButton label="Privacy" colour="club" href={resolve('/(public)/privacy')}>
 						<ShieldCheckIcon class="size-5" />
 					</FooterButton>
 				{/if}
 				<FooterButton
 					label="Team docs"
+					colour="club"
 					href={resolve('/(public)/team/[...slug]', { slug: 'start-here/welcome' })}
 				>
 					<BookOpenIcon class="size-5" />
 				</FooterButton>
 				<FooterButton
 					label="Site information"
+					colour="club"
 					href={resolve('/(public)/team/[...slug]', { slug: 'reference/site-information' })}
 				>
 					<InfoIcon class="size-5" />
 				</FooterButton>
 				{#if about}
-					<FooterButton label="About" href={resolve('/(public)/about')}>
+					<FooterButton label="About" colour="club" href={resolve('/(public)/about')}>
 						<UsersIcon class="size-5" />
 					</FooterButton>
 				{/if}
-				<FooterButton label="Contact us" href={resolve('/(public)/contact')}>
+				<FooterButton label="Contact us" colour="club" href={resolve('/(public)/contact')}>
 					<MailIcon class="size-5" />
 				</FooterButton>
 			</nav>
@@ -78,7 +82,7 @@
 				<FullscreenToggle />
 				<ThemeToggle />
 				{#if commitUrl}
-					<FooterButton label="Build {buildInfo.commit} on GitHub" href={commitUrl}>
+					<FooterButton label="Build {buildInfo.commit} on GitHub" href={commitUrl} round={false}>
 						<span class="font-mono text-[0.65rem] leading-none">{buildInfo.commit}</span>
 						<GitCommitIcon class="size-5" />
 					</FooterButton>

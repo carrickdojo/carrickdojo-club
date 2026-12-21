@@ -10,6 +10,7 @@
 	import CircleXIcon from '@lucide/svelte/icons/circle-x';
 	import SendIcon from '@lucide/svelte/icons/send';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -44,7 +45,7 @@
 	<title>Publish | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-5xl space-y-8 p-4 sm:p-6">
+<Page class="space-y-8">
 	<header class="flex items-center gap-3">
 		<SendIcon class="size-8 shrink-0 text-accent" aria-hidden="true" />
 		<div>
@@ -271,4 +272,4 @@
 			</table>
 		</div>
 	</section>
-</div>
+</Page>

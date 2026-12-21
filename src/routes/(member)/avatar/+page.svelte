@@ -13,6 +13,7 @@
 	} from '#lib/avatar.ts';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import type { PageProps } from './$types';
+	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -44,7 +45,7 @@
 	<title>Your avatar | CarrickDojo Club</title>
 </svelte:head>
 
-<div class="mx-auto w-full max-w-4xl space-y-10 p-6">
+<Page class="space-y-10">
 	<header class="flex items-center gap-5">
 		<Avatar avatar={current} class="size-28" />
 		<div>
@@ -181,4 +182,4 @@
 			</div>
 		</form>
 	</section>
-</div>
+</Page>

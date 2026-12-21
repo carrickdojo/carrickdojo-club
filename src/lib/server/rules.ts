@@ -31,6 +31,12 @@ export function getRules(): Promise<Rules> {
 // Can this member give out awards? Pass a kind to ask about just belts or just achievements.
 export async function canAward(userId: string, kind?: AwardKind): Promise<boolean> {
 	const [rules, roles] = await Promise.all([getRules(), getRoles(userId)]);
+	return rolesCanAward(rules, roles, kind);
+}
+
+// The same question for someone whose roles are already known (so the sidebar asks the database
+// for roles once, not once for every entry)
+export function rolesCanAward(rules: Rules, roles: RoleId[], kind?: AwardKind): boolean {
 	const allowed =
 		kind === 'belt'
 			? rules.awardBelts
@@ -43,9 +49,10 @@ export async function canAward(userId: string, kind?: AwardKind): Promise<boolea
 // Can this member look after the picture library (add, edit and remove pictures, and manage its
 // groups)? Only Image curators. Mentors and technical mentors need the role too. Members never upload.
 export async function canManageImages(userId: string): Promise<boolean> {
-	const roles = await getRoles(userId);
-	return roles.includes('image-curator');
+	return rolesCanManageImages(await getRoles(userId));
 }
+
+export const rolesCanManageImages = (roles: RoleId[]): boolean => roles.includes('image-curator');
 
 // Stops the request with "not found" unless the member may manage the picture library
 export async function requireImageManager(
