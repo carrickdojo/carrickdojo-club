@@ -24,7 +24,7 @@
 				<li>
 					<a href={resolve('/(public)/team/[...slug]', { slug: doc.name })}>{doc.title}</a>
 					{#if doc.description}
-						<span class="text-muted">· {doc.description}</span>
+						<span class="text-muted-foreground">· {doc.description}</span>
 					{/if}
 				</li>
 			{/each}

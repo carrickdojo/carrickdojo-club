@@ -38,7 +38,7 @@
 	// computer for less.
 	const baseClass =
 		'group relative flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors duration-200 ' +
-		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ' +
+		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
 		'aria-[current=page]:font-semibold ' +
 		'after:absolute after:inset-x-2 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 ' +
 		'after:rounded-full after:transition-transform after:duration-300 ' +
@@ -77,7 +77,7 @@
 	const slideIn = () => ({ y: -6, duration: prefersReducedMotion.current ? 0 : 250 });
 </script>
 
-<header class="shrink-0 border-b border-muted/30 bg-bg">
+<header class="shrink-0 border-b border-muted-foreground/30 bg-background">
 	<nav aria-label="Main" class="mx-auto flex max-w-page flex-wrap items-center gap-x-6 gap-y-2 p-4">
 		<a href={resolve('/(public)')} class="group mr-auto flex items-center gap-2 font-bold">
 			<img
@@ -157,7 +157,7 @@
 				{#if signedIn === 'unknown'}
 					<!-- Holds the place of the account link for a browser that was signed in last time -->
 					<Skeleton
-						class="member-chip h-9 w-36 rounded-md bg-fg/10 motion-reduce:animate-none"
+						class="member-chip h-9 w-36 rounded-md bg-foreground/10 motion-reduce:animate-none"
 						aria-hidden="true"
 					/>
 				{/if}
@@ -186,14 +186,14 @@
 							     achievement is waiting to be revealed -->
 							<span class="relative">
 								<span
-									class="block rounded-md p-0.5 ring-1 ring-fg/20"
+									class="block rounded-md p-0.5 ring-1 ring-foreground/20"
 									style:background-color={beltHex}
 								>
 									<Avatar avatar={me.avatar} class="size-7" />
 								</span>
 								{#if news}
 									<span
-										class="absolute -top-1 -right-1 size-3 rounded-full bg-cat-me ring-2 ring-bg"
+										class="absolute -top-1 -right-1 size-3 rounded-full bg-cat-me ring-2 ring-background"
 										aria-hidden="true"
 									></span>
 									<span class="sr-only">A new achievement is waiting</span>

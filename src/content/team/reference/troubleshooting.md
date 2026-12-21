@@ -16,6 +16,14 @@ updated: '2026-12-20'
 revisions: 26
 ---
 
+## Signing in says "not working right now", and the terminal says `Account check failed:`
+
+The site could not reach the Neon database. The terminal line now ends with the error codes. `ENETUNREACH` on an address with colons is only your laptop having no IPv6, and is harmless. `ETIMEDOUT` means a connection took too long: Neon may be waking from idle (the first request after a quiet spell can take a few seconds), or the network is slow. The site waits up to 3 seconds for each database address (`src/lib/server/db.ts`), so try again once. To test the database from your laptop, run `node --env-file=.env.local -e "..."` with a small `pg` client and time it. The live site can work while your laptop cannot.
+
+## The terminal shows many 404s for `node_modules/.pnpm/@sveltejs+kit@...`
+
+Vite or the browser kept an old cache after a package upgrade. Stop `pnpm run dev`, run `rm -rf node_modules/.vite .svelte-kit` in the project folder, start it again and press Ctrl+Shift+R in the browser.
+
 ## `Module '"$app/env/private"' has no exported member 'X'`
 
 The types for `$app/env/private` are generated from `src/env.ts`. After adding or changing a variable there, run `pnpm exec svelte-kit sync` in the project folder, or restart `pnpm run dev`.

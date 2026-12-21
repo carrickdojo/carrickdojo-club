@@ -9,7 +9,7 @@
 	// The token that counts: the one the last try sent back, or the one in the address
 	let token = $derived(form?.token ?? data.token);
 	let unusable = $derived(data.invalid || !token);
-	const fieldClass = 'w-full rounded border border-muted/50 bg-bg px-3 py-2';
+	const fieldClass = 'w-full rounded border border-muted-foreground/50 bg-background px-3 py-2';
 </script>
 
 <svelte:head>
@@ -57,11 +57,11 @@
 				/>
 			</div>
 			{#if form?.error}
-				<p role="alert" class="text-sm font-semibold text-accent">{form.error}</p>
+				<p role="alert" class="text-sm font-semibold text-primary">{form.error}</p>
 			{/if}
 			<button
 				type="submit"
-				class="rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90"
+				class="rounded bg-primary px-5 py-2 font-semibold text-primary-foreground hover:opacity-90"
 			>
 				Change my password
 			</button>

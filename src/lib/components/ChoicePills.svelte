@@ -23,11 +23,11 @@
 
 <fieldset class="space-y-1">
 	<legend class="font-semibold">{label}</legend>
-	{#if help}<p class="text-sm text-muted">{help}</p>{/if}
+	{#if help}<p class="text-sm text-muted-foreground">{help}</p>{/if}
 	<div class="flex flex-wrap gap-2 pt-1">
 		{#each options as option (option.id)}
 			<label
-				class="cursor-pointer rounded-full border-2 border-muted/40 bg-bg px-4 py-1.5 text-sm font-semibold transition-transform hover:scale-105 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:scale-100 {COLOURS[
+				class="cursor-pointer rounded-full border-2 border-muted-foreground/40 bg-background px-4 py-1.5 text-sm font-semibold transition-transform hover:scale-105 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:scale-100 {COLOURS[
 					colour
 				].pill}"
 			>

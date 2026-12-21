@@ -35,10 +35,11 @@
 		{ key: 'face', title: 'Face', options: FACES }
 	] as const;
 
-	const buttonClass = 'rounded bg-accent px-4 py-2 font-semibold text-bg hover:opacity-90';
+	const buttonClass =
+		'rounded bg-primary px-4 py-2 font-semibold text-primary-foreground hover:opacity-90';
 	const quietButtonClass =
-		'rounded border border-muted/50 px-4 py-2 font-semibold hover:border-accent';
-	const inputClass = 'rounded border border-muted/50 bg-bg px-3 py-2';
+		'rounded border border-muted-foreground/50 px-4 py-2 font-semibold hover:border-primary';
+	const inputClass = 'rounded border border-muted-foreground/50 bg-background px-3 py-2';
 </script>
 
 <svelte:head>
@@ -50,7 +51,7 @@
 		<Avatar avatar={current} class="size-28" />
 		<div>
 			<h1 class="text-3xl font-bold">Your avatar</h1>
-			<p class="text-muted">
+			<p class="text-muted-foreground">
 				{current.pixelId ? 'You are using a pixel art avatar.' : 'You are using a classic avatar.'}
 				Other members see it next to your nickname.
 			</p>
@@ -58,15 +59,17 @@
 	</header>
 
 	{#if form?.avatarError}
-		<p role="alert" class="font-semibold text-red-600">{form.avatarError}</p>
+		<p role="alert" class="font-semibold text-destructive">{form.avatarError}</p>
 	{/if}
 
 	<section class="space-y-4" aria-labelledby="pixel-title">
 		<h2 id="pixel-title" class="text-2xl font-bold">
 			Pixel art avatars
-			<span class="text-base font-normal text-muted">{data.avatars.length} of {data.max}</span>
+			<span class="text-base font-normal text-muted-foreground">
+				{data.avatars.length} of {data.max}
+			</span>
 		</h2>
-		<p class="text-sm text-muted">
+		<p class="text-sm text-muted-foreground">
 			Draw your own in the pixel art tool, then press <strong>Save as avatar</strong>. A saved
 			avatar can't be changed: to change one, open a copy, draw, and save it as a new one.
 		</p>
@@ -87,16 +90,20 @@
 			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each data.avatars as item (item.id)}
 					{@const using = current.pixelId === item.id}
-					<li class="space-y-3 rounded border p-4 {using ? 'border-accent' : 'border-muted/30'}">
+					<li
+						class="space-y-3 rounded border p-4 {using
+							? 'border-primary'
+							: 'border-muted-foreground/30'}"
+					>
 						<div class="flex items-center gap-3">
 							<Avatar avatar={{ ...current, pixelId: item.id }} class="size-20" />
 							<div class="min-w-0">
 								<p class="truncate font-bold">{item.title}</p>
-								<p class="text-sm text-muted">
+								<p class="text-sm text-muted-foreground">
 									{item.size} × {item.size}{item.frames > 1 ? ` · ${item.frames} frames` : ''}
 								</p>
 								{#if using}
-									<p class="text-sm font-semibold text-accent">In use</p>
+									<p class="text-sm font-semibold text-primary">In use</p>
 								{/if}
 							</div>
 						</div>
@@ -154,7 +161,7 @@
 					<div class="flex flex-wrap gap-2">
 						{#each group.options as option (option.id)}
 							<label
-								class="cursor-pointer rounded border border-muted/50 px-3 py-1 text-sm has-checked:border-accent has-checked:bg-accent has-checked:text-bg has-focus-visible:outline-2"
+								class="cursor-pointer rounded border border-muted-foreground/50 px-3 py-1 text-sm has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2"
 							>
 								<input
 									type="radio"

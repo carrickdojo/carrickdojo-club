@@ -48,20 +48,33 @@
 			]?.wpm} words per minute.
 		</title>
 		{#each rules as value (value)}
-			<line x1={LEFT} x2={W - RIGHT} y1={y(value)} y2={y(value)} class="stroke-muted/30" />
-			<text x={LEFT - 6} y={y(value) + 4} text-anchor="end" class="fill-muted text-[11px]">
+			<line
+				x1={LEFT}
+				x2={W - RIGHT}
+				y1={y(value)}
+				y2={y(value)}
+				class="stroke-muted-foreground/30"
+			/>
+			<text
+				x={LEFT - 6}
+				y={y(value) + 4}
+				text-anchor="end"
+				class="fill-muted-foreground text-[11px]"
+			>
 				{Math.round(value)}
 			</text>
 		{/each}
 		{#each labelled as i (i)}
-			<text x={x(i)} y={H - 8} text-anchor="middle" class="fill-muted text-[11px]">{i + 1}</text>
+			<text x={x(i)} y={H - 8} text-anchor="middle" class="fill-muted-foreground text-[11px]">
+				{i + 1}
+			</text>
 		{/each}
-		<path d={line} fill="none" stroke-width="3" class="stroke-accent" />
+		<path d={line} fill="none" stroke-width="3" class="stroke-primary" />
 		{#each points as point, i (i)}
-			<circle cx={x(i)} cy={y(point.wpm)} r="3.5" class="fill-accent" />
+			<circle cx={x(i)} cy={y(point.wpm)} r="3.5" class="fill-primary" />
 		{/each}
 	</svg>
-	<p class="mt-1 text-center text-xs text-muted" aria-hidden="true">
+	<p class="mt-1 text-center text-xs text-muted-foreground" aria-hidden="true">
 		Each dot is a saved session, oldest on the left.
 	</p>
 

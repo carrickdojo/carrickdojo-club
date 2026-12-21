@@ -110,7 +110,7 @@
 	);
 </script>
 
-<p class="mb-2 text-sm text-muted">
+<p class="mb-2 text-sm text-muted-foreground">
 	{#if visitor}
 		{total} achievements to earn
 	{:else}
@@ -127,13 +127,13 @@
 					aria-pressed={show === value}
 					onclick={() => (show = value)}
 					class="rounded border px-3 py-1 {show === value
-						? 'border-accent bg-accent font-semibold text-bg'
-						: 'border-muted/50 hover:border-accent'}"
+						? 'border-primary bg-primary font-semibold text-primary-foreground'
+						: 'border-muted-foreground/50 hover:border-primary'}"
 				>
 					{label}
 				</button>
 			{/each}
-			<span class="mx-1 text-muted" aria-hidden="true">|</span>
+			<span class="mx-1 text-muted-foreground" aria-hidden="true">|</span>
 		{/if}
 		{#each rarities as rarity (rarity.id)}
 			<button
@@ -142,7 +142,7 @@
 				onclick={() => (onlyRarity = onlyRarity === rarity.id ? undefined : rarity.id)}
 				class="rounded border px-3 py-1 font-semibold {rarity.text} {onlyRarity === rarity.id
 					? 'border-current bg-current/15'
-					: 'border-muted/50 hover:border-current'}"
+					: 'border-muted-foreground/50 hover:border-current'}"
 			>
 				{rarity.label}
 			</button>
@@ -186,7 +186,7 @@
 		{/each}
 	</div>
 	{#if withLocked && secretLeft > 0}
-		<p class="mt-4 text-sm text-muted">
+		<p class="mt-4 text-sm text-muted-foreground">
 			🔒 {secretLeft} secret {secretLeft === 1 ? 'achievement' : 'achievements'} to find
 		</p>
 	{/if}

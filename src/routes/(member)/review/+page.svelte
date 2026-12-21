@@ -1,21 +1,9 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// The review queue. It lists the pages that need a review, most urgent first, as cards you can
 	// filter by why they are waiting, and links to the screen where each is reviewed. Colours come
 	// from the theme, so it works by day and by night.
-	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import { resolve } from '$app/paths';
-	import AlarmClockIcon from '@lucide/svelte/icons/alarm-clock';
-	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-	import CalendarClockIcon from '@lucide/svelte/icons/calendar-clock';
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
-	import ClipboardCheckIcon from '@lucide/svelte/icons/clipboard-check';
-	import EyeOffIcon from '@lucide/svelte/icons/eye-off';
-	import FilePlusIcon from '@lucide/svelte/icons/file-plus';
-	import FileWarningIcon from '@lucide/svelte/icons/file-warning';
-	import PencilIcon from '@lucide/svelte/icons/pencil';
-	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
-	import UsersIcon from '@lucide/svelte/icons/users';
 	import type { PageProps } from './$types';
 	import Page from '#lib/components/Page.svelte';
 
@@ -23,11 +11,11 @@
 
 	// The words and the icon for each reason a page is in the queue
 	const reasons = {
-		never: { label: 'Not reviewed yet', icon: FilePlusIcon },
-		'needs-work': { label: 'Needs work', icon: FileWarningIcon },
-		edited: { label: 'Edited since its last review', icon: PencilIcon },
-		overdue: { label: 'Overdue', icon: AlarmClockIcon },
-		'due-soon': { label: 'Due soon', icon: CalendarClockIcon }
+		never: { label: 'Not reviewed yet', icon: 'file-plus' },
+		'needs-work': { label: 'Needs work', icon: 'file-warning' },
+		edited: { label: 'Edited since its last review', icon: 'pencil' },
+		overdue: { label: 'Overdue', icon: 'alarm-clock' },
+		'due-soon': { label: 'Due soon', icon: 'calendar-clock' }
 	} as const;
 	type Reason = keyof typeof reasons;
 
@@ -44,7 +32,7 @@
 	);
 
 	const chip =
-		'flex items-center gap-1.5 rounded-full border border-muted/50 px-3 py-1 text-sm transition duration-150 hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:font-semibold motion-reduce:transition-none';
+		'flex items-center gap-1.5 rounded-full border border-muted-foreground/50 px-3 py-1 text-sm transition duration-150 hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:font-semibold motion-reduce:transition-none';
 </script>
 
 <svelte:head>
@@ -53,10 +41,10 @@
 
 <Page>
 	<header class="mb-4 flex items-center gap-3">
-		<ClipboardCheckIcon class="size-8 shrink-0 text-accent" aria-hidden="true" />
+		<SetIcon name="clipboard-check" class="size-8 shrink-0 text-primary" />
 		<div>
 			<h1 class="text-3xl font-bold">Review queue</h1>
-			<p class="text-muted">
+			<p class="text-muted-foreground">
 				{#if data.items.length > 0}
 					{data.items.length}
 					{data.items.length === 1 ? 'page needs' : 'pages need'} a review, most urgent first. A page
@@ -69,8 +57,8 @@
 	</header>
 
 	{#if data.items.length === 0}
-		<div class="pop flex items-center gap-3 rounded-3xl border-2 border-fg/15 p-6">
-			<CircleCheckIcon class="size-10 shrink-0 text-accent" aria-hidden="true" />
+		<div class="pop flex items-center gap-3 rounded-3xl border-2 border-foreground/15 p-6">
+			<SetIcon name="circle-check" class="size-10 shrink-0 text-primary" />
 			<p class="text-lg font-semibold">Nothing to review. Well done.</p>
 		</div>
 	{:else}
@@ -81,70 +69,70 @@
 				aria-pressed={filter === 'all'}
 				onclick={() => (filter = 'all')}
 			>
-				All <span class="text-muted">{data.items.length}</span>
+				All <span class="text-muted-foreground">{data.items.length}</span>
 			</button>
 			{#each counts as entry (entry.id)}
-				{@const Icon = reasons[entry.id].icon}
 				<button
 					type="button"
 					class={chip}
 					aria-pressed={filter === entry.id}
 					onclick={() => (filter = entry.id)}
 				>
-					<Icon class="size-4 text-accent" aria-hidden="true" />
+					<SetIcon name={reasons[entry.id].icon} class="size-4 text-primary" />
 					{reasons[entry.id].label}
-					<span class="text-muted">{entry.count}</span>
+					<span class="text-muted-foreground">{entry.count}</span>
 				</button>
 			{/each}
 		</div>
 
 		<ul class="grid gap-3 sm:grid-cols-2">
 			{#each shown as item, index (item.slug)}
-				{@const Icon = reasons[item.state].icon}
 				<li class="card" style:--n={Math.min(index, 8)}>
 					<a
 						href={resolve('/(member)/review/[...slug]', { slug: item.slug })}
-						class="group flex h-full flex-col gap-2 rounded-2xl border-2 border-fg/15 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+						class="group flex h-full flex-col gap-2 rounded-2xl border-2 border-foreground/15 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 					>
 						<span class="flex items-start gap-3">
 							<span
-								class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-accent/10 text-accent"
+								class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary"
 							>
-								<Icon class="size-5" aria-hidden="true" />
+								<SetIcon name={reasons[item.state].icon} class="size-5" />
 							</span>
 							<span>
 								<span class="block font-semibold">{item.title}</span>
-								<span class="block text-sm text-muted">{reasons[item.state].label}</span>
+								<span class="block text-sm text-muted-foreground">{reasons[item.state].label}</span>
 							</span>
 						</span>
 						<span class="flex flex-wrap gap-1.5 text-xs">
 							{#if item.reviewedOn}
-								<span class="rounded-full border border-muted/40 px-2 py-0.5">
+								<span class="rounded-full border border-muted-foreground/40 px-2 py-0.5">
 									Last reviewed {item.reviewedOn}
 								</span>
 							{/if}
 							{#if !item.published}
 								<span
-									class="flex items-center gap-1 rounded-full border border-muted/40 px-2 py-0.5"
+									class="flex items-center gap-1 rounded-full border border-muted-foreground/40 px-2 py-0.5"
 								>
-									<EyeOffIcon class="size-3" aria-hidden="true" /> Not published
+									<SetIcon name="eye-off" class="size-3" /> Not published
 								</span>
 							{/if}
-							<span class="flex items-center gap-1 rounded-full border border-muted/40 px-2 py-0.5">
+							<span
+								class="flex items-center gap-1 rounded-full border border-muted-foreground/40 px-2 py-0.5"
+							>
 								{#if item.approver === 'mentor'}
-									<UsersIcon class="size-3" aria-hidden="true" /> Mentor approves
+									<SetIcon name="users" class="size-3" /> Mentor approves
 								{:else if item.approver === 'translator'}
-									<LanguagesIcon class="size-3" aria-hidden="true" /> Translator approves
+									<SetIcon name="languages" class="size-3" /> Translator approves
 								{:else}
-									<ShieldCheckIcon class="size-3" aria-hidden="true" /> Safeguarding Officer approves
+									<SetIcon name="shield-check" class="size-3" /> Safeguarding Officer approves
 								{/if}
 							</span>
 						</span>
-						<span class="mt-auto pt-1 font-semibold text-accent">
+						<span class="mt-auto pt-1 font-semibold text-primary">
 							Review
-							<ArrowRightIcon
+							<SetIcon
+								name="arrow-right"
 								class="inline size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-								aria-hidden="true"
 							/>
 						</span>
 					</a>
@@ -154,24 +142,24 @@
 	{/if}
 
 	{#if data.pending.length > 0}
-		<details class="group mt-6 rounded-2xl border border-muted/40 p-4">
+		<details class="group mt-6 rounded-2xl border border-muted-foreground/40 p-4">
 			<summary
 				class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold"
 			>
 				Approved, waiting for the next rebuild ({data.pending.length})
-				<ChevronDownIcon
-					class="size-5 shrink-0 text-accent transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
-					aria-hidden="true"
+				<SetIcon
+					name="chevron-down"
+					class="size-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
 				/>
 			</summary>
-			<p class="mt-2 text-sm text-muted">
+			<p class="mt-2 text-sm text-muted-foreground">
 				These are approved here, but the site's review log doesn't have them yet. They count once
 				the webmaster exports the reviews and the site is rebuilt.
 			</p>
 			<ul class="mt-2 space-y-1 text-sm">
 				{#each data.pending as item (item.slug)}
 					<li class="flex items-center gap-2">
-						<CircleCheckIcon class="size-4 shrink-0 text-accent" aria-hidden="true" />
+						<SetIcon name="circle-check" class="size-4 shrink-0 text-primary" />
 						{item.title} · approved {item.reviewedOn}
 					</li>
 				{/each}

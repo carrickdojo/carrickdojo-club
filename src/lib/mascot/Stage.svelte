@@ -367,7 +367,7 @@
 		>
 			{#if bubble}
 				<p
-					class="bubble absolute bottom-full left-1/2 mb-1 w-max max-w-[14rem] -translate-x-1/2 rounded-2xl border-2 border-fg bg-bg px-3 py-1.5 text-center font-heading text-sm font-bold text-fg shadow-md"
+					class="bubble absolute bottom-full left-1/2 mb-1 w-max max-w-[14rem] -translate-x-1/2 rounded-2xl border-2 border-foreground bg-background px-3 py-1.5 text-center font-heading text-sm font-bold text-foreground shadow-md"
 				>
 					{bubble}
 				</p>

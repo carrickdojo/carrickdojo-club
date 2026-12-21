@@ -106,14 +106,14 @@
 	</li>
 	<li class="flex items-center gap-2">
 		<span
-			class="rounded border-2 border-muted/50 px-2 py-0.5 text-muted tabular-nums"
+			class="rounded border-2 border-muted-foreground/50 px-2 py-0.5 text-muted-foreground tabular-nums"
 			aria-hidden="true"
 		>
 			1.2
 		</span>
 		Not covered yet
 	</li>
-	<li class="text-muted">Press any square to find out more.</li>
+	<li class="text-muted-foreground">Press any square to find out more.</li>
 </ul>
 
 <div use:grow.watch class="space-y-4">
@@ -132,11 +132,11 @@
 								? 'covered'
 								: 'not covered yet'}"
 							onclick={() => choose(item)}
-							class="min-h-11 min-w-12 rounded border-2 px-2 py-1 text-sm tabular-nums transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-accent {item.covered
+							class="min-h-11 min-w-12 rounded border-2 px-2 py-1 text-sm tabular-nums transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary {item.covered
 								? `${style.cell} font-bold`
-								: 'border-muted/50 text-muted hover:border-fg hover:text-fg'} {chosen ===
+								: 'border-muted-foreground/50 text-muted-foreground hover:border-foreground hover:text-foreground'} {chosen ===
 							item.outcome.ref
-								? 'ring-2 ring-fg ring-offset-2 ring-offset-bg'
+								? 'ring-2 ring-foreground ring-offset-2 ring-offset-background'
 								: ''}"
 						>
 							{item.covered ? '✓ ' : ''}{item.outcome.id}
@@ -151,7 +151,7 @@
 <div
 	class="mt-5 min-h-24 rounded-lg border-2 p-4 {picked
 		? `${styleOf(picked.outcome.strand).border} ${styleOf(picked.outcome.strand).tint}`
-		: 'border-muted/30'}"
+		: 'border-muted-foreground/30'}"
 	aria-live="polite"
 >
 	{#if picked}
@@ -168,7 +168,7 @@
 					{/each}
 				</ul>
 			{:else}
-				<p class="mt-1 text-muted">Not covered yet.</p>
+				<p class="mt-1 text-muted-foreground">Not covered yet.</p>
 				{#each achievementsFor(picked.outcome.ref, held) as achievement (achievement.id)}
 					<p class="mt-2 flex items-center gap-2 text-sm">
 						<AchievementIcon name={achievement.icon} class="size-5 shrink-0" />
@@ -179,13 +179,13 @@
 						</span>
 					</p>
 				{:else}
-					<p class="mt-2 text-sm text-muted">
+					<p class="mt-2 text-sm text-muted-foreground">
 						No achievement covers this one yet. More are on the way.
 					</p>
 				{/each}
 			{/if}
 		</div>
 	{:else}
-		<p class="text-muted">Pick an outcome to see what it means and what covers it.</p>
+		<p class="text-muted-foreground">Pick an outcome to see what it means and what covers it.</p>
 	{/if}
 </div>

@@ -1,9 +1,8 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// A footer button that makes the whole browser window full screen (like pressing F11), and
 	// back again. It is hidden where the browser can't do this (such as on an iPhone).
 	import { onMount } from 'svelte';
-	import MaximizeIcon from '@lucide/svelte/icons/maximize';
-	import MinimizeIcon from '@lucide/svelte/icons/minimize';
 	import FooterButton from '#lib/components/FooterButton.svelte';
 	import { fullscreen } from '#lib/fullscreen.svelte.ts';
 
@@ -16,9 +15,9 @@
 		onclick={() => fullscreen.toggle()}
 	>
 		{#if fullscreen.on}
-			<MinimizeIcon class="size-5" />
+			<SetIcon name="minimize" class="size-5" />
 		{:else}
-			<MaximizeIcon class="size-5" />
+			<SetIcon name="maximize" class="size-5" />
 		{/if}
 	</FooterButton>
 {/if}

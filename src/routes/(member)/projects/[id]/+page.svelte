@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// One project. The owner can share it, change its settings or delete it. Anyone else it is
 	// shared with can look at it, and copy it if the owner allows. The editor for each kind of
 	// project comes with the tool for that kind.
@@ -6,11 +7,6 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { tick } from 'svelte';
-	import CheckIcon from '@lucide/svelte/icons/check';
-	import PencilIcon from '@lucide/svelte/icons/pencil';
-	import ShareIcon from '@lucide/svelte/icons/share-2';
-	import Trash2Icon from '@lucide/svelte/icons/trash-2';
-	import XIcon from '@lucide/svelte/icons/x';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import PixelEditor from '#lib/components/PixelEditor.svelte';
 	import WebPagePlayground from '#lib/components/WebPagePlayground.svelte';
@@ -54,10 +50,11 @@
 		titleInput?.select();
 	}
 
-	const buttonClass = 'rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90';
+	const buttonClass =
+		'rounded bg-primary px-5 py-2 font-semibold text-primary-foreground hover:opacity-90';
 	const quietButtonClass =
-		'rounded border border-muted/50 px-4 py-2 font-semibold hover:border-accent';
-	const inputClass = 'w-full rounded border border-muted/50 bg-bg px-3 py-2';
+		'rounded border border-muted-foreground/50 px-4 py-2 font-semibold hover:border-primary';
+	const inputClass = 'w-full rounded border border-muted-foreground/50 bg-background px-3 py-2';
 </script>
 
 <svelte:head>
@@ -90,7 +87,7 @@
 		class="{inputClass} mb-2"
 	/>
 	{#if form?.shareError}
-		<p role="alert" class="mb-2 font-semibold text-red-600">{form.shareError}</p>
+		<p role="alert" class="mb-2 font-semibold text-destructive">{form.shareError}</p>
 	{/if}
 	{#if choices.length === 0}
 		<p>Nobody to add.</p>
@@ -102,7 +99,7 @@
 						<input type="hidden" name="member" value={member.id} />
 						<button
 							type="submit"
-							class="flex w-full items-center gap-3 rounded border border-muted/30 p-2 text-left hover:border-accent"
+							class="flex w-full items-center gap-3 rounded border border-muted-foreground/30 p-2 text-left hover:border-primary"
 						>
 							<Avatar avatar={member.avatar} class="size-10" />
 							<span class="font-semibold">{member.nickname}</span>
@@ -143,56 +140,57 @@
 						maxlength={TITLE_MAX}
 						value={project.title}
 						aria-label="Title"
-						class="rounded border border-accent bg-bg px-2 py-1 text-xl font-bold"
+						class="rounded border border-primary bg-background px-2 py-1 text-xl font-bold"
 						onkeydown={(event) => {
 							if (event.key === 'Escape') renaming = false;
 						}}
 					/>
 					<button
 						type="submit"
-						class="rounded p-1.5 transition-colors hover:bg-accent/20"
+						class="rounded p-1.5 transition-colors hover:bg-primary/20"
 						aria-label="Save the title"
 					>
-						<CheckIcon class="size-5" />
+						<SetIcon name="check" class="size-5" />
 					</button>
 					<button
 						type="button"
-						class="rounded p-1.5 transition-colors hover:bg-accent/20"
+						class="rounded p-1.5 transition-colors hover:bg-primary/20"
 						aria-label="Cancel"
 						onclick={() => (renaming = false)}
 					>
-						<XIcon class="size-5" />
+						<SetIcon name="x" class="size-5" />
 					</button>
 				</form>
 			{:else}
 				<h1 class="text-xl font-bold">
 					<button
 						type="button"
-						class="group flex items-center gap-1.5 rounded px-1 transition-colors hover:bg-accent/10"
+						class="group flex items-center gap-1.5 rounded px-1 transition-colors hover:bg-primary/10"
 						onclick={startRename}
 						aria-label="Change the title: {project.title}"
 					>
 						{project.title}
-						<PencilIcon
+						<SetIcon
+							name="pencil"
 							class="size-4 opacity-40 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
 						/>
 					</button>
 				</h1>
 			{/if}
 			{#if form?.renameError}
-				<p role="alert" class="font-semibold text-red-600">{form.renameError}</p>
+				<p role="alert" class="font-semibold text-destructive">{form.renameError}</p>
 			{/if}
 		{:else}
 			<h1 class="font-bold {compact ? 'text-xl' : 'text-3xl'}">{project.title}</h1>
 		{/if}
-		<p class="flex items-center gap-2 text-muted">
+		<p class="flex items-center gap-2 text-muted-foreground">
 			{kindLabel(project.kind)}
 			{#if project.access !== 'owner'}
 				by <Avatar avatar={project.owner.avatar} class="size-6" />
 				{project.owner.nickname}
 			{/if}
 		</p>
-		<div class="flex items-center gap-1 text-sm text-muted">
+		<div class="flex items-center gap-1 text-sm text-muted-foreground">
 			{#if compact && project.access === 'owner' && !project.licenseLocked}
 				<!-- Click the licence to change it -->
 				{#if relicensing}
@@ -210,7 +208,7 @@
 						<select
 							id="license-quick"
 							name="license"
-							class="rounded border border-accent bg-bg px-2 py-1 text-fg"
+							class="rounded border border-primary bg-background px-2 py-1 text-foreground"
 							onchange={(event) => event.currentTarget.form?.requestSubmit()}
 							onkeydown={(event) => {
 								if (event.key === 'Escape') relicensing = false;
@@ -224,28 +222,29 @@
 						</select>
 						<button
 							type="button"
-							class="rounded p-1 transition-colors hover:bg-accent/20"
+							class="rounded p-1 transition-colors hover:bg-primary/20"
 							aria-label="Cancel"
 							onclick={() => (relicensing = false)}
 						>
-							<XIcon class="size-4" />
+							<SetIcon name="x" class="size-4" />
 						</button>
 					</form>
 				{:else}
 					<button
 						type="button"
-						class="group flex items-center gap-1 rounded px-1 transition-colors hover:bg-accent/10"
+						class="group flex items-center gap-1 rounded px-1 transition-colors hover:bg-primary/10"
 						onclick={() => (relicensing = true)}
 						aria-label="Change the licence: {license.label}"
 					>
 						Licence: {license.label}
-						<PencilIcon
+						<SetIcon
+							name="pencil"
 							class="size-3.5 opacity-40 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
 						/>
 					</button>
 				{/if}
 				{#if form?.licenseError}
-					<span role="alert" class="font-semibold text-red-600">{form.licenseError}</span>
+					<span role="alert" class="font-semibold text-destructive">{form.licenseError}</span>
 				{/if}
 			{:else}
 				Licence:
@@ -267,7 +266,7 @@
 						side="bottom"
 						onclick={() => (shareOpen = true)}
 					>
-						<ShareIcon class="size-5" />
+						<SetIcon name="share-2" class="size-5" />
 					</ToolButton>
 					<ToolButton
 						label="Delete"
@@ -275,13 +274,13 @@
 						side="bottom"
 						onclick={() => (deleteOpen = true)}
 					>
-						<Trash2Icon class="size-5 text-red-600" />
+						<SetIcon name="trash-2" class="size-5 text-destructive" />
 					</ToolButton>
 				</Tooltip.Provider>
 			</span>
 		{/if}
 		{#if project.basedOn}
-			<p class="text-sm text-muted">Based on a project by {project.basedOn}.</p>
+			<p class="text-sm text-muted-foreground">Based on a project by {project.basedOn}.</p>
 		{/if}
 		{#if project.access === 'staff'}
 			<p class="text-sm font-semibold">You can see this because of your role. Read only.</p>
@@ -303,7 +302,7 @@
 			canAvatar={project.access === 'owner' && Boolean(parseAvatarData(data.pixel))}
 		/>
 	{:else}
-		<section class="rounded border border-muted/30 p-5">
+		<section class="rounded border border-muted-foreground/30 p-5">
 			<p>The editor for this kind of project is coming soon.</p>
 		</section>
 	{/if}
@@ -314,7 +313,7 @@
 				<button type="submit" class={buttonClass}>Make my own copy</button>
 			</form>
 			{#if form?.cloneError}
-				<p role="alert" class="mt-2 font-semibold text-red-600">{form.cloneError}</p>
+				<p role="alert" class="mt-2 font-semibold text-destructive">{form.cloneError}</p>
 			{/if}
 		</section>
 	{/if}
@@ -348,7 +347,7 @@
 								</option>
 							{/each}
 						</select>
-						<p class="text-sm text-muted">
+						<p class="text-sm text-muted-foreground">
 							The licence says what other people may do with your work. It is your choice.
 						</p>
 					{/if}
@@ -362,14 +361,14 @@
 					Let people who can see it make their own copy
 				</label>
 				{#if form?.settingsError}
-					<p role="alert" class="font-semibold text-red-600">{form.settingsError}</p>
+					<p role="alert" class="font-semibold text-destructive">{form.settingsError}</p>
 				{/if}
 				{#if form?.settingsSaved}
 					<p role="status" class="font-semibold">Saved.</p>
 				{/if}
 				<button type="submit" class={buttonClass}>Save</button>
 			</form>
-			<p class="mt-2 text-sm text-muted">
+			<p class="mt-2 text-sm text-muted-foreground">
 				Only people with a club account can ever see a project, and only if you share it. Nobody
 				else can change it.
 			</p>
@@ -380,8 +379,8 @@
 			{@render members()}
 		</section>
 
-		<section class="rounded border-2 border-red-600 p-5">
-			<h2 class="mb-2 text-xl font-bold text-red-600">Delete this project</h2>
+		<section class="rounded border-2 border-destructive p-5">
+			<h2 class="mb-2 text-xl font-bold text-destructive">Delete this project</h2>
 			<p class="mb-3">
 				This deletes the project for good. Copies other members made of it stay with them.
 			</p>
@@ -421,7 +420,7 @@
 						Let people who can see it make their own copy
 					</label>
 					{#if form?.settingsError}
-						<p role="alert" class="font-semibold text-red-600">{form.settingsError}</p>
+						<p role="alert" class="font-semibold text-destructive">{form.settingsError}</p>
 					{/if}
 					{#if form?.settingsSaved}
 						<p role="status" class="font-semibold">Saved.</p>
@@ -440,7 +439,7 @@
 	<Sheet.Root bind:open={deleteOpen}>
 		<Sheet.Content side="right" class="gap-0 p-5 {panelMotion}">
 			<Sheet.Header class="p-0 pb-4">
-				<Sheet.Title class="text-xl font-bold text-red-600">Delete this project</Sheet.Title>
+				<Sheet.Title class="text-xl font-bold text-destructive">Delete this project</Sheet.Title>
 				<Sheet.Description>
 					This deletes the project for good. Copies other members made of it stay with them.
 				</Sheet.Description>

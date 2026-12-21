@@ -1,18 +1,9 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// The avatar parts panel for the pixel art tool: tabs (body, face, hat and so on), a grid of
 	// choices in each, a body colour, Randomise, and "Use these". The parts and the way they are put
 	// together are in `src/lib/pixel-parts.ts`. "Use these" hands the finished picture to the editor,
 	// which draws it onto the picture so it can be undone.
-	import AwardIcon from '@lucide/svelte/icons/award';
-	import GlassesIcon from '@lucide/svelte/icons/glasses';
-	import HardHatIcon from '@lucide/svelte/icons/hard-hat';
-	import ImageIcon from '@lucide/svelte/icons/image';
-	import LockIcon from '@lucide/svelte/icons/lock';
-	import LockOpenIcon from '@lucide/svelte/icons/lock-open';
-	import ShuffleIcon from '@lucide/svelte/icons/shuffle';
-	import SmileIcon from '@lucide/svelte/icons/smile';
-	import UserIcon from '@lucide/svelte/icons/user';
-	import WrenchIcon from '@lucide/svelte/icons/wrench';
 	import PartThumb from '#lib/components/PartThumb.svelte';
 	import { helpAttrs } from '#lib/help.svelte.ts';
 	import { HELP } from '#lib/pixel-help.ts';
@@ -30,13 +21,13 @@
 	let { onuse }: { onuse: (result: { palette: string[]; pixels: Uint8Array }) => void } = $props();
 
 	const icons = {
-		body: UserIcon,
-		face: SmileIcon,
-		hat: HardHatIcon,
-		worn: GlassesIcon,
-		held: WrenchIcon,
-		belt: AwardIcon,
-		backdrop: ImageIcon
+		body: 'user',
+		face: 'smile',
+		hat: 'hard-hat',
+		worn: 'glasses',
+		held: 'wrench',
+		belt: 'award',
+		backdrop: 'image'
 	} as const;
 
 	let selection = $state<Selection>({ ...DEFAULT_SELECTION });
@@ -61,7 +52,6 @@
 	<h2 class="text-sm font-bold tracking-wide uppercase">Avatar parts</h2>
 	<div class="flex flex-wrap gap-1" role="tablist" aria-label="Kinds of part">
 		{#each TABS as item (item.id)}
-			{@const Icon = icons[item.id]}
 			<button
 				type="button"
 				role="tab"
@@ -69,12 +59,12 @@
 				aria-label={item.label}
 				title={item.label}
 				class="flex size-9 items-center justify-center rounded border {tab === item.id
-					? 'border-accent bg-accent/20 text-accent'
-					: 'border-muted/40 hover:border-accent'}"
+					? 'border-primary bg-primary/20 text-primary'
+					: 'border-muted-foreground/40 hover:border-primary'}"
 				onclick={() => (tab = item.id)}
 				{...helpAttrs(HELP.partTab)}
 			>
-				<Icon class="size-5" />
+				<SetIcon name={icons[item.id]} class="size-5" />
 			</button>
 		{/each}
 	</div>
@@ -84,16 +74,16 @@
 		<button
 			type="button"
 			class="flex items-center gap-1 rounded border px-2 py-1 text-sm {locked.includes(tab)
-				? 'border-accent text-accent'
-				: 'border-muted/40'}"
+				? 'border-primary text-primary'
+				: 'border-muted-foreground/40'}"
 			aria-pressed={locked.includes(tab)}
 			onclick={toggleLock}
 			{...helpAttrs(HELP.partLock)}
 		>
 			{#if locked.includes(tab)}
-				<LockIcon class="size-4" /> Kept
+				<SetIcon name="lock" class="size-4" /> Kept
 			{:else}
-				<LockOpenIcon class="size-4" /> Keep
+				<SetIcon name="lock-open" class="size-4" /> Keep
 			{/if}
 		</button>
 	</div>
@@ -104,8 +94,8 @@
 				type="button"
 				class="flex flex-col items-center gap-0.5 rounded border p-0.5 text-xs {selection[tab] ===
 				choice.id
-					? 'border-accent bg-accent/10'
-					: 'border-muted/40 hover:border-accent'}"
+					? 'border-primary bg-primary/10'
+					: 'border-muted-foreground/40 hover:border-primary'}"
 				aria-pressed={selection[tab] === choice.id}
 				aria-label={choice.label}
 				onclick={() => choose(choice.id)}
@@ -123,8 +113,8 @@
 				<button
 					type="button"
 					class="size-6 rounded border-2 {selection.colour === item.id
-						? 'border-accent'
-						: 'border-muted/50'}"
+						? 'border-primary'
+						: 'border-muted-foreground/50'}"
 					style:background-color={item.colour}
 					aria-label={item.label}
 					aria-pressed={selection.colour === item.id}
@@ -138,15 +128,15 @@
 	<div class="flex gap-2">
 		<button
 			type="button"
-			class="flex flex-1 items-center justify-center gap-1 rounded border border-muted/50 px-2 py-1.5 font-semibold hover:border-accent"
+			class="flex flex-1 items-center justify-center gap-1 rounded border border-muted-foreground/50 px-2 py-1.5 font-semibold hover:border-primary"
 			onclick={randomise}
 			{...helpAttrs(HELP.partRandom)}
 		>
-			<ShuffleIcon class="size-4" /> Randomise
+			<SetIcon name="shuffle" class="size-4" /> Randomise
 		</button>
 		<button
 			type="button"
-			class="flex-1 rounded bg-accent px-2 py-1.5 font-semibold text-bg hover:opacity-90"
+			class="flex-1 rounded bg-primary px-2 py-1.5 font-semibold text-primary-foreground hover:opacity-90"
 			onclick={() => onuse(composeAvatar(selection))}
 			{...helpAttrs(HELP.partUse)}
 		>

@@ -14,7 +14,9 @@
 </script>
 
 <div class="mx-auto flex w-full max-w-page flex-1 flex-col md:flex-row">
-	<aside class="border-b border-muted/30 p-6 md:w-60 md:shrink-0 md:border-r md:border-b-0">
+	<aside
+		class="border-b border-muted-foreground/30 p-6 md:w-60 md:shrink-0 md:border-r md:border-b-0"
+	>
 		<nav aria-label={title}>
 			<h2 class={menuHeading}>{title}</h2>
 			<ul class="space-y-0.5">

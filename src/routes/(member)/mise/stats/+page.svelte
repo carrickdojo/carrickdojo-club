@@ -40,7 +40,7 @@
 	<header>
 		<h1 class="text-4xl font-bold">My stats</h1>
 		<p class="mt-2 text-2xl font-semibold">
-			<CountUp value={stats.covered} class="text-accent" /> of {stats.total} outcomes covered
+			<CountUp value={stats.covered} class="text-primary" /> of {stats.total} outcomes covered
 		</p>
 		<p class="mt-3 max-w-2xl">
 			An <strong>outcome</strong> is one thing the Leaving Certificate Computer Science course says
@@ -48,7 +48,7 @@
 			are {stats.total}, in {stats.strands.length} strands and {topicCount} topics. This page shows how
 			much of the course the things you have earned here already touch.
 		</p>
-		<p class="mt-2 max-w-2xl text-sm text-muted">
+		<p class="mt-2 max-w-2xl text-sm text-muted-foreground">
 			Leaving Certificate Alignment: it follows the course ({SPEC.published}, for September 2027).
 			It is not exam preparation, and only you can see this page. Not every outcome has an
 			achievement yet, so some can't be filled for now. New ones are added over time.
@@ -56,9 +56,9 @@
 
 		<ol class="mt-5 grid gap-3 sm:grid-cols-3">
 			{#each steps as step, place (step.title)}
-				<li class="flex gap-3 rounded-lg border border-muted/30 p-3">
+				<li class="flex gap-3 rounded-lg border border-muted-foreground/30 p-3">
 					<span
-						class="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-bg"
+						class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground"
 						aria-hidden="true"
 					>
 						{place + 1}
@@ -82,7 +82,7 @@
 			<p class="mt-2">
 				<strong>{next.topic.topic.title}</strong>: {next.topic.covered} of {next.topic.total} covered,
 				{next.left} to go.
-				<span class="text-muted">{next.topic.topic.blurb}</span>
+				<span class="text-muted-foreground">{next.topic.topic.blurb}</span>
 			</p>
 			{#if next.achievement}
 				<p class="mt-3 flex items-center gap-2">
@@ -96,13 +96,13 @@
 					</span>
 				</p>
 			{:else}
-				<p class="mt-3 text-muted">
+				<p class="mt-3 text-muted-foreground">
 					No achievement covers the rest of this topic yet. More are on the way.
 				</p>
 			{/if}
 		</section>
 	{:else}
-		<p class="rounded-xl border-2 border-accent p-5 text-xl font-semibold">
+		<p class="rounded-xl border-2 border-primary p-5 text-xl font-semibold">
 			You have covered every outcome. Brilliant!
 		</p>
 	{/if}
@@ -126,7 +126,7 @@
 							Strand {strand.id}: {strand.title}
 						</h3>
 						<p class="mt-1">{strand.blurb}</p>
-						<p class="mt-1 text-sm text-muted">
+						<p class="mt-1 text-sm text-muted-foreground">
 							{strand.covered} of {strand.total} outcomes covered
 						</p>
 					</div>
@@ -150,7 +150,7 @@
 
 	<section aria-labelledby="map">
 		<h2 id="map" class="mb-1 text-2xl font-semibold">Every outcome</h2>
-		<p class="mb-4 text-sm text-muted">
+		<p class="mb-4 text-sm text-muted-foreground">
 			All {stats.total} in one place. The ones you haven't covered yet are your next goals.
 		</p>
 		<OutcomeMap topics={allTopics} />
@@ -162,7 +162,7 @@
 			·
 			<a href={resolve('/(member)/mise/achievements')} class="underline">Achievements</a>
 		</p>
-		<p class="mt-2 text-xs text-muted">
+		<p class="mt-2 text-xs text-muted-foreground">
 			Source:
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- an outside address -->
 			<a href={SPEC.source} rel="noopener noreferrer" class="underline">

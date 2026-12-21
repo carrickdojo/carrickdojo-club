@@ -1,8 +1,8 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// A button in the pixel art tool that saves the picture as a new avatar. It saves a copy of the
 	// last SAVED picture, so unsaved changes are not included: save first (the button says so).
 	import { enhance } from '$app/forms';
-	import SmileIcon from '@lucide/svelte/icons/smile';
 	import { resolve } from '$app/paths';
 
 	// True if there are changes that are not saved yet
@@ -38,13 +38,13 @@
 		type="submit"
 		disabled={sending || dirty}
 		title={dirty ? 'Save your picture first' : 'Keep a copy of this picture as an avatar'}
-		class="flex items-center gap-2 rounded border border-muted/50 px-3 py-2 font-semibold hover:border-accent disabled:opacity-50"
+		class="flex items-center gap-2 rounded border border-muted-foreground/50 px-3 py-2 font-semibold hover:border-primary disabled:opacity-50"
 	>
-		<SmileIcon class="size-5" />
+		<SetIcon name="smile" class="size-5" />
 		Save as avatar
 	</button>
 	{#if message}
-		<span role="status" class={failed ? 'font-semibold text-red-600' : ''}>
+		<span role="status" class={failed ? 'font-semibold text-destructive' : ''}>
 			{message}
 			{#if !failed}
 				<a href={resolve('/(member)/avatar')} class="underline">Open the Avatar page</a>

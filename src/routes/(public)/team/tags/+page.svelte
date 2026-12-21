@@ -18,7 +18,10 @@
 		{#each data.tags as tag (tag.slug)}
 			<li>
 				<a href={resolve('/(public)/team/tags/[tag]', { tag: tag.slug })}>{tag.icon} {tag.title}</a>
-				<span class="text-muted">· {tag.count} {tag.count === 1 ? 'page' : 'pages'}</span>
+				<span class="text-muted-foreground">
+					· {tag.count}
+					{tag.count === 1 ? 'page' : 'pages'}
+				</span>
 			</li>
 		{/each}
 	</ul>

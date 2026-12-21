@@ -17,8 +17,9 @@
 		})).filter((group) => group.items.length > 0)
 	);
 
-	const fieldClass = 'rounded border border-muted/50 bg-bg px-3 py-2';
-	const buttonClass = 'rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90';
+	const fieldClass = 'rounded border border-muted-foreground/50 bg-background px-3 py-2';
+	const buttonClass =
+		'rounded bg-primary px-5 py-2 font-semibold text-primary-foreground hover:opacity-90';
 </script>
 
 <svelte:head>
@@ -34,7 +35,7 @@
 	{#if form?.awarded}
 		<p role="status" class="mb-4 font-semibold">{form.awarded}</p>
 	{:else if form?.error}
-		<p role="alert" class="mb-4 font-semibold text-accent">{form.error}</p>
+		<p role="alert" class="mb-4 font-semibold text-primary">{form.error}</p>
 	{/if}
 
 	<h2 class="mb-3 text-2xl font-bold">Belts</h2>

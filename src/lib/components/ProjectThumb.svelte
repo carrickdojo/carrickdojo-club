@@ -1,11 +1,9 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// A small picture of a project, for the cards. Pixel art is drawn from its saved picture (the first
 	// frame, sharp). A web page is shown as a still, scaled-down view with scripts switched off and
 	// no network (an iframe with an empty `sandbox` and a policy that blocks everything but its own
 	// styles), so a card can never run anyone's code. Other kinds show an icon.
-	import FileIcon from '@lucide/svelte/icons/file-code';
-	import ImageIcon from '@lucide/svelte/icons/image';
-	import ShapesIcon from '@lucide/svelte/icons/shapes';
 	import { page } from '$app/state';
 	import { localFonts } from '#lib/fonts.ts';
 	import { IMAGE_HOST } from '#lib/images.ts';
@@ -57,7 +55,7 @@
 </script>
 
 <div
-	class="relative flex aspect-4/3 items-center justify-center overflow-hidden bg-muted/10 {className}"
+	class="relative flex aspect-4/3 items-center justify-center overflow-hidden bg-muted-foreground/10 {className}"
 >
 	{#if thumbnail?.type === 'pixel'}
 		<!-- A checkerboard shows through see-through pixels -->
@@ -81,10 +79,10 @@
 			class="pointer-events-none absolute top-0 left-0 h-[750px] w-[1000px] origin-top-left scale-[0.3] border-0 bg-white"
 		></iframe>
 	{:else if kind === 'html'}
-		<FileIcon class="size-10 text-muted" aria-hidden="true" />
+		<SetIcon name="file-code" class="size-10 text-muted-foreground" />
 	{:else if kind === 'pixel'}
-		<ImageIcon class="size-10 text-muted" aria-hidden="true" />
+		<SetIcon name="image" class="size-10 text-muted-foreground" />
 	{:else}
-		<ShapesIcon class="size-10 text-muted" aria-hidden="true" />
+		<SetIcon name="shapes" class="size-10 text-muted-foreground" />
 	{/if}
 </div>

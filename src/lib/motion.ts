@@ -4,31 +4,41 @@
 // Used by the browser and the server, so it has no secrets.
 
 export const MOTION_ASPECTS = [
-	{ id: 'avatars', label: 'Animated avatars', help: 'Pixel art avatars that move.' },
+	{
+		id: 'avatars',
+		label: 'Animated avatars',
+		help: 'Pixel art avatars that move.',
+		why: 'Moving pictures pull your eyes away from what you are reading. For some people that makes it hard to focus, and for others it can cause headaches.'
+	},
 	{
 		id: 'sionna',
 		label: 'Sionna the robot',
-		help: 'The robot who runs along the bottom of the page.'
+		help: 'The robot who runs along the bottom of the page.',
+		why: 'A character that moves while you work can be fun, or it can be a constant distraction. Only you know which it is for you.'
 	},
 	{
 		id: 'cards',
 		label: 'Achievement cards',
-		help: 'Cards that lean towards your pointer and shine.'
+		help: 'Cards that lean towards your pointer and shine.',
+		why: 'Tilting and shining follow your pointer all the time. Some people find that kind of movement dizzying, especially on a big screen.'
 	},
 	{
 		id: 'celebrations',
 		label: 'Achievement celebrations',
-		help: 'The full-screen reveal when you earn an achievement. If this is off, you get a small message instead.'
+		help: 'The full-screen reveal when you earn an achievement. If this is off, you get a small message instead.',
+		why: 'Big, sudden movement and flashing can be hard to cope with, and flashing can be dangerous for people with photosensitive epilepsy. Off gives you a small message instead.'
 	},
 	{
 		id: 'stats',
 		label: 'My stats charts',
-		help: 'Rings and bars that fill, numbers that count up, and the pop of the outcome map.'
+		help: 'Rings and bars that fill, numbers that count up, and the pop of the outcome map.',
+		why: 'Numbers that keep changing are harder to read. Off shows the final numbers straight away.'
 	},
 	{
 		id: 'screens',
 		label: 'Sliding panels',
-		help: 'Pages that slide in with a coloured bar, panels that slide in from the side, and small movements when you press things.'
+		help: 'Pages that slide in with a coloured bar, panels that slide in from the side, and small movements when you press things.',
+		why: 'Sliding pages are one of the most common triggers of motion sickness on screens. Off makes pages simply appear.'
 	}
 ] as const;
 

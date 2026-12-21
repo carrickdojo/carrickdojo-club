@@ -11,12 +11,14 @@ import type { Actions, PageServerLoad } from './$types';
 // Not signed in? Go to the sign-in page. Otherwise show the profile.
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) redirect(303, '/signin');
-	return {
-		profile: await getProfile(locals.user),
-		roles: await getRoles(locals.user.id),
-		belts: await getBelts(locals.user.id),
-		achievements: await getAchievements(locals.user.id)
-	};
+	// The four questions don't depend on each other, so the database is asked all at once
+	const [profile, roles, belts, achievements] = await Promise.all([
+		getProfile(locals.user),
+		getRoles(locals.user.id),
+		getBelts(locals.user.id),
+		getAchievements(locals.user.id)
+	]);
+	return { profile, roles, belts, achievements };
 };
 
 // The form action runs when the form is sent. `fail` sends the person back to the form with a

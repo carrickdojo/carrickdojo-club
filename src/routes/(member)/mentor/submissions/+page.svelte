@@ -20,7 +20,7 @@
 	<h1 class="text-3xl font-bold">Handed in</h1>
 	<p>
 		Projects members handed in for an achievement or a belt. Presentations are on the
-		<a href={resolve('/(member)/mentor/present')} class="font-semibold text-accent underline">
+		<a href={resolve('/(member)/mentor/present')} class="font-semibold text-primary underline">
 			Present
 		</a>
 		page.
@@ -30,7 +30,7 @@
 	{:else}
 		<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each data.waiting as entry (entry.id)}
-				<li class="overflow-hidden rounded border border-muted/30 hover:border-accent">
+				<li class="overflow-hidden rounded border border-muted-foreground/30 hover:border-primary">
 					<a href={resolve('/(member)/mentor/submissions/[id]', { id: entry.id })} class="block">
 						<ProjectThumb thumbnail={entry.thumbnail} kind={entry.kind} />
 						<span class="block space-y-1 p-3">
@@ -40,7 +40,7 @@
 								{/if}
 								<span class="truncate font-bold">{entry.title}</span>
 							</span>
-							<span class="block text-sm text-muted">
+							<span class="block text-sm text-muted-foreground">
 								{kindLabel(entry.kind)} by {entry.owner?.nickname}
 							</span>
 							<span class="block text-sm font-semibold">

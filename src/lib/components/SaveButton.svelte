@@ -27,7 +27,7 @@
 	}
 
 	const quietButtonClass =
-		'rounded border border-muted/50 px-5 py-2 font-semibold hover:border-accent';
+		'rounded border border-muted-foreground/50 px-5 py-2 font-semibold hover:border-primary';
 </script>
 
 <form
@@ -59,6 +59,6 @@
 		{saving ? 'Saving…' : 'Save'}
 	</button>
 </form>
-<span role="status" class={failed ? 'font-semibold text-red-600' : ''}>
+<span role="status" class={failed ? 'font-semibold text-destructive' : ''}>
 	{#if message}{message}{:else if dirty}Not saved yet{/if}
 </span>

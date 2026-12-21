@@ -52,6 +52,11 @@ export function createAuth({
 		},
 		// Asking for reset emails is limited, so nobody can fill an inbox with them (3 in 10 minutes)
 		rateLimit: { customRules: { '/request-password-reset': { window: 600, max: 3 } } },
+		// Keep the sign-in check in a second cookie for 5 minutes, so most requests don't ask the
+		// database who this is. "jwe" scrambles it, so the name and email in it can't be read. Signing
+		// out clears it. A sign-in ended somewhere else (sign out everywhere, a password reset)
+		// can still work in an open browser for up to 5 minutes.
+		session: { cookieCache: { enabled: true, maxAge: 5 * 60, strategy: 'jwe' } },
 		plugins
 	});
 }

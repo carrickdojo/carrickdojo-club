@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// The sidebar for signed-in members. Open, it is a list of coloured categories (Me, Make, Learn,
 	// Sessions, Mentor and Club), each with its items and sometimes sub-categories, and a Recent row
 	// on top once the member has been about. Collapsed to a strip, it shows one round coloured button
@@ -7,7 +8,6 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
-	import SettingsIcon from '@lucide/svelte/icons/settings';
 	import NavFlyout from '#lib/components/NavFlyout.svelte';
 	import NavIcon from '#lib/components/NavIcon.svelte';
 	import NavLink from '#lib/components/NavLink.svelte';
@@ -191,10 +191,10 @@
 				aria-current={page.route.id === '/(member)/account' ? 'page' : undefined}
 				class="flex size-9 items-center justify-center rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 {COLOURS
 					.me.dot} {page.route.id === '/(member)/account'
-					? 'ring-2 ring-fg ring-offset-2 ring-offset-sidebar'
+					? 'ring-2 ring-foreground ring-offset-2 ring-offset-sidebar'
 					: ''}"
 			>
-				<SettingsIcon class="size-5" />
+				<SetIcon name="settings" class="size-5" />
 			</a>
 		{:else}
 			<Sidebar.Menu>
@@ -205,7 +205,7 @@
 					>
 						{#snippet child({ props })}
 							<a href={resolve('/(member)/account')} {...props}>
-								<SettingsIcon class={COLOURS.me.text} />
+								<SetIcon name="settings" class={COLOURS.me.text} />
 								<span>Account</span>
 							</a>
 						{/snippet}
@@ -214,10 +214,9 @@
 			</Sidebar.Menu>
 		{/if}
 		<!-- On a phone the button is in the top bar instead -->
-		<!-- The classes swap the button's hover colour for the sidebar's own, because shadcn's
-		 `muted` colour is a text grey in our theme (see AGENTS.md) -->
+		<!-- The hover colours are the sidebar's own -->
 		<Sidebar.Trigger
-			class="hidden size-9 rounded-full border-2 border-muted/50 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground md:inline-flex dark:hover:bg-sidebar-accent"
+			class="hidden size-9 rounded-full border-2 border-muted-foreground/50 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground md:inline-flex dark:hover:bg-sidebar-accent"
 			aria-label="Open or close the sidebar"
 		/>
 	</Sidebar.Footer>

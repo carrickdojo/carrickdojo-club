@@ -214,7 +214,7 @@ button inside the card, which also works from the keyboard. -->
 					aria-haspopup="dialog"
 					aria-label="Look closer at {achievement.title}"
 					onclick={open}
-					class="absolute inset-0 [transform:translateZ(80px)] cursor-pointer rounded-xl focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-accent"
+					class="absolute inset-0 [transform:translateZ(80px)] cursor-pointer rounded-xl focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary"
 				></button>
 			</AchievementFace>
 		</div>

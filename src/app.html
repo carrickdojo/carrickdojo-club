@@ -13,6 +13,32 @@
 			} catch (error) {}
 		</script>
 		<script>
+			// Put on a signed-in member's look (colours, corners, fonts, text size and background art) before the page is drawn, so it
+			// never flashes the club's own look. The copy is saved by src/lib/look.svelte.ts and never
+			// sent anywhere. Only members have a look, so the "signed in last time" hint comes first.
+			try {
+				(function () {
+					if (localStorage.getItem('member-hint') !== '1') return;
+					var copy = JSON.parse(localStorage.getItem('look') || 'null');
+					if (!copy) return;
+					var style = document.documentElement.style;
+					var shown =
+						document.documentElement.dataset.theme ||
+						(matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+					var variables = copy[shown] || {};
+					for (var key in variables) style.setProperty(key, variables[key]);
+					if (copy.radius) style.setProperty('--radius', copy.radius);
+					var fonts = copy.fonts || {};
+					for (var font in fonts) style.setProperty(font, fonts[font]);
+					if (copy.textSize) style.setProperty('--text-size', copy.textSize);
+					if (copy.art) {
+						document.documentElement.dataset.art = copy.art.pattern;
+						style.setProperty('--art-strength', copy.art.strength);
+					}
+				})();
+			} catch (error) {}
+		</script>
+		<script>
 			// Was this browser signed in last time? A hint only (saved by src/lib/session.svelte.ts, never
 			// sent anywhere): it lets the sidebar and header hold their place as grey skeletons while the
 			// site is asked, so the page doesn't jump. The sidebar's own cookie says whether it was open.

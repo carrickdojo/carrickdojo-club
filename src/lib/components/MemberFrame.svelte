@@ -59,7 +59,7 @@
 	{/if}
 	<div class="flex min-w-0 flex-1 flex-col">
 		{#if data}
-			<div class="flex items-center border-b border-muted/30 p-2 md:hidden print:hidden">
+			<div class="flex items-center border-b border-muted-foreground/30 p-2 md:hidden print:hidden">
 				<Sidebar.Trigger
 					class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground dark:hover:bg-sidebar-accent"
 					aria-label="Open the menu"
@@ -68,12 +68,15 @@
 		{:else}
 			<!-- Holds the place of that bar on a phone (see layout.css) -->
 			<div
-				class="member-bar h-11 shrink-0 border-b border-muted/30 print:hidden"
+				class="member-bar h-11 shrink-0 border-b border-muted-foreground/30 print:hidden"
 				aria-hidden="true"
 			></div>
 		{/if}
 		{#if deletionDay}
-			<p role="status" class="border-b border-red-600 bg-red-600/10 p-3 text-sm font-semibold">
+			<p
+				role="status"
+				class="border-b border-destructive bg-destructive/10 p-3 text-sm font-semibold"
+			>
 				Your account will be deleted on {deletionDay}.
 				<a href={resolve('/(member)/account')} class="underline">Change your mind</a>
 			</p>

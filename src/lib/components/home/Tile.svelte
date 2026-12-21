@@ -46,7 +46,7 @@
 	}
 
 	const base =
-		'tile relative flex flex-col overflow-hidden rounded-3xl border-2 border-fg/15 bg-bg p-6 shadow-sm';
+		'tile relative flex flex-col overflow-hidden rounded-3xl border-2 border-foreground/15 bg-background p-6 shadow-sm';
 </script>
 
 {#if href}
@@ -59,7 +59,7 @@
 		style:--order={order}
 		class={cn(
 			base,
-			'group transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+			'group transition duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0',
 			className
 		)}
 	>

@@ -45,7 +45,9 @@
 	{@render children()}
 </article>
 
-<footer class="w-full max-w-prose border-t border-muted/30 p-6 text-sm text-muted">
+<footer
+	class="w-full max-w-prose border-t border-muted-foreground/30 p-6 text-sm text-muted-foreground"
+>
 	<p class="flex flex-wrap gap-x-4 gap-y-1">
 		{#if page.created}
 			<span>Written <time datetime={page.created}>{day(page.created)}</time></span>
@@ -58,7 +60,7 @@
 		{/if}
 	</p>
 	<p class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-		<a href="{REPO}/commits/main/{page.file}" class="hover:text-accent">View history</a>
-		<a href="{REPO}/edit/main/{page.file}" class="hover:text-accent">Suggest a change</a>
+		<a href="{REPO}/commits/main/{page.file}" class="hover:text-primary">View history</a>
+		<a href="{REPO}/edit/main/{page.file}" class="hover:text-primary">Suggest a change</a>
 	</p>
 </footer>

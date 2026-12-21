@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// The web page tool: three code boxes (HTML, CSS, JavaScript), a Run button, and the result in
 	// the sandbox beside them. It fills the screen like the pixel art tool: a toolbar along the top,
 	// the code and the page side by side (or stacked, or the page alone) with a divider to drag, and
@@ -7,14 +8,6 @@
 	// pressed, so a half-written endless loop can't freeze the page.
 	import { beforeNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import ChevronUpIcon from '@lucide/svelte/icons/chevron-up';
-	import Columns2Icon from '@lucide/svelte/icons/columns-2';
-	import ExpandIcon from '@lucide/svelte/icons/expand';
-	import MonitorPlayIcon from '@lucide/svelte/icons/monitor-play';
-	import PuzzleIcon from '@lucide/svelte/icons/puzzle';
-	import Rows2Icon from '@lucide/svelte/icons/rows-2';
-	import ShrinkIcon from '@lucide/svelte/icons/shrink';
 	import CodeEditor from '#lib/components/CodeEditor.svelte';
 	import SaveButton from '#lib/components/SaveButton.svelte';
 	import SandboxFrame from '#lib/components/SandboxFrame.svelte';
@@ -209,9 +202,10 @@
 		if (dirty && !confirm('You have changes that are not saved. Leave without saving?')) cancel();
 	});
 
-	const buttonClass = 'rounded bg-accent px-4 py-1.5 font-semibold text-bg hover:opacity-90';
+	const buttonClass =
+		'rounded bg-primary px-4 py-1.5 font-semibold text-primary-foreground hover:opacity-90';
 	const quietButtonClass =
-		'rounded border border-muted/50 px-4 py-1.5 font-semibold hover:border-accent';
+		'rounded border border-muted-foreground/50 px-4 py-1.5 font-semibold hover:border-primary';
 </script>
 
 <svelte:window
@@ -223,12 +217,14 @@
 
 <Tooltip.Provider delayDuration={400}>
 	<div
-		class="flex flex-col border border-muted/30 bg-bg {focus.on
+		class="flex flex-col border border-muted-foreground/30 bg-background {focus.on
 			? 'fixed inset-0 z-30'
 			: 'rounded md:h-[max(32rem,calc(100dvh-12rem))]'}"
 	>
 		<!-- Toolbar: code tabs, Run, Insert, layout, full screen, Save -->
-		<div class="flex min-h-12 flex-wrap items-center gap-2 border-b border-muted/30 px-2 py-1">
+		<div
+			class="flex min-h-12 flex-wrap items-center gap-2 border-b border-muted-foreground/30 px-2 py-1"
+		>
 			<div role="tablist" aria-label="Code" class="flex gap-1">
 				{#each tabs as item (item.id)}
 					<button
@@ -238,8 +234,8 @@
 						aria-selected={tab === item.id}
 						aria-controls="panel-{item.id}"
 						class="rounded-t border-b-2 px-3 py-1.5 font-semibold {tab === item.id
-							? 'border-accent'
-							: 'border-transparent text-muted hover:border-muted/50'}"
+							? 'border-primary'
+							: 'border-transparent text-muted-foreground hover:border-muted-foreground/50'}"
 						onclick={() => {
 							tab = item.id;
 							if (layout === 'result') layout = 'side';
@@ -259,7 +255,7 @@
 						side="bottom"
 						onclick={() => (insertOpen = true)}
 					>
-						<PuzzleIcon class="size-5" />
+						<SetIcon name="puzzle" class="size-5" />
 					</ToolButton>
 				{/if}
 			</span>
@@ -271,7 +267,7 @@
 					side="bottom"
 					onclick={() => (layout = 'side')}
 				>
-					<Columns2Icon class="size-5" />
+					<SetIcon name="columns-2" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label="Stacked"
@@ -280,7 +276,7 @@
 					side="bottom"
 					onclick={() => (layout = 'stacked')}
 				>
-					<Rows2Icon class="size-5" />
+					<SetIcon name="rows-2" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label="Page only"
@@ -289,7 +285,7 @@
 					side="bottom"
 					onclick={() => (layout = 'result')}
 				>
-					<MonitorPlayIcon class="size-5" />
+					<SetIcon name="monitor-play" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label={focus.on ? 'Leave full screen' : 'Full screen'}
@@ -299,14 +295,14 @@
 					onclick={() => (fullscreen.supported ? fullscreen.toggle() : focus.toggle())}
 				>
 					{#if focus.on}
-						<ShrinkIcon class="size-5" />
+						<SetIcon name="shrink" class="size-5" />
 					{:else}
-						<ExpandIcon class="size-5" />
+						<SetIcon name="expand" class="size-5" />
 					{/if}
 				</ToolButton>
 				<span class="mx-1 flex items-center gap-2">
 					{#if readonly}
-						<span class="text-muted">Read only</span>
+						<span class="text-muted-foreground">Read only</span>
 					{:else}
 						<SaveButton
 							bind:this={saver}
@@ -375,7 +371,7 @@
 					aria-valuenow={split}
 					aria-valuemin={15}
 					aria-valuemax={85}
-					class="hidden shrink-0 touch-none bg-muted/30 hover:bg-accent focus-visible:bg-accent md:block {layout ===
+					class="hidden shrink-0 touch-none bg-muted-foreground/30 hover:bg-primary focus-visible:bg-primary md:block {layout ===
 					'side'
 						? 'w-1.5 cursor-col-resize'
 						: 'h-1.5 cursor-row-resize'}"
@@ -400,7 +396,7 @@
 					/>
 				</div>
 				<!-- The console: a strip that opens by itself when there is an error -->
-				<div class="border-t border-muted/30">
+				<div class="border-t border-muted-foreground/30">
 					<button
 						type="button"
 						class="flex w-full items-center gap-2 px-3 py-1.5 text-left font-semibold"
@@ -408,13 +404,17 @@
 						onclick={() => (consoleOpen = !consoleOpen)}
 					>
 						{#if consoleOpen}
-							<ChevronDownIcon class="size-4" />
+							<SetIcon name="chevron-down" class="size-4" />
 						{:else}
-							<ChevronUpIcon class="size-4" />
+							<SetIcon name="chevron-up" class="size-4" />
 						{/if}
 						Console
 						{#if lines.length > 0}
-							<span class="text-sm font-normal {hadError ? 'text-red-600' : 'text-muted'}">
+							<span
+								class="text-sm font-normal {hadError
+									? 'text-destructive'
+									: 'text-muted-foreground'}"
+							>
 								({lines.length}{hadError ? ', with an error' : ''})
 							</span>
 						{/if}
@@ -422,14 +422,14 @@
 					{#if consoleOpen}
 						<pre
 							aria-live="polite"
-							class="max-h-40 min-h-12 overflow-auto border-t border-muted/30 p-3 text-sm whitespace-pre-wrap">{#each lines as line, index (index)}{line +
+							class="max-h-40 min-h-12 overflow-auto border-t border-muted-foreground/30 p-3 text-sm whitespace-pre-wrap">{#each lines as line, index (index)}{line +
 									'\n'}{:else}Nothing yet.{/each}</pre>
 					{/if}
 				</div>
 			</section>
 		</div>
 
-		<p class="border-t border-muted/30 px-3 py-1 text-sm text-muted">
+		<p class="border-t border-muted-foreground/30 px-3 py-1 text-sm text-muted-foreground">
 			Run: Ctrl+Enter{readonly ? '' : ' · Save: Ctrl+S'}. Nothing runs until you press Run.
 		</p>
 	</div>
@@ -451,7 +451,7 @@
 			<div
 				role="tablist"
 				aria-label="What to insert"
-				class="mb-3 flex gap-1 border-b border-muted/30"
+				class="mb-3 flex gap-1 border-b border-muted-foreground/30"
 			>
 				{#each [{ id: 'snippets', label: 'Snippets' }, { id: 'pictures', label: 'Pictures' }] as const as item (item.id)}
 					<button
@@ -459,8 +459,8 @@
 						role="tab"
 						aria-selected={insertTab === item.id}
 						class="-mb-px border-b-2 px-4 py-1.5 font-bold {insertTab === item.id
-							? 'border-accent'
-							: 'hover:text-text border-transparent text-muted'}"
+							? 'border-primary'
+							: 'hover:text-text border-transparent text-muted-foreground'}"
 						onclick={() => (insertTab = item.id)}
 					>
 						{item.label}

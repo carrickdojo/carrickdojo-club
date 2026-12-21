@@ -7,10 +7,10 @@
 </script>
 
 <div
-	class="member-rail shrink-0 flex-col items-center gap-3 border-r border-muted/30 py-3"
+	class="member-rail shrink-0 flex-col items-center gap-3 border-r border-muted-foreground/30 py-3"
 	aria-hidden="true"
 >
 	{#each [0, 1, 2, 3, 4, 5, 6] as slot (slot)}
-		<Skeleton class="size-9 shrink-0 rounded-full bg-fg/10 motion-reduce:animate-none" />
+		<Skeleton class="size-9 shrink-0 rounded-full bg-foreground/10 motion-reduce:animate-none" />
 	{/each}
 </div>

@@ -32,23 +32,29 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	if (!project) error(404, 'Not found');
 	// The content goes to the page in the form its tool needs, and only for kinds that have a tool
 	const { data, ...rest } = project;
+	const isOwner = project.access === 'owner';
+	const needsPictures = project.kind === 'html' && isOwner;
+	// The three lists don't depend on each other, so the database is asked for them at once
+	const [libraryImages, libraryCategories, members] = await Promise.all([
+		// The pictures for the picker in the web page tool (only what it needs: nothing about who
+		// added them). If the database cannot be read, the built-in pictures and groups still show.
+		needsPictures ? listForPicker() : [],
+		needsPictures
+			? listCategories()
+					.then((list) => list.map(({ id, label }) => ({ id, label })))
+					.catch(() => IMAGE_CATEGORIES)
+			: [],
+		// Only the owner picks who to share with. The list holds nicknames and avatars, nothing else.
+		isOwner ? listMembers(locals.user.id) : []
+	]);
 	return {
 		project: rest,
 		webPage: project.kind === 'html' ? cleanWebPage(data) : null,
 		// A damaged picture opens as an empty one rather than failing
 		pixel: project.kind === 'pixel' ? (parsePixel(data) ?? blankPixel(64)) : null,
-		// The pictures for the picker in the web page tool (only what it needs: nothing about who added
-		// them). If the database cannot be read, the built-in pictures and groups still show.
-		libraryImages:
-			project.kind === 'html' && project.access === 'owner' ? await listForPicker() : [],
-		libraryCategories:
-			project.kind === 'html' && project.access === 'owner'
-				? await listCategories()
-						.then((list) => list.map(({ id, label }) => ({ id, label })))
-						.catch(() => IMAGE_CATEGORIES)
-				: [],
-		// Only the owner picks who to share with. The list holds nicknames and avatars, nothing else.
-		members: project.access === 'owner' ? await listMembers(locals.user.id) : []
+		libraryImages,
+		libraryCategories,
+		members
 	};
 };
 

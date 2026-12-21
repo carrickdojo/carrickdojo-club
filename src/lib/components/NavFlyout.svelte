@@ -71,7 +71,7 @@
 	aria-label={title}
 	{title}
 	class="flex size-9 items-center justify-center rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 {look.dot} {hasCurrent
-		? 'ring-2 ring-fg ring-offset-2 ring-offset-sidebar'
+		? 'ring-2 ring-foreground ring-offset-2 ring-offset-sidebar'
 		: ''}"
 >
 	<NavIcon name={icon} class="size-5" />
@@ -81,7 +81,7 @@
 	<nav
 		bind:this={panel}
 		aria-label={title}
-		class="fixed z-50 max-h-[80vh] min-w-52 overflow-y-auto rounded-lg border-2 border-l-8 bg-bg p-2 text-fg shadow-xl {look.edge} border-muted/40"
+		class="fixed z-50 max-h-[80vh] min-w-52 overflow-y-auto rounded-lg border-2 border-l-8 bg-background p-2 text-foreground shadow-xl {look.edge} border-muted-foreground/40"
 		style:top="{top}px"
 		style:left="{left}px"
 	>
@@ -91,7 +91,7 @@
 		</p>
 		{#each groups as group (group.title ?? 'main')}
 			{#if group.title}
-				<p class="px-2 pt-2 text-xs font-semibold text-muted">{group.title}</p>
+				<p class="px-2 pt-2 text-xs font-semibold text-muted-foreground">{group.title}</p>
 			{/if}
 			<ul>
 				{#each group.items as item (item.id)}
@@ -100,7 +100,7 @@
 							{item}
 							onclick={onclose}
 							aria-current={item.id === currentId ? 'page' : undefined}
-							class="flex items-center gap-2 rounded px-2 py-1.5 hover:bg-muted/15 {item.id ===
+							class="flex items-center gap-2 rounded px-2 py-1.5 hover:bg-muted-foreground/15 {item.id ===
 							currentId
 								? `font-bold ${look.soft}`
 								: ''}"

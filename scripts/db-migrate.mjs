@@ -168,6 +168,10 @@ const statements = [
 	// of the site that makes sound. Empty means the defaults.
 	`alter table profile add column if not exists sound jsonb not null default '{}'::jsonb`,
 
+	// The member's look (see src/lib/look.ts): the colour scheme they chose, any colours they changed
+	// and how round the corners are. Empty means the club's own look.
+	`alter table profile add column if not exists look jsonb not null default '{}'::jsonb`,
+
 	// Members' pixel art avatars: pictures they drew in the pixel art tool and saved as avatars (never
 	// uploaded files). `data` is the picture in the pixel tool's format. An avatar can't be changed
 	// once saved, only renamed or deleted, so its picture can be cached for good. A member's current

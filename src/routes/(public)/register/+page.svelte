@@ -14,12 +14,12 @@
 		<img src={roundel} alt="" width="96" height="96" class="mx-auto" />
 		<h1 class="font-heading text-3xl font-bold">Register</h1>
 		<p class="text-lg">Registration for the new year opens soon.</p>
-		<p class="text-muted">
+		<p class="text-muted-foreground">
 			Check back here, or watch the news on the front page. We will post it as soon as it opens.
 		</p>
 		<a
 			href={resolve('/(public)')}
-			class="inline-block font-semibold text-accent underline underline-offset-4"
+			class="inline-block font-semibold text-primary underline underline-offset-4"
 		>
 			Back to the front page
 		</a>

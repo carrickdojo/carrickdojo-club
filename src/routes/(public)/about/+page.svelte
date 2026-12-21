@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// The About page: a bento grid of tiles like the front page, with purple as its accent colour
 	// (the rest of the site stays orange). The short intro comes from
 	// src/content/about/about-the-club.md. Everything else is written here so it can sit in tiles.
@@ -8,26 +9,17 @@
 	import Belt from '#lib/components/Belt.svelte';
 	import Tile from '#lib/components/home/Tile.svelte';
 	import { BELTS } from '#lib/belts.ts';
-	import BotIcon from '@lucide/svelte/icons/bot';
-	import CalendarIcon from '@lucide/svelte/icons/calendar-days';
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import GamepadIcon from '@lucide/svelte/icons/gamepad-2';
-	import GlobeIcon from '@lucide/svelte/icons/globe';
-	import HandHeartIcon from '@lucide/svelte/icons/hand-heart';
-	import MapPinIcon from '@lucide/svelte/icons/map-pin';
-	import PaletteIcon from '@lucide/svelte/icons/palette';
-	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	// What ninjas make
 	const makes = [
-		{ title: 'Games', icon: GamepadIcon },
-		{ title: 'Websites', icon: GlobeIcon },
-		{ title: 'Robots', icon: BotIcon },
-		{ title: 'Pixel art', icon: PaletteIcon }
-	];
+		{ title: 'Games', icon: 'gamepad-2' },
+		{ title: 'Websites', icon: 'globe' },
+		{ title: 'Robots', icon: 'bot' },
+		{ title: 'Pixel art', icon: 'palette' }
+	] as const;
 
 	// The questions parents ask. Only facts the club has confirmed go here.
 	const questions = [
@@ -43,8 +35,8 @@
 		}
 	];
 
-	const link = 'font-semibold text-accent underline underline-offset-4';
-	const heading = 'font-heading text-sm font-bold tracking-widest text-accent uppercase';
+	const link = 'font-semibold text-primary underline underline-offset-4';
+	const heading = 'font-heading text-sm font-bold tracking-widest text-primary uppercase';
 </script>
 
 <svelte:head>
@@ -61,7 +53,7 @@
 <div class="about mx-auto grid w-full max-w-page gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
 	<Tile
 		order={0}
-		class="justify-center gap-4 border-accent/30 bg-accent/10 sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-8"
+		class="justify-center gap-4 border-primary/30 bg-primary/10 sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-8"
 	>
 		<img src={roundel} alt="" width="96" height="96" class="roundel size-20 shrink-0 lg:size-24" />
 		<div>
@@ -69,7 +61,7 @@
 			<h1 class="mt-2 font-heading text-3xl font-bold sm:text-4xl">About CarrickDojo</h1>
 			<div class="mt-3 max-w-2xl text-lg"><data.content /></div>
 			{#if !data.page.published}
-				<p class="mt-3 text-sm text-muted">
+				<p class="mt-3 text-sm text-muted-foreground">
 					<strong>Draft.</strong> The mentors will read this page before it is published.
 				</p>
 			{/if}
@@ -77,28 +69,30 @@
 	</Tile>
 
 	<Tile order={1} class="group">
-		<MapPinIcon class="icon size-8 text-accent" aria-hidden="true" />
+		<SetIcon name="map-pin" class="icon size-8 text-primary" />
 		<h2 class="mt-3 font-heading text-xl font-bold">Where</h2>
-		<p class="mt-2 text-muted">
+		<p class="mt-2 text-muted-foreground">
 			<a href="https://the-hive.ie/" class={link}>The Hive</a>, Dublin Road, Carrick-on-Shannon, Co.
 			Leitrim.
 		</p>
 	</Tile>
 	<Tile order={2} class="group">
-		<CalendarIcon class="icon size-8 text-accent" aria-hidden="true" />
+		<SetIcon name="calendar-days" class="icon size-8 text-primary" />
 		<h2 class="mt-3 font-heading text-xl font-bold">When</h2>
-		<p class="mt-2 text-muted">Tuesdays, 19:00 to 20:00. For young people aged 7 to 17.</p>
+		<p class="mt-2 text-muted-foreground">
+			Tuesdays, 19:00 to 20:00. For young people aged 7 to 17.
+		</p>
 	</Tile>
 	<Tile order={3} class="group sm:col-span-2 lg:col-span-1">
-		<HandHeartIcon class="icon size-8 text-accent" aria-hidden="true" />
+		<SetIcon name="hand-heart" class="icon size-8 text-primary" />
 		<h2 class="mt-3 font-heading text-xl font-bold">Free</h2>
-		<p class="mt-2 text-muted">No cost. We are an entirely volunteer-run club.</p>
+		<p class="mt-2 text-muted-foreground">No cost. We are an entirely volunteer-run club.</p>
 	</Tile>
 
 	<Tile order={0}>
 		<h2 class={heading}>Our story</h2>
 		<p class="mt-3 font-heading text-4xl font-bold">2015</p>
-		<p class="mt-2 text-muted">
+		<p class="mt-2 text-muted-foreground">
 			CarrickDojo was founded in 2015. We are one of the longest-running CoderDojo clubs in the West
 			of Ireland.
 		</p>
@@ -108,9 +102,9 @@
 		<ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
 			{#each makes as item (item.title)}
 				<li
-					class="make flex flex-col items-center gap-2 rounded-2xl border border-fg/15 p-4 text-center transition duration-200 hover:-translate-y-1 hover:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+					class="make flex flex-col items-center gap-2 rounded-2xl border border-foreground/15 p-4 text-center transition duration-200 hover:-translate-y-1 hover:border-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 				>
-					<item.icon class="size-8 text-accent" aria-hidden="true" />
+					<SetIcon name={item.icon} class="size-8 text-primary" />
 					<span class="font-semibold">{item.title}</span>
 				</li>
 			{/each}
@@ -136,19 +130,19 @@
 
 	<Tile order={0} class="sm:col-span-2">
 		<h2 class={heading}>Questions parents ask</h2>
-		<div class="mt-3 divide-y divide-fg/15">
+		<div class="mt-3 divide-y divide-foreground/15">
 			{#each questions as item (item.q)}
 				<details class="group py-3">
 					<summary
-						class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+						class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 					>
 						{item.q}
-						<ChevronDownIcon
-							class="size-5 shrink-0 text-accent transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
-							aria-hidden="true"
+						<SetIcon
+							name="chevron-down"
+							class="size-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
 						/>
 					</summary>
-					<p class="answer mt-2 text-muted">{item.a}</p>
+					<p class="answer mt-2 text-muted-foreground">{item.a}</p>
 				</details>
 			{/each}
 			<p class="pt-3">
@@ -161,16 +155,16 @@
 		order={1}
 		href="{resolve('/(public)/contact')}?topic=volunteering"
 		label="Volunteer with us: contact form"
-		class="justify-between bg-accent/10"
+		class="justify-between bg-primary/10"
 	>
 		<div>
-			<HandHeartIcon class="size-8 text-accent" aria-hidden="true" />
+			<SetIcon name="hand-heart" class="size-8 text-primary" />
 			<h2 class="mt-3 font-heading text-xl font-bold">Volunteer with us</h2>
-			<p class="mt-2 text-muted">
+			<p class="mt-2 text-muted-foreground">
 				We are always glad of new mentors. You do not need to be an expert.
 			</p>
 		</div>
-		<span class="mt-5 font-semibold text-accent">
+		<span class="mt-5 font-semibold text-primary">
 			Get in touch
 			<span
 				aria-hidden="true"
@@ -183,7 +177,7 @@
 
 	<Tile order={2}>
 		<h2 class={heading}>Built in the open</h2>
-		<p class="mt-3 text-muted">
+		<p class="mt-3 text-muted-foreground">
 			This is the club's own site, and ninjas can read how it works and help improve it. The guides
 			explain each part in plain words.
 		</p>
@@ -196,7 +190,7 @@
 		</p>
 	</Tile>
 	<Tile order={0} class="group">
-		<ShieldCheckIcon class="icon size-8 text-accent" aria-hidden="true" />
+		<SetIcon name="shield-check" class="icon size-8 text-primary" />
 		<h2 class="mt-3 font-heading text-xl font-bold">Safe and private</h2>
 		<p class="mt-2">
 			<a href={resolve('/(public)/safeguarding')} class={link}>Safeguarding</a>,
@@ -221,17 +215,17 @@
 </div>
 
 <style>
-	/* Purple is this page's accent colour. Every `accent` class below this point (text-accent,
-	   bg-accent, border-accent) picks it up. Night has a lighter purple so it stays easy to read. */
+	/* Purple is this page's accent colour. Every `accent` class below this point (text-primary,
+	   bg-primary, border-primary) picks it up. Night has a lighter purple so it stays easy to read. */
 	.about {
-		--color-accent: #6d28d9;
+		--primary: #6d28d9;
 	}
 	:global([data-theme='night']) .about {
-		--color-accent: #a78bfa;
+		--primary: #a78bfa;
 	}
 	@media (prefers-color-scheme: dark) {
 		:global(:root:not([data-theme='day'])) .about {
-			--color-accent: #a78bfa;
+			--primary: #a78bfa;
 		}
 	}
 

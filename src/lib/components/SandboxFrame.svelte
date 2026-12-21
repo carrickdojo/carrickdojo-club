@@ -63,11 +63,11 @@
 			sandbox="allow-scripts"
 			referrerpolicy="no-referrer"
 			{srcdoc}
-			class="w-full rounded border border-muted/30 bg-white {className}"
+			class="w-full rounded border border-muted-foreground/30 bg-white {className}"
 		></iframe>
 	{:else}
 		<div
-			class="flex w-full items-center justify-center rounded border border-dashed border-muted/50 text-muted {className}"
+			class="flex w-full items-center justify-center rounded border border-dashed border-muted-foreground/50 text-muted-foreground {className}"
 		>
 			Not running
 		</div>

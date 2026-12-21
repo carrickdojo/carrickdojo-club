@@ -56,14 +56,17 @@
 	<Hero />
 
 	<Tile order={1} class="sm:col-span-2 lg:col-span-1 lg:row-span-2">
-		<h2 class="font-heading text-sm font-bold tracking-widest text-accent uppercase">
+		<h2 class="font-heading text-sm font-bold tracking-widest text-primary uppercase">
 			Latest news
 		</h2>
 		{#if data.news.length > 0}
-			<ul class="mt-4 divide-y divide-fg/15">
+			<ul class="mt-4 divide-y divide-foreground/15">
 				{#each data.news as item (item.date + item.text)}
 					<li class="py-3 first:pt-0">
-						<time datetime={item.date} class="font-heading text-xs font-semibold text-muted">
+						<time
+							datetime={item.date}
+							class="font-heading text-xs font-semibold text-muted-foreground"
+						>
 							{shortDate(item.date)}
 						</time>
 						<p class="mt-1">{item.text}</p>
@@ -71,7 +74,7 @@
 				{/each}
 			</ul>
 		{:else}
-			<p class="mt-4 text-muted">Nothing new just yet. Check back soon.</p>
+			<p class="mt-4 text-muted-foreground">Nothing new just yet. Check back soon.</p>
 		{/if}
 	</Tile>
 
@@ -84,8 +87,8 @@
 		>
 			<span aria-hidden="true" class="absolute inset-x-0 top-0 h-2 {card.stripe}"></span>
 			<h2 class="mt-2 font-heading text-2xl font-bold">{card.title}</h2>
-			<p class="mt-2 grow text-muted">{card.text}</p>
-			<span class="mt-5 font-semibold text-accent">
+			<p class="mt-2 grow text-muted-foreground">{card.text}</p>
+			<span class="mt-5 font-semibold text-primary">
 				{card.cta}
 				<span
 					aria-hidden="true"
@@ -106,7 +109,7 @@
 			<p class="mt-4">
 				<a
 					href={resolve('/(public)/our-approach')}
-					class="font-semibold text-accent underline underline-offset-4"
+					class="font-semibold text-primary underline underline-offset-4"
 				>
 					How we handle data
 				</a>

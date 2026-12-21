@@ -26,7 +26,7 @@
 	{:else}
 		<ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each data.queue as entry, index (entry.id)}
-				<li class="overflow-hidden rounded border border-muted/30 hover:border-accent">
+				<li class="overflow-hidden rounded border border-muted-foreground/30 hover:border-primary">
 					<a href={resolve('/(member)/mentor/present/[id]', { id: entry.id })} class="block">
 						<ProjectThumb thumbnail={entry.thumbnail} kind={entry.kind} />
 						<span class="flex items-center gap-3 p-3">
@@ -35,7 +35,7 @@
 							{/if}
 							<span class="min-w-0">
 								<span class="block truncate font-bold">{index + 1}. {entry.title}</span>
-								<span class="block text-sm text-muted">
+								<span class="block text-sm text-muted-foreground">
 									{kindLabel(entry.kind)} by {entry.owner?.nickname}
 								</span>
 							</span>

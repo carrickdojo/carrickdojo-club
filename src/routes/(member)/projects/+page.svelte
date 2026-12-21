@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// Your projects, and the ones other members have shared with you. A new project starts from a card
 	// for each kind; each of your projects is a card with its picture, its status, and icons to share,
 	// hand in or delete it.
@@ -6,15 +7,6 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import FilmIcon from '@lucide/svelte/icons/film';
-	import GlobeIcon from '@lucide/svelte/icons/globe';
-	import PaletteIcon from '@lucide/svelte/icons/palette';
-	import PuzzleIcon from '@lucide/svelte/icons/puzzle';
-	import SearchIcon from '@lucide/svelte/icons/search';
-	import SendIcon from '@lucide/svelte/icons/send';
-	import ShareIcon from '@lucide/svelte/icons/share-2';
-	import TerminalIcon from '@lucide/svelte/icons/terminal';
-	import Trash2Icon from '@lucide/svelte/icons/trash-2';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import ProjectThumb from '#lib/components/ProjectThumb.svelte';
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
@@ -37,18 +29,19 @@
 	let { data, form }: PageProps = $props();
 
 	const icons = {
-		globe: GlobeIcon,
-		palette: PaletteIcon,
-		film: FilmIcon,
-		terminal: TerminalIcon,
-		puzzle: PuzzleIcon
-	};
-	const inputClass = 'w-full rounded border border-muted/50 bg-bg px-3 py-2';
-	const buttonClass = 'rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90';
+		globe: 'globe',
+		palette: 'palette',
+		film: 'film',
+		terminal: 'terminal',
+		puzzle: 'puzzle'
+	} as const;
+	const inputClass = 'w-full rounded border border-muted-foreground/50 bg-background px-3 py-2';
+	const buttonClass =
+		'rounded bg-primary px-5 py-2 font-semibold text-primary-foreground hover:opacity-90';
 	const quietButtonClass =
-		'rounded border border-muted/50 px-4 py-2 font-semibold hover:border-accent';
+		'rounded border border-muted-foreground/50 px-4 py-2 font-semibold hover:border-primary';
 	const iconButtonClass =
-		'inline-flex size-9 items-center justify-center rounded border border-muted/40 hover:border-accent';
+		'inline-flex size-9 items-center justify-center rounded border border-muted-foreground/40 hover:border-primary';
 	let panelMotion = $derived(motion.allowed('screens') ? '' : 'animate-none! transition-none!');
 
 	// ---- new project ----
@@ -128,26 +121,25 @@
 		<h2 id="new-heading" class="mb-3 text-xl font-bold">New project</h2>
 		<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
 			{#each KIND_CARDS as card (card.id)}
-				{@const Icon = icons[card.icon]}
 				<li>
 					<button
 						type="button"
 						disabled={!card.ready}
 						onclick={() => (newKind = card.id)}
-						class="flex h-full w-full flex-col items-start gap-2 rounded border border-muted/30 p-4 text-left enabled:hover:border-accent disabled:opacity-50"
+						class="flex h-full w-full flex-col items-start gap-2 rounded border border-muted-foreground/30 p-4 text-left enabled:hover:border-primary disabled:opacity-50"
 					>
-						<Icon class="size-8 text-accent" aria-hidden="true" />
+						<SetIcon name={icons[card.icon]} class="size-8 text-primary" />
 						<span class="font-bold">{card.label}</span>
-						<span class="text-sm text-muted">{card.blurb}</span>
+						<span class="text-sm text-muted-foreground">{card.blurb}</span>
 						{#if !card.ready}
-							<span class="text-xs font-semibold text-muted">Coming soon</span>
+							<span class="text-xs font-semibold text-muted-foreground">Coming soon</span>
 						{/if}
 					</button>
 				</li>
 			{/each}
 		</ul>
 		{#if form?.createError && !newOpen}
-			<p role="alert" class="mt-2 font-semibold text-red-600">{form.createError}</p>
+			<p role="alert" class="mt-2 font-semibold text-destructive">{form.createError}</p>
 		{/if}
 	</section>
 
@@ -160,7 +152,7 @@
 				<div class="flex flex-wrap items-center gap-2">
 					<label class="relative">
 						<span class="sr-only">Search my projects</span>
-						<SearchIcon class="absolute top-2.5 left-2 size-4 text-muted" aria-hidden="true" />
+						<SetIcon name="search" class="absolute top-2.5 left-2 size-4 text-muted-foreground" />
 						<input
 							type="search"
 							bind:value={search}
@@ -191,7 +183,7 @@
 			<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each shown as project (project.id)}
 					{@const state = status(project.id)}
-					<li class="flex flex-col overflow-hidden rounded border border-muted/30">
+					<li class="flex flex-col overflow-hidden rounded border border-muted-foreground/30">
 						<a
 							href={resolve('/(member)/projects/[id]', { id: project.id })}
 							aria-label="Open {project.title}"
@@ -202,18 +194,18 @@
 						<div class="flex flex-1 flex-col gap-1 p-3">
 							<a
 								href={resolve('/(member)/projects/[id]', { id: project.id })}
-								class="truncate font-bold hover:text-accent"
+								class="truncate font-bold hover:text-primary"
 							>
 								{project.title}
 							</a>
-							<p class="text-sm text-muted">
+							<p class="text-sm text-muted-foreground">
 								{kindLabel(project.kind)} · {licenseInfo(project.license).label}
 							</p>
-							<p class="text-xs text-muted">
+							<p class="text-xs text-muted-foreground">
 								Changed {new Date(project.updatedAt).toLocaleDateString('en-IE')}
 							</p>
 							<div class="flex flex-wrap gap-1.5 pt-1 text-xs font-semibold">
-								<span class="rounded bg-muted/20 px-2 py-0.5">{sharing(project)}</span>
+								<span class="rounded bg-muted-foreground/20 px-2 py-0.5">{sharing(project)}</span>
 								{#if state.text}
 									<span class="rounded px-2 py-0.5 {state.tone}">{state.text}</span>
 								{/if}
@@ -225,7 +217,7 @@
 									aria-label="Share {project.title}"
 									title="Share"
 								>
-									<ShareIcon class="size-4" aria-hidden="true" />
+									<SetIcon name="share-2" class="size-4" />
 								</a>
 								<button
 									type="button"
@@ -234,7 +226,7 @@
 									title="Hand in"
 									onclick={() => (submitting = project.id)}
 								>
-									<SendIcon class="size-4" aria-hidden="true" />
+									<SetIcon name="send" class="size-4" />
 								</button>
 								{#if deleting === project.id}
 									<form
@@ -246,7 +238,7 @@
 										<input type="hidden" name="id" value={project.id} />
 										<span class="text-sm font-semibold">Delete?</span>
 										<button
-											class="{iconButtonClass} border-red-600 text-red-600"
+											class="{iconButtonClass} border-destructive text-destructive"
 											aria-label="Yes, delete {project.title}"
 										>
 											Yes
@@ -267,7 +259,7 @@
 										title="Delete"
 										onclick={() => (deleting = project.id)}
 									>
-										<Trash2Icon class="size-4" aria-hidden="true" />
+										<SetIcon name="trash-2" class="size-4" />
 									</button>
 								{/if}
 							</div>
@@ -284,11 +276,11 @@
 			<ul class="space-y-2">
 				{#each data.submissions as entry (entry.id)}
 					<li
-						class="flex flex-wrap items-center justify-between gap-2 rounded border border-muted/30 p-3"
+						class="flex flex-wrap items-center justify-between gap-2 rounded border border-muted-foreground/30 p-3"
 					>
 						<span>
 							<span class="block font-semibold">{entry.title}</span>
-							<span class="block text-sm text-muted">
+							<span class="block text-sm text-muted-foreground">
 								For {entry.target === 'presentation'
 									? 'presenting'
 									: entry.target === 'belt'
@@ -320,7 +312,9 @@
 		{:else}
 			<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each data.shared as project (project.id)}
-					<li class="overflow-hidden rounded border border-muted/30 hover:border-accent">
+					<li
+						class="overflow-hidden rounded border border-muted-foreground/30 hover:border-primary"
+					>
 						<a href={resolve('/(member)/projects/[id]', { id: project.id })} class="block">
 							<ProjectThumb thumbnail={project.thumbnail} kind={project.kind} />
 							<span class="flex items-center gap-3 p-3">
@@ -329,7 +323,7 @@
 								{/if}
 								<span class="min-w-0">
 									<span class="block truncate font-semibold">{project.title}</span>
-									<span class="block text-sm text-muted">
+									<span class="block text-sm text-muted-foreground">
 										{kindLabel(project.kind)} by {project.owner?.nickname}
 									</span>
 								</span>
@@ -370,7 +364,7 @@
 							<option value={example.id}>{example.title}: {example.description}</option>
 						{/each}
 					</select>
-					<p class="text-sm text-muted">You can add more pieces later with Insert.</p>
+					<p class="text-sm text-muted-foreground">You can add more pieces later with Insert.</p>
 				</div>
 			{/if}
 			<div class="space-y-1">
@@ -383,10 +377,10 @@
 					placeholder="My {newCard?.label.toLowerCase()}"
 					class={inputClass}
 				/>
-				<p class="text-sm text-muted">You can leave this empty and change it later.</p>
+				<p class="text-sm text-muted-foreground">You can leave this empty and change it later.</p>
 			</div>
 			{#if form?.createError}
-				<p role="alert" class="font-semibold text-red-600">{form.createError}</p>
+				<p role="alert" class="font-semibold text-destructive">{form.createError}</p>
 			{/if}
 			<button type="submit" class={buttonClass}>Make it</button>
 		</form>
@@ -421,7 +415,7 @@
 						/>
 						<span>
 							<span class="block font-semibold">{target.label}</span>
-							<span class="block text-sm text-muted">{target.help}</span>
+							<span class="block text-sm text-muted-foreground">{target.help}</span>
 						</span>
 					</label>
 				{/each}
@@ -450,7 +444,7 @@
 				<textarea id="note" name="note" rows="3" maxlength={NOTE_MAX} class={inputClass}></textarea>
 			</div>
 			{#if form?.submitError && form.id === submitting}
-				<p role="alert" class="font-semibold text-red-600">{form.submitError}</p>
+				<p role="alert" class="font-semibold text-destructive">{form.submitError}</p>
 			{/if}
 			<button type="submit" class={buttonClass}>Hand it in</button>
 		</form>

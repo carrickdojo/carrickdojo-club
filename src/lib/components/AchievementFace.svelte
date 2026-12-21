@@ -59,7 +59,7 @@
 >
 	<!-- The card itself: tinted background and frame -->
 	<div
-		class="face-bg absolute inset-0 overflow-hidden rounded-xl border-4 bg-linear-to-b {rarity.frame} {rarity.tint} to-bg shadow-md {held
+		class="face-bg absolute inset-0 overflow-hidden rounded-xl border-4 bg-linear-to-b {rarity.frame} {rarity.tint} to-background shadow-md {held
 			? `shadow-lg ${rarity.glow}`
 			: 'opacity-80'}"
 	>
@@ -84,7 +84,10 @@
 			<h4 class="line-clamp-2 min-h-[2.4em] {big ? 'text-xl' : 'text-sm'} leading-tight font-bold">
 				{achievement.title}
 			</h4>
-			<span class="mt-0.5 size-3 shrink-0 rotate-45 rounded-sm {held ? rarity.gem : 'bg-muted/50'}"
+			<span
+				class="mt-0.5 size-3 shrink-0 rotate-45 rounded-sm {held
+					? rarity.gem
+					: 'bg-muted-foreground/50'}"
 			></span>
 		</header>
 
@@ -107,7 +110,7 @@
 			{:else}
 				<AchievementIcon
 					name={achievement.icon}
-					class="relative size-1/2 {held ? rarity.text : 'text-muted'}"
+					class="relative size-1/2 {held ? rarity.text : 'text-muted-foreground'}"
 				/>
 			{/if}
 			{#if !held}
@@ -117,9 +120,13 @@
 
 		<p class="flex {lift(12)} justify-between {big ? 'text-base' : 'text-xs'}">
 			<span class="font-bold {rarity.text}">{rarity.label}</span>
-			<span class="text-muted">#{String(number).padStart(2, '0')}</span>
+			<span class="text-muted-foreground">#{String(number).padStart(2, '0')}</span>
 		</p>
-		<p class="line-clamp-3 min-h-[3.6em] {big ? 'text-base' : 'text-xs'} leading-snug text-muted">
+		<p
+			class="line-clamp-3 min-h-[3.6em] {big
+				? 'text-base'
+				: 'text-xs'} leading-snug text-muted-foreground"
+		>
 			{achievement.description}
 		</p>
 		{#if !held}

@@ -112,16 +112,16 @@
 		});
 	}
 
-	const panel = 'rounded border border-muted/30 p-4';
+	const panel = 'rounded border border-muted-foreground/30 p-4';
 	const h2Class = 'mb-3 font-heading text-lg font-semibold';
 	const quietButtonClass =
-		'rounded border border-muted/50 px-4 py-1.5 font-semibold hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+		'rounded border border-muted-foreground/50 px-4 py-1.5 font-semibold hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 </script>
 
 <!-- A key drawn like a keyboard key. A space is shown as the word "space". -->
 {#snippet cap(key: string)}
 	<span
-		class="inline-block min-w-10 rounded border border-b-4 border-muted/40 bg-muted/10 px-2 py-0.5 text-center font-heading text-xl font-bold"
+		class="inline-block min-w-10 rounded border border-b-4 border-muted-foreground/40 bg-muted-foreground/10 px-2 py-0.5 text-center font-heading text-xl font-bold"
 		aria-hidden="true"
 	>
 		{describeChar(key)}
@@ -174,7 +174,7 @@
 					<p class="mt-3 text-center">
 						Your last {improvement.count}
 						{improvement.count === 1 ? 'session averages' : 'sessions average'}
-						<strong class="font-heading text-accent">{Math.round(improvement.recent)} wpm</strong>,
+						<strong class="font-heading text-primary">{Math.round(improvement.recent)} wpm</strong>,
 						{#if improvement.change > 0}
 							<strong>{improvement.change} more</strong>
 						{:else if improvement.change < 0}
@@ -186,7 +186,7 @@
 					</p>
 				{/if}
 			{:else}
-				<p class="text-muted">Save a few more sessions to see a line here.</p>
+				<p class="text-muted-foreground">Save a few more sessions to see a line here.</p>
 			{/if}
 		</section>
 
@@ -204,18 +204,18 @@
 									{@render cap(item.key)}
 									<span class="mt-1 block text-sm">{item.rate}% missed</span>
 									<!-- A bar as well as the number, so the size can be seen -->
-									<span class="mt-1 block h-2 rounded bg-muted/20">
-										<span class="block h-2 rounded bg-accent" style="width: {item.rate}%"></span>
+									<span class="mt-1 block h-2 rounded bg-muted-foreground/20">
+										<span class="block h-2 rounded bg-primary" style="width: {item.rate}%"></span>
 									</span>
 								</span>
 							</li>
 						{/each}
 					</ul>
-					<p class="mt-3 text-sm text-muted">
+					<p class="mt-3 text-sm text-muted-foreground">
 						A key shows here after at least {MIN_TRIES} tries.
 					</p>
 				{:else}
-					<p class="text-muted">No key stands out yet. That is a good sign.</p>
+					<p class="text-muted-foreground">No key stands out yet. That is a good sign.</p>
 				{/if}
 			</section>
 
@@ -231,16 +231,18 @@
 								</span>
 								<span class="flex items-center gap-2" aria-hidden="true">
 									{@render cap(item.wanted)}
-									<span class="text-muted">→</span>
+									<span class="text-muted-foreground">→</span>
 									{@render cap(item.pressed)}
-									<span class="text-muted">× {item.count}</span>
+									<span class="text-muted-foreground">× {item.count}</span>
 								</span>
 							</li>
 						{/each}
 					</ul>
-					<p class="mt-3 text-sm text-muted">The key you wanted, then the key you pressed.</p>
+					<p class="mt-3 text-sm text-muted-foreground">
+						The key you wanted, then the key you pressed.
+					</p>
 				{:else}
-					<p class="text-muted">No mix-ups saved.</p>
+					<p class="text-muted-foreground">No mix-ups saved.</p>
 				{/if}
 			</section>
 
@@ -261,7 +263,7 @@
 						{/each}
 					</ul>
 				{:else}
-					<p class="text-muted">Keep practising and this will fill in.</p>
+					<p class="text-muted-foreground">Keep practising and this will fill in.</p>
 				{/if}
 			</section>
 
@@ -272,11 +274,14 @@
 						<li>
 							<span class="flex justify-between text-sm">
 								<span>{language}</span>
-								<span class="text-muted">{count} {count === 1 ? 'session' : 'sessions'}</span>
+								<span class="text-muted-foreground">
+									{count}
+									{count === 1 ? 'session' : 'sessions'}
+								</span>
 							</span>
-							<span class="mt-1 block h-2 rounded bg-muted/20" aria-hidden="true">
+							<span class="mt-1 block h-2 rounded bg-muted-foreground/20" aria-hidden="true">
 								<span
-									class="block h-2 rounded bg-accent"
+									class="block h-2 rounded bg-primary"
 									style="width: {(count / mostSessions) * 100}%"
 								></span>
 							</span>
@@ -291,7 +296,7 @@
 			<div class="overflow-x-auto">
 				<table class="w-full text-left">
 					<thead>
-						<tr class="border-b border-muted/40 text-sm text-muted">
+						<tr class="border-b border-muted-foreground/40 text-sm text-muted-foreground">
 							<th scope="col" class="py-1 pr-3 font-normal">Test</th>
 							<th scope="col" class="py-1 pr-3 font-normal">Sessions</th>
 							<th scope="col" class="py-1 pr-3 font-normal">Best speed</th>
@@ -300,7 +305,7 @@
 					</thead>
 					<tbody>
 						{#each bests as item (item.id)}
-							<tr class="border-b border-muted/20">
+							<tr class="border-b border-muted-foreground/20">
 								<td class="py-1 pr-3">{name(item.id)}</td>
 								<td class="py-1 pr-3">{item.n}</td>
 								<td class="py-1 pr-3 font-heading">{item.bestWpm} wpm</td>
@@ -317,7 +322,7 @@
 			<div class="overflow-x-auto">
 				<table class="w-full text-left">
 					<thead>
-						<tr class="border-b border-muted/40 text-sm text-muted">
+						<tr class="border-b border-muted-foreground/40 text-sm text-muted-foreground">
 							<th scope="col" class="py-1 pr-3 font-normal">Saved</th>
 							<th scope="col" class="py-1 pr-3 font-normal">Test</th>
 							<th scope="col" class="py-1 pr-3 font-normal">Speed</th>
@@ -327,7 +332,7 @@
 					</thead>
 					<tbody>
 						{#each data.sessions as session (session.id)}
-							<tr class="border-b border-muted/20">
+							<tr class="border-b border-muted-foreground/20">
 								<td class="py-1 pr-3">{when(session.savedAt)}</td>
 								<td class="py-1 pr-3">{name(session.lesson)}</td>
 								<td class="py-1 pr-3 font-heading">{session.wpm} wpm</td>
@@ -395,10 +400,12 @@
 
 <!-- One tile in the row at the top: a small label, the number, and an optional unit -->
 {#snippet tile(label: string, value: string, unit?: string)}
-	<div class="rounded border border-muted/30 p-3">
-		<dt class="text-sm text-muted">{label}</dt>
-		<dd class="font-heading text-2xl font-semibold text-accent">
-			{value}{#if unit}<span class="ml-1 text-sm font-normal text-muted">{unit}</span>{/if}
+	<div class="rounded border border-muted-foreground/30 p-3">
+		<dt class="text-sm text-muted-foreground">{label}</dt>
+		<dd class="font-heading text-2xl font-semibold text-primary">
+			{value}{#if unit}<span class="ml-1 text-sm font-normal text-muted-foreground">
+					{unit}
+				</span>{/if}
 		</dd>
 	</div>
 {/snippet}

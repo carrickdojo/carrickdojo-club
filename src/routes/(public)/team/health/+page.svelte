@@ -30,7 +30,7 @@
 
 	{#each data.groups as group (group.key)}
 		<h2>{group.icon} {group.title} ({group.items.length})</h2>
-		<p class="text-muted">{group.blurb}</p>
+		<p class="text-muted-foreground">{group.blurb}</p>
 		{#if group.items.length === 0}
 			<p>🎉 Nothing here.</p>
 		{:else}
@@ -38,7 +38,7 @@
 				{#each group.items as item (item.slug)}
 					<li>
 						<a href={link(item)}>{item.title}</a>
-						<span class="text-muted">· {item.detail}</span>
+						<span class="text-muted-foreground">· {item.detail}</span>
 					</li>
 				{/each}
 			</ul>

@@ -40,7 +40,7 @@
 
 	const chip = (active: boolean): string =>
 		`rounded border px-3 py-1 text-sm font-semibold ${
-			active ? 'border-accent bg-accent/20' : 'border-muted/40 hover:border-accent'
+			active ? 'border-primary bg-primary/20' : 'border-muted-foreground/40 hover:border-primary'
 		}`;
 	const filtering = $derived(Boolean(data.search.q || data.search.category || data.search.tag));
 </script>
@@ -72,19 +72,19 @@
 			value={data.search.q}
 			maxlength="60"
 			placeholder="Search for a robot, a tree, space…"
-			class="min-w-60 flex-1 rounded border border-muted/50 bg-bg px-3 py-2"
+			class="min-w-60 flex-1 rounded border border-muted-foreground/50 bg-background px-3 py-2"
 		/>
 		{#if data.search.category}
 			<input type="hidden" name="category" value={data.search.category} />
 		{/if}
 		<button
 			type="submit"
-			class="rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90"
+			class="rounded bg-primary px-5 py-2 font-semibold text-primary-foreground hover:opacity-90"
 		>
 			Search
 		</button>
 		{#if filtering}
-			<a href={resolve('/(member)/images')} class="px-3 py-2 font-semibold text-accent underline">
+			<a href={resolve('/(member)/images')} class="px-3 py-2 font-semibold text-primary underline">
 				Clear
 			</a>
 		{/if}
@@ -104,7 +104,7 @@
 					class={chip(data.search.category === item.id)}
 					aria-current={data.search.category === item.id ? 'true' : undefined}
 				>
-					{item.label} <span class="text-muted">{item.count}</span>
+					{item.label} <span class="text-muted-foreground">{item.count}</span>
 				</a>
 			{/if}
 		{/each}
@@ -126,13 +126,13 @@
 		</nav>
 	{/if}
 
-	<p role="status" class="text-sm text-muted">
+	<p role="status" class="text-sm text-muted-foreground">
 		{data.total}
 		{data.total === 1 ? 'picture' : 'pictures'}{filtering ? ' found' : ''}
 	</p>
 
 	{#if data.items.length === 0}
-		<p class="rounded border border-muted/30 p-4">
+		<p class="rounded border border-muted-foreground/30 p-4">
 			No pictures found. Try other words, or ask a mentor to find one for you.
 		</p>
 	{:else}
@@ -142,7 +142,7 @@
 					<button
 						type="button"
 						onclick={() => show(item)}
-						class="group block w-full overflow-hidden rounded border border-muted/30 text-left hover:border-accent"
+						class="group block w-full overflow-hidden rounded border border-muted-foreground/30 text-left hover:border-primary"
 					>
 						<span class="flex aspect-square items-center justify-center bg-white p-2">
 							<img
@@ -191,7 +191,7 @@
 	bind:this={dialog}
 	aria-labelledby="picture-title"
 	onclose={() => (open = undefined)}
-	class="m-auto w-[min(40rem,92vw)] rounded border border-muted/40 bg-bg p-5 text-fg backdrop:bg-black/50"
+	class="m-auto w-[min(40rem,92vw)] rounded border border-muted-foreground/40 bg-background p-5 text-foreground backdrop:bg-black/50"
 >
 	{#if open}
 		<div class="space-y-3">
@@ -200,7 +200,7 @@
 				<button
 					type="button"
 					onclick={() => dialog?.close()}
-					class="rounded border border-muted/50 px-3 py-1 font-semibold hover:border-accent"
+					class="rounded border border-muted-foreground/50 px-3 py-1 font-semibold hover:border-primary"
 				>
 					Close
 				</button>
@@ -212,7 +212,7 @@
 				class="mx-auto max-h-[50vh] max-w-full rounded bg-white object-contain p-2"
 			/>
 			<p>{open.alt}</p>
-			<p class="text-sm text-muted">
+			<p class="text-sm text-muted-foreground">
 				{open.credit} · {open.licence}
 			</p>
 			<p class="flex flex-wrap gap-1 text-sm">
@@ -230,7 +230,7 @@
 				<button
 					type="button"
 					onclick={() => open && copy(imageUrl(open.file), 'Address')}
-					class="rounded border border-muted/50 px-3 py-1 font-semibold hover:border-accent"
+					class="rounded border border-muted-foreground/50 px-3 py-1 font-semibold hover:border-primary"
 				>
 					Copy address
 				</button>
@@ -238,7 +238,7 @@
 					type="button"
 					onclick={() =>
 						open && copy(`<img src="${imageUrl(open.file)}" alt="${open.alt}">`, 'HTML')}
-					class="rounded border border-muted/50 px-3 py-1 font-semibold hover:border-accent"
+					class="rounded border border-muted-foreground/50 px-3 py-1 font-semibold hover:border-primary"
 				>
 					Copy HTML
 				</button>

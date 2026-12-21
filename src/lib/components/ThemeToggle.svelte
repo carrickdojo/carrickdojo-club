@@ -1,10 +1,9 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// One button that switches to the other theme: a moon while the day theme is showing, a sun while
 	// the night theme is. The tooltip says what it will do. The page is built before we know the
 	// computer's setting, so until the page has loaded we show a plain "Switch theme".
 	import { onMount } from 'svelte';
-	import MoonIcon from '@lucide/svelte/icons/moon';
-	import SunIcon from '@lucide/svelte/icons/sun';
 	import FooterButton from '#lib/components/FooterButton.svelte';
 	import { currentTheme, setTheme, type Theme } from '#lib/theme.ts';
 
@@ -28,8 +27,8 @@
 
 <FooterButton {label} onclick={toggle}>
 	{#if theme === 'night'}
-		<SunIcon class="size-5" />
+		<SetIcon name="sun" class="size-5" />
 	{:else}
-		<MoonIcon class="size-5" />
+		<SetIcon name="moon" class="size-5" />
 	{/if}
 </FooterButton>

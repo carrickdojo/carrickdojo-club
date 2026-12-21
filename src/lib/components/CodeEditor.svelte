@@ -72,8 +72,8 @@
 	});
 </script>
 
-<div bind:this={host} class="overflow-hidden rounded border border-muted/50 {className}">
+<div bind:this={host} class="overflow-hidden rounded border border-muted-foreground/50 {className}">
 	{#if !editor}
-		<p class="p-3 text-muted">Loading the editor…</p>
+		<p class="p-3 text-muted-foreground">Loading the editor…</p>
 	{/if}
 </div>

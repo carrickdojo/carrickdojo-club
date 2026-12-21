@@ -53,8 +53,19 @@
 				: `with mistakes in ${mistakes} of the ${samples.length} seconds`}.
 		</title>
 		{#each rules as value (value)}
-			<line x1={LEFT} x2={W - RIGHT} y1={y(value)} y2={y(value)} class="stroke-muted/30" />
-			<text x={LEFT - 6} y={y(value) + 4} text-anchor="end" class="fill-muted text-[11px]">
+			<line
+				x1={LEFT}
+				x2={W - RIGHT}
+				y1={y(value)}
+				y2={y(value)}
+				class="stroke-muted-foreground/30"
+			/>
+			<text
+				x={LEFT - 6}
+				y={y(value) + 4}
+				text-anchor="end"
+				class="fill-muted-foreground text-[11px]"
+			>
 				{Math.round(value)}
 			</text>
 		{/each}
@@ -64,14 +75,14 @@
 					x={x(i, samples.length)}
 					y={H - 8}
 					text-anchor="middle"
-					class="fill-muted text-[11px]"
+					class="fill-muted-foreground text-[11px]"
 				>
 					{sample.second}
 				</text>
 			{/if}
 		{/each}
-		<path d={path('raw')} fill="none" stroke-width="2" class="stroke-muted" />
-		<path d={path('wpm')} fill="none" stroke-width="3" class="stroke-accent" />
+		<path d={path('raw')} fill="none" stroke-width="2" class="stroke-muted-foreground" />
+		<path d={path('wpm')} fill="none" stroke-width="3" class="stroke-primary" />
 		{#each samples as sample, i (sample.second)}
 			{#if sample.errors > 0}
 				<text
@@ -87,10 +98,13 @@
 	</svg>
 </div>
 
-<p class="mt-1 flex flex-wrap justify-center gap-x-4 text-xs text-muted" aria-hidden="true">
-	<span><b class="text-accent">━</b> speed so far</span>
+<p
+	class="mt-1 flex flex-wrap justify-center gap-x-4 text-xs text-muted-foreground"
+	aria-hidden="true"
+>
+	<span><b class="text-primary">━</b> speed so far</span>
 	<span><b>━</b> speed in that second</span>
-	<span><b class="text-red-600 dark:text-red-400">✖</b> a mistake</span>
+	<span><b class="text-destructive dark:text-red-400">✖</b> a mistake</span>
 </p>
 
 <table class="sr-only">

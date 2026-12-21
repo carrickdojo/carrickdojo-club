@@ -1,5 +1,6 @@
 // A member's profile: nickname, bio and avatar. Server code only, because it talks to the database.
 import { cleanAvatar, type AvatarConfig } from '#lib/avatar.ts';
+import { cleanLook, type Look } from '#lib/look.ts';
 import { cleanMotion, type Motion } from '#lib/motion.ts';
 import { cleanSound, type SoundSettings } from '#lib/sound.ts';
 import { getPool } from '#lib/server/db.ts';
@@ -14,6 +15,7 @@ export type Profile = {
 	avatar: AvatarConfig;
 	motion: Motion;
 	sound: SoundSettings;
+	look: Look;
 };
 
 // Checks what a member typed. Returns a friendly message if it is not allowed, or null if it is
@@ -46,7 +48,10 @@ export async function getProfile(user: { id: string; name: string }): Promise<Pr
 			avatar: unknown;
 			motion: unknown;
 			sound: unknown;
-		}>('select nickname, bio, avatar, motion, sound from profile where user_id = $1', [user.id]);
+			look: unknown;
+		}>('select nickname, bio, avatar, motion, sound, look from profile where user_id = $1', [
+			user.id
+		]);
 	// Read first: the profile exists for everyone but a brand new member, so this is one query, not a
 	// write and a read on every page load
 	let { rows } = await read();
@@ -62,7 +67,8 @@ export async function getProfile(user: { id: string; name: string }): Promise<Pr
 		...rows[0],
 		avatar: cleanAvatar(rows[0].avatar),
 		motion: cleanMotion(rows[0].motion),
-		sound: cleanSound(rows[0].sound)
+		sound: cleanSound(rows[0].sound),
+		look: cleanLook(rows[0].look)
 	};
 }
 
@@ -95,5 +101,13 @@ export async function saveSound(userId: string, sound: SoundSettings): Promise<v
 	await getPool().query(
 		'update profile set sound = $2::jsonb, updated_at = now() where user_id = $1',
 		[userId, JSON.stringify(sound)]
+	);
+}
+
+// Saves the member's look. The caller has already run it through cleanLook.
+export async function saveLook(userId: string, look: Look): Promise<void> {
+	await getPool().query(
+		'update profile set look = $2::jsonb, updated_at = now() where user_id = $1',
+		[userId, JSON.stringify(look)]
 	);
 }

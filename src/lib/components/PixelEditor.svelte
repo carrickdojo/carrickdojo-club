@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// The pixel art tool: a drawing canvas, tools, a palette, a small real-size preview, and a button
 	// to download the picture as a PNG. The owner can draw and save. Anyone else who can see the
 	// project gets the same screen, read only (they can zoom and download).
@@ -7,57 +8,6 @@
 	// only a picture of that list, so drawing means changing the list and then redrawing.
 	import { beforeNavigate } from '$app/navigation';
 	import { onMount, untrack } from 'svelte';
-	import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
-	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
-	import ArrowLeftRightIcon from '@lucide/svelte/icons/arrow-left-right';
-	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import ChevronUpIcon from '@lucide/svelte/icons/chevron-up';
-	import EyeIcon from '@lucide/svelte/icons/eye';
-	import EyeOffIcon from '@lucide/svelte/icons/eye-off';
-	import LockIcon from '@lucide/svelte/icons/lock';
-	import LockOpenIcon from '@lucide/svelte/icons/lock-open';
-	import MergeIcon from '@lucide/svelte/icons/merge';
-	import BlendIcon from '@lucide/svelte/icons/blend';
-	import MinimizeIcon from '@lucide/svelte/icons/minimize-2';
-	import ScalingIcon from '@lucide/svelte/icons/scaling';
-	import SprayCanIcon from '@lucide/svelte/icons/spray-can';
-	import TypeIcon from '@lucide/svelte/icons/type';
-	import CopyPlusIcon from '@lucide/svelte/icons/copy-plus';
-	import LayersIcon from '@lucide/svelte/icons/layers';
-	import PauseIcon from '@lucide/svelte/icons/pause';
-	import PlayIcon from '@lucide/svelte/icons/play';
-	import UploadIcon from '@lucide/svelte/icons/upload';
-	import BoxSelectIcon from '@lucide/svelte/icons/box-select';
-	import CircleHelpIcon from '@lucide/svelte/icons/circle-help';
-	import ClipboardPasteIcon from '@lucide/svelte/icons/clipboard-paste';
-	import CopyIcon from '@lucide/svelte/icons/copy';
-	import DownloadIcon from '@lucide/svelte/icons/download';
-	import EraserIcon from '@lucide/svelte/icons/eraser';
-	import ExpandIcon from '@lucide/svelte/icons/expand';
-	import FlipHorizontalIcon from '@lucide/svelte/icons/flip-horizontal-2';
-	import FlipVerticalIcon from '@lucide/svelte/icons/flip-vertical-2';
-	import FoldHorizontalIcon from '@lucide/svelte/icons/fold-horizontal';
-	import Grid3x3Icon from '@lucide/svelte/icons/grid-3x3';
-	import MaximizeIcon from '@lucide/svelte/icons/maximize';
-	import PaintBucketIcon from '@lucide/svelte/icons/paint-bucket';
-	import PencilIcon from '@lucide/svelte/icons/pencil';
-	import PipetteIcon from '@lucide/svelte/icons/pipette';
-	import PlusIcon from '@lucide/svelte/icons/plus';
-	import Redo2Icon from '@lucide/svelte/icons/redo-2';
-	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
-	import RotateCwIcon from '@lucide/svelte/icons/rotate-cw';
-	import ScissorsIcon from '@lucide/svelte/icons/scissors';
-	import ShapesIcon from '@lucide/svelte/icons/shapes';
-	import ShrinkIcon from '@lucide/svelte/icons/shrink';
-	import SlashIcon from '@lucide/svelte/icons/slash';
-	import SquareIcon from '@lucide/svelte/icons/square';
-	import StampIcon from '@lucide/svelte/icons/stamp';
-	import Trash2Icon from '@lucide/svelte/icons/trash-2';
-	import Undo2Icon from '@lucide/svelte/icons/undo-2';
-	import ZoomInIcon from '@lucide/svelte/icons/zoom-in';
-	import ZoomOutIcon from '@lucide/svelte/icons/zoom-out';
 	import AvatarParts from '#lib/components/AvatarParts.svelte';
 	import DitherIcon from '#lib/components/DitherIcon.svelte';
 	import FrameThumb from '#lib/components/FrameThumb.svelte';
@@ -238,23 +188,23 @@
 	// Each tool: its name, its key, its icon and its help text. `group` puts a gap between the
 	// kinds of tool in the strip.
 	const tools = [
-		{ id: 'pencil', label: 'Pencil', key: 'b', icon: PencilIcon, help: HELP.pencil, group: 1 },
-		{ id: 'eraser', label: 'Eraser', key: 'e', icon: EraserIcon, help: HELP.eraser, group: 1 },
-		{ id: 'fill', label: 'Fill', key: 'g', icon: PaintBucketIcon, help: HELP.fill, group: 1 },
+		{ id: 'pencil', label: 'Pencil', key: 'b', icon: 'pencil', help: HELP.pencil, group: 1 },
+		{ id: 'eraser', label: 'Eraser', key: 'e', icon: 'eraser', help: HELP.eraser, group: 1 },
+		{ id: 'fill', label: 'Fill', key: 'g', icon: 'paint-bucket', help: HELP.fill, group: 1 },
 		{ id: 'dither', label: 'Dither', key: 'd', icon: DitherIcon, help: HELP.dither, group: 1 },
-		{ id: 'spray', label: 'Spray can', key: 'a', icon: SprayCanIcon, help: HELP.spray, group: 1 },
-		{ id: 'gradient', label: 'Gradient', key: 'h', icon: BlendIcon, help: HELP.gradient, group: 1 },
-		{ id: 'line', label: 'Line', key: 'l', icon: SlashIcon, help: HELP.line, group: 2 },
-		{ id: 'rect', label: 'Rectangle', key: 'r', icon: SquareIcon, help: HELP.rect, group: 2 },
-		{ id: 'shape', label: 'Shape', key: 's', icon: ShapesIcon, help: HELP.shape, group: 2 },
-		{ id: 'stamp', label: 'Stamp', key: 't', icon: StampIcon, help: HELP.stamp, group: 2 },
-		{ id: 'text', label: 'Text', key: 'k', icon: TypeIcon, help: HELP.text, group: 2 },
-		{ id: 'select', label: 'Select', key: 'm', icon: BoxSelectIcon, help: HELP.select, group: 3 },
+		{ id: 'spray', label: 'Spray can', key: 'a', icon: 'spray-can', help: HELP.spray, group: 1 },
+		{ id: 'gradient', label: 'Gradient', key: 'h', icon: 'blend', help: HELP.gradient, group: 1 },
+		{ id: 'line', label: 'Line', key: 'l', icon: 'slash', help: HELP.line, group: 2 },
+		{ id: 'rect', label: 'Rectangle', key: 'r', icon: 'square', help: HELP.rect, group: 2 },
+		{ id: 'shape', label: 'Shape', key: 's', icon: 'shapes', help: HELP.shape, group: 2 },
+		{ id: 'stamp', label: 'Stamp', key: 't', icon: 'stamp', help: HELP.stamp, group: 2 },
+		{ id: 'text', label: 'Text', key: 'k', icon: 'type', help: HELP.text, group: 2 },
+		{ id: 'select', label: 'Select', key: 'm', icon: 'box-select', help: HELP.select, group: 3 },
 		{
 			id: 'picker',
 			label: 'Colour picker',
 			key: 'i',
-			icon: PipetteIcon,
+			icon: 'pipette',
 			help: HELP.picker,
 			group: 3
 		}
@@ -1181,10 +1131,10 @@
 	// The border of a colour in the palette: solid for the first colour, dashed for the second
 	const ring = (index: number): string =>
 		current === index
-			? 'border-accent'
+			? 'border-primary'
 			: secondary === index
-				? 'border-dashed border-accent'
-				: 'border-muted/50';
+				? 'border-dashed border-primary'
+				: 'border-muted-foreground/50';
 
 	// Swaps the first and second colour
 	function swapColours(): void {
@@ -1337,13 +1287,15 @@
 
 <Tooltip.Provider delayDuration={400}>
 	<div
-		class="flex flex-col border border-muted/30 bg-bg {focus.on
+		class="flex flex-col border border-muted-foreground/30 bg-background {focus.on
 			? 'fixed inset-0 z-30'
 			: 'rounded md:h-[max(32rem,calc(100dvh-12rem))]'}"
 	>
 		{#if !readonly}
 			<!-- Options for the tool in use -->
-			<div class="flex min-h-12 flex-wrap items-center gap-2 border-b border-muted/30 px-2 py-1">
+			<div
+				class="flex min-h-12 flex-wrap items-center gap-2 border-b border-muted-foreground/30 px-2 py-1"
+			>
 				<span class="mr-2 font-bold">{toolLabel}</span>
 				<ToolButton
 					label="Mirror"
@@ -1351,7 +1303,7 @@
 					active={mirror}
 					onclick={() => (mirror = !mirror)}
 				>
-					<FoldHorizontalIcon class="size-5" />
+					<SetIcon name="fold-horizontal" class="size-5" />
 				</ToolButton>
 				{#if tool === 'rect' || tool === 'shape'}
 					<label class="flex items-center gap-2" {...helpAttrs(HELP.filled)}>
@@ -1362,7 +1314,7 @@
 					<select
 						bind:value={shape}
 						aria-label="Shape"
-						class="rounded border border-muted/50 bg-bg px-2 py-1.5"
+						class="rounded border border-muted-foreground/50 bg-background px-2 py-1.5"
 						{...helpAttrs(HELP.shapeKind)}
 					>
 						{#each SHAPES as item (item.id)}
@@ -1371,7 +1323,9 @@
 					</select>
 				{/if}
 				{#if tool === 'stamp'}
-					<span class="text-sm text-muted">Pick a stamp in the gallery on the right.</span>
+					<span class="text-sm text-muted-foreground">
+						Pick a stamp in the gallery on the right.
+					</span>
 				{/if}
 				{#if tool === 'spray'}
 					<label class="flex items-center gap-2" {...helpAttrs(HELP.spraySize)}>
@@ -1388,14 +1342,14 @@
 						Colours
 						<select
 							bind:value={gradientSteps}
-							class="rounded border border-muted/50 bg-bg px-2 py-1.5"
+							class="rounded border border-muted-foreground/50 bg-background px-2 py-1.5"
 						>
 							{#each [2, 3, 4, 5, 6] as count (count)}
 								<option value={count}>{count === 2 ? '2 (just yours)' : count}</option>
 							{/each}
 						</select>
 					</label>
-					<span class="text-sm text-muted">
+					<span class="text-sm text-muted-foreground">
 						Drag a line. {selection
 							? 'It fills the box you selected.'
 							: 'It fills the whole picture.'}
@@ -1408,18 +1362,21 @@
 							bind:value={textValue}
 							maxlength={TEXT_MAX}
 							placeholder="Type here"
-							class="w-48 rounded border border-muted/50 bg-bg px-2 py-1.5"
+							class="w-48 rounded border border-muted-foreground/50 bg-background px-2 py-1.5"
 						/>
 					</label>
 					<label class="flex items-center gap-2" {...helpAttrs(HELP.textScale)}>
 						Size
-						<select bind:value={textScale} class="rounded border border-muted/50 bg-bg px-2 py-1.5">
+						<select
+							bind:value={textScale}
+							class="rounded border border-muted-foreground/50 bg-background px-2 py-1.5"
+						>
 							{#each [1, 2, 3] as count (count)}
 								<option value={count}>{count}×</option>
 							{/each}
 						</select>
 					</label>
-					<span class="text-sm text-muted">Then click where it goes.</span>
+					<span class="text-sm text-muted-foreground">Then click where it goes.</span>
 				{/if}
 				{#if tool === 'select'}
 					<ToolButton
@@ -1429,7 +1386,7 @@
 						disabled={!selection}
 						onclick={copy}
 					>
-						<CopyIcon class="size-5" />
+						<SetIcon name="copy" class="size-5" />
 					</ToolButton>
 					<ToolButton
 						label="Cut"
@@ -1438,10 +1395,10 @@
 						disabled={!selection}
 						onclick={cut}
 					>
-						<ScissorsIcon class="size-5" />
+						<SetIcon name="scissors" class="size-5" />
 					</ToolButton>
 					<ToolButton label="Paste" shortcut="Ctrl+V" help={HELP.paste} onclick={paste}>
-						<ClipboardPasteIcon class="size-5" />
+						<SetIcon name="clipboard-paste" class="size-5" />
 					</ToolButton>
 					<ToolButton
 						label="Delete"
@@ -1450,37 +1407,37 @@
 						disabled={!selection}
 						onclick={removeSelected}
 					>
-						<Trash2Icon class="size-5" />
+						<SetIcon name="trash-2" class="size-5" />
 					</ToolButton>
 					{#if floating}
-						<span class="mx-1 h-6 border-l border-muted/40"></span>
+						<span class="mx-1 h-6 border-l border-muted-foreground/40"></span>
 						<ToolButton
 							label="Flip piece left-right"
 							help={HELP.floatFlip}
 							onclick={() => changeFloat((piece) => flipPiece(piece, true))}
 						>
-							<FlipVerticalIcon class="size-5" />
+							<SetIcon name="flip-vertical-2" class="size-5" />
 						</ToolButton>
 						<ToolButton
 							label="Flip piece up-down"
 							help={HELP.floatFlip}
 							onclick={() => changeFloat((piece) => flipPiece(piece, false))}
 						>
-							<FlipHorizontalIcon class="size-5" />
+							<SetIcon name="flip-horizontal-2" class="size-5" />
 						</ToolButton>
 						<ToolButton
 							label="Turn piece clockwise"
 							help={HELP.floatTurn}
 							onclick={() => changeFloat(turnPiece)}
 						>
-							<RotateCwIcon class="size-5" />
+							<SetIcon name="rotate-cw" class="size-5" />
 						</ToolButton>
 						<ToolButton
 							label="Make piece bigger (2×)"
 							help={HELP.floatBigger}
 							onclick={() => changeFloat(growPiece)}
 						>
-							<ScalingIcon class="size-5" />
+							<SetIcon name="scaling" class="size-5" />
 						</ToolButton>
 						<ToolButton
 							label="Make piece smaller (half)"
@@ -1488,11 +1445,11 @@
 							disabled={!shrinkPiece(floating.piece)}
 							onclick={() => changeFloat(shrinkPiece)}
 						>
-							<MinimizeIcon class="size-5" />
+							<SetIcon name="minimize-2" class="size-5" />
 						</ToolButton>
 						<button
 							type="button"
-							class="rounded bg-accent px-3 py-1.5 font-semibold text-bg transition hover:opacity-90"
+							class="rounded bg-primary px-3 py-1.5 font-semibold text-primary-foreground transition hover:opacity-90"
 							onclick={applyFloat}
 						>
 							Put down (Enter)
@@ -1500,7 +1457,7 @@
 						{#if floatCancels}
 							<button
 								type="button"
-								class="rounded border border-muted/50 px-3 py-1.5 font-semibold transition hover:border-accent"
+								class="rounded border border-muted-foreground/50 px-3 py-1.5 font-semibold transition hover:border-primary"
 								onclick={cancelFloat}
 							>
 								Cancel (Esc)
@@ -1509,7 +1466,7 @@
 					{/if}
 				{/if}
 				{#if toolMessage}
-					<span class="text-sm text-muted" aria-live="polite">{toolMessage}</span>
+					<span class="text-sm text-muted-foreground" aria-live="polite">{toolMessage}</span>
 				{/if}
 			</div>
 		{/if}
@@ -1518,14 +1475,14 @@
 			{#if !readonly}
 				<!-- The tools: a column down the left (a row across the top on a phone) -->
 				<div
-					class="flex shrink-0 gap-1 overflow-x-auto border-b border-muted/30 p-1 md:flex-col md:overflow-x-visible md:overflow-y-auto md:border-r md:border-b-0"
+					class="flex shrink-0 gap-1 overflow-x-auto border-b border-muted-foreground/30 p-1 md:flex-col md:overflow-x-visible md:overflow-y-auto md:border-r md:border-b-0"
 					role="toolbar"
 					aria-label="Tools"
 				>
 					{#each tools as item, index (item.id)}
 						{#if index > 0 && tools[index - 1].group !== item.group}
 							<span
-								class="mx-1 self-stretch border-l border-muted/40 md:mx-0 md:my-1 md:self-auto md:border-t md:border-l-0"
+								class="mx-1 self-stretch border-l border-muted-foreground/40 md:mx-0 md:my-1 md:self-auto md:border-t md:border-l-0"
 							></span>
 						{/if}
 						<ToolButton
@@ -1539,7 +1496,11 @@
 								toolMessage = '';
 							}}
 						>
-							<item.icon class="size-5" />
+							{#if typeof item.icon === 'string'}
+								<SetIcon name={item.icon} class="size-5" />
+							{:else}
+								<item.icon class="size-5" />
+							{/if}
 						</ToolButton>
 					{/each}
 				</div>
@@ -1550,7 +1511,7 @@
 				bind:this={area}
 				bind:clientWidth={areaWidth}
 				bind:clientHeight={areaHeight}
-				class="flex min-h-64 min-w-0 flex-1 overflow-auto bg-muted/10 p-4"
+				class="flex min-h-64 min-w-0 flex-1 overflow-auto bg-muted-foreground/10 p-4"
 				{...helpAttrs(HELP.canvas)}
 			>
 				<div class="relative m-auto shrink-0" style={checkerboard}>
@@ -1575,7 +1536,7 @@
 					></canvas>
 					{#if selection && (tool === 'select' || tool === 'gradient')}
 						<div
-							class="pointer-events-none absolute border-2 border-dashed border-accent"
+							class="pointer-events-none absolute border-2 border-dashed border-primary"
 							style:left="{selection.x * zoom}px"
 							style:top="{selection.y * zoom}px"
 							style:width="{selection.w * zoom}px"
@@ -1594,7 +1555,7 @@
 
 			<!-- Colours, the whole picture, a real size preview and download -->
 			<aside
-				class="w-full shrink-0 space-y-5 overflow-y-auto border-t border-muted/30 p-3 md:w-64 md:border-t-0 md:border-l"
+				class="w-full shrink-0 space-y-5 overflow-y-auto border-t border-muted-foreground/30 p-3 md:w-64 md:border-t-0 md:border-l"
 			>
 				{#if !readonly && tool === 'stamp'}
 					<StampGallery
@@ -1614,12 +1575,12 @@
 							<li
 								class="flex items-center gap-1 rounded border-2 pr-1 transition-colors duration-150 {layer ===
 								index
-									? 'border-accent bg-accent/10'
-									: 'border-muted/30'}"
+									? 'border-primary bg-primary/10'
+									: 'border-muted-foreground/30'}"
 							>
 								<button
 									type="button"
-									class="rounded p-1.5 transition-colors hover:text-accent"
+									class="rounded p-1.5 transition-colors hover:text-primary"
 									aria-label="{layers[index].visible ? 'Hide' : 'Show'} {layers[index].name}"
 									aria-pressed={layers[index].visible}
 									disabled={readonly}
@@ -1627,14 +1588,14 @@
 									{...helpAttrs(HELP.layerEye)}
 								>
 									{#if layers[index].visible}
-										<EyeIcon class="size-4" />
+										<SetIcon name="eye" class="size-4" />
 									{:else}
-										<EyeOffIcon class="size-4 text-muted" />
+										<SetIcon name="eye-off" class="size-4 text-muted-foreground" />
 									{/if}
 								</button>
 								<button
 									type="button"
-									class="rounded p-1.5 transition-colors hover:text-accent"
+									class="rounded p-1.5 transition-colors hover:text-primary"
 									aria-label="{layers[index].locked ? 'Unlock' : 'Lock'} {layers[index].name}"
 									aria-pressed={layers[index].locked}
 									disabled={readonly}
@@ -1642,9 +1603,9 @@
 									{...helpAttrs(HELP.layerLock)}
 								>
 									{#if layers[index].locked}
-										<LockIcon class="size-4" />
+										<SetIcon name="lock" class="size-4" />
 									{:else}
-										<LockOpenIcon class="size-4 text-muted" />
+										<SetIcon name="lock-open" class="size-4 text-muted-foreground" />
 									{/if}
 								</button>
 								<button
@@ -1671,7 +1632,7 @@
 								disabled={layers.length >= MAX_LAYERS}
 								onclick={addLayer}
 							>
-								<PlusIcon class="size-5" />
+								<SetIcon name="plus" class="size-5" />
 							</ToolButton>
 							<ToolButton
 								label="Delete this layer"
@@ -1679,7 +1640,7 @@
 								disabled={layers.length < 2}
 								onclick={deleteLayer}
 							>
-								<Trash2Icon class="size-5" />
+								<SetIcon name="trash-2" class="size-5" />
 							</ToolButton>
 							<ToolButton
 								label="Move this layer up"
@@ -1687,7 +1648,7 @@
 								disabled={layer === layers.length - 1}
 								onclick={() => moveLayer(1)}
 							>
-								<ChevronUpIcon class="size-5" />
+								<SetIcon name="chevron-up" class="size-5" />
 							</ToolButton>
 							<ToolButton
 								label="Move this layer down"
@@ -1695,7 +1656,7 @@
 								disabled={layer === 0}
 								onclick={() => moveLayer(-1)}
 							>
-								<ChevronDownIcon class="size-5" />
+								<SetIcon name="chevron-down" class="size-5" />
 							</ToolButton>
 							<ToolButton
 								label="Merge down"
@@ -1703,7 +1664,7 @@
 								disabled={layer === 0}
 								onclick={mergeDown}
 							>
-								<MergeIcon class="size-5" />
+								<SetIcon name="merge" class="size-5" />
 							</ToolButton>
 						</div>
 					{/if}
@@ -1716,21 +1677,21 @@
 							<!-- The first colour (left button) in front, the second (right button) behind -->
 							<div class="relative size-14 shrink-0" {...helpAttrs(HELP.swatches)}>
 								<span
-									class="absolute right-0 bottom-0 size-9 rounded border-2 border-muted transition-colors duration-200"
+									class="absolute right-0 bottom-0 size-9 rounded border-2 border-muted-foreground transition-colors duration-200"
 									style={secondary === 0
 										? checkerboard
 										: `background-color: ${palette[secondary - 1]}`}
 								></span>
 								<span
-									class="absolute top-0 left-0 size-9 rounded border-2 border-accent shadow transition-colors duration-200"
+									class="absolute top-0 left-0 size-9 rounded border-2 border-primary shadow transition-colors duration-200"
 									style={current === 0 ? checkerboard : `background-color: ${palette[current - 1]}`}
 								></span>
 							</div>
 							<ToolButton label="Swap colours" shortcut="X" help={HELP.swap} onclick={swapColours}>
-								<ArrowLeftRightIcon class="size-5" />
+								<SetIcon name="arrow-left-right" class="size-5" />
 							</ToolButton>
 							<ToolButton label="Reset colours" help={HELP.resetColours} onclick={resetColours}>
-								<RotateCcwIcon class="size-5" />
+								<SetIcon name="rotate-ccw" class="size-5" />
 							</ToolButton>
 						</div>
 						<div class="grid grid-cols-8 gap-1">
@@ -1769,12 +1730,12 @@
 							{#if palette.length < MAX_COLOURS}
 								<button
 									type="button"
-									class="flex aspect-square items-center justify-center rounded border border-muted/50 hover:border-accent"
+									class="flex aspect-square items-center justify-center rounded border border-muted-foreground/50 hover:border-primary"
 									aria-label="Add a colour"
 									onclick={addColour}
 									{...helpAttrs(HELP.addColour)}
 								>
-									<PlusIcon class="size-4" />
+									<SetIcon name="plus" class="size-4" />
 								</button>
 							{/if}
 						</div>
@@ -1790,7 +1751,7 @@
 						{/if}
 						<select
 							aria-label="Ready-made colours"
-							class="w-full rounded border border-muted/50 bg-bg px-2 py-1.5"
+							class="w-full rounded border border-muted-foreground/50 bg-background px-2 py-1.5"
 							onchange={(event) => {
 								usePreset(event.currentTarget.value);
 								event.currentTarget.value = '';
@@ -1812,21 +1773,21 @@
 								help={HELP.flipAcross}
 								onclick={() => transform((from) => flipAcross(from, w, h))}
 							>
-								<FlipVerticalIcon class="size-5" />
+								<SetIcon name="flip-vertical-2" class="size-5" />
 							</ToolButton>
 							<ToolButton
 								label="Flip up-down"
 								help={HELP.flipDown}
 								onclick={() => transform((from) => flipDown(from, w, h))}
 							>
-								<FlipHorizontalIcon class="size-5" />
+								<SetIcon name="flip-horizontal-2" class="size-5" />
 							</ToolButton>
 							<ToolButton
 								label="Turn clockwise"
 								help={HELP.turn}
 								onclick={() => transform((from) => turnClockwise(from, w))}
 							>
-								<RotateCwIcon class="size-5" />
+								<SetIcon name="rotate-cw" class="size-5" />
 							</ToolButton>
 						</div>
 						<div class="flex flex-wrap gap-1">
@@ -1835,28 +1796,28 @@
 								help={HELP.slide}
 								onclick={() => transform((from) => slide(from, w, h, -1, 0))}
 							>
-								<ArrowLeftIcon class="size-5" />
+								<SetIcon name="arrow-left" class="size-5" />
 							</ToolButton>
 							<ToolButton
 								label="Move up"
 								help={HELP.slide}
 								onclick={() => transform((from) => slide(from, w, h, 0, -1))}
 							>
-								<ArrowUpIcon class="size-5" />
+								<SetIcon name="arrow-up" class="size-5" />
 							</ToolButton>
 							<ToolButton
 								label="Move down"
 								help={HELP.slide}
 								onclick={() => transform((from) => slide(from, w, h, 0, 1))}
 							>
-								<ArrowDownIcon class="size-5" />
+								<SetIcon name="arrow-down" class="size-5" />
 							</ToolButton>
 							<ToolButton
 								label="Move right"
 								help={HELP.slide}
 								onclick={() => transform((from) => slide(from, w, h, 1, 0))}
 							>
-								<ArrowRightIcon class="size-5" />
+								<SetIcon name="arrow-right" class="size-5" />
 							</ToolButton>
 						</div>
 					</section>
@@ -1878,14 +1839,14 @@
 						/>
 						<button
 							type="button"
-							class="flex w-full items-center justify-center gap-2 rounded border border-muted/50 px-2 py-1.5 font-semibold hover:border-accent"
+							class="flex w-full items-center justify-center gap-2 rounded border border-muted-foreground/50 px-2 py-1.5 font-semibold hover:border-primary"
 							onclick={() => importInput?.click()}
 							{...helpAttrs(HELP.import)}
 						>
-							<UploadIcon class="size-4" /> Pick a PNG
+							<SetIcon name="upload" class="size-4" /> Pick a PNG
 						</button>
 						{#if importMessage}
-							<p class="text-sm text-muted" aria-live="polite">{importMessage}</p>
+							<p class="text-sm text-muted-foreground" aria-live="polite">{importMessage}</p>
 						{/if}
 					</section>
 				{/if}
@@ -1910,28 +1871,28 @@
 							id="scale"
 							bind:value={scale}
 							aria-label="Size"
-							class="min-w-0 flex-1 rounded border border-muted/50 bg-bg px-2 py-1.5"
+							class="min-w-0 flex-1 rounded border border-muted-foreground/50 bg-background px-2 py-1.5"
 						>
 							{#each [1, 4, 8, 16] as option (option)}
 								<option value={option}>{option}× ({w * option} × {h * option})</option>
 							{/each}
 						</select>
 						<ToolButton label="Download" help={HELP.download} onclick={download}>
-							<DownloadIcon class="size-5" />
+							<SetIcon name="download" class="size-5" />
 						</ToolButton>
 					</div>
 				</section>
 
 				<details class="text-sm">
 					<summary class="cursor-pointer font-semibold">Keys</summary>
-					<p class="mt-1 text-muted">{keysHelp}</p>
+					<p class="mt-1 text-muted-foreground">{keysHelp}</p>
 				</details>
 			</aside>
 		</div>
 
 		<!-- The frames: a small picture of each, and what can be done with them -->
 		<div
-			class="flex items-center gap-2 overflow-x-auto border-t border-muted/30 px-2 py-1"
+			class="flex items-center gap-2 overflow-x-auto border-t border-muted-foreground/30 px-2 py-1"
 			role="group"
 			aria-label="Frames"
 		>
@@ -1943,9 +1904,9 @@
 				onclick={togglePlay}
 			>
 				{#if playing}
-					<PauseIcon class="size-5" />
+					<SetIcon name="pause" class="size-5" />
 				{:else}
-					<PlayIcon class="size-5" />
+					<SetIcon name="play" class="size-5" />
 				{/if}
 			</ToolButton>
 			<ol class="flex items-center gap-1" aria-label="Frames">
@@ -1954,8 +1915,8 @@
 						<button
 							type="button"
 							class="relative block border-2 {(playing ? playAt : frame) === index
-								? 'border-accent'
-								: 'border-muted/40 hover:border-accent'}"
+								? 'border-primary'
+								: 'border-muted-foreground/40 hover:border-primary'}"
 							aria-label="Frame {index + 1} of {frameCount}"
 							aria-current={frame === index}
 							onclick={() => gotoFrame(index)}
@@ -1969,7 +1930,7 @@
 								stamp={index === frame ? `${version}-${structure}` : structure}
 							/>
 							<span
-								class="absolute right-0 bottom-0 bg-bg/80 px-1 text-xs leading-tight tabular-nums"
+								class="absolute right-0 bottom-0 bg-background/80 px-1 text-xs leading-tight tabular-nums"
 							>
 								{index + 1}
 							</span>
@@ -1985,7 +1946,7 @@
 					side="top"
 					onclick={() => addFrame(false)}
 				>
-					<PlusIcon class="size-5" />
+					<SetIcon name="plus" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label="Copy this frame"
@@ -1994,7 +1955,7 @@
 					side="top"
 					onclick={() => addFrame(true)}
 				>
-					<CopyPlusIcon class="size-5" />
+					<SetIcon name="copy-plus" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label="Delete this frame"
@@ -2003,7 +1964,7 @@
 					side="top"
 					onclick={deleteFrame}
 				>
-					<Trash2Icon class="size-5" />
+					<SetIcon name="trash-2" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label="Move this frame earlier"
@@ -2012,7 +1973,7 @@
 					side="top"
 					onclick={() => moveFrame(-1)}
 				>
-					<ArrowLeftIcon class="size-5" />
+					<SetIcon name="arrow-left" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label="Move this frame later"
@@ -2021,7 +1982,7 @@
 					side="top"
 					onclick={() => moveFrame(1)}
 				>
-					<ArrowRightIcon class="size-5" />
+					<SetIcon name="arrow-right" class="size-5" />
 				</ToolButton>
 				<label
 					class="flex items-center gap-1 text-sm whitespace-nowrap"
@@ -2034,7 +1995,7 @@
 						max={MAX_MS}
 						step="10"
 						value={frameMs[frame]}
-						class="w-20 rounded border border-muted/50 bg-bg px-2 py-1"
+						class="w-20 rounded border border-muted-foreground/50 bg-background px-2 py-1"
 						onchange={(event) => {
 							setTime(event.currentTarget.valueAsNumber);
 							// Show the time that was kept (it may have been rounded into range)
@@ -2050,15 +2011,17 @@
 					side="top"
 					onclick={() => (onion = !onion)}
 				>
-					<LayersIcon class="size-5" />
+					<SetIcon name="layers" class="size-5" />
 				</ToolButton>
 			{/if}
 		</div>
 
 		<!-- The bar along the bottom: what the pointer is on (or help), undo, zoom, and Save -->
-		<div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-muted/30 px-2 py-1">
+		<div
+			class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-muted-foreground/30 px-2 py-1"
+		>
 			<p
-				class="min-w-48 flex-1 text-sm {help.on ? 'font-semibold' : 'text-muted'}"
+				class="min-w-48 flex-1 text-sm {help.on ? 'font-semibold' : 'text-muted-foreground'}"
 				aria-live="polite"
 			>
 				{#if help.on}
@@ -2076,7 +2039,7 @@
 					side="top"
 					onclick={undo}
 				>
-					<Undo2Icon class="size-5" />
+					<SetIcon name="undo-2" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label="Redo"
@@ -2086,7 +2049,7 @@
 					side="top"
 					onclick={redo}
 				>
-					<Redo2Icon class="size-5" />
+					<SetIcon name="redo-2" class="size-5" />
 				</ToolButton>
 			{/if}
 			<ToolButton
@@ -2096,7 +2059,7 @@
 				side="top"
 				onclick={() => zoomBy(-1)}
 			>
-				<ZoomOutIcon class="size-5" />
+				<SetIcon name="zoom-out" class="size-5" />
 			</ToolButton>
 			<span class="w-10 text-center text-sm tabular-nums" aria-label="Zoom">{zoom}×</span>
 			<ToolButton
@@ -2106,10 +2069,10 @@
 				side="top"
 				onclick={() => zoomBy(1)}
 			>
-				<ZoomInIcon class="size-5" />
+				<SetIcon name="zoom-in" class="size-5" />
 			</ToolButton>
 			<ToolButton label="Fit to screen" help={HELP.fit} side="top" onclick={fit}>
-				<MaximizeIcon class="size-5" />
+				<SetIcon name="maximize" class="size-5" />
 			</ToolButton>
 			<ToolButton
 				label="Grid"
@@ -2118,7 +2081,7 @@
 				side="top"
 				onclick={() => (showGrid = !showGrid)}
 			>
-				<Grid3x3Icon class="size-5" />
+				<SetIcon name="grid-3x3" class="size-5" />
 			</ToolButton>
 			<ToolButton
 				label={focus.on ? 'Leave full screen' : 'Full screen'}
@@ -2129,9 +2092,9 @@
 				onclick={() => (fullscreen.supported ? fullscreen.toggle() : focus.toggle())}
 			>
 				{#if focus.on}
-					<ShrinkIcon class="size-5" />
+					<SetIcon name="shrink" class="size-5" />
 				{:else}
-					<ExpandIcon class="size-5" />
+					<SetIcon name="expand" class="size-5" />
 				{/if}
 			</ToolButton>
 			<ToolButton
@@ -2141,13 +2104,13 @@
 				side="top"
 				onclick={() => help.setOn(!help.on)}
 			>
-				<CircleHelpIcon class="size-5" />
+				<SetIcon name="circle-help" class="size-5" />
 			</ToolButton>
 			{#if canAvatar}
 				<SaveAsAvatar {dirty} />
 			{/if}
 			{#if readonly}
-				<span class="text-muted">Read only</span>
+				<span class="text-muted-foreground">Read only</span>
 			{:else}
 				<span class="flex items-center gap-2" {...helpAttrs(HELP.save)}>
 					<SaveButton

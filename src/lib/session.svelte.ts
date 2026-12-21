@@ -10,6 +10,7 @@
 // nothing jumps (see `.member-*` in layout.css). It is only a hint: the answer decides.
 import { resolve } from '$app/paths';
 import { celebration } from '#lib/celebration.svelte.ts';
+import { look } from '#lib/look.svelte.ts';
 import { motion } from '#lib/motion.svelte.ts';
 import { sound } from '#lib/sound.svelte.ts';
 import type { AvatarConfig } from '#lib/avatar.ts';
@@ -44,6 +45,7 @@ class Session {
 	load(): void {
 		if (this.#asked || typeof window === 'undefined') return;
 		this.#asked = true;
+		look.restoreIcons();
 		fetch(resolve('/api/session'))
 			.then((response) => (response.ok ? response.json() : null))
 			.then(
@@ -55,6 +57,7 @@ class Session {
 						belt?: BeltId;
 						motion?: unknown;
 						sound?: unknown;
+						look?: unknown;
 						sidebar?: SidebarData;
 					} | null
 				) => {
@@ -63,6 +66,9 @@ class Session {
 					this.signedIn = answer.signedIn;
 					if (answer.motion) motion.set(answer.motion);
 					if (answer.sound) sound.set(answer.sound);
+					// Only members have a look: for anyone else the club's own look is worn
+					if (answer.signedIn && answer.look) look.set(answer.look);
+					else if (!answer.signedIn) look.clear();
 					if (answer.signedIn) celebration.enable();
 					if (answer.sidebar) this.sidebar = answer.sidebar;
 					if (answer.nickname && answer.avatar) {

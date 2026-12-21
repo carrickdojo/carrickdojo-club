@@ -31,9 +31,10 @@
 		);
 	});
 
-	const buttonClass = 'rounded bg-accent px-3 py-1 text-sm font-semibold text-bg hover:opacity-90';
+	const buttonClass =
+		'rounded bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground hover:opacity-90';
 	const quietClass =
-		'rounded border border-muted/50 px-3 py-1 text-sm font-semibold hover:border-accent';
+		'rounded border border-muted-foreground/50 px-3 py-1 text-sm font-semibold hover:border-primary';
 </script>
 
 <label for="picture-search" class="sr-only">Search pictures</label>
@@ -42,7 +43,7 @@
 	type="search"
 	bind:value={query}
 	placeholder="Search: robot, space, tree…"
-	class="mb-3 w-full rounded border border-muted/50 bg-bg px-3 py-1.5"
+	class="mb-3 w-full rounded border border-muted-foreground/50 bg-background px-3 py-1.5"
 />
 
 <div role="tablist" aria-label="Picture groups" class="mb-3 flex flex-wrap gap-1">
@@ -52,8 +53,8 @@
 			role="tab"
 			aria-selected={category === item.id}
 			class="rounded border px-3 py-1 text-sm font-semibold {category === item.id
-				? 'border-accent bg-accent/20'
-				: 'border-muted/40 hover:border-accent'}"
+				? 'border-primary bg-primary/20'
+				: 'border-muted-foreground/40 hover:border-primary'}"
 			onclick={() => (category = item.id)}
 		>
 			{item.label}
@@ -67,7 +68,7 @@
 
 <ul class="grid grid-cols-2 gap-3">
 	{#each shown as item (item.id)}
-		<li class="flex flex-col gap-2 rounded border border-muted/30 p-3">
+		<li class="flex flex-col gap-2 rounded border border-muted-foreground/30 p-3">
 			<img
 				src={thumbUrl(item)}
 				alt={item.alt}
@@ -79,7 +80,7 @@
 			/>
 			<div class="flex-1">
 				<h3 class="font-bold">{item.title}</h3>
-				<p class="text-xs text-muted">{item.credit} · {item.licence}</p>
+				<p class="text-xs text-muted-foreground">{item.credit} · {item.licence}</p>
 			</div>
 			<div class="flex gap-2">
 				<button

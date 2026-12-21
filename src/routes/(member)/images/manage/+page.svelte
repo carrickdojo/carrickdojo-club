@@ -47,11 +47,12 @@
 		if (file) void takeFile(file);
 	}
 
-	const inputClass = 'w-full rounded border border-muted/50 bg-bg px-3 py-1.5';
+	const inputClass = 'w-full rounded border border-muted-foreground/50 bg-background px-3 py-1.5';
 	const labelClass = 'block font-semibold';
 	const buttonClass =
-		'rounded bg-accent px-4 py-1.5 font-semibold text-bg hover:opacity-90 disabled:opacity-50';
-	const quietClass = 'rounded border border-muted/50 px-3 py-1 font-semibold hover:border-accent';
+		'rounded bg-primary px-4 py-1.5 font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50';
+	const quietClass =
+		'rounded border border-muted-foreground/50 px-3 py-1 font-semibold hover:border-primary';
 </script>
 
 <svelte:head>
@@ -65,30 +66,30 @@
 		<h1 class="text-3xl font-bold">Manage pictures</h1>
 		<p>
 			The picture library for every project. Members find pictures on the
-			<a href={resolve('/(member)/images')} class="font-semibold text-accent underline">Images</a>
+			<a href={resolve('/(member)/images')} class="font-semibold text-primary underline">Images</a>
 			page and in the web page tool. Members never upload pictures, and the pictures are drawings and
 			logos, never photos of people.
 		</p>
 	</div>
 
 	{#if form?.error}
-		<p role="alert" class="rounded border border-accent p-3 font-semibold text-accent">
+		<p role="alert" class="rounded border border-primary p-3 font-semibold text-primary">
 			{form.error}
 		</p>
 	{:else if form?.added}
-		<p role="status" class="rounded border border-muted/40 p-3 font-semibold">
+		<p role="status" class="rounded border border-muted-foreground/40 p-3 font-semibold">
 			Added “{form.added}”.
 		</p>
 	{:else if form?.saved}
-		<p role="status" class="rounded border border-muted/40 p-3 font-semibold">
+		<p role="status" class="rounded border border-muted-foreground/40 p-3 font-semibold">
 			Saved “{form.saved}”.
 		</p>
 	{:else if form?.removed || form?.groupAdded || form?.groupSaved || form?.groupRemoved}
-		<p role="status" class="rounded border border-muted/40 p-3 font-semibold">Done.</p>
+		<p role="status" class="rounded border border-muted-foreground/40 p-3 font-semibold">Done.</p>
 	{/if}
 
 	{#if !data.ready}
-		<p role="alert" class="rounded border border-accent p-3 font-semibold">
+		<p role="alert" class="rounded border border-primary p-3 font-semibold">
 			Uploads are not set up yet: the four R2 settings are missing. Ask a technical mentor.
 		</p>
 	{:else}
@@ -96,7 +97,7 @@
 			method="POST"
 			action="?/add"
 			enctype="multipart/form-data"
-			class="space-y-3 rounded border border-muted/30 p-4"
+			class="space-y-3 rounded border border-muted-foreground/30 p-4"
 			use:enhance={() => {
 				sending = true;
 				return async ({ result, update }) => {
@@ -114,8 +115,8 @@
 				role="group"
 				aria-label="Picture file"
 				class="rounded border-2 border-dashed p-4 text-center {dragging
-					? 'border-accent bg-accent/10'
-					: 'border-muted/50'}"
+					? 'border-primary bg-primary/10'
+					: 'border-muted-foreground/50'}"
 				ondragover={(event) => {
 					event.preventDefault();
 					dragging = true;
@@ -125,7 +126,7 @@
 			>
 				{#if chosen}
 					<img src={chosen.url} alt="Preview of your file" class="mx-auto mb-2 max-h-40" />
-					<p class="text-sm text-muted">{chosen.note}</p>
+					<p class="text-sm text-muted-foreground">{chosen.note}</p>
 				{:else}
 					<p class="font-semibold">Drop a picture here, or press Ctrl+V to paste a copied one</p>
 				{/if}
@@ -229,11 +230,11 @@
 							value={item.label}
 							maxlength="24"
 							required
-							class="rounded border border-muted/50 bg-bg px-3 py-1"
+							class="rounded border border-muted-foreground/50 bg-background px-3 py-1"
 						/>
 						<button type="submit" class={quietClass}>Rename</button>
 					</form>
-					<span class="text-sm text-muted">{item.count} pictures</span>
+					<span class="text-sm text-muted-foreground">{item.count} pictures</span>
 					{#if item.count === 0}
 						<form method="POST" action="?/deleteCategory" use:enhance>
 							<input type="hidden" name="id" value={item.id} />
@@ -250,7 +251,7 @@
 				name="label"
 				maxlength="24"
 				required
-				class="rounded border border-muted/50 bg-bg px-3 py-1"
+				class="rounded border border-muted-foreground/50 bg-background px-3 py-1"
 			/>
 			<button type="submit" class={buttonClass}>Add group</button>
 		</form>
@@ -258,7 +259,7 @@
 
 	<section class="space-y-3">
 		<h2 class="text-xl font-bold">Pictures added here</h2>
-		<p class="text-sm text-muted">
+		<p class="text-sm text-muted-foreground">
 			{mb(data.usedBytes)} used of {mb(data.maxBytes)}. The pictures built into the site are in
 			<code>images.json</code> and change in the code. Removing a picture breaks it on any page that uses
 			it.
@@ -268,7 +269,7 @@
 		{:else}
 			<ul class="space-y-2">
 				{#each data.images as item (item.id)}
-					<li class="rounded border border-muted/30 p-3">
+					<li class="rounded border border-muted-foreground/30 p-3">
 						<details>
 							<summary class="flex cursor-pointer items-center gap-3">
 								<img
@@ -281,7 +282,7 @@
 								/>
 								<span class="min-w-0 flex-1">
 									<span class="block font-bold">{item.title}</span>
-									<span class="block truncate text-sm text-muted">
+									<span class="block truncate text-sm text-muted-foreground">
 										{kb(item.bytes)} · {item.tags.join(', ')} · added by {item.addedByName ??
 											'someone'}
 									</span>

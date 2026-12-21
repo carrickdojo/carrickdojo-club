@@ -66,7 +66,7 @@
 	<div
 		role="img"
 		aria-label="The pixel art"
-		class="flex items-center justify-center bg-muted/10 p-2 {className}"
+		class="flex items-center justify-center bg-muted-foreground/10 p-2 {className}"
 	>
 		<canvas
 			bind:this={canvas}
@@ -81,5 +81,5 @@
 {:else if code !== null}
 	<SandboxFrame bind:this={sandbox} {code} class="h-full {className}" />
 {:else}
-	<p class="p-6 text-muted">This kind of project can't be shown here yet.</p>
+	<p class="p-6 text-muted-foreground">This kind of project can't be shown here yet.</p>
 {/if}

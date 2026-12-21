@@ -40,7 +40,14 @@
 <figure use:grow.watch class="relative flex flex-col items-center">
 	<svg viewBox="0 0 100 100" class="size-32" role="img" aria-labelledby={titleId}>
 		<title id={titleId}>{label}: {covered} of {total} outcomes covered</title>
-		<circle cx="50" cy="50" r={RADIUS} fill="none" stroke-width="10" class="stroke-muted/20" />
+		<circle
+			cx="50"
+			cy="50"
+			r={RADIUS}
+			fill="none"
+			stroke-width="10"
+			class="stroke-muted-foreground/20"
+		/>
 		<circle
 			cx="50"
 			cy="50"
@@ -58,7 +65,7 @@
 			text-anchor="middle"
 			dominant-baseline="central"
 			aria-hidden="true"
-			class="fill-fg text-[20px] font-bold"
+			class="fill-foreground text-[20px] font-bold"
 		>
 			{Math.round(covered * grow.amount)}/{total}
 		</text>

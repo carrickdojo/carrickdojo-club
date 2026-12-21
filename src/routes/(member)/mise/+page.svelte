@@ -30,7 +30,7 @@
 		{#if data.roles.length > 0}
 			<ul class="flex flex-wrap justify-center gap-2 md:justify-start">
 				{#each data.roles as role (role)}
-					<li class="rounded-full border border-accent px-3 py-0.5 text-sm font-semibold">
+					<li class="rounded-full border border-primary px-3 py-0.5 text-sm font-semibold">
 						{roleLabel(role)}
 					</li>
 				{/each}
@@ -51,7 +51,7 @@
 					required
 					maxlength="20"
 					value={nickname}
-					class="w-full rounded border border-muted/50 bg-bg px-3 py-2"
+					class="w-full rounded border border-muted-foreground/50 bg-background px-3 py-2"
 				/>
 			</div>
 			<div class="space-y-1">
@@ -62,17 +62,20 @@
 					rows="3"
 					maxlength="160"
 					value={bio}
-					class="w-full rounded border border-muted/50 bg-bg px-3 py-2"></textarea>
-				<p class="text-sm text-muted">Up to 160 characters. No links, emails or phone numbers.</p>
+					class="w-full rounded border border-muted-foreground/50 bg-background px-3 py-2"
+				></textarea>
+				<p class="text-sm text-muted-foreground">
+					Up to 160 characters. No links, emails or phone numbers.
+				</p>
 			</div>
 			{#if form?.error}
-				<p role="alert" class="text-sm font-semibold text-accent">{form.error}</p>
+				<p role="alert" class="text-sm font-semibold text-primary">{form.error}</p>
 			{:else if form?.saved}
 				<p role="status" class="text-sm font-semibold">Saved.</p>
 			{/if}
 			<button
 				type="submit"
-				class="rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90"
+				class="rounded bg-primary px-5 py-2 font-semibold text-primary-foreground hover:opacity-90"
 			>
 				Save
 			</button>

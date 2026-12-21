@@ -33,7 +33,7 @@
 </script>
 
 <span
-	class="flex items-center justify-center bg-muted/10"
+	class="flex items-center justify-center bg-muted-foreground/10"
 	style:width="{size}px"
 	style:height="{size}px"
 >

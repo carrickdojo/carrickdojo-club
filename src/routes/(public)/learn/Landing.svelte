@@ -23,7 +23,7 @@
 				<li>
 					<a href={resolve('/(public)/learn/[...slug]', { slug: item.name })}>{item.title}</a>
 					{#if item.description}
-						<span class="text-muted"> - {item.description}</span>
+						<span class="text-muted-foreground"> - {item.description}</span>
 					{/if}
 				</li>
 			{/each}

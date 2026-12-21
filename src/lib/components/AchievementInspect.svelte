@@ -310,7 +310,7 @@
 		if (event.target === dialog) void close();
 	}}
 	onkeydown={keys}
-	class="fixed inset-0 m-0 hidden h-dvh max-h-none w-dvw max-w-none items-center justify-center overflow-hidden bg-transparent p-0 text-fg backdrop:bg-black/75 backdrop:backdrop-blur-sm open:flex"
+	class="fixed inset-0 m-0 hidden h-dvh max-h-none w-dvw max-w-none items-center justify-center overflow-hidden bg-transparent p-0 text-foreground backdrop:bg-black/75 backdrop:backdrop-blur-sm open:flex"
 >
 	{#if target}
 		<div class="flex flex-col items-center gap-4">
@@ -356,7 +356,7 @@
 						>
 							{#if revealed}
 								<div
-									class="flex h-full flex-col gap-3 rounded-xl border-4 bg-linear-to-b p-5 {rarity.frame} {rarity.tint} to-bg"
+									class="flex h-full flex-col gap-3 rounded-xl border-4 bg-linear-to-b p-5 {rarity.frame} {rarity.tint} to-background"
 								>
 									<p class="text-sm font-bold tracking-wide uppercase {rarity.text}">
 										{rarity.label}{category ? ` · ${category.label}` : ''}
@@ -372,11 +372,13 @@
 											Not earned yet
 										{/if}
 									</p>
-									<p class="text-sm text-muted">#{String(target.number).padStart(2, '0')}</p>
+									<p class="text-sm text-muted-foreground">
+										#{String(target.number).padStart(2, '0')}
+									</p>
 								</div>
 							{:else}
 								<div
-									class="flex h-full flex-col items-center justify-center gap-3 rounded-xl border-4 border-accent bg-linear-to-b from-accent/30 to-bg p-5 text-center"
+									class="flex h-full flex-col items-center justify-center gap-3 rounded-xl border-4 border-primary bg-linear-to-b from-primary/30 to-background p-5 text-center"
 								>
 									<p class="text-8xl font-bold" aria-hidden="true">?</p>
 									<p class="text-xl font-bold">New achievement!</p>

@@ -1,6 +1,19 @@
-/* The site's styles: Tailwind itself, and the colours for the day and night themes. The colour
-   names (bg, fg, muted, accent) become Tailwind classes such as bg-bg and text-accent, so every
-   page changes theme together. */
+/* The site's styles: Tailwind itself, and the theme.
+
+   THE THEME IS A SET OF PLAIN VARIABLES (--background, --primary, --cat-me ...), the same names
+   shadcn uses, so a shadcn theme can be pasted straight in. Tailwind turns them into classes
+   (bg-background, text-primary, bg-cat-me ...) with `@theme inline` below, which means a class always
+   reads the variable's current value: setting a variable on <html> (or on any element, for a
+   preview) changes the look with no rebuild. Nothing in the site may use a fixed colour: use these.
+
+   The ones we use most:
+     background / foreground    the page and its text
+     muted-foreground           quiet text, and the colour of faint borders (border-muted-foreground/30)
+     primary / primary-foreground   the brand colour (links, buttons) and the text on it
+     muted, accent, secondary   soft surfaces (hover, selected): shadcn's meaning of these words
+     destructive                errors and deleting
+     cat-<name> / cat-<name>-text   the sidebar's category colours: a fill (black on top) and the same
+                                    colour for words and icons (worked out from the fill) */
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
@@ -10,62 +23,282 @@
 @custom-variant dark (&:is([data-theme='night'], [data-theme='night'] *));
 @plugin '@tailwindcss/typography';
 
-/* Day theme (default). Tailwind turns these into bg-bg, text-fg, text-accent etc. */
+/* The fonts a member can choose (see FONTS in src/lib/look.ts). The files are in static/fonts, with
+   their licences in static/fonts/licences. A font only downloads when something uses it, so the ones
+   nobody picked cost nothing. Montserrat and Geist Mono come from their @fontsource packages above.
+   The single-weight fonts say they cover every weight, so the browser never fakes a bold. */
+@font-face {
+	font-family: 'Atkinson Hyperlegible';
+	src: url('/fonts/atkinson-hyperlegible-regular.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Atkinson Hyperlegible';
+	src: url('/fonts/atkinson-hyperlegible-bold.woff2') format('woff2');
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Comic Neue';
+	src: url('/fonts/comic-neue-regular.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Comic Neue';
+	src: url('/fonts/comic-neue-bold.woff2') format('woff2');
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Caveat';
+	src: url('/fonts/caveat-regular.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Caveat';
+	src: url('/fonts/caveat-bold.woff2') format('woff2');
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Lexend';
+	src: url('/fonts/lexend.woff2') format('woff2-variations');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Nunito';
+	src: url('/fonts/nunito.woff2') format('woff2-variations');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Fredoka';
+	src: url('/fonts/fredoka.woff2') format('woff2-variations');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('/fonts/jetbrains-mono.woff2') format('woff2-variations');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Lilita One';
+	src: url('/fonts/lilita-one.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Bangers';
+	src: url('/fonts/bangers.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Boogaloo';
+	src: url('/fonts/boogaloo.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Patrick Hand';
+	src: url('/fonts/patrick-hand.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Press Start 2P';
+	src: url('/fonts/press-start-2p.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Schoolbell';
+	src: url('/fonts/schoolbell.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'VT323';
+	src: url('/fonts/vt323.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+/* Background art. A member can choose one of these patterns at My look (the ids are ART_PATTERNS in
+   src/lib/look.ts). They are drawn behind the page only, in the member's own colours, faded by
+   --art-strength (a percentage a look sets), so cards and text on top keep their solid colours and the
+   contrast checks still hold. `.art-<id>` is the same pattern on a sample tile on the Look page. */
+:is(html[data-art='dots'] body, .art-dots) {
+	background-image: radial-gradient(
+		circle,
+		color-mix(in oklab, var(--primary) var(--art-strength, 6%), transparent) 2px,
+		transparent 2.5px
+	);
+	background-size: 24px 24px;
+}
+:is(html[data-art='grid'] body, .art-grid) {
+	background-image:
+		linear-gradient(
+			color-mix(in oklab, var(--primary) var(--art-strength, 6%), transparent) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			90deg,
+			color-mix(in oklab, var(--primary) var(--art-strength, 6%), transparent) 1px,
+			transparent 1px
+		);
+	background-size: 32px 32px;
+}
+:is(html[data-art='waves'] body, .art-waves) {
+	background-image: radial-gradient(
+		circle at 50% 100%,
+		transparent 0 10px,
+		color-mix(in oklab, var(--cat-learn) var(--art-strength, 6%), transparent) 10.5px 12px,
+		transparent 12.5px
+	);
+	background-size: 32px 16px;
+}
+:is(html[data-art='sparkles'] body, .art-sparkles) {
+	background-image:
+		linear-gradient(
+			color-mix(in oklab, var(--cat-me) var(--art-strength, 6%), transparent),
+			color-mix(in oklab, var(--cat-me) var(--art-strength, 6%), transparent)
+		),
+		linear-gradient(
+			color-mix(in oklab, var(--cat-me) var(--art-strength, 6%), transparent),
+			color-mix(in oklab, var(--cat-me) var(--art-strength, 6%), transparent)
+		);
+	background-size:
+		2px 12px,
+		12px 2px;
+	background-position:
+		20px 14px,
+		15px 19px;
+	background-repeat: repeat;
+	background-origin: border-box;
+}
+:is(html[data-art='circuit'] body, .art-circuit) {
+	background-image:
+		linear-gradient(
+			color-mix(in oklab, var(--cat-make) var(--art-strength, 6%), transparent),
+			color-mix(in oklab, var(--cat-make) var(--art-strength, 6%), transparent)
+		),
+		linear-gradient(
+			color-mix(in oklab, var(--cat-make) var(--art-strength, 6%), transparent),
+			color-mix(in oklab, var(--cat-make) var(--art-strength, 6%), transparent)
+		),
+		radial-gradient(
+			circle at 24px 36px,
+			color-mix(in oklab, var(--cat-make) var(--art-strength, 6%), transparent) 3px,
+			transparent 3.5px
+		);
+	background-size:
+		24px 2px,
+		2px 24px,
+		48px 48px;
+	background-position:
+		0 12px,
+		24px 12px,
+		0 0;
+	background-repeat: repeat;
+}
+:is(html[data-art='pixels'] body, .art-pixels) {
+	background-image: conic-gradient(
+		color-mix(in oklab, var(--cat-sessions) var(--art-strength, 6%), transparent) 25%,
+		transparent 0 50%,
+		color-mix(in oklab, var(--cat-sessions) var(--art-strength, 6%), transparent) 0 75%,
+		transparent 0
+	);
+	background-size: 32px 32px;
+}
+:is(html[data-art='confetti'] body, .art-confetti) {
+	background-image:
+		radial-gradient(
+			circle 3px at 12px 18px,
+			color-mix(in oklab, var(--cat-me) var(--art-strength, 6%), transparent) 98%,
+			transparent
+		),
+		radial-gradient(
+			circle 4px at 52px 40px,
+			color-mix(in oklab, var(--cat-make) var(--art-strength, 6%), transparent) 98%,
+			transparent
+		),
+		radial-gradient(
+			circle 3px at 30px 66px,
+			color-mix(in oklab, var(--cat-learn) var(--art-strength, 6%), transparent) 98%,
+			transparent
+		),
+		radial-gradient(
+			circle 2px at 68px 8px,
+			color-mix(in oklab, var(--cat-sessions) var(--art-strength, 6%), transparent) 98%,
+			transparent
+		);
+	background-size: 80px 80px;
+}
+
+/* Things that are not colours */
 @theme {
 	/* The widest a page, the header and the footer get (`max-w-page`, see Page.svelte) */
 	--container-page: 1800px;
-	--color-bg: #faf8f3;
-	--color-fg: #1c1917;
-	--color-muted: #57534e;
-	--color-accent: #c2410c;
-	/* The sidebar's and header's category colours (Me, Make, Learn, Sessions, Mentor, Club and Recent):
-	   `cat-<name>` is a fill (with black on top), `cat-<name>-text` a colour for words and icons, which
-	   changes with the night theme. They are tokens, not fixed Tailwind colours, so a theme can change them. */
-	--color-cat-me: #a78bfa;
-	--color-cat-make: #4ade80;
-	--color-cat-learn: #38bdf8;
-	--color-cat-sessions: #fb923c;
-	--color-cat-mentor: #f87171;
-	--color-cat-club: #2dd4bf;
-	--color-cat-recent: #a8a29e;
-	--color-cat-me-text: #6d28d9;
-	--color-cat-make-text: #15803d;
-	--color-cat-learn-text: #0369a1;
-	--color-cat-sessions-text: #c2410c;
-	--color-cat-mentor-text: #b91c1c;
-	--color-cat-club-text: #0f766e;
-	--color-cat-recent-text: #44403c;
-	--font-sans: 'Montserrat Variable', sans-serif;
-	--font-heading: 'Geist Mono Variable', monospace;
-	--color-sidebar-ring: var(--sidebar-ring);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar: var(--sidebar);
-	--color-chart-5: var(--chart-5);
-	--color-chart-4: var(--chart-4);
-	--color-chart-3: var(--chart-3);
-	--color-chart-2: var(--chart-2);
-	--color-chart-1: var(--chart-1);
-	--color-ring: var(--ring);
-	--color-input: var(--input);
-	--color-border: var(--border);
-	--color-destructive: var(--destructive);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-secondary: var(--secondary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-primary: var(--primary);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-popover: var(--popover);
-	--color-card-foreground: var(--card-foreground);
-	--color-card: var(--card);
-	--color-foreground: var(--foreground);
+	/* The club's own fonts. These must match DEFAULT_FONTS in src/lib/look.ts, which lists the stacks
+	   (a member's look changes these two variables, and only when it differs from these). */
+	--font-sans: 'Montserrat Variable', system-ui, sans-serif;
+	--font-heading: 'Geist Mono Variable', ui-monospace, monospace;
+}
+
+/* Colours and corners: each class reads its variable at the moment it is used */
+@theme inline {
 	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-cat-me: var(--cat-me);
+	--color-cat-make: var(--cat-make);
+	--color-cat-learn: var(--cat-learn);
+	--color-cat-sessions: var(--cat-sessions);
+	--color-cat-mentor: var(--cat-mentor);
+	--color-cat-club: var(--cat-club);
+	--color-cat-recent: var(--cat-recent);
+	--color-cat-me-text: var(--cat-me-text);
+	--color-cat-make-text: var(--cat-make-text);
+	--color-cat-learn-text: var(--cat-learn-text);
+	--color-cat-sessions-text: var(--cat-sessions-text);
+	--color-cat-mentor-text: var(--cat-mentor-text);
+	--color-cat-club-text: var(--cat-club-text);
+	--color-cat-recent-text: var(--cat-recent-text);
 	--radius-sm: calc(var(--radius) * 0.6);
 	--radius-md: calc(var(--radius) * 0.8);
 	--radius-lg: var(--radius);
@@ -75,159 +308,94 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Night theme: when chosen, or when the OS prefers dark and nobody has picked day */
+/* The theme. Day is the default. A theme sets the first block (the colours that are chosen); the
+   rest is worked out from them with color-mix, so a theme can set just those and get a whole look.
+   It can still set any of the others to take control of it. */
+:root {
+	--background: #faf8f3;
+	--foreground: #1c1917;
+	--muted-foreground: #57534e;
+	--primary: #c2410c;
+	--primary-foreground: #faf8f3;
+	--destructive: #dc2626;
+	/* The category colours: fills with black on top. Their text colours are worked out below. */
+	--cat-me: #a78bfa;
+	--cat-make: #4ade80;
+	--cat-learn: #38bdf8;
+	--cat-sessions: #fb923c;
+	--cat-mentor: #f87171;
+	--cat-club: #2dd4bf;
+	--cat-recent: #a8a29e;
+	--radius: 0.625rem;
+
+	/* Worked out from the colours above */
+	--card: var(--background);
+	--card-foreground: var(--foreground);
+	--popover: var(--background);
+	--popover-foreground: var(--foreground);
+	--secondary: color-mix(in oklab, var(--foreground) 6%, var(--background));
+	--secondary-foreground: var(--foreground);
+	--muted: color-mix(in oklab, var(--foreground) 6%, var(--background));
+	--accent: color-mix(in oklab, var(--foreground) 10%, var(--background));
+	--accent-foreground: var(--foreground);
+	--border: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+	--input: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+	--ring: var(--muted-foreground);
+	--chart-1: var(--cat-learn);
+	--chart-2: var(--cat-make);
+	--chart-3: var(--cat-sessions);
+	--chart-4: var(--cat-me);
+	--chart-5: var(--cat-mentor);
+	--sidebar: color-mix(in oklab, var(--foreground) 3%, var(--background));
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+	--cat-me-text: color-mix(in oklab, var(--cat-me) 45%, var(--foreground));
+	--cat-make-text: color-mix(in oklab, var(--cat-make) 45%, var(--foreground));
+	--cat-learn-text: color-mix(in oklab, var(--cat-learn) 45%, var(--foreground));
+	--cat-sessions-text: color-mix(in oklab, var(--cat-sessions) 45%, var(--foreground));
+	--cat-mentor-text: color-mix(in oklab, var(--cat-mentor) 45%, var(--foreground));
+	--cat-club-text: color-mix(in oklab, var(--cat-club) 45%, var(--foreground));
+	--cat-recent-text: color-mix(in oklab, var(--cat-recent) 45%, var(--foreground));
+}
+
+/* Night theme: when chosen, or when the computer prefers dark and nobody has picked day. The two
+   blocks hold the same colours. */
 [data-theme='night'] {
-	--color-bg: #0c0a09;
-	--color-fg: #f5f5f4;
-	--color-muted: #a8a29e;
-	--color-accent: #fb923c;
-	--color-cat-me-text: #c4b5fd;
-	--color-cat-make-text: #86efac;
-	--color-cat-learn-text: #7dd3fc;
-	--color-cat-sessions-text: #fdba74;
-	--color-cat-mentor-text: #fca5a5;
-	--color-cat-club-text: #5eead4;
-	--color-cat-recent-text: #d6d3d1;
+	--background: #0c0a09;
+	--foreground: #f5f5f4;
+	--muted-foreground: #a8a29e;
+	--primary: #fb923c;
+	--primary-foreground: #0c0a09;
+	--destructive: #f87171;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='day']) {
-		--color-bg: #0c0a09;
-		--color-fg: #f5f5f4;
-		--color-muted: #a8a29e;
-		--color-accent: #fb923c;
-		--color-cat-me-text: #c4b5fd;
-		--color-cat-make-text: #86efac;
-		--color-cat-learn-text: #7dd3fc;
-		--color-cat-sessions-text: #fdba74;
-		--color-cat-mentor-text: #fca5a5;
-		--color-cat-club-text: #5eead4;
-		--color-cat-recent-text: #d6d3d1;
+		--background: #0c0a09;
+		--foreground: #f5f5f4;
+		--muted-foreground: #a8a29e;
+		--primary: #fb923c;
+		--primary-foreground: #0c0a09;
+		--destructive: #f87171;
 	}
-}
-
-body {
-	@apply bg-bg text-fg antialiased;
 }
 
 /* Typography plugin uses its own colours. Point them at our theme. */
 .prose {
-	--tw-prose-body: var(--color-fg);
-	--tw-prose-headings: var(--color-fg);
-	--tw-prose-bold: var(--color-fg);
-	--tw-prose-links: var(--color-accent);
-	--tw-prose-code: var(--color-fg);
-	--tw-prose-quotes: var(--color-muted);
-	--tw-prose-bullets: var(--color-muted);
-	--tw-prose-counters: var(--color-muted);
-	--tw-prose-hr: color-mix(in oklab, var(--color-muted) 30%, transparent);
-}
-
-:root {
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.527 0.154 150.069);
-	--primary-foreground: oklch(0.982 0.018 155.826);
-	--secondary: oklch(0.967 0.001 286.375);
-	--secondary-foreground: oklch(0.21 0.006 285.885);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.527 0.154 150.069);
-	--accent-foreground: oklch(0.982 0.018 155.826);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.922 0 0);
-	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
-	--chart-1: oklch(0.823 0.12 346.018);
-	--chart-2: oklch(0.656 0.241 354.308);
-	--chart-3: oklch(0.592 0.249 0.584);
-	--chart-4: oklch(0.525 0.223 3.958);
-	--chart-5: oklch(0.459 0.187 3.815);
-	--radius: 0.625rem;
-	--sidebar: oklch(0.985 0 0);
-	--sidebar-foreground: oklch(0.145 0 0);
-	--sidebar-primary: oklch(0.627 0.194 149.214);
-	--sidebar-primary-foreground: oklch(0.982 0.018 155.826);
-	--sidebar-accent: oklch(0.97 0 0);
-	--sidebar-accent-foreground: oklch(0.205 0 0);
-	--sidebar-border: oklch(0.922 0 0);
-	--sidebar-ring: oklch(0.708 0 0);
-}
-
-/* The shadcn parts' night colours. They follow our night theme (chosen, or the OS preferring dark),
-   instead of shadcn's usual .dark class. The two blocks hold the same colours. */
-[data-theme='night'] {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.205 0 0);
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.205 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.448 0.119 151.328);
-	--primary-foreground: oklch(0.982 0.018 155.826);
-	--secondary: oklch(0.274 0.006 286.033);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.448 0.119 151.328);
-	--accent-foreground: oklch(0.982 0.018 155.826);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
-	--chart-1: oklch(0.823 0.12 346.018);
-	--chart-2: oklch(0.656 0.241 354.308);
-	--chart-3: oklch(0.592 0.249 0.584);
-	--chart-4: oklch(0.525 0.223 3.958);
-	--chart-5: oklch(0.459 0.187 3.815);
-	--sidebar: oklch(0.205 0 0);
-	--sidebar-foreground: oklch(0.985 0 0);
-	--sidebar-primary: oklch(0.723 0.219 149.579);
-	--sidebar-primary-foreground: oklch(0.982 0.018 155.826);
-	--sidebar-accent: oklch(0.269 0 0);
-	--sidebar-accent-foreground: oklch(0.985 0 0);
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: oklch(0.556 0 0);
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme='day']) {
-		--background: oklch(0.145 0 0);
-		--foreground: oklch(0.985 0 0);
-		--card: oklch(0.205 0 0);
-		--card-foreground: oklch(0.985 0 0);
-		--popover: oklch(0.205 0 0);
-		--popover-foreground: oklch(0.985 0 0);
-		--primary: oklch(0.448 0.119 151.328);
-		--primary-foreground: oklch(0.982 0.018 155.826);
-		--secondary: oklch(0.274 0.006 286.033);
-		--secondary-foreground: oklch(0.985 0 0);
-		--muted: oklch(0.269 0 0);
-		--muted-foreground: oklch(0.708 0 0);
-		--accent: oklch(0.448 0.119 151.328);
-		--accent-foreground: oklch(0.982 0.018 155.826);
-		--destructive: oklch(0.704 0.191 22.216);
-		--border: oklch(1 0 0 / 10%);
-		--input: oklch(1 0 0 / 15%);
-		--ring: oklch(0.556 0 0);
-		--chart-1: oklch(0.823 0.12 346.018);
-		--chart-2: oklch(0.656 0.241 354.308);
-		--chart-3: oklch(0.592 0.249 0.584);
-		--chart-4: oklch(0.525 0.223 3.958);
-		--chart-5: oklch(0.459 0.187 3.815);
-		--sidebar: oklch(0.205 0 0);
-		--sidebar-foreground: oklch(0.985 0 0);
-		--sidebar-primary: oklch(0.723 0.219 149.579);
-		--sidebar-primary-foreground: oklch(0.982 0.018 155.826);
-		--sidebar-accent: oklch(0.269 0 0);
-		--sidebar-accent-foreground: oklch(0.985 0 0);
-		--sidebar-border: oklch(1 0 0 / 10%);
-		--sidebar-ring: oklch(0.556 0 0);
-	}
+	--tw-prose-body: var(--foreground);
+	--tw-prose-headings: var(--foreground);
+	--tw-prose-bold: var(--foreground);
+	--tw-prose-links: var(--primary);
+	--tw-prose-code: var(--foreground);
+	--tw-prose-quotes: var(--muted-foreground);
+	--tw-prose-bullets: var(--muted-foreground);
+	--tw-prose-counters: var(--muted-foreground);
+	--tw-prose-hr: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
 }
 
 @layer base {
@@ -235,10 +403,12 @@ body {
 		@apply border-border outline-ring/50;
 	}
 	body {
-		@apply bg-background text-foreground;
+		@apply bg-background text-foreground antialiased;
 	}
 	html {
 		@apply font-sans;
+		/* A member's text size (My look): every rem size on the site follows it */
+		font-size: var(--text-size, 100%);
 	}
 }
 

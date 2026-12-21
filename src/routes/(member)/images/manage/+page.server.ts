@@ -41,12 +41,19 @@ const fieldsFrom = (data: FormData): Fields => ({
 
 export const load: PageServerLoad = async ({ locals }) => {
 	await requireImageManager(locals.user);
+	// The four questions don't depend on each other, so the database is asked all at once
+	const [images, categories, tags, usedBytes] = await Promise.all([
+		listUploaded(),
+		listCategories(),
+		popularTags(60),
+		libraryBytes()
+	]);
 	return {
 		ready: uploadsReady(),
-		images: await listUploaded(),
-		categories: await listCategories(),
-		tags: await popularTags(60),
-		usedBytes: await libraryBytes(),
+		images,
+		categories,
+		tags,
+		usedBytes,
 		maxBytes: MAX_LIBRARY_BYTES,
 		maxUploadBytes: MAX_UPLOAD_BYTES,
 		extensions: UPLOAD_EXTENSIONS

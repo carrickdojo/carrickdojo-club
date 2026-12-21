@@ -53,8 +53,8 @@
 			<span class="sr-only">{covered} of {total} covered</span>
 		</p>
 	</div>
-	<p class="mb-1.5 text-sm text-muted">{blurb}</p>
-	<span class="relative block h-3.5 rounded-full bg-muted/20" aria-hidden="true">
+	<p class="mb-1.5 text-sm text-muted-foreground">{blurb}</p>
+	<span class="relative block h-3.5 rounded-full bg-muted-foreground/20" aria-hidden="true">
 		<span class="block h-3.5 rounded-full {look.fill}" style:width="{share * grow.amount}%"></span>
 		<span class="absolute top-0 h-3.5 w-0" style:left="{share}%">
 			<AchievementBurst bind:this={burster} gem={look.fill} />

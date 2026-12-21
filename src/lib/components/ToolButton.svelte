@@ -43,9 +43,9 @@
 					aria-label={name}
 					aria-pressed={active}
 					{disabled}
-					class="flex size-10 items-center justify-center rounded border transition-colors focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-40 {active
-						? 'border-accent bg-accent/20 text-accent'
-						: 'border-transparent text-fg hover:border-muted/50 hover:text-accent'}"
+					class="flex size-10 items-center justify-center rounded border transition-colors focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40 {active
+						? 'border-primary bg-primary/20 text-primary'
+						: 'border-transparent text-foreground hover:border-muted-foreground/50 hover:text-primary'}"
 					{...props}
 					onclick={(event: MouseEvent) => {
 						(props as { onclick?: (event: MouseEvent) => void }).onclick?.(event);

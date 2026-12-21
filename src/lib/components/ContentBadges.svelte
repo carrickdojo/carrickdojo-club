@@ -11,9 +11,9 @@
 	// Tailwind classes. `base` is the shared shape, and the others add a quiet, strong or
 	// warning look. Meaning is never carried by colour alone: every badge has an icon and words.
 	const base = 'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs';
-	const quiet = `${base} bg-muted/10 text-muted`;
-	const strong = `${base} bg-fg/10 font-semibold text-fg`;
-	const warning = `${base} bg-accent/15 font-semibold text-accent ring-1 ring-accent/40 ring-inset`;
+	const quiet = `${base} bg-muted-foreground/10 text-muted-foreground`;
+	const strong = `${base} bg-foreground/10 font-semibold text-foreground`;
+	const warning = `${base} bg-primary/15 font-semibold text-primary ring-1 ring-primary/40 ring-inset`;
 
 	// The icon, words and look for each status a page can have
 	const STATUS = {
@@ -75,7 +75,7 @@
 	{/if}
 	{#each doc.tags ?? [] as slug (slug)}
 		<li class={quiet}>
-			<a href={resolve('/(public)/team/tags/[tag]', { tag: slug })} class="hover:text-accent">
+			<a href={resolve('/(public)/team/tags/[tag]', { tag: slug })} class="hover:text-primary">
 				{tagInfo(slug)?.icon ?? '🏷️'}
 				{tagInfo(slug)?.title ?? slug}
 			</a>

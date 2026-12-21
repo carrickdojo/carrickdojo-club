@@ -34,7 +34,9 @@
 
 	const tabClass = (on: boolean): string =>
 		`rounded border px-2 py-1 text-sm font-semibold transition-colors ${
-			on ? 'border-accent bg-accent/20 text-accent' : 'border-muted/40 hover:border-accent'
+			on
+				? 'border-primary bg-primary/20 text-primary'
+				: 'border-muted-foreground/40 hover:border-primary'
 		}`;
 </script>
 
@@ -72,7 +74,7 @@
 				<li>
 					<button
 						type="button"
-						class="group flex w-full flex-col items-center gap-0.5 rounded border border-muted/30 p-1 transition hover:scale-105 hover:border-accent focus-visible:border-accent motion-reduce:transition-none motion-reduce:hover:scale-100"
+						class="group flex w-full flex-col items-center gap-0.5 rounded border border-muted-foreground/30 p-1 transition hover:scale-105 hover:border-primary focus-visible:border-primary motion-reduce:transition-none motion-reduce:hover:scale-100"
 						aria-label="Stamp: {stamp.label}"
 						onclick={() => onpick(stamp)}
 					>

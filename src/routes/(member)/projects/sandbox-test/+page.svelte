@@ -15,9 +15,10 @@
 		lines = [...lines.slice(-199), line];
 	}
 
-	const buttonClass = 'rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90';
+	const buttonClass =
+		'rounded bg-primary px-5 py-2 font-semibold text-primary-foreground hover:opacity-90';
 	const quietButtonClass =
-		'rounded border border-muted/50 px-5 py-2 font-semibold hover:border-accent';
+		'rounded border border-muted-foreground/50 px-5 py-2 font-semibold hover:border-primary';
 </script>
 
 <svelte:head>
@@ -37,7 +38,8 @@
 		bind:value={code}
 		rows="10"
 		spellcheck="false"
-		class="w-full rounded border border-muted/50 bg-bg px-3 py-2 font-mono text-sm"></textarea>
+		class="w-full rounded border border-muted-foreground/50 bg-background px-3 py-2 font-mono text-sm"
+	></textarea>
 
 	<div class="flex gap-3">
 		<button
@@ -58,9 +60,9 @@
 	<h2 class="text-xl font-bold">Console</h2>
 	<pre
 		aria-live="polite"
-		class="min-h-16 rounded border border-muted/30 p-3 text-sm whitespace-pre-wrap">{#each lines as line, index (index)}<span
+		class="min-h-16 rounded border border-muted-foreground/30 p-3 text-sm whitespace-pre-wrap">{#each lines as line, index (index)}<span
 				class={line.level === 'error' || line.text.startsWith('FAIL')
-					? 'font-bold text-red-600'
+					? 'font-bold text-destructive'
 					: ''}
 				>{line.text}
 </span>{:else}Nothing yet.{/each}</pre>

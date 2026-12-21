@@ -78,7 +78,7 @@
 	{@const rarity = findRarity(toast.achievement.rarity)}
 	<div
 		role="status"
-		class="fixed right-4 bottom-4 z-50 flex max-w-sm items-center gap-3 rounded-lg border-4 bg-bg p-3 shadow-lg {rarity.frame}"
+		class="fixed right-4 bottom-4 z-50 flex max-w-sm items-center gap-3 rounded-lg border-4 bg-background p-3 shadow-lg {rarity.frame}"
 	>
 		<div>
 			<p class="font-bold">You earned an achievement!</p>
@@ -90,7 +90,7 @@
 		<button
 			type="button"
 			onclick={look}
-			class="rounded border border-muted/50 px-3 py-1 font-semibold hover:border-accent"
+			class="rounded border border-muted-foreground/50 px-3 py-1 font-semibold hover:border-primary"
 		>
 			Look
 		</button>
@@ -100,7 +100,7 @@
 				toast = undefined;
 				rest();
 			}}
-			class="rounded border border-muted/50 px-3 py-1 font-semibold hover:border-accent"
+			class="rounded border border-muted-foreground/50 px-3 py-1 font-semibold hover:border-primary"
 		>
 			Dismiss
 		</button>

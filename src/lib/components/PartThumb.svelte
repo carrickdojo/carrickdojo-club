@@ -35,6 +35,6 @@
 	height={SIZE}
 	style:width="{size}px"
 	style:height="{size}px"
-	class="block bg-muted/10 [image-rendering:pixelated]"
+	class="block bg-muted-foreground/10 [image-rendering:pixelated]"
 	aria-hidden="true"
 ></canvas>

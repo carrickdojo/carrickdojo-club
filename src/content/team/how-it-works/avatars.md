@@ -34,7 +34,7 @@ A pixel art avatar is a picture the member drew in the pixel art tool and saved 
 
 A picture can have up to 24 **frames** (see Members' projects), each shown for 100 to 5000 thousandths of a second. The shortest is 100 because faster flashing can harm people who are sensitive to it. **Save as avatar** keeps every frame. An animated avatar is shown as a moving GIF, and as a still picture (the first frame) when motion is off.
 
-Whether it moves is up to each member: **Account settings, Motion** has a choice for animated avatars and another for Sionna the robot. Each is **Follow my browser** (the default, which follows the browser's "reduce motion" setting), **Always move**, or **Never move**. The choices are saved on the account, so they follow the member to any computer. Nothing moves before the settings have arrived, so a member who turned motion off never sees a flash of it.
+Whether it moves is up to each member: **Account settings, Comfort** has a choice for animated avatars and another for Sionna the robot. Each is **Follow my browser** (the default, which follows the browser's "reduce motion" setting), **Always move**, or **Never move**. The choices are saved on the account, so they follow the member to any computer. Nothing moves before the settings have arrived, so a member who turned motion off never sees a flash of it.
 
 ## Making one from parts
 

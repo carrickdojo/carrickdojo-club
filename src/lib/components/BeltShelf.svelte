@@ -16,7 +16,9 @@
 		<li class="flex flex-col items-center gap-1 text-sm">
 			<Belt hex={belt.hex} state={earned ? 'earned' : belt.id === nextBelt ? 'next' : 'locked'} />
 			<span class="font-semibold">{belt.label}</span>
-			<span class="text-muted">{earned ? 'Earned' : belt.id === nextBelt ? 'Next' : ''}</span>
+			<span class="text-muted-foreground">
+				{earned ? 'Earned' : belt.id === nextBelt ? 'Next' : ''}
+			</span>
 		</li>
 	{/each}
 </ul>

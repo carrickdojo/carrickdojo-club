@@ -7,22 +7,30 @@ export const SOUND_ASPECTS = [
 	{
 		id: 'cards',
 		label: 'Achievement card sounds',
-		help: 'Shimmers when you point at a rare card, and pops when you open one.'
+		help: 'Shimmers when you point at a rare card, and pops when you open one.',
+		why: 'Sounds that play when you only point at something can surprise you. Some people find sudden sounds stressful.',
+		demo: 'pop-small'
 	},
 	{
 		id: 'fanfare',
 		label: 'Achievement fanfares',
-		help: 'A fanfare when you earn an achievement. The rarer it is, the bigger the fanfare.'
+		help: 'A fanfare when you earn an achievement. The rarer it is, the bigger the fanfare.',
+		why: 'A big fanfare is exciting, but it can startle you, or disturb other people in the room.',
+		demo: 'fanfare-uncommon'
 	},
 	{
 		id: 'menus',
 		label: 'Menu sounds',
-		help: 'A soft tick when you press an item in the menu bar or the sidebar.'
+		help: 'A soft tick when you press an item in the menu bar or the sidebar.',
+		why: 'A sound on every press can get tiring, and it can be a problem in a shared room.',
+		demo: 'pop-small'
 	},
 	{
 		id: 'stats',
 		label: 'My stats sounds',
-		help: 'A tick when you press an outcome, and a chime when a topic or strand is complete.'
+		help: 'A tick when you press an outcome, and a chime when a topic or strand is complete.',
+		why: 'Sounds can help you notice progress, but they can also pull your attention away from the task.',
+		demo: 'pop-small'
 	}
 ] as const;
 

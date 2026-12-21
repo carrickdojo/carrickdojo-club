@@ -25,7 +25,7 @@
 
 <Page class="space-y-4">
 	<p>
-		<a href={resolve('/(member)/mentor/submissions')} class="text-accent underline">
+		<a href={resolve('/(member)/mentor/submissions')} class="text-primary underline">
 			Back to handed in
 		</a>
 	</p>
@@ -39,7 +39,7 @@
 	<SubmissionView
 		pixel={data.pixel}
 		code={data.code}
-		class="h-[28rem] rounded border border-muted/30"
+		class="h-[28rem] rounded border border-muted-foreground/30"
 	/>
 
 	{#if entry.status !== 'pending'}
@@ -55,21 +55,22 @@
 					name="comment"
 					rows="2"
 					maxlength={NOTE_MAX}
-					class="w-full rounded border border-muted/50 bg-bg px-3 py-2"></textarea>
+					class="w-full rounded border border-muted-foreground/50 bg-background px-3 py-2"
+				></textarea>
 			</div>
 			{#if form?.decideError}
-				<p role="alert" class="font-semibold text-red-600">{form.decideError}</p>
+				<p role="alert" class="font-semibold text-destructive">{form.decideError}</p>
 			{/if}
 			<div class="flex gap-3">
 				<button
 					formaction="?/approve"
-					class="rounded bg-accent px-5 py-2 font-semibold text-bg hover:opacity-90"
+					class="rounded bg-primary px-5 py-2 font-semibold text-primary-foreground hover:opacity-90"
 				>
 					Approve and give {wanted}
 				</button>
 				<button
 					formaction="?/changes"
-					class="rounded border border-muted/50 px-5 py-2 font-semibold hover:border-accent"
+					class="rounded border border-muted-foreground/50 px-5 py-2 font-semibold hover:border-primary"
 				>
 					Send back
 				</button>

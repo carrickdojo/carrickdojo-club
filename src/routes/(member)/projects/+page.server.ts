@@ -15,14 +15,15 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) redirect(303, '/signin');
-	// Everyone who shares needs a profile (it holds their nickname), so make sure this member has one
-	await getProfile(locals.user);
-	return {
-		own: await listOwn(locals.user.id),
-		submissions: await listOwnSubmissions(locals.user.id),
-		shared: await listSharedWithMe(locals.user.id),
-		max: MAX_PROJECTS
-	};
+	// Everyone who shares needs a profile (it holds their nickname), so make sure this member has
+	// one. The lists don't depend on it, so the database is asked for everything at once.
+	const [, own, submissions, shared] = await Promise.all([
+		getProfile(locals.user),
+		listOwn(locals.user.id),
+		listOwnSubmissions(locals.user.id),
+		listSharedWithMe(locals.user.id)
+	]);
+	return { own, submissions, shared, max: MAX_PROJECTS };
 };
 
 export const actions = {

@@ -38,21 +38,21 @@
 		</strong>, made by a mentor or a ninja. Press <strong>Play</strong> to see one.
 	</p>
 	{#if lessMotion}
-		<p class="mt-3 rounded-lg border-2 border-fg/20 p-3">
+		<p class="mt-3 rounded-lg border-2 border-foreground/20 p-3">
 			Movement is turned off (in your browser or in your account settings), so Sionna is staying
 			home. The acts are listed below.
 		</p>
 	{:else if !mascot.enabled}
-		<p class="mt-3 rounded-lg border-2 border-fg/20 p-3">
+		<p class="mt-3 rounded-lg border-2 border-foreground/20 p-3">
 			Sionna is switched off in the footer, so she won't visit on her own. Play still works here.
 		</p>
 	{/if}
-	<p class="mt-3 text-muted">
+	<p class="mt-3 text-muted-foreground">
 		Want to make an act? Read
 		<a
 			href="https://github.com/carrickdojo/carrickdojo-club/blob/main/src/content/team/how-to/add-a-mascot-act.md"
 			rel="external noreferrer"
-			class="font-semibold text-accent underline underline-offset-4"
+			class="font-semibold text-primary underline underline-offset-4"
 		>
 			Add a mascot act
 		</a>
@@ -62,22 +62,24 @@
 	{#each KINDS as kind (kind)}
 		<section class="mt-8">
 			<h2 class="font-heading text-xl font-bold">{kinds[kind].title}</h2>
-			<p class="text-muted">{kinds[kind].text}</p>
+			<p class="text-muted-foreground">{kinds[kind].text}</p>
 			<ul class="mt-3 grid gap-3 sm:grid-cols-2">
 				{#each acts.filter((act) => act.kind === kind) as act (act.id)}
-					<li class="flex items-center justify-between gap-3 rounded-2xl border-2 border-fg/15 p-4">
+					<li
+						class="flex items-center justify-between gap-3 rounded-2xl border-2 border-foreground/15 p-4"
+					>
 						<div>
 							<h3 class="font-semibold">{act.title}</h3>
-							<p class="text-sm text-muted">By {act.author}</p>
+							<p class="text-sm text-muted-foreground">By {act.author}</p>
 							{#if act.days}
-								<p class="text-sm text-muted">Only on {act.days.join(', ')}</p>
+								<p class="text-sm text-muted-foreground">Only on {act.days.join(', ')}</p>
 							{/if}
 						</div>
 						<button
 							type="button"
 							disabled={lessMotion}
 							onclick={() => mascot.play(act.id)}
-							class="rounded-full bg-accent px-4 py-1.5 font-semibold text-bg transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
+							class="rounded-full bg-primary px-4 py-1.5 font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40"
 						>
 							Play
 						</button>

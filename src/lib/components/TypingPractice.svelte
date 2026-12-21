@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// The typing tool's frame: a toolbar with the test settings, the text area, and a bar along the
 	// bottom. It is built the same way as the pixel art tool and the web page tool (one box, a
 	// toolbar of ToolButtons, a help line, full screen), so the tools feel like one family.
@@ -23,17 +24,7 @@
 	import { onMount, tick as nextTick, untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import AtSignIcon from '@lucide/svelte/icons/at-sign';
 	import { celebration } from '#lib/celebration.svelte.ts';
-	import CircleHelpIcon from '@lucide/svelte/icons/circle-help';
-	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
-	import ExpandIcon from '@lucide/svelte/icons/expand';
-	import GlobeIcon from '@lucide/svelte/icons/globe';
-	import HashIcon from '@lucide/svelte/icons/hash';
-	import QuoteIcon from '@lucide/svelte/icons/quote';
-	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
-	import ShrinkIcon from '@lucide/svelte/icons/shrink';
-	import TypeIcon from '@lucide/svelte/icons/type';
 	import texts from 'virtual:typing-texts';
 	import ToolButton from '#lib/components/ToolButton.svelte';
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
@@ -578,10 +569,12 @@
 	});
 
 	// The look of a group of choices (a rounded strip) and of one choice in it
-	const groupClass = 'flex items-center gap-0.5 rounded-lg border border-muted/30 p-0.5';
+	const groupClass = 'flex items-center gap-0.5 rounded-lg border border-muted-foreground/30 p-0.5';
 	function choiceClass(on: boolean): string {
-		return `rounded-md px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
-			on ? 'bg-accent/20 font-semibold text-accent' : 'text-muted hover:text-fg'
+		return `rounded-md px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+			on
+				? 'bg-primary/20 font-semibold text-primary'
+				: 'text-muted-foreground hover:text-foreground'
 		}`;
 	}
 </script>
@@ -590,12 +583,14 @@
 
 <Tooltip.Provider delayDuration={400}>
 	<div
-		class="flex flex-col border border-muted/30 bg-bg {focus.on
+		class="flex flex-col border border-muted-foreground/30 bg-background {focus.on
 			? 'fixed inset-0 z-30'
 			: 'rounded md:h-[max(32rem,calc(100dvh-14rem))]'}"
 	>
 		<!-- Toolbar: the test settings on the left, full screen and help on the right -->
-		<div class="flex min-h-12 flex-wrap items-center gap-2 border-b border-muted/30 px-2 py-1">
+		<div
+			class="flex min-h-12 flex-wrap items-center gap-2 border-b border-muted-foreground/30 px-2 py-1"
+		>
 			<div role="group" aria-label="Extras" class="flex items-center gap-0.5">
 				<ToolButton
 					label="Punctuation"
@@ -605,7 +600,7 @@
 					side="bottom"
 					onclick={() => (punctuation = !punctuation)}
 				>
-					<AtSignIcon class="size-5" />
+					<SetIcon name="at-sign" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label="Numbers"
@@ -615,7 +610,7 @@
 					side="bottom"
 					onclick={() => (numbers = !numbers)}
 				>
-					<HashIcon class="size-5" />
+					<SetIcon name="hash" class="size-5" />
 				</ToolButton>
 				{#if mode === 'time'}
 					<ToolButton
@@ -626,9 +621,9 @@
 						onclick={() => (source = source === 'quotes' ? 'words' : 'quotes')}
 					>
 						{#if source === 'quotes'}
-							<QuoteIcon class="size-5" />
+							<SetIcon name="quote" class="size-5" />
 						{:else}
-							<TypeIcon class="size-5" />
+							<SetIcon name="type" class="size-5" />
 						{/if}
 					</ToolButton>
 				{/if}
@@ -673,7 +668,7 @@
 					<span class="sr-only">Poem</span>
 					<select
 						bind:value={poemPick}
-						class="max-w-48 rounded border border-muted/50 bg-bg px-2 py-1.5 text-sm"
+						class="max-w-48 rounded border border-muted-foreground/50 bg-background px-2 py-1.5 text-sm"
 					>
 						<option value="">Any poem</option>
 						{#each poemChoices as item (item.id)}
@@ -686,7 +681,7 @@
 					<span class="sr-only">Kind of code</span>
 					<select
 						bind:value={codePick}
-						class="rounded border border-muted/50 bg-bg px-2 py-1.5 text-sm"
+						class="rounded border border-muted-foreground/50 bg-background px-2 py-1.5 text-sm"
 					>
 						<option value="">Any code</option>
 						{#each codeKinds as item (item)}
@@ -697,12 +692,12 @@
 			{/if}
 
 			<label class="flex items-center gap-1.5" {...helpAttrs(TYPING_HELP.language)}>
-				<GlobeIcon class="size-5 text-muted" aria-hidden="true" />
+				<SetIcon name="globe" class="size-5 text-muted-foreground" />
 				<span class="sr-only">Language</span>
 				<select
 					bind:value={language}
 					disabled={mode === 'code'}
-					class="rounded border border-muted/50 bg-bg px-2 py-1.5 text-sm disabled:opacity-40"
+					class="rounded border border-muted-foreground/50 bg-background px-2 py-1.5 text-sm disabled:opacity-40"
 				>
 					{#each LANGUAGES as item (item.id)}
 						<option value={item.id}>{item.name}</option>
@@ -719,11 +714,11 @@
 					side="bottom"
 					onclick={() => (panelOpen = true)}
 				>
-					<ListChecksIcon class="size-5" />
+					<SetIcon name="list-checks" class="size-5" />
 				</ToolButton>
 				{#if somethingOff}
 					<span
-						class="pointer-events-none absolute top-1.5 right-1.5 size-2 rounded-full bg-accent"
+						class="pointer-events-none absolute top-1.5 right-1.5 size-2 rounded-full bg-primary"
 						aria-hidden="true"
 					></span>
 				{/if}
@@ -737,7 +732,7 @@
 					side="bottom"
 					onclick={() => void again()}
 				>
-					<RotateCcwIcon class="size-5" />
+					<SetIcon name="rotate-ccw" class="size-5" />
 				</ToolButton>
 				<ToolButton
 					label={focus.on ? 'Leave full screen' : 'Full screen'}
@@ -747,9 +742,9 @@
 					onclick={() => (fullscreen.supported ? fullscreen.toggle() : focus.toggle())}
 				>
 					{#if focus.on}
-						<ShrinkIcon class="size-5" />
+						<SetIcon name="shrink" class="size-5" />
 					{:else}
-						<ExpandIcon class="size-5" />
+						<SetIcon name="expand" class="size-5" />
 					{/if}
 				</ToolButton>
 				<ToolButton
@@ -759,7 +754,7 @@
 					side="bottom"
 					onclick={() => help.setOn(!help.on)}
 				>
-					<CircleHelpIcon class="size-5" />
+					<SetIcon name="circle-help" class="size-5" />
 				</ToolButton>
 			</span>
 		</div>
@@ -772,7 +767,7 @@
 				{:else if playable}
 					<div class="w-full {mode === 'poem' || mode === 'code' ? 'max-w-5xl' : 'max-w-3xl'}">
 						<div
-							class="mb-2 flex h-8 items-center justify-between font-heading text-xl font-semibold text-accent"
+							class="mb-2 flex h-8 items-center justify-between font-heading text-xl font-semibold text-primary"
 							aria-hidden="true"
 						>
 							<span>
@@ -798,14 +793,14 @@
 									<span
 										data-here={i === typed.length ? '' : undefined}
 										class="relative {i >= typed.length
-											? 'text-muted'
+											? 'text-muted-foreground'
 											: typed[i] === letter
-												? 'text-fg'
-												: 'text-red-600 underline decoration-wavy underline-offset-4 dark:text-red-400'} {i ===
+												? 'text-foreground'
+												: 'text-destructive underline decoration-wavy underline-offset-4 dark:text-red-400'} {i ===
 											typed.length &&
 										!result &&
 										focused
-											? 'before:absolute before:inset-y-1 before:-left-px before:w-0.5 before:bg-accent'
+											? 'before:absolute before:inset-y-1 before:-left-px before:w-0.5 before:bg-primary'
 											: ''}"
 									>
 										{letter === '\n'
@@ -843,27 +838,27 @@
 						</div>
 
 						{#if mode !== 'time' && current && (current.title || current.source)}
-							<p class="mt-2 text-sm text-muted">
+							<p class="mt-2 text-sm text-muted-foreground">
 								{current.title}{current.title && current.source ? ' · ' : ''}{current.source
 									? `Source: ${current.source}`
 									: ''}
 							</p>
 						{/if}
 						{#if mode === 'poem' || mode === 'code'}
-							<p class="mt-1 text-sm text-muted">
+							<p class="mt-1 text-sm text-muted-foreground">
 								Press Enter at the end of each line.{mode === 'code'
 									? ' The spaces at the start of a line are put in for you.'
 									: ''}
 							</p>
 						{/if}
 						{#if !focused && !result}
-							<p class="mt-2 text-center text-sm text-muted">
+							<p class="mt-2 text-center text-sm text-muted-foreground">
 								Click the text or press a key to start.
 							</p>
 						{/if}
 					</div>
 				{:else}
-					<p class="text-muted">
+					<p class="text-muted-foreground">
 						{#if mode === 'poem'}
 							There are no poems in {languageInfo.name} yet.
 						{:else if mode === 'code'}
@@ -875,15 +870,17 @@
 					</p>
 				{/if}
 				{#if !result}
-					<p class="text-sm text-muted">{languageInfo.keyboard}</p>
+					<p class="text-sm text-muted-foreground">{languageInfo.keyboard}</p>
 				{/if}
 			</div>
 		</div>
 
 		<!-- The bar along the bottom: help, or a hint -->
-		<div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-muted/30 px-2 py-1">
+		<div
+			class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-muted-foreground/30 px-2 py-1"
+		>
 			<p
-				class="min-w-48 flex-1 text-sm {help.on ? 'font-semibold' : 'text-muted'}"
+				class="min-w-48 flex-1 text-sm {help.on ? 'font-semibold' : 'text-muted-foreground'}"
 				aria-live="polite"
 			>
 				{#if help.on}
@@ -920,7 +917,7 @@
 					</button>
 				</div>
 				{#if group.things.length === 0}
-					<p class="text-sm text-muted">
+					<p class="text-sm text-muted-foreground">
 						{group.kind === 'code'
 							? 'No code yet.'
 							: `No ${group.name.toLowerCase()} in ${languageInfo.name} yet.`}
@@ -938,7 +935,7 @@
 									/>
 									<span>{thing.label}</span>
 									{#if group.kind !== 'poem'}
-										<span class="text-sm text-muted">({thing.count})</span>
+										<span class="text-sm text-muted-foreground">({thing.count})</span>
 									{/if}
 								</label>
 							</li>
@@ -958,14 +955,14 @@
 		<div class="grid gap-4 md:grid-cols-[11rem_1fr] md:gap-8">
 			<div class="flex gap-8 font-heading md:block">
 				<p>
-					<span class="block text-xl text-muted">wpm</span>
-					<span class="text-6xl leading-none font-bold text-accent md:text-7xl">
+					<span class="block text-xl text-muted-foreground">wpm</span>
+					<span class="text-6xl leading-none font-bold text-primary md:text-7xl">
 						{done.score.wpm}
 					</span>
 				</p>
 				<p class="md:mt-6">
-					<span class="block text-xl text-muted">acc</span>
-					<span class="text-6xl leading-none font-bold text-accent md:text-7xl">
+					<span class="block text-xl text-muted-foreground">acc</span>
+					<span class="text-6xl leading-none font-bold text-primary md:text-7xl">
 						{done.score.accuracy}%
 					</span>
 				</p>
@@ -974,7 +971,9 @@
 				{#if done.samples.length >= 2}
 					<TypingChart samples={done.samples} />
 				{:else}
-					<p class="py-8 text-center text-muted">Too short for a chart. Try a longer test.</p>
+					<p class="py-8 text-center text-muted-foreground">
+						Too short for a chart. Try a longer test.
+					</p>
 				{/if}
 			</div>
 		</div>
@@ -1005,7 +1004,7 @@
 				{/if}
 			</div>
 		{:else}
-			<p class="mt-4 text-center text-sm text-muted">
+			<p class="mt-4 text-center text-sm text-muted-foreground">
 				Save to add this to your stats and earn achievements. If you don't, it is forgotten.
 			</p>
 		{/if}
@@ -1014,7 +1013,7 @@
 			<button
 				type="button"
 				bind:this={againButton}
-				class="rounded bg-accent px-4 py-2 font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+				class="rounded bg-primary px-4 py-2 font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 				onclick={() => void again()}
 				{...helpAttrs(TYPING_HELP.again)}
 			>
@@ -1037,7 +1036,7 @@
 					<button
 						type="submit"
 						disabled={saving}
-						class="rounded border border-muted/50 px-4 py-2 font-semibold hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
+						class="rounded border border-muted-foreground/50 px-4 py-2 font-semibold hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40"
 						{...helpAttrs(TYPING_HELP.save)}
 					>
 						{saving ? 'Saving…' : 'Save this session'}
@@ -1050,7 +1049,7 @@
 
 {#snippet stat(name: string, value: string)}
 	<div>
-		<dt class="text-sm text-muted">{name}</dt>
-		<dd class="font-heading text-2xl font-semibold text-accent">{value}</dd>
+		<dt class="text-sm text-muted-foreground">{name}</dt>
+		<dd class="font-heading text-2xl font-semibold text-primary">{value}</dd>
 	</div>
 {/snippet}

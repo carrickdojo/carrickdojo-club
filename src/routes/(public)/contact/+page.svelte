@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// The contact form. Most boxes show for every topic. The Safeguarding topic has no note: it only
 	// asks how to reach the person, and the Safeguarding Officer makes contact. If the site can't send
 	// email, the page shows the address instead of the form.
@@ -6,17 +7,6 @@
 	import { page } from '$app/state';
 	import { EMPTY_VALUES, HELLO_ADDRESS, LIMITS, TOPICS } from '#lib/contact.ts';
 	import type { PageProps } from './$types';
-	import BugIcon from '@lucide/svelte/icons/bug';
-	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
-	import HandHeartIcon from '@lucide/svelte/icons/hand-heart';
-	import InfoIcon from '@lucide/svelte/icons/info';
-	import LightbulbIcon from '@lucide/svelte/icons/lightbulb';
-	import MailIcon from '@lucide/svelte/icons/mail';
-	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
-	import PhoneIcon from '@lucide/svelte/icons/phone';
-	import QuestionIcon from '@lucide/svelte/icons/circle-question-mark';
-	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
-	import UserPlusIcon from '@lucide/svelte/icons/user-plus';
 	import Page from '#lib/components/Page.svelte';
 
 	let { data, form }: PageProps = $props();
@@ -35,16 +25,16 @@
 
 	// One icon for each topic, in the same order as TOPICS
 	const icons = {
-		question: QuestionIcon,
-		joining: UserPlusIcon,
-		volunteering: HandHeartIcon,
-		suggestion: LightbulbIcon,
-		other: MessageCircleIcon,
-		website: BugIcon,
-		safeguarding: ShieldCheckIcon
-	};
+		question: 'circle-question-mark',
+		joining: 'user-plus',
+		volunteering: 'hand-heart',
+		suggestion: 'lightbulb',
+		other: 'message-circle',
+		website: 'bug',
+		safeguarding: 'shield-check'
+	} as const;
 
-	const box = 'w-full rounded border border-muted/50 bg-bg px-3 py-2';
+	const box = 'w-full rounded border border-muted-foreground/50 bg-background px-3 py-2';
 	const label = 'block font-semibold';
 </script>
 
@@ -54,17 +44,17 @@
 
 <Page>
 	<header class="mb-5 flex items-center gap-3">
-		<MailIcon class="size-8 text-accent" aria-hidden="true" />
+		<SetIcon name="mail" class="size-8 text-primary" />
 		<div>
 			<h1 class="text-3xl font-bold">Contact us</h1>
-			<p class="text-muted">We will get back to you by email or phone.</p>
+			<p class="text-muted-foreground">We will get back to you by email or phone.</p>
 		</div>
 	</header>
 
 	{#if form?.sent}
 		<div class="max-w-xl">
 			<p role="status" class="pop mb-4 flex items-center gap-3 text-lg font-semibold">
-				<CircleCheckIcon class="size-8 shrink-0 text-accent" aria-hidden="true" />
+				<SetIcon name="circle-check" class="size-8 shrink-0 text-primary" />
 				<span>
 					{#if form.topic === 'safeguarding'}
 						Thank you. Our Safeguarding Officer will contact you.
@@ -81,8 +71,8 @@
 			<a href="mailto:{HELLO_ADDRESS}" class="underline">{HELLO_ADDRESS}</a>.
 		</p>
 	{:else}
-		<p class="mb-5 flex items-start gap-2 border-l-4 border-accent bg-accent/10 p-3 text-sm">
-			<InfoIcon class="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+		<p class="mb-5 flex items-start gap-2 border-l-4 border-primary bg-primary/10 p-3 text-sm">
+			<SetIcon name="info" class="mt-0.5 size-4 shrink-0 text-primary" />
 			<span>
 				<strong>Please don't put any sensitive details here (including ninja details).</strong>
 				We are happy to call and discuss anything over the phone.
@@ -108,11 +98,10 @@
 					<legend class="{label} mb-2">What is this about?</legend>
 					<div class="grid grid-cols-1 gap-2 min-[450px]:grid-cols-2">
 						{#each TOPICS as item, index (item.id)}
-							{@const Icon = icons[item.id]}
 							<label
 								class="{index === TOPICS.length - 1
 									? 'min-[450px]:col-span-2'
-									: ''} flex cursor-pointer items-center gap-3 rounded border border-muted/50 px-3 py-2 text-sm transition duration-150 hover:-translate-y-0.5 hover:border-accent has-checked:-translate-y-0.5 has-checked:border-accent has-checked:bg-accent/10 has-checked:font-semibold has-focus-visible:ring-2 has-focus-visible:ring-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:has-checked:translate-y-0"
+									: ''} flex cursor-pointer items-center gap-3 rounded border border-muted-foreground/50 px-3 py-2 text-sm transition duration-150 hover:-translate-y-0.5 hover:border-primary has-checked:-translate-y-0.5 has-checked:border-primary has-checked:bg-primary/10 has-checked:font-semibold has-focus-visible:ring-2 has-focus-visible:ring-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:has-checked:translate-y-0"
 							>
 								<input
 									type="radio"
@@ -123,7 +112,7 @@
 									bind:group={topic}
 									class="sr-only"
 								/>
-								<Icon class="size-5 shrink-0 text-accent" aria-hidden="true" />
+								<SetIcon name={icons[item.id]} class="size-5 shrink-0 text-primary" />
 								<span>{item.label}</span>
 							</label>
 						{/each}
@@ -133,7 +122,7 @@
 				{#if topic}
 					<div class="rise space-y-4">
 						{#if safeguarding}
-							<p class="rounded border border-muted/50 p-3 text-sm">
+							<p class="rounded border border-muted-foreground/50 p-3 text-sm">
 								<strong>If a child is in immediate danger, call 999 or 112.</strong>
 								Please don't give any details here. Tell us how to reach you and our Safeguarding Officer
 								will contact you. You can also read about
@@ -196,7 +185,9 @@
 								/>
 							</div>
 						</div>
-						<p class="text-sm text-muted">Please give an email address, a phone number, or both.</p>
+						<p class="text-sm text-muted-foreground">
+							Please give an email address, a phone number, or both.
+						</p>
 
 						{#if website}
 							<div class="space-y-1">
@@ -225,7 +216,7 @@
 									bind:value={note}
 									aria-describedby="note-count"
 									class={box}></textarea>
-								<p id="note-count" class="text-sm text-muted">
+								<p id="note-count" class="text-sm text-muted-foreground">
 									{note.length} of {LIMITS.note} characters
 								</p>
 							</div>
@@ -238,26 +229,26 @@
 				{/if}
 
 				{#if form?.error}
-					<p role="alert" class="text-sm font-semibold text-accent">{form.error}</p>
+					<p role="alert" class="text-sm font-semibold text-primary">{form.error}</p>
 				{/if}
 				<button
 					type="submit"
-					class="rounded bg-accent px-5 py-2 font-semibold text-bg transition hover:opacity-90"
+					class="rounded bg-primary px-5 py-2 font-semibold text-primary-foreground transition hover:opacity-90"
 				>
 					Send
 				</button>
 			</form>
 
-			<aside class="space-y-4 self-start rounded border border-muted/50 p-4 text-sm">
+			<aside class="space-y-4 self-start rounded border border-muted-foreground/50 p-4 text-sm">
 				<h2 class="flex items-center gap-2 text-base font-semibold">
-					<PhoneIcon class="size-5 text-accent" aria-hidden="true" />
+					<SetIcon name="phone" class="size-5 text-primary" />
 					Prefer a call?
 				</h2>
 				<p>
 					Add your phone number and the best time to call, and we will ring you. That is the best
 					way to talk about anything personal.
 				</p>
-				<p class="text-muted">
+				<p class="text-muted-foreground">
 					We use your details only to reply to you. See our
 					<a href={resolve('/(public)/privacy')} class="underline">privacy page</a>.
 				</p>

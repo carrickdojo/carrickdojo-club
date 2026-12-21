@@ -10,7 +10,7 @@
 	const items = courses().map((course) => course.page);
 
 	const card =
-		'block h-full rounded-lg border border-muted/30 p-4 no-underline hover:border-accent';
+		'block h-full rounded-lg border border-muted-foreground/30 p-4 no-underline hover:border-primary';
 </script>
 
 <svelte:head>
@@ -29,7 +29,7 @@
 						<span class="text-2xl" aria-hidden="true">{item.icon ?? '📄'}</span>
 						<span class="mt-2 block font-semibold">{item.title}</span>
 						{#if item.description}
-							<span class="mt-1 block text-sm text-muted">{item.description}</span>
+							<span class="mt-1 block text-sm text-muted-foreground">{item.description}</span>
 						{/if}
 					</a>
 				</li>

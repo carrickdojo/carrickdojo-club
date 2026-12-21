@@ -41,9 +41,10 @@
 		);
 	}
 
-	const buttonClass = 'rounded bg-accent px-4 py-1.5 font-semibold text-bg hover:opacity-90';
+	const buttonClass =
+		'rounded bg-primary px-4 py-1.5 font-semibold text-primary-foreground hover:opacity-90';
 	const quietButtonClass =
-		'rounded border border-muted/50 px-4 py-1.5 font-semibold hover:border-accent';
+		'rounded border border-muted-foreground/50 px-4 py-1.5 font-semibold hover:border-primary';
 </script>
 
 <div role="tablist" aria-label="Snippet categories" class="mb-3 flex flex-wrap gap-1">
@@ -53,8 +54,8 @@
 			role="tab"
 			aria-selected={category === item.id}
 			class="rounded border px-3 py-1 text-sm font-semibold {category === item.id
-				? 'border-accent bg-accent/20'
-				: 'border-muted/40 hover:border-accent'}"
+				? 'border-primary bg-primary/20'
+				: 'border-muted-foreground/40 hover:border-primary'}"
 			onclick={() => {
 				category = item.id;
 				asking = undefined;
@@ -67,11 +68,11 @@
 
 <ul class="space-y-3">
 	{#each shown as item (item.id)}
-		<li class="rounded border border-muted/30 p-3">
+		<li class="rounded border border-muted-foreground/30 p-3">
 			<div class="mb-2 flex items-start justify-between gap-3">
 				<div>
 					<h3 class="font-bold">{item.title}</h3>
-					<p class="text-sm text-muted">{item.description}</p>
+					<p class="text-sm text-muted-foreground">{item.description}</p>
 				</div>
 				{#if item.kind === 'example'}
 					{#if asking === item.id}
@@ -116,15 +117,15 @@
 					srcdoc={preview(item)}
 					loading="lazy"
 					tabindex="-1"
-					class="pointer-events-none h-28 w-full rounded border border-muted/20 bg-white"
+					class="pointer-events-none h-28 w-full rounded border border-muted-foreground/20 bg-white"
 				></iframe>
 			{:else}
-				<p class="rounded bg-muted/10 p-2 font-mono text-xs whitespace-pre-wrap">
+				<p class="rounded bg-muted-foreground/10 p-2 font-mono text-xs whitespace-pre-wrap">
 					{(item.css ?? item.js ?? '').split('\n').slice(0, 6).join('\n')}
 				</p>
 			{/if}
 			{#if item.credit || item.needs}
-				<p class="mt-1 text-xs text-muted">
+				<p class="mt-1 text-xs text-muted-foreground">
 					{item.credit ?? ''}
 					{#if item.needs}
 						{item.credit ? ' · ' : ''}Also adds “{findSnippet(item.needs)?.title}” if your CSS

@@ -3,6 +3,7 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import { building } from '$app/env';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { accountsReady, getAuth } from '#lib/server/auth.ts';
+import { describeDbError } from '#lib/server/db.ts';
 
 // Runs on the server for every request, before the page is built. This is where we find out who
 // is signed in (email accounts) and stop personal pages being cached.
@@ -44,7 +45,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 				}
 			} catch (err) {
 				// If the database can't be reached, carry on as if signed out. Never log the account.
-				console.error('Account check failed:', err instanceof Error ? err.message : 'unknown');
+				console.error('Account check failed:', describeDbError(err));
 			}
 		}
 	}

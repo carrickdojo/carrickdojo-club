@@ -29,7 +29,7 @@
 		type="search"
 		bind:value={search}
 		placeholder="Type a nickname"
-		class="mb-4 w-full rounded border border-muted/50 bg-bg px-3 py-2"
+		class="mb-4 w-full rounded border border-muted-foreground/50 bg-background px-3 py-2"
 	/>
 
 	{#if data.members.length === 0}
@@ -42,7 +42,7 @@
 				<li>
 					<a
 						href={resolve('/(member)/mentor/award/[member]', { member: member.id })}
-						class="flex items-center gap-3 rounded border border-muted/30 p-3 hover:border-accent"
+						class="flex items-center gap-3 rounded border border-muted-foreground/30 p-3 hover:border-primary"
 					>
 						<Avatar avatar={member.avatar} class="size-12" />
 						<span class="font-semibold">{member.nickname}</span>

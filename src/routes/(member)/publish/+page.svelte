@@ -1,14 +1,11 @@
 <script lang="ts">
+	import SetIcon from '#lib/components/SetIcon.svelte';
 	// The Publish screen, for the webmaster: where every page of the club's content stands. It shows
 	// counts, everything ready to publish in one list (pages, and review log lines for live pages;
 	// each links to its Publish tab), and a table by area. It holds no page text and
 	// nothing about members. Colours come from the theme.
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
-	import CircleXIcon from '@lucide/svelte/icons/circle-x';
-	import SendIcon from '@lucide/svelte/icons/send';
 	import type { PageProps } from './$types';
 	import Page from '#lib/components/Page.svelte';
 
@@ -47,25 +44,27 @@
 
 <Page class="space-y-8">
 	<header class="flex items-center gap-3">
-		<SendIcon class="size-8 shrink-0 text-accent" aria-hidden="true" />
+		<SetIcon name="send" class="size-8 shrink-0 text-primary" />
 		<div>
 			<h1 class="text-3xl font-bold">Publish</h1>
-			<p class="text-muted">Where every page stands. Only the webmaster sees this screen.</p>
+			<p class="text-muted-foreground">
+				Where every page stands. Only the webmaster sees this screen.
+			</p>
 		</div>
 	</header>
 
 	<section aria-label="Counts">
 		<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
 			{#each tiles as tile (tile.label)}
-				<li class="rounded-2xl border-2 border-fg/15 p-3">
+				<li class="rounded-2xl border-2 border-foreground/15 p-3">
 					<p class="text-3xl font-bold">{tile.value}</p>
 					<p class="font-semibold">{tile.label}</p>
-					<p class="text-sm text-muted">{tile.hint}</p>
+					<p class="text-sm text-muted-foreground">{tile.hint}</p>
 				</li>
 			{/each}
 		</ul>
 		{#if data.deprecated > 0}
-			<p class="mt-2 text-sm text-muted">
+			<p class="mt-2 text-sm text-muted-foreground">
 				{data.deprecated} retired {data.deprecated === 1 ? 'page is' : 'pages are'} not counted.
 			</p>
 		{/if}
@@ -73,7 +72,7 @@
 
 	<section aria-labelledby="ready-heading" class="space-y-3">
 		<h2 id="ready-heading" class="text-xl font-bold">Ready to publish</h2>
-		<p class="text-sm text-muted">
+		<p class="text-sm text-muted-foreground">
 			Everything here goes into one commit, so the site is built once: pages, and review log lines
 			for pages that are already live. Tick what to publish. If any item fails its checks, nothing
 			is published.
@@ -81,9 +80,9 @@
 		{#if form?.result}
 			<div
 				role={form.result.ok ? 'status' : 'alert'}
-				class="space-y-3 rounded-xl border-2 border-accent p-3"
+				class="space-y-3 rounded-xl border-2 border-primary p-3"
 			>
-				<p class="font-semibold text-accent">
+				<p class="font-semibold text-primary">
 					{form.wrote ? 'Publish' : 'Check'}: {form.result.message}
 				</p>
 				{#if form.result.pages.length > 0}
@@ -91,9 +90,17 @@
 						{#each form.result.pages as check (check.slug)}
 							<li class="flex items-start gap-2">
 								{#if check.problems.length === 0}
-									<CircleCheckIcon class="mt-0.5 size-5 shrink-0 text-accent" aria-label="Passes" />
+									<SetIcon
+										name="circle-check"
+										class="mt-0.5 size-5 shrink-0 text-primary"
+										aria-label="Passes"
+									/>
 								{:else}
-									<CircleXIcon class="mt-0.5 size-5 shrink-0 text-accent" aria-label="Fails" />
+									<SetIcon
+										name="circle-x"
+										class="mt-0.5 size-5 shrink-0 text-primary"
+										aria-label="Fails"
+									/>
 								{/if}
 								<span>
 									<span class="font-semibold">{check.title}</span>
@@ -121,8 +128,8 @@
 			</div>
 		{/if}
 		{#if data.ready.length === 0}
-			<p class="flex items-center gap-2 text-muted">
-				<CircleCheckIcon class="size-5 text-accent" aria-hidden="true" /> Nothing is waiting to be published.
+			<p class="flex items-center gap-2 text-muted-foreground">
+				<SetIcon name="circle-check" class="size-5 text-primary" /> Nothing is waiting to be published.
 			</p>
 		{:else}
 			<form
@@ -150,7 +157,9 @@
 					/>
 					Select all ({data.ready.length})
 				</label>
-				<ul class="divide-y divide-muted/30 rounded-2xl border border-muted/30">
+				<ul
+					class="divide-y divide-muted-foreground/30 rounded-2xl border border-muted-foreground/30"
+				>
 					{#each data.ready as item (item.slug)}
 						<li class="flex items-center gap-3 p-3">
 							<input
@@ -163,7 +172,7 @@
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="block font-semibold">{item.title}</span>
-								<span class="block text-sm text-muted">
+								<span class="block text-sm text-muted-foreground">
 									<span class="capitalize">{item.area}</span>
 									· {item.adds === 'log'
 										? 'Review log line only'
@@ -174,19 +183,19 @@
 							</span>
 							<a
 								href="{link(item.slug)}?tab=publish"
-								class="flex shrink-0 items-center gap-1 text-sm font-semibold text-accent underline underline-offset-4"
+								class="flex shrink-0 items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4"
 							>
-								Preview <ArrowRightIcon class="size-4" aria-hidden="true" />
+								Preview <SetIcon name="arrow-right" class="size-4" />
 							</a>
 						</li>
 					{/each}
 				</ul>
 				{#if !data.canCommit}
-					<p class="text-sm text-muted">
+					<p class="text-sm text-muted-foreground">
 						Checking and publishing are not set up on this site yet (they need the GitHub token).
 					</p>
 				{:else if running !== ''}
-					<p role="status" class="font-semibold text-accent">
+					<p role="status" class="font-semibold text-primary">
 						{running === 'check' ? 'Checking' : 'Publishing'}: looking at each page, then GitHub.
 						This can take up to a minute. Please wait.
 					</p>
@@ -195,23 +204,23 @@
 						<button
 							type="submit"
 							formaction="?/check"
-							class="flex items-center gap-2 rounded-full border-2 border-accent px-5 py-2 font-semibold text-accent transition duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+							class="flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2 font-semibold text-primary transition duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 						>
-							<CircleCheckIcon class="size-5" aria-hidden="true" /> Check selected ({selected.length})
+							<SetIcon name="circle-check" class="size-5" /> Check selected ({selected.length})
 						</button>
 						<button
 							type="button"
 							onclick={() => (confirming = true)}
-							class="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-bg transition duration-200 hover:-translate-y-0.5 hover:opacity-90 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+							class="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition duration-200 hover:-translate-y-0.5 hover:opacity-90 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 						>
-							<SendIcon class="size-5" aria-hidden="true" /> Publish selected ({selected.length})
+							<SetIcon name="send" class="size-5" /> Publish selected ({selected.length})
 						</button>
 					</div>
-					<p class="text-sm text-muted">
+					<p class="text-sm text-muted-foreground">
 						Check runs every check and reads GitHub, and writes nothing.
 					</p>
 				{:else if selected.length > 0}
-					<div class="space-y-3 rounded-2xl border-2 border-accent p-4">
+					<div class="space-y-3 rounded-2xl border-2 border-primary p-4">
 						<p class="font-semibold">
 							This makes one commit to the main branch with {chosen.length}
 							{chosen.length === 1 ? 'page' : 'pages'}:
@@ -224,15 +233,15 @@
 						<div class="flex flex-wrap items-center gap-4">
 							<button
 								type="submit"
-								class="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-bg transition duration-200 hover:-translate-y-0.5 hover:opacity-90 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+								class="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition duration-200 hover:-translate-y-0.5 hover:opacity-90 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 							>
-								<SendIcon class="size-5" aria-hidden="true" /> Yes, publish {chosen.length}
+								<SetIcon name="send" class="size-5" /> Yes, publish {chosen.length}
 								{chosen.length === 1 ? 'page' : 'pages'}
 							</button>
 							<button
 								type="button"
 								onclick={() => (confirming = false)}
-								class="font-semibold text-accent underline underline-offset-4"
+								class="font-semibold text-primary underline underline-offset-4"
 							>
 								Cancel
 							</button>
@@ -245,10 +254,10 @@
 
 	<section aria-labelledby="areas-heading" class="space-y-3">
 		<h2 id="areas-heading" class="text-xl font-bold">By area</h2>
-		<div class="overflow-x-auto rounded-2xl border border-muted/30">
+		<div class="overflow-x-auto rounded-2xl border border-muted-foreground/30">
 			<table class="w-full text-left">
 				<thead>
-					<tr class="border-b border-muted/30 text-sm">
+					<tr class="border-b border-muted-foreground/30 text-sm">
 						<th scope="col" class="p-3">Area</th>
 						<th scope="col" class="p-3">Pages</th>
 						<th scope="col" class="p-3">Live</th>
@@ -259,7 +268,7 @@
 				</thead>
 				<tbody>
 					{#each data.areas as row (row.area)}
-						<tr class="border-b border-muted/20 last:border-0">
+						<tr class="border-b border-muted-foreground/20 last:border-0">
 							<th scope="row" class="p-3 font-semibold capitalize">{row.area}</th>
 							<td class="p-3">{row.total}</td>
 							<td class="p-3">{row.live}</td>
