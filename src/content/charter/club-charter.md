@@ -1,7 +1,7 @@
 ---
 title: Club charter
 description: The CoderDojo Charter and how CarrickDojo follows it.
-published: false
+published: true
 status: needs-review
 created: '2026-11-29'
 updated: '2026-12-19'
