@@ -81,19 +81,22 @@ function unpublishedPages(): Plugin {
 }
 
 /**
- * In `pnpm run dev`, sends the CORS header with the font files in `static/fonts`. The preview frames
- * in the web page tool are sandboxed, so a browser only loads a font for them if the response says
- * any address may. On the live site `vercel.json` does the same job.
+ * In `pnpm run dev`, sends the CORS header with the font files in `static/fonts` and the Python
+ * files in `static/pyodide`. The frames that run members' code are sandboxed, so a browser only
+ * loads these for them if the response says any address may. On the live site `vercel.json` does
+ * the same job.
  */
 function fontHeaders(): Plugin {
 	return {
 		name: 'font-headers',
 		apply: 'serve',
 		configureServer(server) {
-			server.middlewares.use('/fonts', (_request, response, next) => {
-				response.setHeader('Access-Control-Allow-Origin', '*');
-				next();
-			});
+			for (const folder of ['/fonts', '/pyodide']) {
+				server.middlewares.use(folder, (_request, response, next) => {
+					response.setHeader('Access-Control-Allow-Origin', '*');
+					next();
+				});
+			}
 		}
 	};
 }

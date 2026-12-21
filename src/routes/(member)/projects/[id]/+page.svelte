@@ -9,6 +9,7 @@
 	import { tick } from 'svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import PixelEditor from '#lib/components/PixelEditor.svelte';
+	import PythonPlayground from '#lib/components/PythonPlayground.svelte';
 	import WebPagePlayground from '#lib/components/WebPagePlayground.svelte';
 	import ToolButton from '#lib/components/ToolButton.svelte';
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
@@ -23,7 +24,7 @@
 	let project = $derived(data.project);
 	let license = $derived(licenseInfo(project.license));
 	// Tools that need the whole screen get a one line heading and the full width
-	let compact = $derived(Boolean(data.pixel || data.webPage));
+	let compact = $derived(Boolean(data.pixel || data.webPage || data.python));
 
 	// The box above the list of members filters it as you type. Members already shared with are left out.
 	let search = $state('');
@@ -294,6 +295,8 @@
 			libraryImages={data.libraryImages}
 			libraryCategories={data.libraryCategories}
 		/>
+	{:else if data.python}
+		<PythonPlayground initial={data.python} readonly={project.access !== 'owner'} />
 	{:else if data.pixel}
 		<PixelEditor
 			initial={data.pixel}

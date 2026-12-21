@@ -12,6 +12,9 @@ node_modules
 .DS_Store
 Thumbs.db
 
+# The Python runtime, copied from node_modules by scripts/copy-pyodide.mjs
+/static/pyodide
+
 # A local backup of the built-in picture files (the master copies are in the R2 bucket)
 /images-source
 

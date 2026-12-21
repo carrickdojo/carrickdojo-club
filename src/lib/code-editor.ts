@@ -3,14 +3,15 @@
 import { css } from '@codemirror/lang-css';
 import { html } from '@codemirror/lang-html';
 import { javascript } from '@codemirror/lang-javascript';
-import { syntaxTree } from '@codemirror/language';
+import { python } from '@codemirror/lang-python';
+import { indentUnit, syntaxTree } from '@codemirror/language';
 import { linter, lintGutter, type Diagnostic } from '@codemirror/lint';
 import { Compartment, EditorState, Prec } from '@codemirror/state';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { EditorView, keymap } from '@codemirror/view';
 import { basicSetup } from 'codemirror';
 
-export type EditorLanguage = 'html' | 'css' | 'javascript';
+export type EditorLanguage = 'html' | 'css' | 'javascript' | 'python';
 
 export type EditorOptions = {
 	// Where the editor goes
@@ -43,7 +44,8 @@ export type Editor = {
 const languages = {
 	html: () => html(),
 	css: () => css(),
-	javascript: () => javascript()
+	javascript: () => javascript(),
+	python: () => python()
 };
 
 // Underlines code the editor's own parser could not understand, such as a missing bracket, quote or
@@ -81,6 +83,8 @@ export function createEditor(options: EditorOptions): Editor {
 			extensions: [
 				basicSetup,
 				languages[options.language](),
+				// Python is written with four spaces for each step in
+				...(options.language === 'python' ? [indentUnit.of('    ')] : []),
 				syntaxErrors,
 				lintGutter(),
 				base,

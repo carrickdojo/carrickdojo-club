@@ -80,6 +80,8 @@
 		></iframe>
 	{:else if kind === 'html'}
 		<SetIcon name="file-code" class="size-10 text-muted-foreground" />
+	{:else if kind === 'python'}
+		<SetIcon name="terminal" class="size-10 text-muted-foreground" />
 	{:else if kind === 'pixel'}
 		<SetIcon name="image" class="size-10 text-muted-foreground" />
 	{:else}

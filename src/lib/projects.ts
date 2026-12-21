@@ -46,7 +46,7 @@ export const KIND_CARDS: {
 		label: 'Python',
 		blurb: 'Write programs in Python.',
 		icon: 'terminal',
-		ready: false
+		ready: true
 	},
 	{
 		id: 'blocks',

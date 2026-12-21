@@ -8,8 +8,9 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
+		"predev": "node scripts/copy-pyodide.mjs",
 		"dev": "vite dev",
-		"prebuild": "node scripts/check-content.mjs",
+		"prebuild": "node scripts/check-content.mjs && node scripts/copy-pyodide.mjs",
 		"build": "vite build",
 		"postbuild": "node scripts/check-build.mjs",
 		"preview": "vite preview",
@@ -92,6 +93,7 @@
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.1.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",
+		"pyodide": "314.0.8",
 		"qrcode": "^1.5.4",
 		"shadcn-svelte": "^1.8.2",
 		"svelte": "^5.57.3",
@@ -104,6 +106,7 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@codemirror/lang-python": "^6.2.1",
 		"aws4fetch": "^1.0.20",
 		"better-auth": "^1.7.30",
 		"motion": "^15.0.3",

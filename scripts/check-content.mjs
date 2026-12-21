@@ -429,6 +429,67 @@ try {
 	);
 }
 
+// The Python challenges (src/content/python-challenges.json). Each one has a task, a hint, a starting
+// program and tests. A test is a list of answers for input() and the exact text the program must print.
+// A set id must not be one of the terminal sets, because progress is saved by set id and challenge id.
+const PYTHON_FILE = 'src/content/python-challenges.json';
+const pythonTriggers = new Set();
+try {
+	const { sets } = JSON.parse(readFileSync(PYTHON_FILE, 'utf8'));
+	const terminalSets = new Set(
+		JSON.parse(readFileSync(CHALLENGES_FILE, 'utf8')).sets.map((set) => set.id)
+	);
+	const seenSets = new Set();
+	for (const set of sets) {
+		const setName = `set "${set.id}"`;
+		if (!/^[a-z0-9-]+$/.test(set.id ?? ''))
+			problem(PYTHON_FILE, `${setName}: the id needs lowercase letters, numbers and dashes`);
+		if (seenSets.has(set.id) || terminalSets.has(set.id))
+			problem(PYTHON_FILE, `${setName}: the id is already used by another set`);
+		seenSets.add(set.id);
+		pythonTriggers.add(`python-set-${set.id}`);
+		if (!set.title || set.title.length > 40)
+			problem(PYTHON_FILE, `${setName}: the title needs 1 to 40 characters`);
+		if (!set.intro || set.intro.length > 200)
+			problem(PYTHON_FILE, `${setName}: the intro needs 1 to 200 characters`);
+		if (!Array.isArray(set.challenges) || set.challenges.length === 0)
+			problem(PYTHON_FILE, `${setName}: needs at least one challenge`);
+		const earlier = new Set();
+		for (const c of set.challenges ?? []) {
+			const name = `${setName}, challenge "${c.id}"`;
+			if (!/^[a-z0-9-]+$/.test(c.id ?? ''))
+				problem(PYTHON_FILE, `${name}: the id needs lowercase letters, numbers and dashes`);
+			if (earlier.has(c.id)) problem(PYTHON_FILE, `${name} is repeated`);
+			earlier.add(c.id);
+			if (!c.title || c.title.length > 60)
+				problem(PYTHON_FILE, `${name}: the title needs 1 to 60 characters`);
+			if (!c.task || c.task.length > 600)
+				problem(PYTHON_FILE, `${name}: the task needs 1 to 600 characters`);
+			if (!c.hint || c.hint.length > 250)
+				problem(PYTHON_FILE, `${name}: the hint needs 1 to 250 characters`);
+			if (typeof c.starter !== 'string' || c.starter.length > 2000)
+				problem(PYTHON_FILE, `${name}: the starter needs text of up to 2000 characters`);
+			if (!Array.isArray(c.tests) || c.tests.length === 0)
+				problem(PYTHON_FILE, `${name}: needs at least one test`);
+			for (const t of c.tests ?? []) {
+				if (!Array.isArray(t.inputs) || !t.inputs.every((i) => typeof i === 'string'))
+					problem(PYTHON_FILE, `${name}: a test's inputs must be a list of text`);
+				if (typeof t.output !== 'string' || t.output === '')
+					problem(PYTHON_FILE, `${name}: a test needs its output as text`);
+			}
+			for (const field of ['uses', 'avoid'])
+				for (const word of c[field] ?? [])
+					if (!/^[a-z_]+$/.test(word))
+						problem(PYTHON_FILE, `${name}: "${field}" has a word that is not lower case letters`);
+		}
+	}
+} catch (err) {
+	problem(
+		PYTHON_FILE,
+		`could not be read: ${err instanceof Error ? err.message : 'unknown error'}`
+	);
+}
+
 // Every terminal achievement names a trigger that /api/terminal-badges can give: terminal-run,
 // terminal-install, terminal-legend, terminal-<challenge id> or terminal-set-<set id>
 try {
@@ -440,6 +501,9 @@ try {
 	for (const a of JSON.parse(readFileSync(ACHIEVEMENTS_FILE, 'utf8')).achievements)
 		if (a.auto?.startsWith('terminal-') && !triggers.has(a.auto))
 			problem(ACHIEVEMENTS_FILE, `achievement "${a.id}": no terminal challenge gives "${a.auto}"`);
+	for (const a of JSON.parse(readFileSync(ACHIEVEMENTS_FILE, 'utf8')).achievements)
+		if (a.auto?.startsWith('python-') && !pythonTriggers.has(a.auto))
+			problem(ACHIEVEMENTS_FILE, `achievement "${a.id}": no Python set gives "${a.auto}"`);
 } catch {
 	// An unreadable file is reported above
 }

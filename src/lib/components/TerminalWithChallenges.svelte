@@ -1,9 +1,10 @@
 <script lang="ts">
 	// The terminal simulator with a set of challenges beside it. Lessons can use this too:
-	// <TerminalWithChallenges set="first-commands" />. Ticks are kept in the page only, and a challenge
-	// stays ticked even if the files change later. A signed-in member's progress is also sent to the
-	// site, which checks the commands again itself before giving any terminal achievement (see
-	// src/routes/api/terminal-badges/+server.ts); a visitor sends nothing.
+	// <TerminalWithChallenges set="first-commands" />. A challenge stays ticked even if the files
+	// change later. A signed-in member's progress is sent to the site, which checks the commands again
+	// itself before giving any terminal achievement and saves the ticks (see
+	// src/routes/api/terminal-badges/+server.ts), and their saved ticks are loaded when the page opens
+	// (GET /api/challenges). A visitor's ticks stay in the page and nothing is sent.
 	import { resolve } from '$app/paths';
 	import Challenges from '#lib/components/Challenges.svelte';
 	import TerminalSimulator from '#lib/components/TerminalSimulator.svelte';
@@ -25,6 +26,17 @@
 		(state.history.length > 0 ? 1 : 0) +
 		finished * 10 +
 		(state.installed.some((name) => !startPackages.includes(name)) ? 100 : 0);
+
+	// A signed-in member's ticks from before, added to what is done on this page already
+	$effect(() => {
+		if (!celebration.enabled || !challengeSet) return;
+		void fetch(`${resolve('/api/challenges')}?set=${challengeSet.id}`)
+			.then((response) => (response.ok ? response.json() : undefined))
+			.then((answer: { done?: string[] } | undefined) => {
+				if (answer?.done) done = [...new Set([...done, ...answer.done])];
+			})
+			.catch(() => {});
+	});
 
 	// Called after every command: ticks off the challenges that are now done, in order
 	function check(state: TerminalState) {

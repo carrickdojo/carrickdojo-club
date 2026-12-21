@@ -108,6 +108,14 @@ export const WEB_HELP = {
 	fullscreen: 'Full screen: use the whole window. Press Esc to leave.'
 } as const;
 
+// The help text for the Python tool, the same way.
+export const PYTHON_HELP = {
+	sideBySide: 'Side by side: the code on the left and what it prints on the right.',
+	stacked: 'Stacked: the code on top and what it prints underneath.',
+	outputOnly: 'Output only: hide the code and show just what the program prints.',
+	fullscreen: 'Full screen: use the whole window. Press Esc to leave.'
+} as const;
+
 // The help text for the typing tool, the same way.
 export const TYPING_HELP = {
 	punctuation: 'Punctuation: add commas, full stops and other marks to the random words.',

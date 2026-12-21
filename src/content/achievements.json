@@ -266,6 +266,57 @@
 			"art": { "library": "spaceship" },
 			"auto": "terminal-legend",
 			"outcomes": ["lc-cs-2027:2.4"]
+		},
+		{
+			"id": "python-first-steps",
+			"title": "Python first steps",
+			"description": "Finished every Python first steps challenge.",
+			"category": "coding",
+			"icon": "code",
+			"rarity": "common",
+			"art": { "library": "monitor-coding" },
+			"auto": "python-set-python-first-steps",
+			"outcomes": ["lc-cs-2027:2.1", "lc-cs-2027:2.9", "lc-cs-2027:1.1"]
+		},
+		{
+			"id": "python-choices-and-loops",
+			"title": "Choices and loops",
+			"description": "Finished every Python choices and loops challenge.",
+			"category": "coding",
+			"icon": "code",
+			"rarity": "uncommon",
+			"art": { "library": "gear" },
+			"auto": "python-set-python-choices-and-loops",
+			"outcomes": ["lc-cs-2027:2.1", "lc-cs-2027:2.17", "lc-cs-2027:1.1"]
+		},
+		{
+			"id": "python-data-and-codes",
+			"title": "Code breaker",
+			"description": "Finished every Python data and codes challenge: binary, character codes and ciphers.",
+			"category": "coding",
+			"icon": "code",
+			"rarity": "rare",
+			"art": { "library": "chip" },
+			"auto": "python-set-python-data-and-codes",
+			"outcomes": ["lc-cs-2027:2.7", "lc-cs-2027:2.9", "lc-cs-2027:2.10", "lc-cs-2027:2.11"]
+		},
+		{
+			"id": "python-search-sort-test",
+			"title": "Algorithm ace",
+			"description": "Finished every Python search, sort and test challenge.",
+			"category": "coding",
+			"icon": "code",
+			"rarity": "epic",
+			"art": { "library": "golden-trophy" },
+			"auto": "python-set-python-search-sort-test",
+			"outcomes": [
+				"lc-cs-2027:2.2",
+				"lc-cs-2027:2.3",
+				"lc-cs-2027:2.19",
+				"lc-cs-2027:2.21",
+				"lc-cs-2027:1.17",
+				"lc-cs-2027:2.15"
+			]
 		}
 	]
 }

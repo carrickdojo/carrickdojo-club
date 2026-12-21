@@ -2,11 +2,13 @@
 // it here.
 import { blankPixel } from '#lib/pixel.ts';
 import type { ProjectKind } from '#lib/projects.ts';
+import { STARTER as PYTHON_STARTER } from '#lib/python.ts';
 import { STARTER } from '#lib/webpage.ts';
 
 // `size` is only used by pixel art (the picture's width and height)
 export function starterData(kind: ProjectKind, size?: number): object {
 	if (kind === 'html') return STARTER;
 	if (kind === 'pixel') return blankPixel(size ?? 64);
+	if (kind === 'python') return PYTHON_STARTER;
 	return {};
 }

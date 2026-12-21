@@ -54,7 +54,7 @@ The engine is kept apart on purpose, so it can move to its own repository when t
 
 ## 🎯 Challenges
 
-Beside the terminal are small tasks with hints, from `src/content/challenges.json` (see [Add a terminal challenge](/team/how-to/add-a-challenge)). The checks look at the files, the folder and the history in the simulator state (`src/lib/terminal-simulator/challenges.ts`), so the engine needs no extra code. Ticks are kept in the page only.
+Beside the terminal are small tasks with hints, from `src/content/challenges.json` (see [Add a terminal challenge](/team/how-to/add-a-challenge)). The checks look at the files, the folder and the history in the simulator state (`src/lib/terminal-simulator/challenges.ts`), so the engine needs no extra code. A signed-in member's ticks are saved (the `challenge_done` table, see [Challenges](/team/how-to/add-a-python-challenge)), so they are still there next visit; a visitor's stay in the page.
 
 ## ♿ Keep it usable
 

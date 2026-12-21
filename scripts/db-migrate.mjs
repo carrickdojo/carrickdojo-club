@@ -265,6 +265,17 @@ const statements = [
 	)`,
 	`create index if not exists contact_attempt_visitor on contact_attempt (visitor, created_at desc)`,
 
+	// Which challenges a member has finished, for every kind of challenge (the terminal ones and the
+	// Python ones). One row each; a challenge stays done. `set_id` and `challenge_id` are the ids in
+	// src/content/challenges.json and python-challenges.json. Removed with the account.
+	`create table if not exists challenge_done (
+		user_id text not null references "user" (id) on delete cascade,
+		set_id text not null,
+		challenge_id text not null,
+		done_at timestamptz not null default now(),
+		primary key (user_id, set_id, challenge_id)
+	)`,
+
 	// A typing practice session the member chose to save (one that is not saved is forgotten, and
 	// never reaches the database). `detail` holds the per-key numbers and the mix-ups, as JSON, kept
 	// to 16 KB by the check below. It never holds what was typed. The speed and accuracy are worked

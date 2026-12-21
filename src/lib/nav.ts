@@ -45,7 +45,7 @@ export type NavItem = {
 	icon: IconKey;
 	route: NavRoute;
 	// Opens the Projects page with the new project panel for this kind already open
-	newKind?: 'pixel' | 'html';
+	newKind?: 'pixel' | 'html' | 'python';
 	// Also current on the pages inside it (such as the page for one project)
 	nested?: boolean;
 	need?: Need;
@@ -242,6 +242,13 @@ export const NAV: NavCategory[] = [
 						newKind: 'html'
 					},
 					{
+						id: 'python',
+						title: 'Python',
+						icon: 'terminal',
+						route: '/(member)/projects',
+						newKind: 'python'
+					},
+					{
 						id: 'images',
 						title: 'Images',
 						icon: 'image',
@@ -272,6 +279,12 @@ export const NAV: NavCategory[] = [
 						title: 'Terminal',
 						icon: 'terminal',
 						route: '/(public)/terminal-simulator'
+					},
+					{
+						id: 'python-challenges',
+						title: 'Python challenges',
+						icon: 'terminal',
+						route: '/(public)/python-challenges'
 					},
 					{ id: 'guides', title: 'Guides', icon: 'book', route: '/(public)/learn/[...slug]' },
 					{ id: 'courses', title: 'Courses', icon: 'graduation', route: '/(public)/courses' }

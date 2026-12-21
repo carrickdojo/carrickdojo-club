@@ -1,0 +1,480 @@
+{
+	"sets": [
+		{
+			"id": "python-first-steps",
+			"title": "Python first steps",
+			"icon": "🐍",
+			"intro": "Write small programs that print, ask questions and do sums.",
+			"challenges": [
+				{
+					"id": "hello",
+					"title": "Say hello",
+					"task": "Make your program print exactly: Hello, ninja!",
+					"hint": "Use print() with the words inside quotes.",
+					"starter": "# Make this program print: Hello, ninja!\n",
+					"tests": [
+						{
+							"inputs": [],
+							"output": "Hello, ninja!"
+						}
+					]
+				},
+				{
+					"id": "greet",
+					"title": "Greet by name",
+					"task": "Ask for a name with input(). Then print Hello, and the name, ending with an exclamation mark. For the name Ada it prints: Hello, Ada!",
+					"hint": "name = input() keeps the answer. Join pieces in print with commas, or with +.",
+					"starter": "# Ask for a name, then greet that person.\nname = input()\n",
+					"tests": [
+						{
+							"inputs": ["Ada"],
+							"output": "Hello, Ada!"
+						},
+						{
+							"inputs": ["Sam"],
+							"output": "Hello, Sam!"
+						}
+					]
+				},
+				{
+					"id": "add",
+					"title": "Add two numbers",
+					"task": "Ask for two whole numbers, one after the other (two input() calls). Print their sum. For 3 and 4 it prints: 7",
+					"hint": "input() gives text. Wrap it in int() to make a number: int(input()).",
+					"starter": "# Read two whole numbers and print their sum.\na = int(input())\nb = int(input())\n",
+					"tests": [
+						{
+							"inputs": ["3", "4"],
+							"output": "7"
+						},
+						{
+							"inputs": ["10", "25"],
+							"output": "35"
+						},
+						{
+							"inputs": ["-2", "5"],
+							"output": "3"
+						}
+					],
+					"uses": ["int"]
+				},
+				{
+					"id": "even-odd",
+					"title": "Even or odd",
+					"task": "Ask for a whole number. Print even if it is even, or odd if it is odd. For 7 it prints: odd",
+					"hint": "The % sign gives the remainder after dividing. n % 2 is 0 for an even number.",
+					"starter": "# Read a whole number, then print even or odd.\nn = int(input())\n",
+					"tests": [
+						{
+							"inputs": ["4"],
+							"output": "even"
+						},
+						{
+							"inputs": ["7"],
+							"output": "odd"
+						},
+						{
+							"inputs": ["0"],
+							"output": "even"
+						}
+					],
+					"uses": ["if"]
+				},
+				{
+					"id": "times-table",
+					"title": "A times table",
+					"task": "Ask for a whole number n. Print its times table from 1 to 10, one line each, like this for 3:\n3 x 1 = 3\n3 x 2 = 6\n... up to 3 x 10 = 30",
+					"hint": "for i in range(1, 11): counts from 1 to 10. Print with: print(n, \"x\", i, \"=\", n * i)",
+					"starter": "# Read a number and print its times table, 1 to 10.\nn = int(input())\n",
+					"tests": [
+						{
+							"inputs": ["3"],
+							"output": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30"
+						},
+						{
+							"inputs": ["7"],
+							"output": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"
+						}
+					],
+					"uses": ["for"]
+				}
+			]
+		},
+		{
+			"id": "python-choices-and-loops",
+			"title": "Choices and loops",
+			"icon": "🔁",
+			"intro": "Make programs decide with if, and repeat with for and while.",
+			"challenges": [
+				{
+					"id": "grade",
+					"title": "Grade a mark",
+					"task": "Ask for a mark from 0 to 100. Print Distinction for 85 or more, Merit for 70 to 84, Pass for 40 to 69, and Fail for under 40. For 72 it prints: Merit",
+					"hint": "Check the highest first: if mark >= 85, then elif mark >= 70, and so on.",
+					"starter": "# Read a mark and print its grade.\nmark = int(input())\n",
+					"tests": [
+						{
+							"inputs": ["90"],
+							"output": "Distinction"
+						},
+						{
+							"inputs": ["85"],
+							"output": "Distinction"
+						},
+						{
+							"inputs": ["84"],
+							"output": "Merit"
+						},
+						{
+							"inputs": ["70"],
+							"output": "Merit"
+						},
+						{
+							"inputs": ["69"],
+							"output": "Pass"
+						},
+						{
+							"inputs": ["40"],
+							"output": "Pass"
+						},
+						{
+							"inputs": ["39"],
+							"output": "Fail"
+						},
+						{
+							"inputs": ["0"],
+							"output": "Fail"
+						}
+					],
+					"uses": ["if"]
+				},
+				{
+					"id": "fizzbuzz",
+					"title": "FizzBuzz",
+					"task": "Print the numbers 1 to 15, one per line. But print Fizz instead of a multiple of 3, Buzz instead of a multiple of 5, and FizzBuzz instead of a multiple of both.",
+					"hint": "Test for 15 first (or 3 and 5 together), then 3, then 5. n % 3 == 0 means n is a multiple of 3.",
+					"starter": "# Print 1 to 15, with Fizz, Buzz and FizzBuzz.\n",
+					"tests": [
+						{
+							"inputs": [],
+							"output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"
+						}
+					],
+					"uses": ["for"]
+				},
+				{
+					"id": "sum-to-n",
+					"title": "Add up to n",
+					"task": "Ask for a whole number n. Print the sum of all whole numbers from 1 to n. For 10 it prints: 55",
+					"hint": "Start with total = 0. Loop over range(1, n + 1) and add each number to total.",
+					"starter": "# Read n, then print 1 + 2 + ... + n.\nn = int(input())\ntotal = 0\n",
+					"tests": [
+						{
+							"inputs": ["10"],
+							"output": "55"
+						},
+						{
+							"inputs": ["100"],
+							"output": "5050"
+						},
+						{
+							"inputs": ["1"],
+							"output": "1"
+						}
+					],
+					"uses": ["for"]
+				},
+				{
+					"id": "count-vowels",
+					"title": "Count the vowels",
+					"task": "Ask for a word in lower case. Print how many of its letters are vowels (a, e, i, o, u). For banana it prints: 3",
+					"hint": "for letter in word: goes through each letter. Ask: if letter in \"aeiou\":",
+					"starter": "# Read a word and count its vowels.\nword = input()\ncount = 0\n",
+					"tests": [
+						{
+							"inputs": ["banana"],
+							"output": "3"
+						},
+						{
+							"inputs": ["rhythm"],
+							"output": "0"
+						},
+						{
+							"inputs": ["education"],
+							"output": "5"
+						}
+					],
+					"uses": ["for"]
+				},
+				{
+					"id": "guess-number",
+					"title": "Guess the number",
+					"task": "The secret number is 7. Keep asking for a guess (input()) until it is right. Print Try again after each wrong guess. When the guess is right, print Correct! and stop.",
+					"hint": "while True: repeats forever until you break out. Or: while guess != 7:",
+					"starter": "# The secret number is 7. Keep asking until the guess is right.\nsecret = 7\n",
+					"tests": [
+						{
+							"inputs": ["7"],
+							"output": "Correct!"
+						},
+						{
+							"inputs": ["3", "9", "7"],
+							"output": "Try again\nTry again\nCorrect!"
+						}
+					],
+					"uses": ["while"]
+				}
+			]
+		},
+		{
+			"id": "python-data-and-codes",
+			"title": "Data and codes",
+			"icon": "🔢",
+			"intro": "Work with binary, character codes and secret messages.",
+			"challenges": [
+				{
+					"id": "to-binary",
+					"title": "Whole number to binary",
+					"task": "Ask for a whole number (0 or more). Print it in binary. Work it out yourself: do not use bin(). For 5 it prints: 101",
+					"hint": "Divide by 2 again and again. The remainders, read backwards, are the binary digits.",
+					"starter": "# Read a number and print it in binary, without bin().\nn = int(input())\n",
+					"tests": [
+						{
+							"inputs": ["5"],
+							"output": "101"
+						},
+						{
+							"inputs": ["10"],
+							"output": "1010"
+						},
+						{
+							"inputs": ["0"],
+							"output": "0"
+						},
+						{
+							"inputs": ["255"],
+							"output": "11111111"
+						}
+					],
+					"avoid": ["bin"]
+				},
+				{
+					"id": "from-binary",
+					"title": "Binary to whole number",
+					"task": "Ask for a binary number as text, such as 101. Print its value as a whole number. For 101 it prints: 5",
+					"hint": "Go through the digits left to right. Each time: total = total * 2 + digit.",
+					"starter": "# Read a binary number (as text) and print its value.\ntext = input()\ntotal = 0\n",
+					"tests": [
+						{
+							"inputs": ["101"],
+							"output": "5"
+						},
+						{
+							"inputs": ["1010"],
+							"output": "10"
+						},
+						{
+							"inputs": ["11111111"],
+							"output": "255"
+						},
+						{
+							"inputs": ["0"],
+							"output": "0"
+						}
+					],
+					"uses": ["for"]
+				},
+				{
+					"id": "char-codes",
+					"title": "Character codes",
+					"task": "Ask for one letter. Print its character code on the first line, and the next letter in the alphabet (code plus one) on the second line. For A it prints:\n65\nB",
+					"hint": "ord(\"A\") gives 65. chr(66) gives \"B\".",
+					"starter": "# Read one letter. Print its code, then the next letter.\nletter = input()\n",
+					"tests": [
+						{
+							"inputs": ["A"],
+							"output": "65\nB"
+						},
+						{
+							"inputs": ["a"],
+							"output": "97\nb"
+						},
+						{
+							"inputs": ["M"],
+							"output": "77\nN"
+						}
+					],
+					"uses": ["ord", "chr"]
+				},
+				{
+					"id": "caesar-encode",
+					"title": "Caesar cipher",
+					"task": "Ask for a word in lower case letters. Move every letter 3 places on in the alphabet, going back to a after z. Print the new word. For abc it prints: def. For xyz it prints: abc",
+					"hint": "Turn a letter into a number 0 to 25 with ord(letter) - ord(\"a\"). Add 3, use % 26, and turn it back with chr().",
+					"starter": "# Read a word and shift each letter 3 places on.\nword = input()\nresult = \"\"\n",
+					"tests": [
+						{
+							"inputs": ["abc"],
+							"output": "def"
+						},
+						{
+							"inputs": ["xyz"],
+							"output": "abc"
+						},
+						{
+							"inputs": ["hello"],
+							"output": "khoor"
+						}
+					],
+					"uses": ["for"]
+				},
+				{
+					"id": "caesar-decode",
+					"title": "Break a Caesar cipher",
+					"task": "Ask for a coded word (lower case). You do not know the shift. For each shift from 1 to 25, print the shift, a colon, a space and the word moved BACK that many places. For khoor, the line for shift 3 is: 3: hello",
+					"hint": "Like the last challenge, but subtract the shift. Python keeps % 26 positive, so a - 3 below zero still wraps round.",
+					"starter": "# Read a coded word and print all 25 ways to decode it.\nword = input()\n",
+					"tests": [
+						{
+							"inputs": ["khoor"],
+							"output": "1: jgnnq\n2: ifmmp\n3: hello\n4: gdkkn\n5: fcjjm\n6: ebiil\n7: dahhk\n8: czggj\n9: byffi\n10: axeeh\n11: zwddg\n12: yvccf\n13: xubbe\n14: wtaad\n15: vszzc\n16: uryyb\n17: tqxxa\n18: spwwz\n19: rovvy\n20: qnuux\n21: pmttw\n22: olssv\n23: nkrru\n24: mjqqt\n25: lipps"
+						},
+						{
+							"inputs": ["dwwdfn"],
+							"output": "1: cvvcem\n2: buubdl\n3: attack\n4: zsszbj\n5: yrryai\n6: xqqxzh\n7: wppwyg\n8: voovxf\n9: unnuwe\n10: tmmtvd\n11: sllsuc\n12: rkkrtb\n13: qjjqsa\n14: piiprz\n15: ohhoqy\n16: nggnpx\n17: mffmow\n18: leelnv\n19: kddkmu\n20: jccjlt\n21: ibbiks\n22: haahjr\n23: gzzgiq\n24: fyyfhp\n25: exxego"
+						}
+					],
+					"uses": ["for"]
+				}
+			]
+		},
+		{
+			"id": "python-search-sort-test",
+			"title": "Search, sort and test",
+			"icon": "🧪",
+			"intro": "Search lists, sort them, fix bugs, write functions and model money.",
+			"challenges": [
+				{
+					"id": "linear-search",
+					"title": "Linear search",
+					"task": "First ask for some whole numbers on one line, separated by spaces. Then ask for the number to find. Print the position of its first match, counting from 0, or print not found. For 4 8 15 16 23 42 and 15 it prints: 2",
+					"hint": "input().split() makes a list of words. Use int() on each one. Check them one by one with a loop, and remember the position.",
+					"starter": "# Read a list of numbers, then the number to find.\nnumbers = [int(x) for x in input().split()]\ntarget = int(input())\n",
+					"tests": [
+						{
+							"inputs": ["4 8 15 16 23 42", "15"],
+							"output": "2"
+						},
+						{
+							"inputs": ["4 8 15 16 23 42", "99"],
+							"output": "not found"
+						},
+						{
+							"inputs": ["5 5 5", "5"],
+							"output": "0"
+						},
+						{
+							"inputs": ["9", "9"],
+							"output": "0"
+						}
+					]
+				},
+				{
+					"id": "bubble-sort",
+					"title": "Bubble sort",
+					"task": "Ask for whole numbers on one line, separated by spaces. Print them in order, smallest first, separated by spaces. Do your own sorting: do not use sorted() or sort(). For 5 2 9 1 it prints: 1 2 5 9",
+					"hint": "Go along the list, swapping any two neighbours that are in the wrong order. Repeat until a whole pass swaps nothing.",
+					"starter": "# Read numbers and sort them yourself, smallest first.\nnumbers = [int(x) for x in input().split()]\n",
+					"tests": [
+						{
+							"inputs": ["5 2 9 1"],
+							"output": "1 2 5 9"
+						},
+						{
+							"inputs": ["3 3 1"],
+							"output": "1 3 3"
+						},
+						{
+							"inputs": ["7"],
+							"output": "7"
+						},
+						{
+							"inputs": ["10 -2 4"],
+							"output": "-2 4 10"
+						}
+					],
+					"avoid": ["sorted", "sort"]
+				},
+				{
+					"id": "find-the-bug",
+					"title": "Find the bug",
+					"task": "This program should print the average of three whole numbers. It gives wrong answers. Find the bug and fix it. For 3, 6 and 9 it should print: 6.0",
+					"hint": "Maths does multiplication and division before addition. What does a + b + c / 3 do? Brackets change the order.",
+					"starter": "# This program should print the average of three numbers.\n# It has a bug. Find it and fix it!\na = int(input())\nb = int(input())\nc = int(input())\naverage = a + b + c / 3\nprint(average)\n",
+					"tests": [
+						{
+							"inputs": ["3", "6", "9"],
+							"output": "6.0"
+						},
+						{
+							"inputs": ["1", "2", "3"],
+							"output": "2.0"
+						},
+						{
+							"inputs": ["10", "20", "40"],
+							"output": "23.333333333333332"
+						}
+					]
+				},
+				{
+					"id": "write-a-function",
+					"title": "Write a function",
+					"task": "Write a function called double that takes a number n and returns n times 2. Then ask for a number and print double of it. For 4 it prints: 8",
+					"hint": "def double(n): starts a function. Put return n * 2 inside it, indented.",
+					"starter": "# Write a function called double, then use it.\n",
+					"tests": [
+						{
+							"inputs": ["4"],
+							"output": "8"
+						},
+						{
+							"inputs": ["0"],
+							"output": "0"
+						},
+						{
+							"inputs": ["-3"],
+							"output": "-6"
+						},
+						{
+							"inputs": ["21"],
+							"output": "42"
+						}
+					],
+					"uses": ["def", "return"]
+				},
+				{
+					"id": "savings-model",
+					"title": "A savings model",
+					"task": "Ask for a start amount, then a number of years. Each year the money grows by 5 percent. For each year print Year, the year number, a colon, a space and the balance rounded to 2 decimal places with round(). For 100 and 3 years:\nYear 1: 105.0\nYear 2: 110.25\nYear 3: 115.76",
+					"hint": "Keep a balance. Each year: balance = balance * 1.05. Print with: print(\"Year \" + str(year) + \": \" + str(round(balance, 2)))",
+					"starter": "# A model of savings that grow 5 percent a year.\nbalance = float(input())\nyears = int(input())\n",
+					"tests": [
+						{
+							"inputs": ["100", "3"],
+							"output": "Year 1: 105.0\nYear 2: 110.25\nYear 3: 115.76"
+						},
+						{
+							"inputs": ["200", "2"],
+							"output": "Year 1: 210.0\nYear 2: 220.5"
+						},
+						{
+							"inputs": ["1000", "1"],
+							"output": "Year 1: 1050.0"
+						}
+					],
+					"uses": ["for"]
+				}
+			]
+		}
+	]
+}

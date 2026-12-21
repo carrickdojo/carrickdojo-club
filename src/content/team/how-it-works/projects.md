@@ -15,7 +15,7 @@ updated: '2026-12-20'
 revisions: 7
 ---
 
-A **project** is anything a member makes on the site and saves: a web page, pixel art, a sprite animation, a Python file, a block program. This page is the foundation the tools build on. It is about who owns a project and who may see it. The tools themselves come later.
+A **project** is anything a member makes on the site and saves: a web page, pixel art, a sprite animation, a Python program, a block program. This page is the foundation the tools build on. It is about who owns a project and who may see it. The tools themselves come later.
 
 ## The rules
 
@@ -99,7 +99,7 @@ The build stops if an entry is incomplete. Pictures are drawings, not photos.
 
 ## The Projects page
 
-The **New project** area has a card for each kind (web page and pixel art now; sprite animation, Python and blocks are shown greyed out as "coming soon"). A card opens a small panel for the title, which can be left empty (it then gets a title such as "My pixel art"), and for pixel art the size, with 64 × 64 chosen. **My projects** is a grid of cards, each with a small picture (the first frame of pixel art, drawn sharp; a still, scripts-off view of a web page), the kind, licence, when it changed, who can see it (Private, Shared with N, Shared with everyone), and a status badge once handed in. The icons share (opens the project's Share panel), hand in, and delete (asks "Delete?" first). With more than three projects there is a search box and a kind filter. The list only sends the first frame of pixel art and the first 12 KB of a web page's HTML and CSS for the pictures, not the whole project.
+The **New project** area has a card for each kind (web page, pixel art and Python now; sprite animation and blocks are shown greyed out as "coming soon"). A card opens a small panel for the title, which can be left empty (it then gets a title such as "My pixel art"), and for pixel art the size, with 64 × 64 chosen. **My projects** is a grid of cards, each with a small picture (the first frame of pixel art, drawn sharp; a still, scripts-off view of a web page), the kind, licence, when it changed, who can see it (Private, Shared with N, Shared with everyone), and a status badge once handed in. The icons share (opens the project's Share panel), hand in, and delete (asks "Delete?" first). With more than three projects there is a search box and a kind filter. The list only sends the first frame of pixel art and the first 12 KB of a web page's HTML and CSS for the pictures, not the whole project.
 
 ## Handing a project in
 

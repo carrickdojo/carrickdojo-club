@@ -6,6 +6,7 @@ import { MAX_AVATARS, parseAvatarData } from '#lib/avatars.ts';
 import { IMAGE_CATEGORIES } from '#lib/images.ts';
 import { blankPixel, parsePixel } from '#lib/pixel.ts';
 import { checkProjectTitle, dataTooBig, isLicense, type LicenseId } from '#lib/projects.ts';
+import { cleanPython } from '#lib/python.ts';
 import { cleanWebPage } from '#lib/webpage.ts';
 import { awardAuto } from '#lib/server/achievements.ts';
 import { createAvatar } from '#lib/server/avatars.ts';
@@ -52,6 +53,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		webPage: project.kind === 'html' ? cleanWebPage(data) : null,
 		// A damaged picture opens as an empty one rather than failing
 		pixel: project.kind === 'pixel' ? (parsePixel(data) ?? blankPixel(64)) : null,
+		python: project.kind === 'python' ? cleanPython(data) : null,
 		libraryImages,
 		libraryCategories,
 		members
@@ -76,6 +78,7 @@ export const actions = {
 		let content: object | undefined;
 		if (project.kind === 'html') content = cleanWebPage(sent);
 		else if (project.kind === 'pixel') content = parsePixel(sent);
+		else if (project.kind === 'python') content = cleanPython(sent);
 		if (!content) return fail(400, { saveError: 'Could not save. Please try again.' });
 
 		const tooLarge = { saveError: 'This is too big to save (the most is 256 KB).' };

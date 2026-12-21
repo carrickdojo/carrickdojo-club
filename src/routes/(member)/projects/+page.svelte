@@ -49,10 +49,10 @@
 		KIND_CARDS.find((card) => card.id === form?.kind)?.id
 	);
 	// The sidebar's Pixel art and Web page entries open this page with the panel already open
-	// (`?new=pixel` or `?new=html`)
+	// (`?new=pixel`, `?new=html` or `?new=python`)
 	$effect(() => {
 		const asked = page.url.searchParams.get('new');
-		if (asked === 'pixel' || asked === 'html') newKind = asked;
+		if (asked === 'pixel' || asked === 'html' || asked === 'python') newKind = asked;
 	});
 	let newOpen = $derived(newKind !== undefined);
 
