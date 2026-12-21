@@ -25,11 +25,11 @@
 		children: Snippet;
 	} = $props();
 
-	// Shared by links and buttons: a round coloured button (like the sidebar's), or for the build
-	// number a plain one
+	// Shared by links and buttons: a round button in a soft tint of its colour that fills in when
+	// pointed at or focused, or for the build number a plain one
 	const look = $derived(
 		round
-			? `flex size-8 items-center justify-center rounded-full ${COLOURS[colour].dot} transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:scale-100`
+			? `flex size-8 items-center justify-center rounded-full ${COLOURS[colour].quiet} transition-[transform,background-color,color] duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:scale-100`
 			: 'flex flex-col items-center rounded-md p-1.5 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary'
 	);
 </script>

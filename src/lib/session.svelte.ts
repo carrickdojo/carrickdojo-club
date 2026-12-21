@@ -67,7 +67,7 @@ class Session {
 					if (answer.motion) motion.set(answer.motion);
 					if (answer.sound) sound.set(answer.sound);
 					// Only members have a look: for anyone else the club's own look is worn
-					if (answer.signedIn && answer.look) look.set(answer.look);
+					if (answer.signedIn && answer.look) look.set(answer.look, true);
 					else if (!answer.signedIn) look.clear();
 					if (answer.signedIn) celebration.enable();
 					if (answer.sidebar) this.sidebar = answer.sidebar;

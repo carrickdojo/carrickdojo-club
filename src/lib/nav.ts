@@ -53,7 +53,8 @@ export type NavItem = {
 export type NavGroup = { title?: string; items: NavItem[] };
 
 // The colour of a category is a theme token of the same name in src/routes/layout.css (`cat-me` and so on)
-export type ColourId = 'me' | 'make' | 'learn' | 'sessions' | 'mentor' | 'club' | 'recent';
+export type ColourId =
+	'me' | 'make' | 'learn' | 'sessions' | 'mentor' | 'club' | 'yellow' | 'recent';
 export type NavCategory = {
 	id: string;
 	title: string;
@@ -79,6 +80,7 @@ export const COLOURS: Record<
 		ring: string;
 		line: string;
 		link: string;
+		quiet: string;
 	}
 > = {
 	me: {
@@ -90,7 +92,9 @@ export const COLOURS: Record<
 		pill: 'has-checked:bg-cat-me has-checked:text-black has-checked:border-cat-me',
 		ring: 'ring-cat-me',
 		line: 'after:bg-cat-me',
-		link: 'hover:text-cat-me-text aria-[current=page]:text-cat-me-text'
+		link: 'hover:text-cat-me-text aria-[current=page]:text-cat-me-text',
+		quiet:
+			'bg-cat-me/15 text-cat-me-text ring-1 ring-inset ring-cat-me/50 hover:bg-cat-me hover:text-black focus-visible:bg-cat-me focus-visible:text-black'
 	},
 	make: {
 		dot: 'bg-cat-make text-black',
@@ -101,7 +105,9 @@ export const COLOURS: Record<
 		pill: 'has-checked:bg-cat-make has-checked:text-black has-checked:border-cat-make',
 		ring: 'ring-cat-make',
 		line: 'after:bg-cat-make',
-		link: 'hover:text-cat-make-text aria-[current=page]:text-cat-make-text'
+		link: 'hover:text-cat-make-text aria-[current=page]:text-cat-make-text',
+		quiet:
+			'bg-cat-make/15 text-cat-make-text ring-1 ring-inset ring-cat-make/50 hover:bg-cat-make hover:text-black focus-visible:bg-cat-make focus-visible:text-black'
 	},
 	learn: {
 		dot: 'bg-cat-learn text-black',
@@ -112,7 +118,9 @@ export const COLOURS: Record<
 		pill: 'has-checked:bg-cat-learn has-checked:text-black has-checked:border-cat-learn',
 		ring: 'ring-cat-learn',
 		line: 'after:bg-cat-learn',
-		link: 'hover:text-cat-learn-text aria-[current=page]:text-cat-learn-text'
+		link: 'hover:text-cat-learn-text aria-[current=page]:text-cat-learn-text',
+		quiet:
+			'bg-cat-learn/15 text-cat-learn-text ring-1 ring-inset ring-cat-learn/50 hover:bg-cat-learn hover:text-black focus-visible:bg-cat-learn focus-visible:text-black'
 	},
 	sessions: {
 		dot: 'bg-cat-sessions text-black',
@@ -123,7 +131,9 @@ export const COLOURS: Record<
 		pill: 'has-checked:bg-cat-sessions has-checked:text-black has-checked:border-cat-sessions',
 		ring: 'ring-cat-sessions',
 		line: 'after:bg-cat-sessions',
-		link: 'hover:text-cat-sessions-text aria-[current=page]:text-cat-sessions-text'
+		link: 'hover:text-cat-sessions-text aria-[current=page]:text-cat-sessions-text',
+		quiet:
+			'bg-cat-sessions/15 text-cat-sessions-text ring-1 ring-inset ring-cat-sessions/50 hover:bg-cat-sessions hover:text-black focus-visible:bg-cat-sessions focus-visible:text-black'
 	},
 	mentor: {
 		dot: 'bg-cat-mentor text-black',
@@ -134,7 +144,9 @@ export const COLOURS: Record<
 		pill: 'has-checked:bg-cat-mentor has-checked:text-black has-checked:border-cat-mentor',
 		ring: 'ring-cat-mentor',
 		line: 'after:bg-cat-mentor',
-		link: 'hover:text-cat-mentor-text aria-[current=page]:text-cat-mentor-text'
+		link: 'hover:text-cat-mentor-text aria-[current=page]:text-cat-mentor-text',
+		quiet:
+			'bg-cat-mentor/15 text-cat-mentor-text ring-1 ring-inset ring-cat-mentor/50 hover:bg-cat-mentor hover:text-black focus-visible:bg-cat-mentor focus-visible:text-black'
 	},
 	club: {
 		dot: 'bg-cat-club text-black',
@@ -145,7 +157,22 @@ export const COLOURS: Record<
 		pill: 'has-checked:bg-cat-club has-checked:text-black has-checked:border-cat-club',
 		ring: 'ring-cat-club',
 		line: 'after:bg-cat-club',
-		link: 'hover:text-cat-club-text aria-[current=page]:text-cat-club-text'
+		link: 'hover:text-cat-club-text aria-[current=page]:text-cat-club-text',
+		quiet:
+			'bg-cat-club/15 text-cat-club-text ring-1 ring-inset ring-cat-club/50 hover:bg-cat-club hover:text-black focus-visible:bg-cat-club focus-visible:text-black'
+	},
+	yellow: {
+		dot: 'bg-cat-yellow text-black',
+		text: 'text-cat-yellow-text',
+		edge: 'border-l-cat-yellow',
+		soft: 'bg-cat-yellow/15',
+		fill: 'bg-cat-yellow',
+		pill: 'has-checked:bg-cat-yellow has-checked:text-black has-checked:border-cat-yellow',
+		ring: 'ring-cat-yellow',
+		line: 'after:bg-cat-yellow',
+		link: 'hover:text-cat-yellow-text aria-[current=page]:text-cat-yellow-text',
+		quiet:
+			'bg-cat-yellow/15 text-cat-yellow-text ring-1 ring-inset ring-cat-yellow/50 hover:bg-cat-yellow hover:text-black focus-visible:bg-cat-yellow focus-visible:text-black'
 	},
 	recent: {
 		dot: 'bg-cat-recent text-black',
@@ -156,7 +183,9 @@ export const COLOURS: Record<
 		pill: 'has-checked:bg-cat-recent has-checked:text-black has-checked:border-cat-recent',
 		ring: 'ring-cat-recent',
 		line: 'after:bg-cat-recent',
-		link: 'hover:text-cat-recent-text aria-[current=page]:text-cat-recent-text'
+		link: 'hover:text-cat-recent-text aria-[current=page]:text-cat-recent-text',
+		quiet:
+			'bg-cat-recent/15 text-cat-recent-text ring-1 ring-inset ring-cat-recent/50 hover:bg-cat-recent hover:text-black focus-visible:bg-cat-recent focus-visible:text-black'
 	}
 };
 

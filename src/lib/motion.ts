@@ -39,6 +39,12 @@ export const MOTION_ASPECTS = [
 		label: 'Sliding panels',
 		help: 'Pages that slide in with a coloured bar, panels that slide in from the side, and small movements when you press things.',
 		why: 'Sliding pages are one of the most common triggers of motion sickness on screens. Off makes pages simply appear.'
+	},
+	{
+		id: 'footer',
+		label: 'Footer wheel',
+		help: 'The club badge at the bottom of every page, which spins and throws sparks.',
+		why: 'A spinning thing at the edge of the screen is always in the corner of your eye, and sparks are flashing movement. If that pulls your attention away from reading, turn it off and the badge stays still.'
 	}
 ] as const;
 
@@ -58,7 +64,8 @@ export const DEFAULT_MOTION: Motion = {
 	cards: 'system',
 	celebrations: 'system',
 	stats: 'system',
-	screens: 'system'
+	screens: 'system',
+	footer: 'system'
 };
 
 const isChoice = (value: unknown): value is MotionChoice =>

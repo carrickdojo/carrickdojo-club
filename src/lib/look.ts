@@ -20,7 +20,16 @@ export const BASE_KEYS = [
 	'primaryForeground',
 	'destructive'
 ] as const;
-export const CAT_KEYS = ['me', 'make', 'learn', 'sessions', 'mentor', 'club', 'recent'] as const;
+export const CAT_KEYS = [
+	'me',
+	'make',
+	'learn',
+	'sessions',
+	'mentor',
+	'club',
+	'yellow',
+	'recent'
+] as const;
 export type BaseKey = (typeof BASE_KEYS)[number];
 export type CatKey = (typeof CAT_KEYS)[number];
 export type ColourKey = BaseKey | CatKey;
@@ -49,6 +58,7 @@ export const COLOUR_LABELS: Record<EditableKey, { label: string; help: string }>
 	sessions: { label: 'Sessions', help: 'The orange of Sessions.' },
 	mentor: { label: 'Mentor', help: 'The red of the mentor pages.' },
 	club: { label: 'Club', help: 'The teal of About and Contact.' },
+	yellow: { label: 'Yellow', help: 'The yellow of the Privacy button in the footer.' },
 	recent: { label: 'Recent', help: 'The grey of the Recent row.' }
 };
 
@@ -66,6 +76,7 @@ const VARIABLE: Record<ColourKey, string> = {
 	sessions: '--cat-sessions',
 	mentor: '--cat-mentor',
 	club: '--cat-club',
+	yellow: '--cat-yellow',
 	recent: '--cat-recent'
 };
 // Every variable a look may set, so a preview can clear them all first
@@ -85,6 +96,7 @@ const CATEGORY_COLOURS: Record<CatKey, string> = {
 	sessions: '#fb923c',
 	mentor: '#f87171',
 	club: '#2dd4bf',
+	yellow: '#facc15',
 	recent: '#a8a29e'
 };
 
@@ -442,7 +454,7 @@ export type TextSizeId = (typeof TEXT_SIZES)[number]['id'];
 
 export type Art = { pattern: ArtPatternId; strength: ArtStrengthId };
 export const DEFAULT_ART: Art = { pattern: 'none', strength: 'faint' };
-export const DEFAULT_FONTS: Fonts = { body: 'montserrat', heading: 'geist-mono' };
+export const DEFAULT_FONTS: Fonts = { body: 'atkinson', heading: 'geist-mono' };
 
 export type Look = {
 	preset: PresetId;

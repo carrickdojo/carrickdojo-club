@@ -20,6 +20,8 @@ const KEY = 'look';
 class LookState {
 	// The look saved on the member's profile
 	saved = $state<Look>(DEFAULT_LOOK);
+	// True while the Look page is showing a look that is not saved yet
+	#previewing = false;
 	// Day or night, whichever is showing, so the Look page can show the right colours
 	mode = $state<Theme>('day');
 	#worn: Compiled = { day: {}, night: {} };
@@ -59,11 +61,14 @@ class LookState {
 	}
 
 	// The site's answer: this is the saved look. Wear it and keep a copy for the next page load.
-	set(value: unknown): void {
+	// `keepPreview` is for the answer that arrives after a page has loaded: when the Look page is
+	// already showing a look to try (for example from a shared link), the answer is remembered but
+	// does not replace it.
+	set(value: unknown, keepPreview = false): void {
 		this.#start();
 		this.saved = cleanLook(value);
 		const compiled = compileLook(this.saved);
-		this.#wear(compiled);
+		if (!(keepPreview && this.#previewing)) this.#wear(compiled);
 		try {
 			localStorage.setItem(KEY, JSON.stringify(compiled));
 		} catch {
@@ -88,11 +93,13 @@ class LookState {
 	// Wears a look without saving it, for the Look page's live preview
 	preview(look: Look): void {
 		this.#start();
+		this.#previewing = true;
 		this.#wear(compileLook(look));
 	}
 
 	// Goes back to the saved look (when leaving the Look page without saving)
 	revert(): void {
+		this.#previewing = false;
 		this.#wear(compileLook(this.saved));
 	}
 

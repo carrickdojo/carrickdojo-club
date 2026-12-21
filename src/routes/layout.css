@@ -26,6 +26,8 @@
 /* The fonts a member can choose (see FONTS in src/lib/look.ts). The files are in static/fonts, with
    their licences in static/fonts/licences. A font only downloads when something uses it, so the ones
    nobody picked cost nothing. Montserrat and Geist Mono come from their @fontsource packages above.
+   The club's own fonts are Atkinson Hyperlegible (words) and Geist Mono (headings): to change them,
+   change --font-sans and --font-heading below and DEFAULT_FONTS in src/lib/look.ts together.
    The single-weight fonts say they cover every weight, so the browser never fakes a bold. */
 @font-face {
 	font-family: 'Atkinson Hyperlegible';
@@ -248,7 +250,7 @@
 	--container-page: 1800px;
 	/* The club's own fonts. These must match DEFAULT_FONTS in src/lib/look.ts, which lists the stacks
 	   (a member's look changes these two variables, and only when it differs from these). */
-	--font-sans: 'Montserrat Variable', system-ui, sans-serif;
+	--font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
 	--font-heading: 'Geist Mono Variable', ui-monospace, monospace;
 }
 
@@ -291,6 +293,7 @@
 	--color-cat-sessions: var(--cat-sessions);
 	--color-cat-mentor: var(--cat-mentor);
 	--color-cat-club: var(--cat-club);
+	--color-cat-yellow: var(--cat-yellow);
 	--color-cat-recent: var(--cat-recent);
 	--color-cat-me-text: var(--cat-me-text);
 	--color-cat-make-text: var(--cat-make-text);
@@ -298,6 +301,7 @@
 	--color-cat-sessions-text: var(--cat-sessions-text);
 	--color-cat-mentor-text: var(--cat-mentor-text);
 	--color-cat-club-text: var(--cat-club-text);
+	--color-cat-yellow-text: var(--cat-yellow-text);
 	--color-cat-recent-text: var(--cat-recent-text);
 	--radius-sm: calc(var(--radius) * 0.6);
 	--radius-md: calc(var(--radius) * 0.8);
@@ -325,6 +329,7 @@
 	--cat-sessions: #fb923c;
 	--cat-mentor: #f87171;
 	--cat-club: #2dd4bf;
+	--cat-yellow: #facc15;
 	--cat-recent: #a8a29e;
 	--radius: 0.625rem;
 
@@ -360,6 +365,7 @@
 	--cat-sessions-text: color-mix(in oklab, var(--cat-sessions) 45%, var(--foreground));
 	--cat-mentor-text: color-mix(in oklab, var(--cat-mentor) 45%, var(--foreground));
 	--cat-club-text: color-mix(in oklab, var(--cat-club) 45%, var(--foreground));
+	--cat-yellow-text: color-mix(in oklab, var(--cat-yellow) 45%, var(--foreground));
 	--cat-recent-text: color-mix(in oklab, var(--cat-recent) 45%, var(--foreground));
 }
 

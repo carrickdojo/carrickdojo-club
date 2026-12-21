@@ -12,6 +12,7 @@
 {#if fullscreen.supported}
 	<FooterButton
 		label={fullscreen.on ? 'Leave full screen' : 'Full screen'}
+		colour="learn"
 		onclick={() => fullscreen.toggle()}
 	>
 		{#if fullscreen.on}

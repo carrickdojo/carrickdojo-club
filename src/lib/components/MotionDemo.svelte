@@ -48,6 +48,12 @@
 					<span class="block h-full w-full rounded-full bg-primary {playing ? 'demo-fill' : ''}"
 					></span>
 				</span>
+			{:else if kind === 'footer'}
+				<span
+					class="block size-9 rounded-full border-4 border-primary border-t-cat-yellow {playing
+						? 'demo-spin'
+						: ''}"
+				></span>
 			{:else}
 				<span class="absolute inset-y-0 left-0 w-3 bg-primary {playing ? 'demo-slide' : ''}"></span>
 				<span class="block h-9 w-14 rounded bg-card {playing ? 'demo-slide' : ''}"></span>
@@ -130,6 +136,14 @@
 	@keyframes slide {
 		from {
 			transform: translateX(-120%);
+		}
+	}
+	.demo-spin {
+		animation: spin 0.8s ease-in-out 2;
+	}
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
 		}
 	}
 </style>

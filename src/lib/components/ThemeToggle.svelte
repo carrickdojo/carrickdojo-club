@@ -25,7 +25,7 @@
 	}
 </script>
 
-<FooterButton {label} onclick={toggle}>
+<FooterButton {label} colour="sessions" onclick={toggle}>
 	{#if theme === 'night'}
 		<SetIcon name="sun" class="size-5" />
 	{:else}
