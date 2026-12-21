@@ -37,14 +37,29 @@
 	let panel: HTMLElement | undefined = $state();
 	let top = $state(0);
 	let left = $state(0);
+	let maxHeight = $state(0);
+
+	// Puts the panel beside its button, and never lets it run off the bottom of the window: its
+	// height is the room left below its top edge, and it scrolls inside when the list is longer. A
+	// button near the bottom moves the panel up a little, so there is always room for a few items.
+	const gap = 12;
+	const leastRoom = 240;
+	function place() {
+		if (!button) return;
+		const box = button.getBoundingClientRect();
+		const room = window.innerHeight - 2 * gap;
+		let start = box.top;
+		if (window.innerHeight - start - gap < Math.min(leastRoom, room)) {
+			start = Math.max(gap, window.innerHeight - gap - Math.min(leastRoom, room));
+		}
+		top = start;
+		left = box.right + 8;
+		maxHeight = window.innerHeight - start - gap;
+	}
 
 	function toggle() {
 		sound.play('menus', 'pop-small', 0.35);
-		if (!open && button) {
-			const box = button.getBoundingClientRect();
-			top = box.top;
-			left = box.right + 8;
-		}
+		if (!open) place();
 		ontoggle();
 	}
 
@@ -61,7 +76,7 @@
 	}
 </script>
 
-<svelte:window onkeydown={keydown} onclick={clicked} />
+<svelte:window onkeydown={keydown} onclick={clicked} onresize={() => open && place()} />
 
 <button
 	bind:this={button}
@@ -81,8 +96,9 @@
 	<nav
 		bind:this={panel}
 		aria-label={title}
-		class="fixed z-50 max-h-[80vh] min-w-52 overflow-y-auto rounded-lg border-2 border-l-8 bg-background p-2 text-foreground shadow-xl {look.edge} border-muted-foreground/40"
+		class="fixed z-50 min-w-52 [scrollbar-width:thin] overflow-y-auto overscroll-contain rounded-lg border-2 border-l-8 bg-background p-2 text-foreground shadow-xl {look.edge} border-muted-foreground/40"
 		style:top="{top}px"
+		style:max-height="{maxHeight}px"
 		style:left="{left}px"
 	>
 		<p class="flex items-center gap-2 px-2 pb-1 text-sm font-bold uppercase {look.text}">
