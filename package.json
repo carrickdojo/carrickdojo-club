@@ -37,7 +37,8 @@
 		"belts:award": "node --env-file=.env.local scripts/belts.mjs award",
 		"belts:revoke": "node --env-file=.env.local scripts/belts.mjs revoke",
 		"achievements:award": "node --env-file=.env.local scripts/achievements.mjs award",
-		"achievements:revoke": "node --env-file=.env.local scripts/achievements.mjs revoke"
+		"achievements:revoke": "node --env-file=.env.local scripts/achievements.mjs revoke",
+		"stats:rebuild": "node --env-file=.env.local scripts/stats-rebuild.mjs"
 	},
 	"devDependencies": {
 		"@codemirror/lang-css": "^6.3.1",
@@ -105,6 +106,7 @@
 	"dependencies": {
 		"aws4fetch": "^1.0.20",
 		"better-auth": "^1.7.30",
+		"motion": "^15.0.3",
 		"pg": "^8.23.1",
 		"sharp": "^0.35.6"
 	}

@@ -16,6 +16,9 @@ related:
     learn/topics/what-is-a-distro
   ]
 icon: '⌨️'
+created: '2026-12-20'
+updated: '2026-12-20'
+revisions: 2
 ---
 
 The **terminal** is a window where you control the computer by typing commands instead of clicking. You type a command, press Enter, and the computer does it and shows the answer.

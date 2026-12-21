@@ -67,9 +67,38 @@ const statements = [
 		revoked_at timestamptz
 	)`,
 
+	// Whether the member has seen the celebration for an award (the reveal that opens when they earn
+	// something). Awards that existed before this column count as seen; new ones start unseen. The
+	// second statement only changes the default for rows added from now on, so it is safe to repeat.
+	`alter table achievement_award add column if not exists celebrated boolean not null default true`,
+	`alter table achievement_award alter column celebrated set default false`,
+
+	// A member can pin up to three of their achievements as favourites, shown first on their profile
+	`alter table achievement_award add column if not exists pinned boolean not null default false`,
+
 	// A ninja holds an achievement only once at a time (a taken-back one does not count)
 	`create unique index if not exists achievement_award_active
 		on achievement_award (user_id, achievement) where revoked_at is null`,
+
+	// What a member has done that counts towards a Leaving Certificate Computer Science outcome (the
+	// outcomes are in src/content/lc-cs-2027.json). One row per piece of evidence, so saving twice
+	// changes nothing: `source` is the kind (today only "achievement", later quizzes and challenges)
+	// and `source_id` which one (for an achievement, its id). `spec` is the specification's id, so a
+	// later specification sits beside this one. The score is for quizzes later (correct out of total).
+	// Topics and strands are not stored: they come from the specification file. The rows are the
+	// member's own: they go when the account goes, and `pnpm run stats:rebuild` rebuilds them from the
+	// awards.
+	`create table if not exists outcome_evidence (
+		user_id text not null references "user" (id) on delete cascade,
+		spec text not null,
+		outcome text not null,
+		source text not null,
+		source_id text not null,
+		score_correct smallint,
+		score_total smallint,
+		earned_at timestamptz not null default now(),
+		primary key (user_id, spec, outcome, source, source_id)
+	)`,
 
 	// A member who has asked to delete their account. The account stays, and can be saved by
 	// cancelling, until `purge_after`. After that the webmaster runs `pnpm run accounts:purge`,
@@ -134,6 +163,10 @@ const statements = [
 	// The member's motion settings (see src/lib/motion.ts): one choice for each part of the site that
 	// moves. Empty means "follow my browser" for all of them.
 	`alter table profile add column if not exists motion jsonb not null default '{}'::jsonb`,
+
+	// The member's sound settings (see src/lib/sound.ts): a master volume and on or off for each part
+	// of the site that makes sound. Empty means the defaults.
+	`alter table profile add column if not exists sound jsonb not null default '{}'::jsonb`,
 
 	// Members' pixel art avatars: pictures they drew in the pixel art tool and saved as avatars (never
 	// uploaded files). `data` is the picture in the pixel tool's format. An avatar can't be changed

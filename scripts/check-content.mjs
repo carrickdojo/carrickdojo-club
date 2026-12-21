@@ -6,12 +6,15 @@
 // - A page's image and imageAlt go together, and the picture file must exist
 // - The achievements file (src/content/achievements.json) is valid: known icons and categories,
 //   no repeated IDs
+// - The terminal challenges file (src/content/challenges.json) is valid: known checks, absolute
+//   paths, no repeated IDs, `requires` pointing at an earlier challenge
 // - The typing word lists (src/content/typing-words.json) are valid: four languages, plain words.
 // - The typing lessons file (src/content/typing.json) is valid: known tracks, plain keyboard
 //   characters, short lines, no repeated IDs
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { ICONS } from '../src/lib/achievement-icons.js';
+import { RARITIES } from '../src/lib/rarity.ts';
 import { FONT_ADDRESS } from '../src/lib/fonts.ts';
 import { cleanTags, IMAGE_TYPES } from '../src/lib/image-rules.js';
 import { CODE_LANGUAGES, TEXT_KINDS, TEXT_LANGUAGES } from '../src/lib/content-schema.ts';
@@ -117,10 +120,63 @@ for (const file of contentFiles()) {
 	}
 }
 
+// The Leaving Certificate Computer Science outcomes (src/content/lc-cs-2027.json). The numbers are the
+// specification's, so each strand must have exactly the outcomes the specification has, numbered in
+// order from 1 (this catches a missing or doubled line when the file is typed out).
+const OUTCOMES_FILE = 'src/content/lc-cs-2027.json';
+const OUTCOMES_PER_STRAND = { 1: 22, 2: 21, 3: 9 };
+const outcomeRefs = new Set();
+try {
+	const spec = JSON.parse(readFileSync(OUTCOMES_FILE, 'utf8'));
+	if (!/^[a-z0-9-]+$/.test(spec.id ?? ''))
+		problem(OUTCOMES_FILE, 'the id needs lowercase letters, numbers and dashes');
+	for (const key of ['title', 'published', 'author', 'source'])
+		if (typeof spec[key] !== 'string' || spec[key] === '')
+			problem(OUTCOMES_FILE, `"${key}" is missing`);
+	const topicIds = new Set();
+	for (const strand of spec.strands ?? []) {
+		let count = 0;
+		if (typeof strand.blurb !== 'string' || strand.blurb === '' || strand.blurb.length > 160)
+			problem(OUTCOMES_FILE, `strand "${strand.id}" needs a blurb of 1 to 160 characters`);
+		for (const topic of strand.topics ?? []) {
+			const topicName = `topic "${topic.id}"`;
+			if (!/^[a-z0-9-]+$/.test(topic.id ?? ''))
+				problem(OUTCOMES_FILE, `${topicName}: the id needs lowercase letters, numbers and dashes`);
+			if (topicIds.has(topic.id)) problem(OUTCOMES_FILE, `${topicName} is repeated`);
+			topicIds.add(topic.id);
+			if (typeof topic.title !== 'string' || topic.title === '')
+				problem(OUTCOMES_FILE, `${topicName} needs a title`);
+			if (typeof topic.blurb !== 'string' || topic.blurb === '' || topic.blurb.length > 120)
+				problem(OUTCOMES_FILE, `${topicName} needs a blurb of 1 to 120 characters`);
+			for (const outcome of topic.outcomes ?? []) {
+				count++;
+				if (outcome.id !== `${strand.id}.${count}`)
+					problem(OUTCOMES_FILE, `outcome "${outcome.id}" should be "${strand.id}.${count}"`);
+				if (typeof outcome.text !== 'string' || outcome.text === '' || outcome.text.length > 100)
+					problem(OUTCOMES_FILE, `outcome "${outcome.id}" needs text of 1 to 100 characters`);
+				outcomeRefs.add(`${spec.id}:${outcome.id}`);
+			}
+		}
+		if (count !== OUTCOMES_PER_STRAND[strand.id])
+			problem(
+				OUTCOMES_FILE,
+				`strand ${strand.id} has ${count} outcomes, the specification has ${OUTCOMES_PER_STRAND[strand.id]}`
+			);
+	}
+	if ((spec.strands ?? []).length !== Object.keys(OUTCOMES_PER_STRAND).length)
+		problem(OUTCOMES_FILE, 'there should be three strands');
+} catch (err) {
+	problem(
+		OUTCOMES_FILE,
+		`could not be read: ${err instanceof Error ? err.message : 'unknown error'}`
+	);
+}
+
 // The achievements file. It is data, not a page, so it is checked here on its own.
 const ACHIEVEMENTS_FILE = 'src/content/achievements.json';
 try {
 	const { categories, achievements } = JSON.parse(readFileSync(ACHIEVEMENTS_FILE, 'utf8'));
+	const library = JSON.parse(readFileSync('src/content/images.json', 'utf8')).images;
 	const categoryIds = new Set();
 	for (const category of categories) {
 		if (!category.id || !category.label)
@@ -147,14 +203,122 @@ try {
 				ACHIEVEMENTS_FILE,
 				`${name}: icon "${a.icon}" is not one of: ${Object.keys(ICONS).join(', ')}`
 			);
+		if (a.rarity !== undefined && !RARITIES.some((rarity) => rarity.id === a.rarity))
+			problem(
+				ACHIEVEMENTS_FILE,
+				`${name}: rarity "${a.rarity}" is not one of: ${RARITIES.map((rarity) => rarity.id).join(', ')}`
+			);
+		if (a.art !== undefined) {
+			const { library: libraryId, file, alt } = a.art;
+			if ((libraryId === undefined) === (file === undefined)) {
+				problem(ACHIEVEMENTS_FILE, `${name}: art needs either "library" or "file", not both`);
+			} else if (libraryId !== undefined) {
+				const image = library.find((item) => item.id === libraryId);
+				if (!image)
+					problem(
+						ACHIEVEMENTS_FILE,
+						`${name}: art "${libraryId}" is not a built-in library picture`
+					);
+				else if (image.category === 'people')
+					problem(ACHIEVEMENTS_FILE, `${name}: art must not be a picture of people`);
+			} else {
+				if (!/^[a-z0-9][a-z0-9._-]*\.(webp|png|svg|gif)$/.test(file))
+					problem(
+						ACHIEVEMENTS_FILE,
+						`${name}: art file "${file}" is not a plain picture file name`
+					);
+				if (typeof alt !== 'string' || alt.length === 0 || alt.length > 125 || alt.includes('"'))
+					problem(
+						ACHIEVEMENTS_FILE,
+						`${name}: art with a file needs alt text (1 to 125 characters, no quotes)`
+					);
+			}
+		}
 		if (a.secret !== undefined && typeof a.secret !== 'boolean')
 			problem(ACHIEVEMENTS_FILE, `${name}: secret must be true or false`);
-		if (a.auto !== undefined && !/^[a-z][a-z-]*$/.test(a.auto))
-			problem(ACHIEVEMENTS_FILE, `${name}: auto needs lowercase letters and dashes`);
+		if (a.auto !== undefined && !/^[a-z][a-z0-9-]*$/.test(a.auto))
+			problem(ACHIEVEMENTS_FILE, `${name}: auto needs lowercase letters, numbers and dashes`);
+		if (a.outcomes !== undefined) {
+			if (!Array.isArray(a.outcomes) || a.outcomes.length === 0)
+				problem(ACHIEVEMENTS_FILE, `${name}: outcomes needs a list of at least one outcome`);
+			else
+				for (const ref of a.outcomes) {
+					if (!outcomeRefs.has(ref))
+						problem(ACHIEVEMENTS_FILE, `${name}: outcome "${ref}" is not in ${OUTCOMES_FILE}`);
+					if (a.outcomes.indexOf(ref) !== a.outcomes.lastIndexOf(ref))
+						problem(ACHIEVEMENTS_FILE, `${name}: outcome "${ref}" is listed twice`);
+				}
+		}
 	}
 } catch (err) {
 	problem(
 		ACHIEVEMENTS_FILE,
+		`could not be read: ${err instanceof Error ? err.message : 'unknown error'}`
+	);
+}
+
+// The terminal challenges (src/content/challenges.json). Each check is one of a few kinds, which
+// src/lib/terminal-simulator/challenges.ts knows how to test.
+const CHALLENGES_FILE = 'src/content/challenges.json';
+const CHECK_FIELDS = {
+	ran: ['command'],
+	cwd: ['path'],
+	dir: ['path'],
+	file: ['path'],
+	missing: ['path']
+};
+try {
+	const { sets } = JSON.parse(readFileSync(CHALLENGES_FILE, 'utf8'));
+	const setIds = new Set();
+	for (const set of sets) {
+		const setName = `set "${set.id}"`;
+		if (!/^[a-z0-9-]+$/.test(set.id ?? ''))
+			problem(CHALLENGES_FILE, `${setName}: the id needs lowercase letters, numbers and dashes`);
+		if (setIds.has(set.id)) problem(CHALLENGES_FILE, `${setName} is repeated`);
+		setIds.add(set.id);
+		if (!set.title || set.title.length > 40)
+			problem(CHALLENGES_FILE, `${setName}: the title needs 1 to 40 characters`);
+		if (!set.intro || set.intro.length > 200)
+			problem(CHALLENGES_FILE, `${setName}: the intro needs 1 to 200 characters`);
+		if (!Array.isArray(set.challenges) || set.challenges.length === 0)
+			problem(CHALLENGES_FILE, `${setName}: needs at least one challenge`);
+		const earlier = new Set();
+		for (const c of set.challenges ?? []) {
+			const name = `${setName}, challenge "${c.id}"`;
+			if (!/^[a-z0-9-]+$/.test(c.id ?? ''))
+				problem(CHALLENGES_FILE, `${name}: the id needs lowercase letters, numbers and dashes`);
+			if (earlier.has(c.id)) problem(CHALLENGES_FILE, `${name} is repeated`);
+			if (!c.title || c.title.length > 100)
+				problem(CHALLENGES_FILE, `${name}: the title needs 1 to 100 characters`);
+			if (!c.hint || c.hint.length > 250)
+				problem(CHALLENGES_FILE, `${name}: the hint needs 1 to 250 characters`);
+			if (c.requires !== undefined && !earlier.has(c.requires))
+				problem(
+					CHALLENGES_FILE,
+					`${name}: requires "${c.requires}", which must come earlier in the set`
+				);
+			const fields = CHECK_FIELDS[c.check?.type];
+			if (!fields) {
+				problem(
+					CHALLENGES_FILE,
+					`${name}: the check type needs to be one of: ${Object.keys(CHECK_FIELDS).join(', ')}`
+				);
+			} else {
+				for (const field of fields) {
+					if (typeof c.check[field] !== 'string' || c.check[field] === '')
+						problem(CHALLENGES_FILE, `${name}: the check needs "${field}"`);
+				}
+				if (c.check.type !== 'ran' && !c.check.path?.startsWith('/'))
+					problem(CHALLENGES_FILE, `${name}: the path must start with / (a full path)`);
+				if (c.check.contains !== undefined && typeof c.check.contains !== 'string')
+					problem(CHALLENGES_FILE, `${name}: contains must be text`);
+			}
+			earlier.add(c.id);
+		}
+	}
+} catch (err) {
+	problem(
+		CHALLENGES_FILE,
 		`could not be read: ${err instanceof Error ? err.message : 'unknown error'}`
 	);
 }
@@ -228,6 +392,72 @@ try {
 		TYPING_FILE,
 		`could not be read: ${err instanceof Error ? err.message : 'unknown error'}`
 	);
+}
+
+// The sound library (src/content/sounds.json) is valid, and every file in it is in static/sounds/
+// (unlike the pictures, the sound files are in this repository, so they are checked here).
+const SOUNDS_FILE = 'src/content/sounds.json';
+try {
+	const library = JSON.parse(readFileSync(SOUNDS_FILE, 'utf8'));
+	const categories = new Set(library.categories.map((c) => c.id));
+	const seen = new Set();
+	for (const item of library.sounds) {
+		const name = `sound "${item.id}"`;
+		if (seen.has(item.id)) problem(SOUNDS_FILE, `${name}: the id is used twice`);
+		seen.add(item.id);
+		if (!/^[a-z][a-z0-9-]*$/.test(item.id ?? ''))
+			problem(SOUNDS_FILE, `${name}: id needs lowercase letters, digits and dashes`);
+		if (!item.title || item.title.length > 40)
+			problem(SOUNDS_FILE, `${name}: title is needed, at most 40 characters`);
+		if (!item.licence || item.licence.length > 80)
+			problem(SOUNDS_FILE, `${name}: licence is needed, at most 80 characters`);
+		if (!item.credit || item.credit.length > 80)
+			problem(SOUNDS_FILE, `${name}: credit is needed, at most 80 characters`);
+		if (!categories.has(item.category))
+			problem(SOUNDS_FILE, `${name}: unknown category "${item.category}"`);
+		if (typeof item.duration !== 'number' || item.duration <= 0 || item.duration > 30)
+			problem(SOUNDS_FILE, `${name}: duration must be a number of seconds, up to 30`);
+		if (!/^[a-z0-9][a-z0-9-]*\.ogg$/.test(item.file ?? ''))
+			problem(SOUNDS_FILE, `${name}: file must be lowercase, ending .ogg`);
+		else if (library.host.startsWith('/') && !existsSync(`static${library.host}/${item.file}`))
+			problem(SOUNDS_FILE, `${name}: the file static${library.host}/${item.file} is missing`);
+	}
+} catch (err) {
+	problem(
+		SOUNDS_FILE,
+		`could not be read: ${err instanceof Error ? err.message : 'unknown error'}`
+	);
+}
+
+// Every terminal achievement names a trigger that /api/terminal-badges can give: terminal-run,
+// terminal-install, terminal-legend, terminal-<challenge id> or terminal-set-<set id>
+try {
+	const triggers = new Set(['terminal-run', 'terminal-install', 'terminal-legend']);
+	for (const set of JSON.parse(readFileSync(CHALLENGES_FILE, 'utf8')).sets) {
+		triggers.add(`terminal-set-${set.id}`);
+		for (const c of set.challenges) triggers.add(`terminal-${c.id}`);
+	}
+	for (const a of JSON.parse(readFileSync(ACHIEVEMENTS_FILE, 'utf8')).achievements)
+		if (a.auto?.startsWith('terminal-') && !triggers.has(a.auto))
+			problem(ACHIEVEMENTS_FILE, `achievement "${a.id}": no terminal challenge gives "${a.auto}"`);
+} catch {
+	// An unreadable file is reported above
+}
+
+// Every sound a rarity names is in the sound library
+try {
+	const known = new Set(
+		JSON.parse(readFileSync(SOUNDS_FILE, 'utf8')).sounds.map((sound) => sound.id)
+	);
+	for (const rarity of RARITIES)
+		for (const id of [rarity.hoverSound, rarity.popSound, rarity.fanfare])
+			if (id !== undefined && !known.has(id))
+				problem(
+					'src/lib/rarity.ts',
+					`rarity "${rarity.id}": the sound "${id}" is not in the library`
+				);
+} catch {
+	// An unreadable library is reported above
 }
 
 // The picture library (src/content/images.json) is valid. The picture files themselves are only in

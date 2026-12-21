@@ -5,6 +5,8 @@
 	import { resolve } from '$app/paths';
 	import { SIDEBAR_COOKIE_NAME } from '#lib/components/ui/sidebar/constants.js';
 	import { motion } from '#lib/motion.svelte.ts';
+	import { sound } from '#lib/sound.svelte.ts';
+	import { SOUND_ASPECTS } from '#lib/sound.ts';
 	import { MOTION_ASPECTS, MOTION_CHOICES } from '#lib/motion.ts';
 	import { clearTheme } from '#lib/theme.ts';
 	import type { PageProps } from './$types';
@@ -113,6 +115,56 @@
 			{/each}
 			<button class={buttonClass}>Save motion settings</button>
 			{#if form?.motionSaved}
+				<p role="status">Saved.</p>
+			{/if}
+		</form>
+	</section>
+
+	<section>
+		<h2 class={h2Class}>Sound</h2>
+		<p class="mb-3 text-muted">
+			Choose how loud the site is, and which parts make sound. Your browser only plays sound after
+			you have clicked or tapped the page.
+		</p>
+		<form
+			method="POST"
+			action="?/sound"
+			class="space-y-3"
+			use:enhance={() =>
+				async ({ result, update }) => {
+					await update({ reset: false });
+					if (result.type === 'success' && result.data?.sound) sound.set(result.data.sound);
+				}}
+		>
+			<div>
+				<label for="sound-volume" class="font-semibold">Volume</label>
+				<input
+					id="sound-volume"
+					type="range"
+					name="volume"
+					min="0"
+					max="100"
+					step="5"
+					value={data.sound.volume}
+					class="mt-1 block w-64 max-w-full"
+				/>
+			</div>
+			{#each SOUND_ASPECTS as aspect (aspect.id)}
+				<div>
+					<label for="sound-{aspect.id}" class="font-semibold">{aspect.label}</label>
+					<span class="block text-sm text-muted">{aspect.help}</span>
+					<select
+						id="sound-{aspect.id}"
+						name={aspect.id}
+						class="mt-1 rounded border border-muted/50 bg-bg px-3 py-2"
+					>
+						<option value="on" selected={data.sound[aspect.id] === 'on'}>On</option>
+						<option value="off" selected={data.sound[aspect.id] === 'off'}>Off</option>
+					</select>
+				</div>
+			{/each}
+			<button class={buttonClass}>Save sound settings</button>
+			{#if form?.soundSaved}
 				<p role="status">Saved.</p>
 			{/if}
 		</form>

@@ -6,6 +6,7 @@
 // address) in .env.local, and the tables from `pnpm run db:migrate`.
 import { readFileSync } from 'node:fs';
 import pg from 'pg';
+import { addEvidence, loadTags, removeEvidence } from './outcome-evidence.mjs';
 
 const [command, emailArg, id] = process.argv.slice(2);
 
@@ -42,6 +43,8 @@ try {
 			'insert into achievement_award (user_id, achievement) values ($1, $2) on conflict do nothing',
 			[rows[0].id, id]
 		);
+		// What it counts towards in the stats (see outcome_evidence)
+		if (result.rowCount) await addEvidence(pool, rows[0].id, id, new Date(), loadTags());
 		console.log(
 			result.rowCount
 				? `Achievements: ${email} now has "${id}".`
@@ -52,6 +55,7 @@ try {
 			'update achievement_award set revoked_at = now() where user_id = $1 and achievement = $2 and revoked_at is null',
 			[rows[0].id, id]
 		);
+		if (result.rowCount) await removeEvidence(pool, rows[0].id, id);
 		console.log(
 			result.rowCount
 				? `Achievements: "${id}" was taken back from ${email}.`

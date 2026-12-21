@@ -12,6 +12,9 @@ audience: everyone
 related:
   [learn/guides/try-linux-with-a-live-usb, learn/guides/back-up-before-you-change-your-computer]
 icon: '🚪'
+created: '2026-12-20'
+updated: '2026-12-20'
+revisions: 2
 ---
 
 When you switch on a computer, it looks for an operating system to start. Normally it picks the one on its own disk. The **boot menu** is a short list shown at start-up where you choose a different place to start from, such as a USB stick.

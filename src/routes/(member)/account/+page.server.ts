@@ -6,16 +6,19 @@ import { getAuth } from '#lib/server/auth.ts';
 import { cancelDeletion, GRACE_DAYS, getDeletion, requestDeletion } from '#lib/server/deletion.ts';
 import { formText } from '#lib/server/helpers.ts';
 import { cleanMotion } from '#lib/motion.ts';
-import { getProfile, saveMotion } from '#lib/server/profile.ts';
+import { cleanSound } from '#lib/sound.ts';
+import { getProfile, saveMotion, saveSound } from '#lib/server/profile.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // Not signed in? Go to the sign-in page. Otherwise show the account.
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) redirect(303, '/signin');
+	const profile = await getProfile(locals.user);
 	return {
 		user: locals.user,
 		graceDays: GRACE_DAYS,
-		motion: (await getProfile(locals.user)).motion,
+		motion: profile.motion,
+		sound: profile.sound,
 		deletion: (await getDeletion(locals.user.id))?.toISOString() ?? null
 	};
 };
@@ -41,6 +44,17 @@ export const actions = {
 		);
 		await saveMotion(locals.user.id, motion);
 		return { motionSaved: true, motion };
+	},
+
+	// Saves the sound settings. Anything that is not a known choice becomes the default (see cleanSound).
+	sound: async ({ request, locals }) => {
+		if (!locals.user) redirect(303, '/signin');
+		const data = await request.formData();
+		const sound = cleanSound(
+			Object.fromEntries([...data.entries()].map(([k, v]) => [k, typeof v === 'string' ? v : '']))
+		);
+		await saveSound(locals.user.id, sound);
+		return { soundSaved: true, sound };
 	},
 
 	// Ends every session, on every device. Better Auth does this for the signed-in person only.

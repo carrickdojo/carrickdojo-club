@@ -1,0 +1,315 @@
+{
+	"id": "lc-cs-2027",
+	"title": "Leaving Certificate Computer Science (for introduction in September 2027)",
+	"published": "August 2026",
+	"author": "NCCA",
+	"source": "https://www.curriculumonline.ie/getmedia/e794b22c-902f-4a8d-babb-fc7610454198/SC-Computer-Science-ENG-INT.pdf",
+	"strands": [
+		{
+			"id": "1",
+			"title": "Practices and principles",
+			"blurb": "How to think like a computer scientist: solve problems, see how computers change the world, and plan and make things well.",
+			"topics": [
+				{
+					"id": "computational-thinking",
+					"title": "Computational thinking",
+					"blurb": "Breaking a big problem into small steps and choosing the best way to solve it.",
+					"outcomes": [
+						{
+							"id": "1.1",
+							"text": "Solve problems using computational thinking"
+						},
+						{
+							"id": "1.2",
+							"text": "Explain how an algorithm works (pseudocode, flowcharts)"
+						},
+						{
+							"id": "1.3",
+							"text": "Combine existing algorithms and create new ones"
+						},
+						{
+							"id": "1.4",
+							"text": "Explain how computing power solves hard problems"
+						},
+						{
+							"id": "1.5",
+							"text": "Evaluate alternative solutions to a problem"
+						},
+						{
+							"id": "1.6",
+							"text": "Say when heuristics help, and their limits"
+						}
+					]
+				},
+				{
+					"id": "computers-and-society",
+					"title": "Computers and society",
+					"blurb": "How computers and AI change the world around us, and how people shape them back.",
+					"outcomes": [
+						{
+							"id": "1.7",
+							"text": "Discuss how computing and society affect each other"
+						},
+						{
+							"id": "1.8",
+							"text": "Describe adaptive and assistive technology"
+						},
+						{
+							"id": "1.9",
+							"text": "Weigh the benefits and challenges of computing"
+						},
+						{
+							"id": "1.10",
+							"text": "Recognise the roles, careers and organisations that use computing"
+						},
+						{
+							"id": "1.11",
+							"text": "Explain what powers AI systems"
+						},
+						{
+							"id": "1.12",
+							"text": "Discuss how societies use machine learning and AI"
+						},
+						{
+							"id": "1.13",
+							"text": "Describe a range of AI systems"
+						},
+						{
+							"id": "1.14",
+							"text": "Outline key computing developments and emerging trends"
+						}
+					]
+				},
+				{
+					"id": "designing-and-developing",
+					"title": "Designing and developing",
+					"blurb": "Planning, building and improving a project with a team, with the people who will use it in mind.",
+					"outcomes": [
+						{
+							"id": "1.15",
+							"text": "Identify staged and iterative design processes"
+						},
+						{
+							"id": "1.16",
+							"text": "Work in a team with different roles"
+						},
+						{
+							"id": "1.17",
+							"text": "Use modular design for a function"
+						},
+						{
+							"id": "1.18",
+							"text": "Describe systems using abstraction"
+						},
+						{
+							"id": "1.19",
+							"text": "Consider stakeholders and end users"
+						},
+						{
+							"id": "1.20",
+							"text": "Judge the quality of a user experience"
+						},
+						{
+							"id": "1.21",
+							"text": "Compare two user interfaces and their design choices"
+						},
+						{
+							"id": "1.22",
+							"text": "Reflect on the design and development process"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "2",
+			"title": "Core concepts",
+			"blurb": "How computers really work: the steps they follow, the machines inside, how information is stored, and how we check it all works.",
+			"topics": [
+				{
+					"id": "algorithms",
+					"title": "Algorithms",
+					"blurb": "Writing programs, and comparing different ways (like searching and sorting) to get a job done.",
+					"outcomes": [
+						{
+							"id": "2.1",
+							"text": "Write programs using programming concepts"
+						},
+						{
+							"id": "2.2",
+							"text": "Use search and sort algorithms and compare them"
+						},
+						{
+							"id": "2.3",
+							"text": "Compare algorithms for function and efficiency"
+						}
+					]
+				},
+				{
+					"id": "computer-systems",
+					"title": "Computer systems",
+					"blurb": "What is inside a computer, how it counts in binary, and how the web gets pages to you.",
+					"outcomes": [
+						{
+							"id": "2.4",
+							"text": "Describe the layers and components of a computer"
+						},
+						{
+							"id": "2.5",
+							"text": "Compare digital and analogue inputs and outputs"
+						},
+						{
+							"id": "2.6",
+							"text": "Describe the types of logic gate"
+						},
+						{
+							"id": "2.7",
+							"text": "Explain binary and hexadecimal and do basic sums"
+						},
+						{
+							"id": "2.8",
+							"text": "Explain the World Wide Web and its infrastructure"
+						}
+					]
+				},
+				{
+					"id": "data",
+					"title": "Data",
+					"blurb": "How information is stored, kept safe and sorted: numbers, letters, secret codes and databases.",
+					"outcomes": [
+						{
+							"id": "2.9",
+							"text": "Use the common data types"
+						},
+						{
+							"id": "2.10",
+							"text": "Explain why standard character sets matter"
+						},
+						{
+							"id": "2.11",
+							"text": "Use a cipher, and outline how RSA works"
+						},
+						{
+							"id": "2.12",
+							"text": "Use a flat file database to collect, clean and sort data"
+						},
+						{
+							"id": "2.13",
+							"text": "Describe approaches to storing and managing data"
+						},
+						{
+							"id": "2.14",
+							"text": "Compare relational and non-relational databases"
+						}
+					]
+				},
+				{
+					"id": "modelling",
+					"title": "Modelling",
+					"blurb": "Using a computer to copy part of the real world, and asking how far you can trust the answer.",
+					"outcomes": [
+						{
+							"id": "2.15",
+							"text": "Outline the benefits and limits of modelling and simulation"
+						},
+						{
+							"id": "2.16",
+							"text": "Judge the quality of a model"
+						},
+						{
+							"id": "2.17",
+							"text": "Use decision-making algorithms"
+						},
+						{
+							"id": "2.18",
+							"text": "Examine how data influences models and decisions"
+						}
+					]
+				},
+				{
+					"id": "evaluation-and-testing",
+					"title": "Evaluation and testing",
+					"blurb": "Finding bugs, fixing them, and checking that a program really does its job.",
+					"outcomes": [
+						{
+							"id": "2.19",
+							"text": "Find warnings and errors in code and fix them"
+						},
+						{
+							"id": "2.20",
+							"text": "Reflect on a finished program and suggest improvements"
+						},
+						{
+							"id": "2.21",
+							"text": "Evaluate programs using different kinds of testing"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "3",
+			"title": "Computer science in practice",
+			"blurb": "Using what you know to build real things: websites that react, ways to explore data, and tiny computers you can program.",
+			"topics": [
+				{
+					"id": "interactive-websites",
+					"title": "Interactive websites",
+					"blurb": "Finding out what people need, then building a web page that reacts to them.",
+					"outcomes": [
+						{
+							"id": "3.1",
+							"text": "Identify user needs before choosing a solution"
+						},
+						{
+							"id": "3.2",
+							"text": "Create a user interface with good user experience"
+						},
+						{
+							"id": "3.3",
+							"text": "Create an interactive website in HTML and CSS"
+						}
+					]
+				},
+				{
+					"id": "analytics-and-modelling",
+					"title": "Analytics and modelling",
+					"blurb": "Turning data into graphs and models that help someone make a good decision.",
+					"outcomes": [
+						{
+							"id": "3.4",
+							"text": "Prepare data and show it in graphs"
+						},
+						{
+							"id": "3.5",
+							"text": "Create a data-based model that tests scenarios"
+						},
+						{
+							"id": "3.6",
+							"text": "Analyse data and model results to inform decisions"
+						}
+					]
+				},
+				{
+					"id": "embedded-systems",
+					"title": "Embedded systems",
+					"blurb": "Tiny computers inside things (like a micro:bit) that sense the world and act on it.",
+					"outcomes": [
+						{
+							"id": "3.7",
+							"text": "Use inputs and outputs in an embedded system"
+						},
+						{
+							"id": "3.8",
+							"text": "Write a program that uses inputs and outputs"
+						},
+						{
+							"id": "3.9",
+							"text": "Create applications with embedded systems"
+						}
+					]
+				}
+			]
+		}
+	]
+}

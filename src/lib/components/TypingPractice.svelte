@@ -24,6 +24,7 @@
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import AtSignIcon from '@lucide/svelte/icons/at-sign';
+	import { celebration } from '#lib/celebration.svelte.ts';
 	import CircleHelpIcon from '@lucide/svelte/icons/circle-help';
 	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
 	import ExpandIcon from '@lucide/svelte/icons/expand';
@@ -345,6 +346,8 @@
 					unlocked: answer.unlocked ?? []
 				};
 				saveError = '';
+				// A new achievement gets its celebration
+				if (saved.unlocked.length > 0) void celebration.refresh();
 				// The Save button has gone, so keyboard focus moves on to Try again
 				void nextTick().then(() => againButton?.focus());
 			} else if (answer?.saveError) {

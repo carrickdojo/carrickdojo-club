@@ -1,6 +1,5 @@
 <script lang="ts">
-	// The achievements page: the achievements you have unlocked. More will go here, such as the ones
-	// still to find.
+	// The achievements page: the ones you have unlocked, then the ones still to earn (faded).
 	import { resolve } from '$app/paths';
 	import AchievementList from '#lib/components/AchievementList.svelte';
 	import type { PageProps } from './$types';
@@ -14,7 +13,7 @@
 
 <div class="mx-auto w-full max-w-3xl p-6">
 	<h1 class="mb-2 text-3xl font-bold">Achievements</h1>
-	<AchievementList unlocked={data.achievements} />
+	<AchievementList unlocked={data.achievements} showLocked />
 	<p class="mt-6 text-sm">
 		<a href={resolve('/(member)/mise')} class="underline">Back to your profile</a>
 	</p>

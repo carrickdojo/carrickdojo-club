@@ -16,6 +16,9 @@ related:
     learn/guides/try-linux-with-a-live-usb
   ]
 icon: '🐧'
+created: '2026-12-20'
+updated: '2026-12-20'
+revisions: 2
 ---
 
 Linux is an operating system you can try for free, and you can try it without changing anything on your laptop. Here is why people do, and what to know first.

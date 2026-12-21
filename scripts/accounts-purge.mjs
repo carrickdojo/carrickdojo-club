@@ -3,7 +3,7 @@
 // automatic job yet, so the webmaster runs this from the project folder:
 //   pnpm run accounts:purge            shows which accounts are due (changes nothing)
 //   pnpm run accounts:purge --delete   deletes them, and everything that belongs to them
-// Deleting the account removes the profile, roles, belts, achievements and sign-ins with it.
+// Deleting the account removes the profile, roles, belts, achievements, outcome evidence and sign-ins with it.
 // Awards the person gave to others stay, with the giver left empty. There is no undo.
 // It needs DATABASE_URL (the direct address) in .env.local, and the tables from `pnpm run db:migrate`.
 import pg from 'pg';

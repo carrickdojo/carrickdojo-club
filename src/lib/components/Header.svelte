@@ -7,6 +7,8 @@
 	import { fly } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { motion } from '#lib/motion.svelte.ts';
+	import { sound } from '#lib/sound.svelte.ts';
+	import { celebration } from '#lib/celebration.svelte.ts';
 	import roundel from '#lib/assets/coderdojo-roundel.svg';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -38,11 +40,14 @@
 						nickname?: string;
 						avatar?: AvatarConfig;
 						motion?: unknown;
+						sound?: unknown;
 					} | null
 				) => {
 					if (!answer) return;
 					signedIn = answer.signedIn;
 					if (answer.motion) motion.set(answer.motion);
+					if (answer.sound) sound.set(answer.sound);
+					if (answer.signedIn) celebration.enable();
 					if (answer.nickname && answer.avatar) {
 						me = { nickname: answer.nickname, avatar: answer.avatar };
 					}

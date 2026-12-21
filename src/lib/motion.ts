@@ -11,6 +11,21 @@ export const MOTION_ASPECTS = [
 		help: 'The robot who runs along the bottom of the page.'
 	},
 	{
+		id: 'cards',
+		label: 'Achievement cards',
+		help: 'Cards that lean towards your pointer and shine.'
+	},
+	{
+		id: 'celebrations',
+		label: 'Achievement celebrations',
+		help: 'The full-screen reveal when you earn an achievement. If this is off, you get a small message instead.'
+	},
+	{
+		id: 'stats',
+		label: 'My stats charts',
+		help: 'Rings and bars that fill, numbers that count up, and the pop of the outcome map.'
+	},
+	{
 		id: 'screens',
 		label: 'Sliding panels',
 		help: 'Panels that slide in from the side, and small movements when you press things.'
@@ -27,7 +42,14 @@ export const MOTION_CHOICES: { id: MotionChoice; label: string }[] = [
 	{ id: 'never', label: 'Never move' }
 ];
 
-export const DEFAULT_MOTION: Motion = { avatars: 'system', sionna: 'system', screens: 'system' };
+export const DEFAULT_MOTION: Motion = {
+	avatars: 'system',
+	sionna: 'system',
+	cards: 'system',
+	celebrations: 'system',
+	stats: 'system',
+	screens: 'system'
+};
 
 const isChoice = (value: unknown): value is MotionChoice =>
 	value === 'system' || value === 'always' || value === 'never';

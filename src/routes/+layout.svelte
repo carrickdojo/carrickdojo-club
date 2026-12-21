@@ -5,6 +5,7 @@
 	// keyboard and screen reader users jump past the menu, and only shows when focused.
 	import './layout.css';
 	import favicon from '#lib/assets/coderdojo-roundel.svg';
+	import AchievementCelebration from '#lib/components/AchievementCelebration.svelte';
 	import AutoHide from '#lib/components/AutoHide.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import Header from '#lib/components/Header.svelte';
@@ -31,6 +32,9 @@
 	<AutoHide hidden={focus.on}>
 		<Header accounts={data.accounts} learn={data.learn} />
 	</AutoHide>
+	{#if data.accounts}
+		<AchievementCelebration />
+	{/if}
 	<div class="flex min-h-0 flex-1 print:block">
 		{@render children()}
 	</div>

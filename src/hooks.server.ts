@@ -13,7 +13,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const path = event.url.pathname;
 
 	// The pages that only make sense with accounts: everything in the (member) folder, the sign-in,
-	// forgotten-password and reset pages, and the check for who is signed in. We go by the route's name, not its
+	// forgotten-password and reset pages, the check for who is signed in, and the small account calls the pages make (celebrations, pinned achievements, terminal badges). We go by the route's name, not its
 	// address, so a new page in (member) is covered without being added to a list here.
 	const routeId = event.route.id ?? '';
 	const accountRoute =
@@ -21,7 +21,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 		routeId === '/(public)/signin' ||
 		routeId === '/(public)/forgot-password' ||
 		routeId === '/(public)/reset-password' ||
-		routeId === '/api/session';
+		routeId === '/api/session' ||
+		routeId === '/api/celebrate' ||
+		routeId === '/api/achievement-pin' ||
+		routeId === '/api/terminal-badges';
 
 	// While accounts are off, these pages don't exist, so nobody can open them or send them a form
 	if (!accounts && accountRoute) error(404, 'Not found');

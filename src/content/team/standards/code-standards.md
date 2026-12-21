@@ -75,7 +75,7 @@ const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 - Every page has a skip link, and the current page is marked with `aria-current`.
 - Don't use colour alone to carry meaning.
-- Respect reduced motion: switch animations off when the computer asks for that. Anything that moves for its own sake (not a button pressed to play something) asks `motion.allowed('<part>')` from `src/lib/motion.svelte.ts`, so a member's own motion settings are followed too. Add the part to `MOTION_ASPECTS` in `src/lib/motion.ts`.
+- Respect reduced motion: switch animations off when the computer asks for that. Anything that moves for its own sake (not a button pressed to play something) asks `motion.allowed('<part>')` from `src/lib/motion.svelte.ts`, so a member's own motion settings are followed too. Add the part to `MOTION_ASPECTS` in `src/lib/motion.ts`. For movement that CSS and the browser's own animation tool cannot do well (springs, staggers, sequences), use the Motion library through `loadMotionMini()` or `loadMotion()` in `src/lib/animate.ts`: they load it only when needed, so never `import 'motion'` at the top of a file. Try things out on `/lab/motion` (shown only in `pnpm run dev`).
 - Nothing flashes.
 - Text must be easy to read in both the day and night themes.
 - Buttons and links must work with a keyboard.

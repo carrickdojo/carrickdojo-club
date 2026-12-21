@@ -16,6 +16,9 @@ related:
     learn/guides/open-the-boot-menu
   ]
 icon: '🐧'
+created: '2026-12-20'
+updated: '2026-12-20'
+revisions: 2
 ---
 
 A **live USB** is a USB stick with Linux on it. Your laptop starts from the stick instead of its own disk, so you can try Linux without installing it. When you shut down and take the stick out, the laptop starts Windows as normal.

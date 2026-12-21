@@ -1,0 +1,70 @@
+{
+	"sets": [
+		{
+			"id": "first-commands",
+			"title": "First commands",
+			"icon": "🎯",
+			"intro": "Do each task in the terminal. Each one ticks off when you get it right.",
+			"challenges": [
+				{
+					"id": "pwd",
+					"title": "Find out which folder you are in",
+					"hint": "Type pwd and press Enter. It means print working directory.",
+					"check": { "type": "ran", "command": "pwd" }
+				},
+				{
+					"id": "ls",
+					"title": "List the files in your folder",
+					"hint": "Type ls.",
+					"check": { "type": "ran", "command": "ls" }
+				},
+				{
+					"id": "cd-documents",
+					"title": "Go into the Documents folder",
+					"hint": "Type cd Documents. Press Tab after cd Doc and it finishes the name.",
+					"check": { "type": "cwd", "path": "/home/ninja/Documents" }
+				},
+				{
+					"id": "mkdir-projects",
+					"title": "Make a folder called projects in your home folder",
+					"hint": "cd ~ takes you home. Then mkdir projects.",
+					"check": { "type": "dir", "path": "/home/ninja/projects" }
+				},
+				{
+					"id": "touch-hello",
+					"title": "Make an empty file called hello.txt inside projects",
+					"hint": "Either cd projects first, or type touch projects/hello.txt from your home folder.",
+					"check": { "type": "file", "path": "/home/ninja/projects/hello.txt" }
+				},
+				{
+					"id": "echo-hello",
+					"title": "Put the words Hello Dojo into hello.txt",
+					"hint": "echo Hello Dojo > hello.txt. The > sends the words into the file. Check it with cat hello.txt.",
+					"check": {
+						"type": "file",
+						"path": "/home/ninja/projects/hello.txt",
+						"contains": "Hello Dojo"
+					}
+				},
+				{
+					"id": "cp-hello",
+					"title": "Copy hello.txt to a new file called copy.txt",
+					"hint": "cp hello.txt copy.txt, from inside the projects folder.",
+					"requires": "echo-hello",
+					"check": {
+						"type": "file",
+						"path": "/home/ninja/projects/copy.txt",
+						"contains": "Hello Dojo"
+					}
+				},
+				{
+					"id": "rm-copy",
+					"title": "Delete copy.txt",
+					"hint": "rm copy.txt. Careful: rm has no bin. The file is gone for good!",
+					"requires": "cp-hello",
+					"check": { "type": "missing", "path": "/home/ninja/projects/copy.txt" }
+				}
+			]
+		}
+	]
+}

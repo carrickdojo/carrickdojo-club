@@ -11,6 +11,9 @@ assisted: true
 audience: everyone
 related: [learn/topics/what-is-an-operating-system, learn/guides/try-linux-with-a-live-usb]
 icon: '💾'
+created: '2026-12-20'
+updated: '2026-12-20'
+revisions: 2
 ---
 
 Do this **before** any guide that changes your disk, your USB stick or your computer's start-up settings.

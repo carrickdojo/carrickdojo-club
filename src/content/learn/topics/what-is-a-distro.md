@@ -16,6 +16,9 @@ related:
     learn/guides/try-linux-with-a-live-usb
   ]
 icon: '🧩'
+created: '2026-12-20'
+updated: '2026-12-20'
+revisions: 2
 ---
 
 Linux is the core of an operating system, called the **kernel**. On its own you can't do much with it. A **distribution**, or **distro**, is a complete operating system built around that kernel. It adds the desktop, the programs, an installer and a way to install and update software.

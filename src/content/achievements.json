@@ -5,7 +5,8 @@
 		{ "id": "teamwork", "label": "Teamwork" },
 		{ "id": "helping", "label": "Helping others" },
 		{ "id": "club", "label": "Club life" },
-		{ "id": "typing", "label": "Typing" }
+		{ "id": "typing", "label": "Typing" },
+		{ "id": "terminal", "label": "Terminal" }
 	],
 	"achievements": [
 		{
@@ -13,63 +14,84 @@
 			"title": "Welcome to the Dojo",
 			"description": "Came to your first session.",
 			"category": "club",
-			"icon": "shield"
+			"icon": "shield",
+			"rarity": "common",
+			"art": { "library": "carrickdojo-ninja" }
 		},
 		{
 			"id": "first-project",
 			"title": "First project",
 			"description": "Finished your very first project.",
 			"category": "coding",
-			"icon": "rocket"
+			"icon": "rocket",
+			"rarity": "uncommon",
+			"art": { "library": "rocket" }
 		},
 		{
 			"id": "bug-squasher",
 			"title": "Bug squasher",
 			"description": "Found a bug in your code and fixed it.",
 			"category": "coding",
-			"icon": "bug"
+			"icon": "bug",
+			"rarity": "uncommon",
+			"art": { "library": "gear" },
+			"outcomes": ["lc-cs-2027:2.19"]
 		},
 		{
 			"id": "curious-coder",
 			"title": "Curious coder",
 			"description": "Asked a great question or tried something new.",
 			"category": "coding",
-			"icon": "lightbulb"
+			"icon": "lightbulb",
+			"rarity": "common",
+			"art": { "library": "dog" }
 		},
 		{
 			"id": "game-maker",
 			"title": "Game maker",
 			"description": "Made a game that someone else played.",
 			"category": "creativity",
-			"icon": "game"
+			"icon": "game",
+			"rarity": "rare",
+			"art": { "library": "spaceship" },
+			"outcomes": ["lc-cs-2027:2.1"]
 		},
 		{
 			"id": "sound-designer",
 			"title": "Sound designer",
 			"description": "Added your own music or sound to a project.",
 			"category": "creativity",
-			"icon": "music"
+			"icon": "music",
+			"rarity": "uncommon",
+			"art": { "library": "speech-bubble" }
 		},
 		{
 			"id": "team-player",
 			"title": "Team player",
 			"description": "Built something together with another ninja.",
 			"category": "teamwork",
-			"icon": "puzzle"
+			"icon": "puzzle",
+			"rarity": "uncommon",
+			"art": { "library": "whiteboard-stickers" },
+			"outcomes": ["lc-cs-2027:1.16"]
 		},
 		{
 			"id": "helped-a-new-ninja",
 			"title": "Helped a new ninja",
 			"description": "Showed a new ninja the ropes.",
 			"category": "helping",
-			"icon": "heart"
+			"icon": "heart",
+			"rarity": "uncommon",
+			"art": { "library": "smiling-heart" }
 		},
 		{
 			"id": "showed-it-off",
 			"title": "Showed it off",
 			"description": "Presented a project to the Dojo.",
 			"category": "club",
-			"icon": "trophy"
+			"icon": "trophy",
+			"rarity": "rare",
+			"art": { "library": "golden-trophy" }
 		},
 		{
 			"id": "view-source",
@@ -77,6 +99,8 @@
 			"description": "Found the hidden message in the club site's code.",
 			"category": "coding",
 			"icon": "code",
+			"rarity": "epic",
+			"art": { "library": "find-info" },
 			"secret": true
 		},
 		{
@@ -85,6 +109,8 @@
 			"description": "Saved your first pixel art avatar.",
 			"category": "creativity",
 			"icon": "star",
+			"rarity": "common",
+			"art": { "library": "butterfly" },
 			"auto": "avatar-saved"
 		},
 		{
@@ -93,6 +119,8 @@
 			"description": "Shared a project with other members.",
 			"category": "helping",
 			"icon": "heart",
+			"rarity": "uncommon",
+			"art": { "library": "tablet-phone" },
 			"auto": "project-shared"
 		},
 		{
@@ -101,7 +129,10 @@
 			"description": "Saved your first web page.",
 			"category": "coding",
 			"icon": "code",
-			"auto": "web-page-saved"
+			"rarity": "uncommon",
+			"art": { "library": "laptop" },
+			"auto": "web-page-saved",
+			"outcomes": ["lc-cs-2027:3.3"]
 		},
 		{
 			"id": "first-keys",
@@ -109,6 +140,8 @@
 			"description": "Saved your first typing session.",
 			"category": "typing",
 			"icon": "star",
+			"rarity": "common",
+			"art": { "library": "chip" },
 			"auto": "typing-first"
 		},
 		{
@@ -117,6 +150,8 @@
 			"description": "Finished a typing lesson with at least 95% right.",
 			"category": "typing",
 			"icon": "shield",
+			"rarity": "uncommon",
+			"art": { "library": "traffic-light-green" },
 			"auto": "typing-accurate"
 		},
 		{
@@ -125,6 +160,8 @@
 			"description": "Beat your own best speed on a lesson, and stayed careful.",
 			"category": "typing",
 			"icon": "rocket",
+			"rarity": "uncommon",
+			"art": { "library": "smiling-star" },
 			"auto": "typing-improved"
 		},
 		{
@@ -133,6 +170,8 @@
 			"description": "Saved a typing session on three days in a row.",
 			"category": "typing",
 			"icon": "heart",
+			"rarity": "rare",
+			"art": { "library": "sun" },
 			"auto": "typing-streak"
 		},
 		{
@@ -141,7 +180,92 @@
 			"description": "Finished a typing lesson made of real code.",
 			"category": "typing",
 			"icon": "code",
+			"rarity": "rare",
+			"art": { "library": "monitor-coding" },
 			"auto": "typing-code"
+		},
+		{
+			"id": "terminal-first-command",
+			"title": "First command",
+			"description": "Ran your first command in the terminal.",
+			"category": "terminal",
+			"icon": "terminal",
+			"rarity": "common",
+			"art": { "library": "speech-bubble" },
+			"auto": "terminal-run"
+		},
+		{
+			"id": "terminal-explorer",
+			"title": "Folder explorer",
+			"description": "Moved into a folder with cd.",
+			"category": "terminal",
+			"icon": "terminal",
+			"rarity": "common",
+			"art": { "library": "planet" },
+			"auto": "terminal-cd-documents"
+		},
+		{
+			"id": "terminal-folder-maker",
+			"title": "Folder maker",
+			"description": "Made a folder with mkdir.",
+			"category": "terminal",
+			"icon": "terminal",
+			"rarity": "uncommon",
+			"art": { "library": "tree" },
+			"auto": "terminal-mkdir-projects"
+		},
+		{
+			"id": "terminal-writer",
+			"title": "Terminal writer",
+			"description": "Wrote words into a file from the terminal.",
+			"category": "terminal",
+			"icon": "terminal",
+			"rarity": "uncommon",
+			"art": { "library": "cloud" },
+			"auto": "terminal-echo-hello"
+		},
+		{
+			"id": "terminal-copycat",
+			"title": "Copycat",
+			"description": "Copied a file with cp.",
+			"category": "terminal",
+			"icon": "terminal",
+			"rarity": "uncommon",
+			"art": { "library": "cat" },
+			"auto": "terminal-cp-hello"
+		},
+		{
+			"id": "terminal-installer",
+			"title": "Package installer",
+			"description": "Installed a program with sudo apt.",
+			"category": "terminal",
+			"icon": "terminal",
+			"rarity": "rare",
+			"art": { "library": "raspberry-pi-board" },
+			"auto": "terminal-install",
+			"outcomes": ["lc-cs-2027:2.4"]
+		},
+		{
+			"id": "terminal-command-ninja",
+			"title": "Command line ninja",
+			"description": "Finished every first commands challenge.",
+			"category": "terminal",
+			"icon": "terminal",
+			"rarity": "epic",
+			"art": { "library": "robot" },
+			"auto": "terminal-set-first-commands",
+			"outcomes": ["lc-cs-2027:2.4"]
+		},
+		{
+			"id": "terminal-legend",
+			"title": "Terminal legend",
+			"description": "Finished every terminal challenge and installed a program.",
+			"category": "terminal",
+			"icon": "terminal",
+			"rarity": "legendary",
+			"art": { "library": "spaceship" },
+			"auto": "terminal-legend",
+			"outcomes": ["lc-cs-2027:2.4"]
 		}
 	]
 }
