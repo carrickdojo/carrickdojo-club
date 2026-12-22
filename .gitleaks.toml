@@ -9,3 +9,10 @@ useDefault = true
 
 # To add our own rules, or to allow something that is flagged by mistake, add them below.
 # Docs: https://github.com/gitleaks/gitleaks#configuration
+
+# The settings file src/lib/server/r2.ts imports `R2_SECRET_ACCESS_KEY` by name (the value comes from
+# the environment, never from the code). The scanner mistakes that name for a key, so this exact
+# name is allowed. Any real secret is still found, in every file.
+[allowlist]
+description = "The name of the R2 secret setting is not a secret"
+regexes = ['''^R2_[A-Z0-9_]+$''']
