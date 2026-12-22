@@ -10,6 +10,9 @@ assisted: true
 related: [team/how-it-works/terminal-simulator, team/how-to/add-a-learn-page]
 tags: [tooling, content]
 icon: '🎯'
+created: '2026-12-21'
+updated: '2026-12-22'
+revisions: 2
 ---
 
 Challenges are small tasks beside the [terminal simulator](/team/how-it-works/terminal-simulator), such as "Make a folder called projects". They are data in `src/content/challenges.json`. You do not need to write code.

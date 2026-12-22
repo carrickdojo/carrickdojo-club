@@ -12,8 +12,8 @@ appliesTo: '3.4'
 tags: [tooling, accessibility]
 icon: '✅'
 created: '2026-11-29'
-updated: '2026-12-20'
-revisions: 18
+updated: '2026-12-22'
+revisions: 20
 ---
 
 ## The checks

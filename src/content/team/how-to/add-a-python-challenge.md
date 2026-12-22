@@ -12,7 +12,8 @@ related:
 tags: [tooling, content]
 icon: '🐍'
 created: '2026-12-21'
-updated: '2026-12-21'
+updated: '2026-12-22'
+revisions: 2
 ---
 
 There are two kinds of challenge: **terminal** challenges (see [Add a terminal challenge](/team/how-to/add-a-challenge)) and **Python** challenges at `/python-challenges`. Both are data files, both are saved the same way, and finishing a set gives an achievement that counts towards the Leaving Certificate Computer Science outcomes in My stats.

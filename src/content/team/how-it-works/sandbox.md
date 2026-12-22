@@ -11,8 +11,8 @@ related: [team/how-it-works/architecture, team/how-it-works/sign-in-and-privacy]
 tags: [privacy]
 icon: '📦'
 created: '2026-12-18'
-updated: '2026-12-20'
-revisions: 7
+updated: '2026-12-22'
+revisions: 9
 ---
 
 Some tools let members write code that runs in the browser, such as a web page with CSS and JavaScript. That code is written by children, and it runs in the browser of whoever opens it, perhaps a mentor who is signed in. The sandbox makes sure it can only do what a small project needs and nothing else.

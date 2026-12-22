@@ -4,8 +4,8 @@ description: The CoderDojo Charter and how CarrickDojo follows it.
 published: true
 status: needs-review
 created: '2026-11-29'
-updated: '2026-12-19'
-revisions: 2
+updated: '2026-12-22'
+revisions: 4
 ---
 
 CoderDojo Charter

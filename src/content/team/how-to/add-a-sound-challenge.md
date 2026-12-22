@@ -10,8 +10,9 @@ assisted: true
 related: [team/how-it-works/sound-tools, team/how-to/add-a-python-challenge]
 tags: [tooling, content]
 icon: '🔊'
-created: '2026-12-21'
-updated: '2026-12-21'
+created: '2026-12-22'
+updated: '2026-12-22'
+revisions: 2
 ---
 
 Sound challenges are at `/sound-challenges`. They are saved like the others (see [Challenges, saving and Python challenges](/team/how-to/add-a-python-challenge)): a signed-in member's ticks are rows in `challenge_done`, and the check runs in the browser, so `/api/challenges` takes the member's word.

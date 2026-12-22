@@ -13,8 +13,8 @@ related:
   [learn/guides/back-up-before-you-change-your-computer, learn/guides/try-linux-with-a-live-usb]
 icon: '🖥️'
 created: '2026-12-20'
-updated: '2026-12-20'
-revisions: 2
+updated: '2026-12-22'
+revisions: 3
 ---
 
 An operating system (OS) is the main program on a computer. It starts first, and every other program runs on top of it.

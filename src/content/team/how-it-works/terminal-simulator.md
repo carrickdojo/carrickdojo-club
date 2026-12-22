@@ -10,9 +10,9 @@ assisted: true
 related: [team/how-it-works/typing, team/how-it-works/architecture]
 tags: [tooling, privacy]
 icon: '🖥️'
-created: '2026-12-20'
-updated: '2026-12-20'
-revisions: 1
+created: '2026-12-21'
+updated: '2026-12-22'
+revisions: 3
 ---
 
 # 🖥️ Terminal simulator

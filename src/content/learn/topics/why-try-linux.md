@@ -17,8 +17,8 @@ related:
   ]
 icon: '🐧'
 created: '2026-12-20'
-updated: '2026-12-20'
-revisions: 2
+updated: '2026-12-22'
+revisions: 3
 ---
 
 Linux is an operating system you can try for free, and you can try it without changing anything on your laptop. Here is why people do, and what to know first.

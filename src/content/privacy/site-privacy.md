@@ -4,8 +4,8 @@ description: What this site keeps about you, in plain words.
 published: false
 status: needs-review
 created: '2026-12-17'
-updated: '2026-12-20'
-revisions: 3
+updated: '2026-12-22'
+revisions: 6
 ---
 
 **DRAFT for the Safeguarding Officer to read before anything is published.**

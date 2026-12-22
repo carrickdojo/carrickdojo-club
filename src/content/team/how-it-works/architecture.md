@@ -10,8 +10,8 @@ assisted: true
 tags: [content]
 icon: '🏗️'
 created: '2026-11-29'
-updated: '2026-12-20'
-revisions: 26
+updated: '2026-12-22'
+revisions: 28
 ---
 
 The club site has two parts that work together.

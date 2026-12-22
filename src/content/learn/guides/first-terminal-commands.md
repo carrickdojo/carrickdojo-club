@@ -17,8 +17,8 @@ related:
   ]
 icon: '⌨️'
 created: '2026-12-20'
-updated: '2026-12-20'
-revisions: 2
+updated: '2026-12-22'
+revisions: 3
 ---
 
 The **terminal** is a window where you control the computer by typing commands instead of clicking. You type a command, press Enter, and the computer does it and shows the answer.

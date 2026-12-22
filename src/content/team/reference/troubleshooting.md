@@ -12,8 +12,8 @@ appliesTo: '3.4'
 tags: [troubleshooting, tooling]
 icon: '🩹'
 created: '2026-11-23'
-updated: '2026-12-20'
-revisions: 26
+updated: '2026-12-22'
+revisions: 28
 ---
 
 ## Signing in says "not working right now", and the terminal says `Account check failed:`

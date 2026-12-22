@@ -11,8 +11,8 @@ related: [team/how-it-works/architecture, team/how-it-works/sign-in-and-privacy]
 tags: [privacy, sign-in]
 icon: '📁'
 created: '2026-12-18'
-updated: '2026-12-21'
-revisions: 7
+updated: '2026-12-22'
+revisions: 10
 ---
 
 A **project** is anything a member makes on the site and saves: a web page, pixel art, a sprite animation, a Python program, a block program. This page is the foundation the tools build on. It is about who owns a project and who may see it. The tools themselves come later.

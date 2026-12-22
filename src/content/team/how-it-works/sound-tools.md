@@ -10,8 +10,9 @@ assisted: true
 related: [team/how-it-works/projects, team/how-to/add-a-sound-challenge, team/how-it-works/accounts]
 tags: [tooling]
 icon: '🔊'
-created: '2026-12-21'
-updated: '2026-12-21'
+created: '2026-12-22'
+updated: '2026-12-22'
+revisions: 2
 ---
 
 Two tools make sound: the **sound effect maker** (a project kind, Make → Sound effects) and the **sound lab** (`/sound-lab`, a teaching page). Both make the sound in the member's browser. **No sound is recorded, uploaded or sent anywhere.** The sound lab saves nothing at all; the effect maker saves only a short list of numbers in the project.

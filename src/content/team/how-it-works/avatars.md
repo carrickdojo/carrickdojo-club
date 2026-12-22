@@ -11,8 +11,8 @@ related: [team/how-it-works/projects, team/how-it-works/architecture]
 tags: [privacy, sign-in]
 icon: '🙂'
 created: '2026-12-18'
-updated: '2026-12-20'
-revisions: 7
+updated: '2026-12-22'
+revisions: 9
 ---
 
 An **avatar** is the small picture shown next to a member's nickname. There are two kinds.
