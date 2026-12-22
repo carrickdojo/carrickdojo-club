@@ -10,12 +10,13 @@
 import { FONT_HOST, localFonts } from '#lib/fonts.ts';
 import { IMAGE_HOST } from '#lib/images.ts';
 import { MAX_PROJECT_BYTES } from '#lib/projects.ts';
+import { SOUND_HOST } from '#lib/sound-library.ts';
 
 // The policy. `default-src 'none'` blocks everything, then we allow back only what a small
 // project needs: its own inline scripts and styles, and pictures, sounds and fonts that are
 // inside the code itself (`data:` and `blob:`). The exceptions are pictures from our own image
-// library (`IMAGE_HOST`) and fonts from this site's own `/fonts` folder (`origin`), which are only
-// ever shown. There is no other network (`connect-src` falls back to 'none'), no forms, and no
+// library (`IMAGE_HOST`), sounds from our own sound library (`SOUND_HOST`) and fonts from this
+// site's own `/fonts` folder (`origin`), which are only ever shown or played. There is no other network (`connect-src` falls back to 'none'), no forms, and no
 // `<base>` tag.
 const policy = (origin: string) =>
 	[
@@ -23,7 +24,7 @@ const policy = (origin: string) =>
 		"script-src 'unsafe-inline'",
 		"style-src 'unsafe-inline'",
 		`img-src data: blob: ${IMAGE_HOST}`,
-		'media-src data: blob:',
+		`media-src data: blob: ${SOUND_HOST}`,
 		`font-src data: ${origin}`,
 		"form-action 'none'",
 		"base-uri 'none'"

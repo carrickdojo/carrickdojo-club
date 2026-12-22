@@ -54,6 +54,39 @@ export async function canManageImages(userId: string): Promise<boolean> {
 
 export const rolesCanManageImages = (roles: RoleId[]): boolean => roles.includes('image-curator');
 
+// Can this member review sounds that members submit to the sound library? Only Sound reviewers
+// (given by the webmaster, like the other reviewer roles). Nobody can review their own sound: that
+// is checked where the review is saved.
+export async function canReviewSounds(userId: string): Promise<boolean> {
+	return rolesCanReviewSounds(await getRoles(userId));
+}
+
+export const rolesCanReviewSounds = (roles: RoleId[]): boolean => roles.includes('sound-reviewer');
+
+// Can this member look after the sound library (add, edit and remove sounds, manage its groups, and
+// look at reported sounds)? Only Sound curators, like the picture library has Image curators.
+export async function canManageSounds(userId: string): Promise<boolean> {
+	return rolesCanManageSounds(await getRoles(userId));
+}
+
+export const rolesCanManageSounds = (roles: RoleId[]): boolean => roles.includes('sound-curator');
+
+// Stops the request with "not found" unless the member may manage the sound library
+export async function requireSoundManager(
+	user: { id: string } | undefined
+): Promise<{ id: string }> {
+	if (!user || !(await canManageSounds(user.id))) error(404, 'Not found');
+	return user;
+}
+
+// Stops the request with "not found" unless the member may review sounds
+export async function requireSoundReviewer(
+	user: { id: string } | undefined
+): Promise<{ id: string }> {
+	if (!user || !(await canReviewSounds(user.id))) error(404, 'Not found');
+	return user;
+}
+
 // Stops the request with "not found" unless the member may manage the picture library
 export async function requireImageManager(
 	user: { id: string } | undefined

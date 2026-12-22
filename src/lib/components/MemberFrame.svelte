@@ -53,6 +53,8 @@
 			canPublish={data.canPublish}
 			isStaff={data.isStaff}
 			canManageImages={data.canManageImages}
+			canReviewSounds={data.canReviewSounds}
+			canManageSounds={data.canManageSounds}
 		/>
 	{:else}
 		<SidebarSkeleton />

@@ -61,6 +61,7 @@
 			"title": "Sound designer",
 			"description": "Added your own music or sound to a project.",
 			"category": "creativity",
+			"auto": "insert-sound",
 			"icon": "music",
 			"rarity": "uncommon",
 			"art": { "library": "speech-bubble" }
@@ -133,6 +134,16 @@
 			"art": { "library": "laptop" },
 			"auto": "web-page-saved",
 			"outcomes": ["lc-cs-2027:3.3"]
+		},
+		{
+			"id": "beat-maker",
+			"title": "Beat maker",
+			"description": "Saved your first beat.",
+			"category": "creativity",
+			"icon": "music",
+			"rarity": "uncommon",
+			"art": { "library": "speech-bubble" },
+			"auto": "beat-saved"
 		},
 		{
 			"id": "first-keys",
@@ -317,6 +328,28 @@
 				"lc-cs-2027:1.17",
 				"lc-cs-2027:2.15"
 			]
+		},
+		{
+			"id": "sound-effects-first-steps",
+			"title": "Sound effect maker",
+			"description": "Finished every sound effects first steps challenge: a beep, a laser, a power-up, an explosion and a retro crunch.",
+			"category": "creativity",
+			"icon": "music",
+			"rarity": "common",
+			"art": { "library": "smiling-star" },
+			"auto": "sound-set-sound-effects-first",
+			"outcomes": ["lc-cs-2027:2.5", "lc-cs-2027:1.1"]
+		},
+		{
+			"id": "sound-lab-waves",
+			"title": "Wave watcher",
+			"description": "Finished every sound lab challenge: you changed the pitch, volume, speed and shape of a wave.",
+			"category": "creativity",
+			"icon": "lightbulb",
+			"rarity": "uncommon",
+			"art": { "library": "planet" },
+			"auto": "sound-set-sound-lab-waves",
+			"outcomes": ["lc-cs-2027:2.5", "lc-cs-2027:2.15"]
 		}
 	]
 }

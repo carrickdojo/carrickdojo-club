@@ -7,8 +7,10 @@
 	import { page } from '$app/state';
 	import { localFonts } from '#lib/fonts.ts';
 	import { IMAGE_HOST } from '#lib/images.ts';
+	import { buildSamples } from '#lib/audio.ts';
 	import { unpackPixels } from '#lib/pixel.ts';
 	import type { Thumbnail } from '#lib/thumbnail.ts';
+	import WaveView from '#lib/components/WaveView.svelte';
 
 	let {
 		thumbnail,
@@ -17,6 +19,10 @@
 	}: { thumbnail?: Thumbnail; kind: string; class?: string } = $props();
 
 	let canvas = $state<HTMLCanvasElement>();
+
+	// A sound card shows its wave. The numbers are made in the browser, from the saved recipe, so the
+	// project list only has to carry the recipe.
+	const wave = $derived(thumbnail?.type === 'sound' ? buildSamples(thumbnail.effect) : undefined);
 
 	$effect(() => {
 		if (thumbnail?.type !== 'pixel' || !canvas) return;
@@ -78,8 +84,27 @@
 			aria-hidden="true"
 			class="pointer-events-none absolute top-0 left-0 h-[750px] w-[1000px] origin-top-left scale-[0.3] border-0 bg-white"
 		></iframe>
+	{:else if thumbnail?.type === 'beat'}
+		<!-- The beat as a small grid of dots: one row for each drum or note, one column for each step -->
+		<div class="mx-3 grid gap-px" style:grid-template-columns="repeat(16, minmax(0, 1fr))">
+			{#each thumbnail.rows as row, rowIndex (rowIndex)}
+				{#each row.split('') as hit, column (column)}
+					<span
+						class="aspect-square rounded-[1px] {hit === '1'
+							? 'bg-primary'
+							: 'bg-muted-foreground/20'}"
+					></span>
+				{/each}
+			{/each}
+		</div>
+	{:else if wave}
+		<WaveView samples={wave} columns={120} label="" class="mx-3 h-3/5" />
 	{:else if kind === 'html'}
 		<SetIcon name="file-code" class="size-10 text-muted-foreground" />
+	{:else if kind === 'beat'}
+		<SetIcon name="volume-2" class="size-10 text-muted-foreground" />
+	{:else if kind === 'sound'}
+		<SetIcon name="volume-2" class="size-10 text-muted-foreground" />
 	{:else if kind === 'python'}
 		<SetIcon name="terminal" class="size-10 text-muted-foreground" />
 	{:else if kind === 'pixel'}

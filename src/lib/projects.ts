@@ -8,6 +8,8 @@ export const PROJECT_KINDS = [
 	{ id: 'pixel', label: 'Pixel art' },
 	{ id: 'sprite', label: 'Sprite animation' },
 	{ id: 'python', label: 'Python' },
+	{ id: 'sound', label: 'Sound effect' },
+	{ id: 'beat', label: 'Beat' },
 	{ id: 'blocks', label: 'Blocks' }
 ] as const;
 
@@ -17,7 +19,7 @@ export const KIND_CARDS: {
 	id: ProjectKind;
 	label: string;
 	blurb: string;
-	icon: 'globe' | 'palette' | 'film' | 'terminal' | 'puzzle';
+	icon: 'globe' | 'palette' | 'film' | 'terminal' | 'puzzle' | 'volume';
 	ready: boolean;
 }[] = [
 	{
@@ -46,6 +48,20 @@ export const KIND_CARDS: {
 		label: 'Python',
 		blurb: 'Write programs in Python.',
 		icon: 'terminal',
+		ready: true
+	},
+	{
+		id: 'sound',
+		label: 'Sound effect',
+		blurb: 'Make beeps, lasers and explosions.',
+		icon: 'volume',
+		ready: true
+	},
+	{
+		id: 'beat',
+		label: 'Beat maker',
+		blurb: 'Click a grid to make drum beats and tunes.',
+		icon: 'volume',
 		ready: true
 	},
 	{

@@ -490,6 +490,113 @@ try {
 	);
 }
 
+// The sound challenges (src/content/sound-challenges.json). A set is for one tool ("effect" or
+// "lab"). A challenge is a list of checks (see src/lib/sound-challenges.ts). Set ids must not repeat
+// across the terminal, Python and sound files, because progress is saved by set id and challenge id.
+const SOUND_FILE = 'src/content/sound-challenges.json';
+const soundTriggers = new Set();
+const EFFECT_NUMBERS = new Set([
+	'volume',
+	'frequency',
+	'slide',
+	'deltaSlide',
+	'pitchJump',
+	'pitchJumpTime',
+	'shapeCurve',
+	'noise',
+	'modulation',
+	'attack',
+	'decay',
+	'sustain',
+	'release',
+	'sustainVolume',
+	'repeatTime',
+	'tremolo',
+	'bitCrush',
+	'delay',
+	'filter',
+	'seconds'
+]);
+const LAB_NUMBERS = new Set([
+	'frequency',
+	'volume',
+	'speed',
+	'seconds',
+	'heardFrequency',
+	'heardSeconds'
+]);
+try {
+	const { sets } = JSON.parse(readFileSync(SOUND_FILE, 'utf8'));
+	const otherSets = new Set([
+		...JSON.parse(readFileSync(CHALLENGES_FILE, 'utf8')).sets.map((set) => set.id),
+		...JSON.parse(readFileSync(PYTHON_FILE, 'utf8')).sets.map((set) => set.id)
+	]);
+	const seenSets = new Set();
+	for (const set of sets) {
+		const setName = `set "${set.id}"`;
+		if (!/^[a-z0-9-]+$/.test(set.id ?? ''))
+			problem(SOUND_FILE, `${setName}: the id needs lowercase letters, numbers and dashes`);
+		if (seenSets.has(set.id) || otherSets.has(set.id))
+			problem(SOUND_FILE, `${setName}: the id is already used by another set`);
+		seenSets.add(set.id);
+		soundTriggers.add(`sound-set-${set.id}`);
+		if (set.tool !== 'effect' && set.tool !== 'lab')
+			problem(SOUND_FILE, `${setName}: "tool" must be "effect" or "lab"`);
+		if (!set.title || set.title.length > 40)
+			problem(SOUND_FILE, `${setName}: the title needs 1 to 40 characters`);
+		if (!set.intro || set.intro.length > 200)
+			problem(SOUND_FILE, `${setName}: the intro needs 1 to 200 characters`);
+		if (!Array.isArray(set.challenges) || set.challenges.length === 0)
+			problem(SOUND_FILE, `${setName}: needs at least one challenge`);
+		const numbers = set.tool === 'lab' ? LAB_NUMBERS : EFFECT_NUMBERS;
+		const earlier = new Set();
+		for (const c of set.challenges ?? []) {
+			const name = `${setName}, challenge "${c.id}"`;
+			if (!/^[a-z0-9-]+$/.test(c.id ?? ''))
+				problem(SOUND_FILE, `${name}: the id needs lowercase letters, numbers and dashes`);
+			if (earlier.has(c.id)) problem(SOUND_FILE, `${name} is repeated`);
+			earlier.add(c.id);
+			if (!c.title || c.title.length > 60)
+				problem(SOUND_FILE, `${name}: the title needs 1 to 60 characters`);
+			if (!c.task || c.task.length > 600)
+				problem(SOUND_FILE, `${name}: the task needs 1 to 600 characters`);
+			if (!c.hint || c.hint.length > 250)
+				problem(SOUND_FILE, `${name}: the hint needs 1 to 250 characters`);
+			if (!c.where || c.where.length > 160)
+				problem(SOUND_FILE, `${name}: "where" needs 1 to 160 characters (which sliders to use)`);
+			if (!c.learned || c.learned.length > 250)
+				problem(
+					SOUND_FILE,
+					`${name}: "learned" needs 1 to 250 characters (what the member learns)`
+				);
+			if (!Array.isArray(c.checks) || c.checks.length === 0)
+				problem(SOUND_FILE, `${name}: needs at least one check`);
+			for (const check of c.checks ?? []) {
+				if (!check.message || check.message.length > 160)
+					problem(SOUND_FILE, `${name}: a check needs a message of 1 to 160 characters`);
+				if (check.what === 'number') {
+					if (!numbers.has(check.of))
+						problem(SOUND_FILE, `${name}: "${check.of}" is not a number the ${set.tool} tool has`);
+					if (typeof check.min !== 'number' && typeof check.max !== 'number')
+						problem(SOUND_FILE, `${name}: a "number" check needs a min or a max`);
+				} else if (check.what === 'one-of') {
+					if (check.of !== 'shape')
+						problem(SOUND_FILE, `${name}: a "one-of" check is only for "shape"`);
+					if (!Array.isArray(check.is) || check.is.length === 0)
+						problem(SOUND_FILE, `${name}: a "one-of" check needs a list in "is"`);
+				} else if (check.what === 'rises' || check.what === 'falls') {
+					if (set.tool !== 'effect')
+						problem(SOUND_FILE, `${name}: "${check.what}" is only for the effect tool`);
+				} else {
+					problem(SOUND_FILE, `${name}: "${check.what}" is not a kind of check`);
+				}
+			}
+		}
+	}
+} catch (err) {
+	problem(SOUND_FILE, `could not be read: ${err instanceof Error ? err.message : 'unknown error'}`);
+}
+
 // Every terminal achievement names a trigger that /api/terminal-badges can give: terminal-run,
 // terminal-install, terminal-legend, terminal-<challenge id> or terminal-set-<set id>
 try {
@@ -504,6 +611,9 @@ try {
 	for (const a of JSON.parse(readFileSync(ACHIEVEMENTS_FILE, 'utf8')).achievements)
 		if (a.auto?.startsWith('python-') && !pythonTriggers.has(a.auto))
 			problem(ACHIEVEMENTS_FILE, `achievement "${a.id}": no Python set gives "${a.auto}"`);
+	for (const a of JSON.parse(readFileSync(ACHIEVEMENTS_FILE, 'utf8')).achievements)
+		if (a.auto?.startsWith('sound-') && !soundTriggers.has(a.auto))
+			problem(ACHIEVEMENTS_FILE, `achievement "${a.id}": no sound set gives "${a.auto}"`);
 } catch {
 	// An unreadable file is reported above
 }
@@ -579,6 +689,58 @@ try {
 	);
 }
 
+// The sound library (src/content/library-sounds.json) is valid. The sound files themselves are only in
+// the R2 sounds bucket, not in this repository, so the files are not checked here. (The list of
+// sounds may be empty: most sounds are added on the Manage sounds page and live in the database.)
+const LIBRARY_SOUNDS_FILE = 'src/content/library-sounds.json';
+let SOUND_ADDRESS = 'https://sounds.carrickdojo.com/';
+try {
+	const library = JSON.parse(readFileSync(LIBRARY_SOUNDS_FILE, 'utf8'));
+	if (!/^https:\/\/[a-z0-9.-]+$/.test(library.host ?? ''))
+		problem(LIBRARY_SOUNDS_FILE, 'host must be an https address with no slash at the end');
+	SOUND_ADDRESS = `${library.host}/`;
+	const categories = new Set(library.categories.map((c) => c.id));
+	for (const category of library.categories)
+		if (!/^[a-z][a-z0-9-]*$/.test(category.id ?? '') || !category.label)
+			problem(LIBRARY_SOUNDS_FILE, `group "${category.id}": needs an id (lowercase) and a label`);
+	const seen = new Set();
+	for (const item of library.sounds) {
+		const name = `sound "${item.id}"`;
+		if (seen.has(item.id)) problem(LIBRARY_SOUNDS_FILE, `${name}: the id is used twice`);
+		seen.add(item.id);
+		if (!/^[a-z][a-z0-9-]*$/.test(item.id ?? ''))
+			problem(LIBRARY_SOUNDS_FILE, `${name}: id needs lowercase letters, digits and dashes`);
+		if (!item.title || item.title.length > 40)
+			problem(LIBRARY_SOUNDS_FILE, `${name}: title is needed, at most 40 characters`);
+		if (!item.description || item.description.length > 125 || /["<>]/.test(item.description))
+			problem(
+				LIBRARY_SOUNDS_FILE,
+				`${name}: description is needed (what it sounds like), at most 125 characters, no quotes or <>`
+			);
+		if (!item.licence || item.licence.length > 80)
+			problem(LIBRARY_SOUNDS_FILE, `${name}: licence is needed, at most 80 characters`);
+		if (!item.credit || item.credit.length > 80)
+			problem(LIBRARY_SOUNDS_FILE, `${name}: credit is needed, at most 80 characters`);
+		if (
+			!Array.isArray(item.tags) ||
+			item.tags.length < 1 ||
+			cleanTags(item.tags.join(',')).join(',') !== item.tags.join(',')
+		)
+			problem(LIBRARY_SOUNDS_FILE, `${name}: tags must be a list of 1 to 10 clean tags`);
+		if (!categories.has(item.category))
+			problem(LIBRARY_SOUNDS_FILE, `${name}: unknown group "${item.category}"`);
+		if (typeof item.seconds !== 'number' || item.seconds <= 0 || item.seconds > 10)
+			problem(LIBRARY_SOUNDS_FILE, `${name}: seconds must be a number above 0 and at most 10`);
+		if (!/^[a-z0-9][a-z0-9-]*\.wav$/.test(item.file ?? ''))
+			problem(LIBRARY_SOUNDS_FILE, `${name}: file must be lowercase and end .wav`);
+	}
+} catch (err) {
+	problem(
+		LIBRARY_SOUNDS_FILE,
+		`could not be read: ${err instanceof Error ? err.message : 'unknown error'}`
+	);
+}
+
 // The snippets file (src/content/snippets.json) is valid: known categories, no repeated IDs, each
 // one has some code, nothing is too big, and nothing reaches the network (the sandbox blocks it
 // anyway, so it would only be broken)
@@ -614,7 +776,10 @@ try {
 				problem(SNIPPETS_FILE, `${name}: ${part} is over 24000 characters`);
 			else if (
 				/<script[^>]*\ssrc=|<link\b|@import|(?:src|href)=["']https?:|<img[^>]*\ssrc=["'](?!data:)|url\(\s*["']?(?!data:|#)/i.test(
-					code.replaceAll(IMAGE_ADDRESS, 'data:').replaceAll(FONT_ADDRESS, 'data:')
+					code
+						.replaceAll(IMAGE_ADDRESS, 'data:')
+						.replaceAll(SOUND_ADDRESS, 'data:')
+						.replaceAll(FONT_ADDRESS, 'data:')
 				)
 			)
 				problem(

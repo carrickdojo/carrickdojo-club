@@ -30,18 +30,30 @@
 		canReview,
 		canPublish,
 		isStaff,
-		canManageImages
+		canManageImages,
+		canReviewSounds,
+		canManageSounds
 	}: {
 		canAward: boolean;
 		canReview: boolean;
 		canPublish: boolean;
 		isStaff: boolean;
 		canManageImages: boolean;
+		canReviewSounds: boolean;
+		canManageSounds: boolean;
 	} = $props();
 
 	const sidebar = useSidebar();
 	const categories = $derived(
-		visibleNav({ canAward, canReview, canPublish, isStaff, canManageImages })
+		visibleNav({
+			canAward,
+			canReview,
+			canPublish,
+			isStaff,
+			canManageImages,
+			canReviewSounds,
+			canManageSounds
+		})
 	);
 	const current = $derived(
 		currentItem(categories, page.route.id, page.url.searchParams.get('new'))

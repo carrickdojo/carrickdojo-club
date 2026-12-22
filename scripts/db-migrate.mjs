@@ -172,6 +172,15 @@ const statements = [
 	// and how round the corners are. Empty means the club's own look.
 	`alter table profile add column if not exists look jsonb not null default '{}'::jsonb`,
 
+	// How the member wants to be credited when they share something they made (see src/lib/credit.ts):
+	// 'ninja' ("by a ninja"), 'nickname' or 'none'. New members start with 'ninja', so nobody is named
+	// unless they choose it. A project can say something different (the next statement).
+	`alter table profile add column if not exists credit text not null default 'ninja'`,
+
+	// The credit choice for one project: 'default' means "use the member's choice on their profile",
+	// otherwise 'ninja', 'nickname' or 'none'.
+	`alter table project add column if not exists credit text not null default 'default'`,
+
 	// Members' pixel art avatars: pictures they drew in the pixel art tool and saved as avatars (never
 	// uploaded files). `data` is the picture in the pixel tool's format. An avatar can't be changed
 	// once saved, only renamed or deleted, so its picture can be cached for good. A member's current
@@ -218,6 +227,80 @@ const statements = [
 	`create index if not exists project_submission_member on project_submission (user_id, created_at)`,
 	`create index if not exists project_submission_queue on project_submission (status, created_at)`,
 	`create index if not exists project_submission_project on project_submission (project_id)`,
+
+	// Sounds that members shared in the sound library. A sound is only its recipe of numbers (the
+	// sound effect maker makes it again in the browser), so nothing is uploaded. `status` is pending,
+	// approved, changes (sent back with a note), rejected or withdrawn. `user_id` is the maker: it is
+	// emptied if they leave the club or stop sharing an approved sound, which then stays in the
+	// library credited to "a ninja" (the licence lets other people keep using it). `credit` is how the
+	// maker chose to be named (ninja, nickname or none); the nickname itself is read when it is shown.
+	// `reported` is set when a member reports a sound in the library, and sends it back to the queue.
+	`create table if not exists sound_submission (
+		id uuid primary key default gen_random_uuid(),
+		user_id text references "user" (id) on delete set null,
+		project_id uuid references project (id) on delete set null,
+		title text not null,
+		effect jsonb not null,
+		seconds real not null,
+		licence text not null,
+		credit text not null default 'ninja',
+		status text not null default 'pending',
+		reported boolean not null default false,
+		decided_by text references "user" (id) on delete set null,
+		decided_at timestamptz,
+		decision_note text not null default '',
+		created_at timestamptz not null default now()
+	)`,
+	`create index if not exists sound_submission_queue on sound_submission (status, created_at)`,
+	`create index if not exists sound_submission_member on sound_submission (user_id, created_at)`,
+	`create index if not exists sound_submission_project on sound_submission (project_id)`,
+
+	// The sound library, modelled on the picture library (library_image above). The sound is a WAV
+	// file in the Cloudflare R2 sounds bucket under the name in 'file', which is made of the title and
+	// a random ending, so a name is never used twice. 'tags', 'builtin' and the groups work as they do
+	// for pictures (built-in sounds come from src/content/library-sounds.json). 'peaks' is a small
+	// picture of the sound for the gallery. A member's sound has 'credit_choice' (ninja, nickname or
+	// none) and the nickname is read when the sound is shown, so it follows a change of nickname; a
+	// curator's sound has its credit in words in 'credit'. 'added_by' is emptied if that account is
+	// deleted: the sound belongs to the club. 'reported' is set when a member reports the sound, and a
+	// Sound curator looks at it. 'submission_id' is the member's submission it came from, if any.
+	`create table if not exists library_sound (
+		id uuid primary key default gen_random_uuid(),
+		title text not null,
+		description text not null,
+		file text not null unique,
+		category text not null,
+		seconds real not null,
+		licence text not null,
+		credit text not null default '',
+		credit_choice text,
+		bytes integer not null default 0,
+		tags text[] not null default '{}',
+		peaks integer[] not null default '{}',
+		builtin boolean not null default false,
+		reported boolean not null default false,
+		added_by text references "user" (id) on delete set null,
+		submission_id uuid,
+		created_at timestamptz not null default now()
+	)`,
+	`create index if not exists library_sound_tags on library_sound using gin (tags)`,
+	`create index if not exists library_sound_newest on library_sound (created_at desc)`,
+	`create unique index if not exists library_sound_submission on library_sound (submission_id)
+	   where submission_id is not null`,
+	`create table if not exists sound_category (
+		id text primary key,
+		label text not null,
+		position integer not null default 0
+	)`,
+
+	// Sounds that were approved before sounds became files (the first version kept only the recipe)
+	// have no file yet. They go back to the queue, so a reviewer approves them again and the file is
+	// written. (One whose maker had stopped sharing it is closed instead.) A sound a curator removes
+	// from the library is marked 'rejected', never left 'approved', so this never touches it.
+	`update sound_submission set status = case when user_id is null then 'withdrawn' else 'pending' end,
+	   reported = false
+	 where status = 'approved'
+	   and not exists (select 1 from library_sound l where l.submission_id = sound_submission.id)`,
 
 	// Pictures that mentors added to the picture library (the ones built into the site are in
 	// src/content/images.json). The file itself is in the Cloudflare R2 bucket under the name in
@@ -384,10 +467,44 @@ async function seedLibrary(pool) {
 	}
 }
 
+// The same for the sound library (src/content/library-sounds.json): the groups are added if they are
+// missing, and a built-in sound is brought up to date with the file.
+async function seedSounds(pool) {
+	const library = JSON.parse(
+		readFileSync(new URL('../src/content/library-sounds.json', import.meta.url), 'utf8')
+	);
+	for (const [position, category] of library.categories.entries()) {
+		await pool.query(
+			'insert into sound_category (id, label, position) values ($1, $2, $3) on conflict (id) do nothing',
+			[category.id, category.label, position]
+		);
+	}
+	for (const item of library.sounds) {
+		await pool.query(
+			`insert into library_sound (title, description, file, category, seconds, licence, credit, tags, peaks, builtin)
+			 values ($1, $2, $3, $4, $5, $6, $7, $8, $9, true)
+			 on conflict (file) do update set title = $1, description = $2, category = $4, seconds = $5,
+			   licence = $6, credit = $7, tags = $8, peaks = $9, builtin = true`,
+			[
+				item.title,
+				item.description,
+				item.file,
+				item.category,
+				item.seconds,
+				item.licence,
+				item.credit,
+				item.tags,
+				item.peaks ?? []
+			]
+		);
+	}
+}
+
 const pool = new pg.Pool({ connectionString, max: 1 });
 try {
 	for (const statement of statements) await pool.query(statement);
 	await seedLibrary(pool);
+	await seedSounds(pool);
 	console.log('DB migrate: done. The tables are up to date.');
 } catch (err) {
 	// The message never holds the database password

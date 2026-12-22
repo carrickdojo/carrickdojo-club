@@ -5,9 +5,10 @@ import { APIError } from 'better-auth/api';
 import { getAuth } from '#lib/server/auth.ts';
 import { cancelDeletion, GRACE_DAYS, getDeletion, requestDeletion } from '#lib/server/deletion.ts';
 import { formText } from '#lib/server/helpers.ts';
+import { cleanCredit } from '#lib/credit.ts';
 import { cleanMotion } from '#lib/motion.ts';
 import { cleanSound } from '#lib/sound.ts';
-import { getProfile, saveMotion, saveSound } from '#lib/server/profile.ts';
+import { getProfile, saveCredit, saveMotion, saveSound } from '#lib/server/profile.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // Not signed in? Go to the sign-in page. Otherwise show the account.
@@ -19,6 +20,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 		graceDays: GRACE_DAYS,
 		motion: profile.motion,
 		sound: profile.sound,
+		credit: profile.credit,
+		nickname: profile.nickname,
 		deletion: (await getDeletion(locals.user.id))?.toISOString() ?? null
 	};
 };
@@ -55,6 +58,15 @@ export const actions = {
 		);
 		await saveSound(locals.user.id, sound);
 		return { soundSaved: true, sound };
+	},
+
+	// Saves how the member wants to be credited on what they share. Anything that is not one of the
+	// known choices becomes "a ninja", the most private one (see cleanCredit).
+	credit: async ({ request, locals }) => {
+		if (!locals.user) redirect(303, '/signin');
+		const credit = cleanCredit((await request.formData()).get('credit'));
+		await saveCredit(locals.user.id, credit);
+		return { creditSaved: true };
 	},
 
 	// Ends every session, on every device. Better Auth does this for the signed-in person only.

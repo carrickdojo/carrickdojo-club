@@ -3,16 +3,22 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { resolve } from '$app/paths';
 import { MAX_AVATARS, parseAvatarData } from '#lib/avatars.ts';
+import { cleanCredit, cleanProjectCredit, resolveCredit } from '#lib/credit.ts';
 import { IMAGE_CATEGORIES } from '#lib/images.ts';
 import { blankPixel, parsePixel } from '#lib/pixel.ts';
 import { checkProjectTitle, dataTooBig, isLicense, type LicenseId } from '#lib/projects.ts';
 import { cleanPython } from '#lib/python.ts';
+import { cleanBeatProject } from '#lib/beat.ts';
+import { cleanSoundProject } from '#lib/sound-effect.ts';
 import { cleanWebPage } from '#lib/webpage.ts';
 import { awardAuto } from '#lib/server/achievements.ts';
 import { createAvatar } from '#lib/server/avatars.ts';
 import { formText } from '#lib/server/helpers.ts';
 import { listCategories, listForPicker } from '#lib/server/library.ts';
 import { listMembers } from '#lib/server/members.ts';
+import { getProfile } from '#lib/server/profile.ts';
+import { latestForProject, submitSound, withdrawSound } from '#lib/server/sound-submissions.ts';
+import { listForPicker as listLibrarySounds } from '#lib/server/sounds.ts';
 import {
 	cloneProject,
 	deleteProject,
@@ -36,26 +42,40 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	const isOwner = project.access === 'owner';
 	const needsPictures = project.kind === 'html' && isOwner;
 	// The three lists don't depend on each other, so the database is asked for them at once
-	const [libraryImages, libraryCategories, members] = await Promise.all([
-		// The pictures for the picker in the web page tool (only what it needs: nothing about who
-		// added them). If the database cannot be read, the built-in pictures and groups still show.
-		needsPictures ? listForPicker() : [],
-		needsPictures
-			? listCategories()
-					.then((list) => list.map(({ id, label }) => ({ id, label })))
-					.catch(() => IMAGE_CATEGORIES)
-			: [],
-		// Only the owner picks who to share with. The list holds nicknames and avatars, nothing else.
-		isOwner ? listMembers(locals.user.id) : []
-	]);
+	const [libraryImages, libraryCategories, members, creditDefault, soundSubmission, librarySounds] =
+		await Promise.all([
+			// The pictures for the picker in the web page tool (only what it needs: nothing about who
+			// added them). If the database cannot be read, the built-in pictures and groups still show.
+			needsPictures ? listForPicker() : [],
+			needsPictures
+				? listCategories()
+						.then((list) => list.map(({ id, label }) => ({ id, label })))
+						.catch(() => IMAGE_CATEGORIES)
+				: [],
+			// Only the owner picks who to share with. The list holds nicknames and avatars, nothing else.
+			isOwner ? listMembers(locals.user.id) : [],
+			// The owner's own credit choice, so the project can say what "use my default" means
+			isOwner ? getProfile(locals.user).then((profile) => profile.credit) : undefined,
+			// Where this sound stands in the club's sound library, if it was submitted
+			isOwner && project.kind === 'sound' ? latestForProject(locals.user.id, params.id) : null,
+			// The sounds for the picker in the web page tool (if they cannot be read, none show)
+			needsPictures ? listLibrarySounds() : []
+		]);
 	return {
 		project: rest,
 		webPage: project.kind === 'html' ? cleanWebPage(data) : null,
 		// A damaged picture opens as an empty one rather than failing
 		pixel: project.kind === 'pixel' ? (parsePixel(data) ?? blankPixel(64)) : null,
 		python: project.kind === 'python' ? cleanPython(data) : null,
+		sound: project.kind === 'sound' ? cleanSoundProject(data) : null,
+		beat: project.kind === 'beat' ? cleanBeatProject(data) : null,
+		creditDefault,
+		soundSubmission,
+		soundCredit:
+			creditDefault === undefined ? undefined : resolveCredit(project.credit, creditDefault),
 		libraryImages,
 		libraryCategories,
+		librarySounds,
 		members
 	};
 };
@@ -79,6 +99,8 @@ export const actions = {
 		if (project.kind === 'html') content = cleanWebPage(sent);
 		else if (project.kind === 'pixel') content = parsePixel(sent);
 		else if (project.kind === 'python') content = cleanPython(sent);
+		else if (project.kind === 'sound') content = cleanSoundProject(sent);
+		else if (project.kind === 'beat') content = cleanBeatProject(sent);
 		if (!content) return fail(400, { saveError: 'Could not save. Please try again.' });
 
 		const tooLarge = { saveError: 'This is too big to save (the most is 256 KB).' };
@@ -87,10 +109,11 @@ export const actions = {
 		if (result === 'too-big') return fail(400, tooLarge);
 		if (result === 'not-found') error(404, 'Not found');
 		if (project.kind === 'html') await awardAuto(locals.user.id, 'web-page-saved');
+		if (project.kind === 'beat') await awardAuto(locals.user.id, 'beat-saved');
 		return { saved: true };
 	},
 
-	// The owner's settings: title, shared with everyone, allow copies
+	// The owner's settings: title, shared with everyone, allow copies, licence, credit
 	settings: async ({ request, locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
 		const data = await request.formData();
@@ -101,11 +124,38 @@ export const actions = {
 			title,
 			sharedAll: data.get('sharedAll') === 'on',
 			allowClone: data.get('allowClone') === 'on',
-			license: licenseFrom(formText(data, 'license'))
+			license: licenseFrom(formText(data, 'license')),
+			credit: cleanProjectCredit(formText(data, 'credit'))
 		});
 		if (!saved) error(404, 'Not found');
 		if (data.get('sharedAll') === 'on') await awardAuto(locals.user.id, 'project-shared');
 		return { settingsSaved: true };
+	},
+
+	// Sends this sound effect to the club's sound library for a reviewer to look at (the owner only)
+	submitSound: async ({ request, locals, params }) => {
+		if (!locals.user) redirect(303, '/signin');
+		const project = await getProject(locals.user.id, params.id);
+		if (project?.access !== 'owner' || project.kind !== 'sound') error(404, 'Not found');
+		const data = await request.formData();
+		const licence = formText(data, 'licence');
+		const credit = cleanCredit(formText(data, 'credit'));
+		// CC BY asks for the maker to be named, so "no credit" does not go with it (a placeholder rule
+		// until the licences are settled)
+		if (licence === 'cc-by' && credit === 'none')
+			return fail(400, { soundError: 'CC BY needs a credit. Choose a nickname or "a ninja".' });
+		const problem = await submitSound(locals.user.id, params.id, licence, credit);
+		if (problem) return fail(400, { soundError: problem });
+		return { soundSent: true };
+	},
+
+	// Takes a submitted sound back: a waiting one is gone, an approved one stays but is no longer theirs
+	withdrawSound: async ({ request, locals }) => {
+		if (!locals.user) redirect(303, '/signin');
+		const id = formText(await request.formData(), 'id');
+		if (!(await withdrawSound(locals.user.id, id)))
+			return fail(400, { soundError: 'That sound could not be withdrawn.' });
+		return { soundWithdrawn: true };
 	},
 
 	// Changes only the title (from the title bar), keeping every other setting
@@ -120,7 +170,8 @@ export const actions = {
 			title,
 			sharedAll: project.sharedAll,
 			allowClone: project.allowClone,
-			license: licenseFrom(project.license)
+			license: licenseFrom(project.license),
+			credit: project.credit
 		});
 		return { renamed: true };
 	},
@@ -136,7 +187,8 @@ export const actions = {
 			title: project.title,
 			sharedAll: project.sharedAll,
 			allowClone: project.allowClone,
-			license: licenseFrom(formText(await request.formData(), 'license'))
+			license: licenseFrom(formText(await request.formData(), 'license')),
+			credit: project.credit
 		});
 		return { relicensed: true };
 	},

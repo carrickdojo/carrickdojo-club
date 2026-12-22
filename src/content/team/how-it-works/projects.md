@@ -11,7 +11,7 @@ related: [team/how-it-works/architecture, team/how-it-works/sign-in-and-privacy]
 tags: [privacy, sign-in]
 icon: '📁'
 created: '2026-12-18'
-updated: '2026-12-20'
+updated: '2026-12-21'
 revisions: 7
 ---
 
@@ -40,7 +40,7 @@ Three tables, made by `pnpm run db:migrate`:
 
 | Table                | Holds                                                                                                                                                                                                                                |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `project`            | The owner, kind, title, content (JSON), whether it is shared with all, whether copies are allowed, and what it was copied from                                                                                                       |
+| `project`            | The owner, kind, title, content (JSON), whether it is shared with all, whether copies are allowed, the credit choice, and what it was copied from                                                                                    |
 | `project_share`      | One row for each member a project is shared with one by one                                                                                                                                                                          |
 | `project_submission` | A project handed in: a copy of its content, what it is for (achievement, belt or presentation), the note, the status (pending, approved, changes, presented or withdrawn), and who decided                                           |
 | `library_image`      | A picture in the picture library: title, alt text, tags, group, licence, credit, the file name in the R2 bucket (and the thumbnail's), sizes, whether it is built into the site, and who added it (kept if their account is deleted) |
@@ -140,3 +140,13 @@ The second tool is the pixel art tool, for projects of kind **Pixel art**. The s
 ## Licence
 
 Each project has a licence, set by its owner in the project's settings: not chosen yet, all rights reserved, or one of four Creative Commons licences (CC0, BY, BY-SA, BY-NC), with a link to the licence page. The choice is the ninja's own: it is a chance to learn what a licence is. A copy keeps the licence of the project it was made from and its owner can't change it. The licence is shown on the project page. It is a label only; it doesn't change who can see the project.
+
+## Credit
+
+How a member is named on what they make. Each member has a **default** (Account → Credit): **a ninja** (the default, no name), **my nickname**, or **no credit**. Each project can **follow the default** or choose its own (in the project's Settings and in the Share sheet). `profile.credit` holds the default (`ninja`, `nickname`, `none`); `project.credit` holds `default`, `ninja`, `nickname` or `none`. `resolveCredit` in `src/lib/credit.ts` gives the answer, and only a nickname is ever shown, never a real name or email. Where credit is shown (the sound library) it follows this setting; Creative Commons BY needs a name, so the licence step will have to handle that.
+
+## Sound effect projects
+
+Kind `beat`: `{ tempo, swing, drums, tracks, effects }`, cleaned by `cleanBeatProject` (rows are 16 characters of `0` and `1`; `tracks` is one to four `{ instrument, notes }`; a beat saved before tracks existed, with `instrument` and `notes`, is read as one track). See [Sound tools](/team/how-it-works/sound-tools).
+
+Kind `sound`: the content is `{ "effect": { … } }`, a recipe of numbers cleaned by `cleanSoundProject`. See [Sound tools](/team/how-it-works/sound-tools), which also covers sharing a sound with the club's sound library (the `sound_submission` table).

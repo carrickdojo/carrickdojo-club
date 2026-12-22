@@ -31,10 +31,13 @@ export type IconKey =
 	| 'compass'
 	| 'clipboard'
 	| 'send'
-	| 'clock';
+	| 'clock'
+	| 'volume'
+	| 'lightbulb';
 
 // What a member needs to see an item: the first four are the sidebar's old role flags
-export type Need = 'award' | 'review' | 'publish' | 'staff' | 'curator';
+export type Need =
+	'award' | 'review' | 'publish' | 'staff' | 'curator' | 'sounds' | 'sound-curator';
 
 // A route with no parameters, or the one with a parameter that the Learn guides use
 export type NavRoute = Exclude<RouteId, `${string}[${string}`> | '/(public)/learn/[...slug]';
@@ -45,7 +48,7 @@ export type NavItem = {
 	icon: IconKey;
 	route: NavRoute;
 	// Opens the Projects page with the new project panel for this kind already open
-	newKind?: 'pixel' | 'html' | 'python';
+	newKind?: 'pixel' | 'html' | 'python' | 'sound' | 'beat';
 	// Also current on the pages inside it (such as the page for one project)
 	nested?: boolean;
 	need?: Need;
@@ -249,6 +252,26 @@ export const NAV: NavCategory[] = [
 						newKind: 'python'
 					},
 					{
+						id: 'sound-effects',
+						title: 'Sound effects',
+						icon: 'volume',
+						route: '/(member)/projects',
+						newKind: 'sound'
+					},
+					{
+						id: 'beat-maker',
+						title: 'Beat maker',
+						icon: 'volume',
+						route: '/(member)/projects',
+						newKind: 'beat'
+					},
+					{
+						id: 'sound-library',
+						title: 'Sound library',
+						icon: 'volume',
+						route: '/(member)/sound-library'
+					},
+					{
 						id: 'images',
 						title: 'Images',
 						icon: 'image',
@@ -285,6 +308,18 @@ export const NAV: NavCategory[] = [
 						title: 'Python challenges',
 						icon: 'terminal',
 						route: '/(public)/python-challenges'
+					},
+					{
+						id: 'sound-lab',
+						title: 'Sound lab',
+						icon: 'lightbulb',
+						route: '/(public)/sound-lab'
+					},
+					{
+						id: 'sound-challenges',
+						title: 'Sound challenges',
+						icon: 'volume',
+						route: '/(public)/sound-challenges'
 					},
 					{ id: 'guides', title: 'Guides', icon: 'book', route: '/(public)/learn/[...slug]' },
 					{ id: 'courses', title: 'Courses', icon: 'graduation', route: '/(public)/courses' }
@@ -380,6 +415,27 @@ export const NAV: NavCategory[] = [
 				]
 			},
 			{
+				title: 'Sounds',
+				items: [
+					{
+						id: 'review-sounds',
+						title: 'Review sounds',
+						icon: 'volume',
+						route: '/(member)/sound-library/review',
+						nested: true,
+						need: 'sounds'
+					},
+					{
+						id: 'manage-sounds',
+						title: 'Manage sounds',
+						icon: 'volume',
+						route: '/(member)/sound-library/manage',
+						nested: true,
+						need: 'sound-curator'
+					}
+				]
+			},
+			{
 				title: 'Publishing',
 				items: [
 					{
@@ -436,6 +492,8 @@ export type Flags = {
 	canPublish: boolean;
 	isStaff: boolean;
 	canManageImages: boolean;
+	canReviewSounds: boolean;
+	canManageSounds: boolean;
 };
 
 const allowed = (need: Need | undefined, flags: Flags): boolean =>
@@ -444,7 +502,9 @@ const allowed = (need: Need | undefined, flags: Flags): boolean =>
 	(need === 'review' && flags.canReview) ||
 	(need === 'publish' && flags.canPublish) ||
 	(need === 'staff' && flags.isStaff) ||
-	(need === 'curator' && flags.canManageImages);
+	(need === 'curator' && flags.canManageImages) ||
+	(need === 'sounds' && flags.canReviewSounds) ||
+	(need === 'sound-curator' && flags.canManageSounds);
 
 // The categories this member sees: items they lack the role for are left out, and so are groups and
 // categories left empty. (Nothing here is a security check: each page checks the roles again.)

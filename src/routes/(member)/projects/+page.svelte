@@ -33,7 +33,8 @@
 		palette: 'palette',
 		film: 'film',
 		terminal: 'terminal',
-		puzzle: 'puzzle'
+		puzzle: 'puzzle',
+		volume: 'volume-2'
 	} as const;
 	const inputClass = 'w-full rounded border border-muted-foreground/50 bg-background px-3 py-2';
 	const buttonClass =
@@ -49,10 +50,17 @@
 		KIND_CARDS.find((card) => card.id === form?.kind)?.id
 	);
 	// The sidebar's Pixel art and Web page entries open this page with the panel already open
-	// (`?new=pixel`, `?new=html` or `?new=python`)
+	// (`?new=pixel`, `?new=html`, `?new=python`, `?new=sound` or `?new=beat`)
 	$effect(() => {
 		const asked = page.url.searchParams.get('new');
-		if (asked === 'pixel' || asked === 'html' || asked === 'python') newKind = asked;
+		if (
+			asked === 'pixel' ||
+			asked === 'html' ||
+			asked === 'python' ||
+			asked === 'sound' ||
+			asked === 'beat'
+		)
+			newKind = asked;
 	});
 	let newOpen = $derived(newKind !== undefined);
 

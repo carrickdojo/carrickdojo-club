@@ -1,0 +1,234 @@
+{
+	"sets": [
+		{
+			"id": "sound-effects-first",
+			"tool": "effect",
+			"title": "Sound effects first steps",
+			"icon": "🔊",
+			"intro": "Make five sounds with the effect maker: a beep, a laser, a power-up, an explosion and a retro crunch.",
+			"challenges": [
+				{
+					"id": "short-beep",
+					"title": "A short beep",
+					"task": "Make a beep that lasts less than half a second, and is loud enough to hear.\n\nThe length is the Fade in, Settle, Hold, Fade out and Echo added together. It is shown under the picture.",
+					"hint": "Make Hold and Fade out smaller until the picture says it lasts less than 0.5 seconds.",
+					"where": "Time group: Hold and Fade out. Check the \"Lasts\" line under the picture.",
+					"learned": "How long a sound lasts is its fade in, settle, hold and fade out added together.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "seconds",
+							"max": 0.5,
+							"message": "It lasts too long. Make it less than 0.5 seconds. Try a smaller Hold or Fade out."
+						},
+						{
+							"what": "number",
+							"of": "volume",
+							"min": 0.2,
+							"message": "It is too quiet. Turn the Loudness up."
+						}
+					]
+				},
+				{
+					"id": "laser",
+					"title": "A laser",
+					"task": "Make a sound whose pitch falls (goes down) as it plays, and lasts less than one second.\n\nPew pew! The Slide slider moves the pitch while the sound plays.",
+					"hint": "Slide less than 0 makes the pitch fall. A Jump below 0 also does it.",
+					"where": "Pitch group: Slide. A number below 0 makes the pitch fall.",
+					"learned": "A falling pitch is what makes a sound feel like it is zooming away. The Slide slider does it.",
+					"checks": [
+						{
+							"what": "falls",
+							"message": "The pitch does not fall yet. Try a Slide below 0."
+						},
+						{
+							"what": "number",
+							"of": "seconds",
+							"max": 1,
+							"message": "It lasts too long. Make it less than 1 second."
+						}
+					]
+				},
+				{
+					"id": "power-up",
+					"title": "A power-up",
+					"task": "Make a sound whose pitch rises (goes up) as it plays, and lasts less than two seconds.\n\nGames use rising sounds when you get a prize.",
+					"hint": "Slide more than 0 makes the pitch rise. A Jump above 0 also does it.",
+					"where": "Pitch group: Slide. A number above 0 makes the pitch rise.",
+					"learned": "A rising pitch feels like something is gaining energy. Games use it for power-ups.",
+					"checks": [
+						{
+							"what": "rises",
+							"message": "The pitch does not rise yet. Try a Slide above 0."
+						},
+						{
+							"what": "number",
+							"of": "seconds",
+							"max": 2,
+							"message": "It lasts too long. Make it less than 2 seconds."
+						}
+					]
+				},
+				{
+					"id": "explosion",
+					"title": "An explosion",
+					"task": "Make a rough, crackling sound that takes a while to fade out.\n\nUse the Noise wave shape, make the whole sound last at least 0.6 seconds, and give it a Fade out of at least 0.4 seconds.",
+					"hint": "Choose Noise under Wave shape. Then make Fade out longer.",
+					"where": "Shape group: Wave shape, then Time group: Fade out.",
+					"learned": "Noise has no clear pitch, so it sounds like a crackle. A long fade out makes it rumble away.",
+					"checks": [
+						{
+							"what": "one-of",
+							"of": "shape",
+							"is": [4],
+							"message": "An explosion is rough. Choose the Noise wave shape."
+						},
+						{
+							"what": "number",
+							"of": "seconds",
+							"min": 0.6,
+							"message": "It is too short. Make it last at least 0.6 seconds."
+						},
+						{
+							"what": "number",
+							"of": "release",
+							"min": 0.4,
+							"message": "It stops too suddenly. Make the Fade out at least 0.4 seconds."
+						}
+					]
+				},
+				{
+					"id": "retro-crunch",
+					"title": "An old-game sound",
+					"task": "Make the beepy, crunchy sound of an old video game, shorter than one and a half seconds.\n\nUse the Beepy (square) wave shape, and turn the Crunch up to at least 0.1.",
+					"hint": "Choose Beepy (square) under Wave shape, then raise Crunch under Extras.",
+					"where": "Shape group: Wave shape. Extras group: Crunch.",
+					"learned": "Old consoles had few sound levels. Crunch copies that by rounding the wave into steps.",
+					"checks": [
+						{
+							"what": "one-of",
+							"of": "shape",
+							"is": [5],
+							"message": "Choose the Beepy (square) wave shape."
+						},
+						{
+							"what": "number",
+							"of": "bitCrush",
+							"min": 0.1,
+							"message": "It is not crunchy yet. Raise Crunch (under Extras) to at least 0.1."
+						},
+						{
+							"what": "number",
+							"of": "seconds",
+							"max": 1.5,
+							"message": "It lasts too long. Make it less than 1.5 seconds."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "sound-lab-waves",
+			"tool": "lab",
+			"title": "Waves, pitch and volume",
+			"icon": "🌊",
+			"intro": "Change a wave in the sound lab and see what pitch, volume, speed and shape each do.",
+			"challenges": [
+				{
+					"id": "high-sound",
+					"title": "A high sound",
+					"task": "Make a sound with at least 1000 waves each second.\n\nMore waves each second is a higher pitch.",
+					"hint": "Slide the pitch to the right. If you have used the speed slider, remember that it changes the pitch too.",
+					"where": "Pitch card: Waves each second.",
+					"learned": "More waves each second is a higher pitch. That count is called frequency, and it is measured in hertz.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "heardFrequency",
+							"min": 1000,
+							"message": "Not high enough yet. You need at least 1000 waves each second."
+						}
+					]
+				},
+				{
+					"id": "low-sound",
+					"title": "A low sound",
+					"task": "Make a sound with 100 waves each second or fewer.\n\nA low pitch has fewer waves each second, so the waves are far apart.",
+					"hint": "Slide the pitch to the left. Zoom out to 100 ms to see the waves spread out.",
+					"where": "Pitch card: Waves each second. Try the 100 ms zoom.",
+					"learned": "A low sound has fewer, wider waves. Zooming out lets you see them.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "heardFrequency",
+							"max": 100,
+							"message": "Not low enough yet. You need 100 waves each second or fewer."
+						}
+					]
+				},
+				{
+					"id": "quiet-sound",
+					"title": "A quiet sound",
+					"task": "Make the waves small: a volume of 20% or less, but not 0.\n\nWatch the picture. Does the pitch change when you change the volume?",
+					"hint": "Slide the volume down, but stop before it reaches 0.",
+					"where": "Volume card: How tall the waves are.",
+					"learned": "Volume is the height of the wave. The pitch stays the same when you change it.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "volume",
+							"max": 20,
+							"message": "The waves are too tall. Make the volume 20% or less."
+						},
+						{
+							"what": "number",
+							"of": "volume",
+							"min": 1,
+							"message": "Silence has no waves at all. Make the volume at least 1%."
+						}
+					]
+				},
+				{
+					"id": "square-wave",
+					"title": "A square wave",
+					"task": "Choose the square wave shape. Look at its flat top and bottom, then press Play and listen to the buzz.",
+					"hint": "Pick Square under Wave shape.",
+					"where": "Wave shape card: pick Square.",
+					"learned": "The shape of a wave is the colour of a sound. A square wave has flat tops and sounds buzzy.",
+					"checks": [
+						{
+							"what": "one-of",
+							"of": "shape",
+							"is": ["square"],
+							"message": "Choose the Square wave shape."
+						}
+					]
+				},
+				{
+					"id": "octave-up",
+					"title": "Twice as fast",
+					"task": "Set the pitch to 220 waves each second and the speed to 2.\n\nTwice as fast makes every wave go past twice as quickly: 440 waves each second, the same note one octave higher.",
+					"hint": "Set the pitch slider to 220 and the speed slider to 2.",
+					"where": "Pitch card and Speed card.",
+					"learned": "Playing a sound twice as fast makes every wave twice as quick, so it is one octave higher and half as long.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "frequency",
+							"min": 218,
+							"max": 222,
+							"message": "Set the pitch to 220 waves each second."
+						},
+						{
+							"what": "number",
+							"of": "speed",
+							"min": 1.95,
+							"max": 2.05,
+							"message": "Set the speed to 2."
+						}
+					]
+				}
+			]
+		}
+	]
+}

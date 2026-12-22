@@ -1,5 +1,6 @@
 // A member's profile: nickname, bio and avatar. Server code only, because it talks to the database.
 import { cleanAvatar, type AvatarConfig } from '#lib/avatar.ts';
+import { cleanCredit, type CreditChoice } from '#lib/credit.ts';
 import { cleanLook, type Look } from '#lib/look.ts';
 import { cleanMotion, type Motion } from '#lib/motion.ts';
 import { cleanSound, type SoundSettings } from '#lib/sound.ts';
@@ -16,6 +17,8 @@ export type Profile = {
 	motion: Motion;
 	sound: SoundSettings;
 	look: Look;
+	// How the member wants to be credited on what they share (their default)
+	credit: CreditChoice;
 };
 
 // Checks what a member typed. Returns a friendly message if it is not allowed, or null if it is
@@ -49,9 +52,11 @@ export async function getProfile(user: { id: string; name: string }): Promise<Pr
 			motion: unknown;
 			sound: unknown;
 			look: unknown;
-		}>('select nickname, bio, avatar, motion, sound, look from profile where user_id = $1', [
-			user.id
-		]);
+			credit: unknown;
+		}>(
+			'select nickname, bio, avatar, motion, sound, look, credit from profile where user_id = $1',
+			[user.id]
+		);
 	// Read first: the profile exists for everyone but a brand new member, so this is one query, not a
 	// write and a read on every page load
 	let { rows } = await read();
@@ -68,7 +73,8 @@ export async function getProfile(user: { id: string; name: string }): Promise<Pr
 		avatar: cleanAvatar(rows[0].avatar),
 		motion: cleanMotion(rows[0].motion),
 		sound: cleanSound(rows[0].sound),
-		look: cleanLook(rows[0].look)
+		look: cleanLook(rows[0].look),
+		credit: cleanCredit(rows[0].credit)
 	};
 }
 
@@ -110,4 +116,12 @@ export async function saveLook(userId: string, look: Look): Promise<void> {
 		'update profile set look = $2::jsonb, updated_at = now() where user_id = $1',
 		[userId, JSON.stringify(look)]
 	);
+}
+
+// Saves how the member wants to be credited. The caller has already run it through cleanCredit.
+export async function saveCredit(userId: string, credit: CreditChoice): Promise<void> {
+	await getPool().query('update profile set credit = $2, updated_at = now() where user_id = $1', [
+		userId,
+		credit
+	]);
 }

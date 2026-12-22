@@ -1,11 +1,17 @@
 // A small picture of a project, for the cards: the art itself for pixel art, and a still,
 // scripts-off view of the page for a web page. Only what a picture needs is sent, so the project
 // list stays small. No secrets in here, and no browser code.
+import { cleanBeatProject } from '#lib/beat.ts';
 import { parsePixel } from '#lib/pixel.ts';
+import { cleanSoundProject, type EffectParams } from '#lib/sound-effect.ts';
 
 export type Thumbnail =
 	| { type: 'pixel'; w: number; h: number; palette: string[]; pixels: string; frames: number }
-	| { type: 'page'; html: string; css: string };
+	| { type: 'page'; html: string; css: string }
+	// A sound: its recipe, which the card turns into a small wave picture
+	| { type: 'sound'; effect: EffectParams }
+	// A beat: its rows of 16 hits (the drums first, then the notes), drawn as a small grid of dots
+	| { type: 'beat'; rows: string[] };
 
 // A web page thumbnail only needs the top of the page
 const PAGE_PART = 12 * 1024;
@@ -22,6 +28,14 @@ export function thumbnailFor(kind: string, data: unknown): Thumbnail | undefined
 			palette: picture.palette,
 			pixels: picture.frames[0].pixels,
 			frames: picture.frames.length
+		};
+	}
+	if (kind === 'sound') return { type: 'sound', effect: cleanSoundProject(data).effect };
+	if (kind === 'beat') {
+		const beat = cleanBeatProject(data);
+		return {
+			type: 'beat',
+			rows: [...Object.values(beat.drums), ...beat.tracks.flatMap((track) => track.notes)]
 		};
 	}
 	if (kind === 'html' && typeof data === 'object' && data !== null) {

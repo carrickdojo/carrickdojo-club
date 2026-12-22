@@ -53,7 +53,7 @@ Email accounts are a first step. There is **no public sign-up**: the webmaster m
 
 **Making accounts.** There is no sign-up page, and Better Auth's own sign-up address (`/api/auth/sign-up/email`) is shut (`disableSignUp` in `src/lib/server/auth-config.ts`, so it answers "not enabled"). The webmaster runs `pnpm run accounts:create <email> "<Name>"` from the project folder. It makes the account with a random 16-character password, shows it **once** and does not save it. The member then uses **Forgot your password?** on `/signin` to choose their own. The script uses its own copy of the sign-in system with sign-up switched on for that run only. No role is given; use `pnpm run roles:grant` next.
 
-**Roles** are kept in the `role_grant` table: who holds which role, when it started and when it ended. A member can hold several roles, and an ended role stays as history. The list of roles is in `src/lib/roles.ts`, and a role shows as a badge on the profile. A new account has no role. There is no admin screen yet, so the webmaster uses `pnpm run roles:grant <email> <role>` and `pnpm run roles:end <email> <role>` from the project folder.
+**Roles** (`sound-reviewer` reviews the sounds members share and `sound-curator` looks after the sound library; see Sound tools) are kept in the `role_grant` table: who holds which role, when it started and when it ended. A member can hold several roles, and an ended role stays as history. The list of roles is in `src/lib/roles.ts`, and a role shows as a badge on the profile. A new account has no role. There is no admin screen yet, so the webmaster uses `pnpm run roles:grant <email> <role>` and `pnpm run roles:end <email> <role>` from the project folder.
 
 **Belts** follow the CarrickDojo ninja advancement guidelines: white, yellow, blue, green, orange, red, purple and black, listed in `src/lib/belts.ts`. Each award is a row in the `belt_award` table (who, when, and when it was taken back, if it was). The profile shows a shelf: earned belts in colour, the next one outlined, the rest faded. For now the webmaster awards belts with `pnpm run belts:award <email> <belt>` and `belts:revoke`. The session counts in the list are not checked yet.
 
@@ -99,6 +99,10 @@ The avatar is four choices (character, colour, hat and face) saved as a few IDs 
 
 When someone signs in with a wrong password, or an email that has no account, they see the **same message**, so a stranger can't tell which accounts exist.
 
+## Credit setting
+
+Account → **Credit** chooses how the member is named on what they make: a ninja (the default), their nickname, or no credit. It is saved as `profile.credit` (`saveCredit` in `src/lib/server/profile.ts`, the `credit` action on the account page). Each project can follow it or choose its own. Run `pnpm run db:migrate` after pulling: `getProfile` reads the new column on every page, so the app fails until it exists. See [Members' projects](/team/how-it-works/projects).
+
 ## Where the code is
 
 | File                                           | What it does                                                                                                 |
@@ -109,9 +113,9 @@ When someone signs in with a wrong password, or an email that has no account, th
 | `src/hooks.server.ts`                          | Finds who is signed in, and hands `/api/auth/...` to Better Auth                                             |
 | `src/lib/server/profile.ts`                    | Reads and saves a profile, and checks the nickname and bio                                                   |
 | `src/content/achievements.json`                | The list of achievements                                                                                     |
-| `src/content/sounds.json`                      | The sound library (the files are in `static/sounds/`)                                                        |
+| `src/content/sounds.json`                      | The site's interface sounds (the files are in `static/sounds/`)                                              |
 | `src/lib/sound.ts`, `sound.svelte.ts`          | The sound settings, and the one place sounds are played                                                      |
-| `src/lib/sounds.ts`                            | Reads the sound library for the site                                                                         |
+| `src/lib/sounds.ts`                            | Reads the site's own interface sounds                                                                        |
 | `src/lib/achievements.ts`                      | Reads that list for the site                                                                                 |
 | `src/lib/rarity.ts`                            | The rarities, their colours, click bursts and sounds                                                         |
 | `src/lib/components/AchievementFace.svelte`    | The look of one achievement card, with its shine                                                             |

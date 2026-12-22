@@ -12,6 +12,7 @@
 	import SettingsCard from '#lib/components/SettingsCard.svelte';
 	import { SIDEBAR_COOKIE_NAME } from '#lib/components/ui/sidebar/constants.js';
 	import type { IconName } from '#lib/icons/lucide.ts';
+	import { CREDIT_CHOICES, creditText, type CreditChoice } from '#lib/credit.ts';
 	import { isDefaultLook, palette, PRESETS } from '#lib/look.ts';
 	import { look } from '#lib/look.svelte.ts';
 	import { MOTION_ASPECTS } from '#lib/motion.ts';
@@ -26,11 +27,12 @@
 	let { data, form }: PageProps = $props();
 
 	// ---- Which panel is open ----------------------------------------------------------------------
-	const PANELS = ['you', 'comfort', 'privacy', 'browser', 'security', 'delete'] as const;
+	const PANELS = ['you', 'comfort', 'credit', 'privacy', 'browser', 'security', 'delete'] as const;
 	type PanelId = (typeof PANELS)[number];
 	const PANEL_TITLES: Record<PanelId, { title: string; icon: IconName; colour: ColourId }> = {
 		you: { title: 'You', icon: 'user', colour: 'me' },
 		comfort: { title: 'Comfort: movement and sound', icon: 'zap', colour: 'make' },
+		credit: { title: 'Credit: how your name is shown', icon: 'hand-heart', colour: 'club' },
 		privacy: { title: 'Privacy', icon: 'shield-check', colour: 'club' },
 		browser: { title: 'This browser', icon: 'monitor', colour: 'recent' },
 		security: { title: 'Password and signing out', icon: 'key-round', colour: 'me' },
@@ -48,6 +50,7 @@
 		if (form?.passwordError || form?.passwordChanged) open = 'security';
 		else if (form?.deleteError) open = 'delete';
 		else if (form?.motionSaved || form?.soundSaved) open = 'comfort';
+		else if (form?.creditSaved) open = 'credit';
 		else if (named) open = named;
 		ready = true;
 	});
@@ -106,6 +109,13 @@
 	const comfortLine = $derived(
 		`${movementChanged === 0 ? 'Movement follows your browser' : `${movementChanged} movement settings changed`}, sound ${data.sound.volume}%`
 	);
+
+	// What the Credit tile says (the saved choice), and the choice picked in its panel, which starts
+	// as the saved one and shows an example before it is saved.
+	const creditLine = $derived(CREDIT_CHOICES.find((choice) => choice.id === data.credit)?.label);
+	// svelte-ignore state_referenced_locally
+	let creditPicked = $state<CreditChoice>(data.credit);
+	const creditExample = $derived(creditText(creditPicked, data.nickname) || 'no name shown');
 
 	// Forgets what this browser saved for the site: the day or night choice, whether the sidebar
 	// is open, the recent pages and the My stats celebrations seen. It does not sign you out.
@@ -213,6 +223,16 @@
 			class="lg:col-span-2"
 		/>
 		<BentoTile
+			title="Credit"
+			icon="hand-heart"
+			colour="club"
+			summary="Shown as: {creditLine}"
+			active={open === 'credit'}
+			controls="account-panel"
+			onclick={() => choose('credit')}
+			class="lg:col-span-2"
+		/>
+		<BentoTile
 			title="This browser"
 			icon="monitor"
 			colour="recent"
@@ -220,7 +240,7 @@
 			active={open === 'browser'}
 			controls="account-panel"
 			onclick={() => choose('browser')}
-			class="lg:col-span-3"
+			class="lg:col-span-2"
 		/>
 		<BentoTile
 			title="Delete my account"
@@ -231,7 +251,7 @@
 			controls="account-panel"
 			onclick={() => choose('delete')}
 			danger
-			class="lg:col-span-3"
+			class="lg:col-span-2"
 		/>
 	</div>
 
@@ -284,6 +304,44 @@
 						motionSaved={!!form?.motionSaved}
 						soundSaved={!!form?.soundSaved}
 					/>
+				{:else if open === 'credit'}
+					<p class="mb-3">
+						When you share something you made, such as a sound, other members see who made it. Pick
+						how. This is your choice for everything you share, and you can change it for one thing
+						at a time on that thing's own page. Only your nickname is ever used, never your real
+						name or email.
+					</p>
+					<form method="POST" action="?/credit" class="space-y-3">
+						<fieldset class="space-y-2">
+							<legend class="sr-only">How you are credited</legend>
+							{#each CREDIT_CHOICES as choice (choice.id)}
+								<label class="flex items-start gap-2">
+									<input
+										type="radio"
+										name="credit"
+										value={choice.id}
+										bind:group={creditPicked}
+										class="mt-1"
+									/>
+									<span>
+										<span class="font-semibold">{choice.label}</span>
+										<span class="block text-sm text-muted-foreground">{choice.help}</span>
+									</span>
+								</label>
+							{/each}
+						</fieldset>
+						<p class="text-sm" aria-live="polite">
+							It would say: <strong>{creditExample}</strong>
+						</p>
+						<div class="flex flex-wrap items-center gap-3">
+							<button type="submit" class={buttonFor('club')}>Save</button>
+							{#if form?.creditSaved}
+								<p role="status" class={savedClass}>
+									<SetIcon name="check" class="size-4" /> Saved
+								</p>
+							{/if}
+						</div>
+					</form>
 				{:else if open === 'privacy'}
 					<p>
 						Read what this site keeps about you, in

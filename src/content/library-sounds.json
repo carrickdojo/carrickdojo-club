@@ -1,0 +1,26 @@
+{
+	"host": "https://sounds.carrickdojo.com",
+	"categories": [
+		{
+			"id": "game",
+			"label": "Game sounds"
+		},
+		{
+			"id": "beeps",
+			"label": "Beeps and clicks"
+		},
+		{
+			"id": "booms",
+			"label": "Booms and bangs"
+		},
+		{
+			"id": "nature",
+			"label": "Nature"
+		},
+		{
+			"id": "musical",
+			"label": "Musical"
+		}
+	],
+	"sounds": []
+}

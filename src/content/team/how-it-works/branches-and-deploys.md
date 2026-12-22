@@ -59,7 +59,8 @@ A production build is stricter than `pnpm run dev`. For example, a published pag
 | `GITHUB_CONTENT_TOKEN` | GitHub token for the Publish screen. Never commit it                    | none      |
 | `R2_ENDPOINT`          | Cloudflare R2 address (EU) for the picture library, no slash at the end | none      |
 | `R2_BUCKET`            | The R2 bucket that holds the pictures, `carrickdojo-images`             | none      |
-| `R2_ACCESS_KEY_ID`     | Key ID of an R2 token limited to that bucket (Object Read & Write)      | none      |
+| `R2_SOUNDS_BUCKET`     | The R2 bucket that holds the sound library, `carrickdojo-sounds`        | none      |
+| `R2_ACCESS_KEY_ID`     | Key ID of an R2 token for the buckets (Object Read & Write)             | none      |
 | `R2_SECRET_ACCESS_KEY` | The secret of that token. Never commit it                               | none      |
 
 These variables are for email accounts and have no default: without them accounts stay off, and the build still passes. On Vercel, set them for **Production** and **Preview** only when the Safeguarding Officer has agreed that accounts can open. See the page "Accounts and email sign-in", which is not published yet.

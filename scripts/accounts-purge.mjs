@@ -27,6 +27,11 @@ try {
 		console.log(`Due: ${row.email} (asked ${row.requested_at.toISOString().slice(0, 10)})`);
 		if (reallyDelete) {
 			await pool.query('delete from "user" where id = $1', [row.user_id]);
+			// A sound the member shared stays in the library (credited to "a ninja") if it was approved.
+			// One that was waiting, sent back or turned down has no maker now, so it goes.
+			await pool.query(
+				"delete from sound_submission where user_id is null and status <> 'approved'"
+			);
 			console.log('  deleted.');
 		}
 	}

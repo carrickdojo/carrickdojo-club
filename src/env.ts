@@ -47,6 +47,12 @@ export const variables = defineEnvVars({
 		description: 'The R2 bucket that holds the pictures, such as carrickdojo-images.',
 		schema: (value: string | undefined) => value || undefined
 	},
+	R2_SOUNDS_BUCKET: {
+		description:
+			'The R2 bucket that holds the sound library files, such as carrickdojo-sounds. It uses the same R2 address and keys as the pictures, so that token must cover this bucket too.',
+		// Optional. Without it (and the other three R2 settings) sounds cannot be added or approved.
+		schema: (value: string | undefined) => value || undefined
+	},
 	R2_ACCESS_KEY_ID: {
 		description:
 			'Access key ID of an R2 API token limited to that one bucket (Object Read & Write).',

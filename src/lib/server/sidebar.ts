@@ -9,7 +9,13 @@ import { rolesCanReview } from '#lib/server/doc-review.ts';
 import { rolesAreWebmaster } from '#lib/server/publish.ts';
 import { rolesAreStaff } from '#lib/server/avatars.ts';
 import { getRoles } from '#lib/server/roles.ts';
-import { getRules, rolesCanAward, rolesCanManageImages } from '#lib/server/rules.ts';
+import {
+	getRules,
+	rolesCanAward,
+	rolesCanManageImages,
+	rolesCanManageSounds,
+	rolesCanReviewSounds
+} from '#lib/server/rules.ts';
 
 export async function sidebarData(userId: string, cookies: Cookies) {
 	const [roles, rules, deletion] = await Promise.all([
@@ -26,6 +32,10 @@ export async function sidebarData(userId: string, cookies: Cookies) {
 		canPublish: rolesAreWebmaster(roles),
 		// Image curators see Manage pictures (the pages check the role again themselves)
 		canManageImages: rolesCanManageImages(roles),
+		// Sound reviewers see Review sounds (the pages check the role again themselves)
+		canReviewSounds: rolesCanReviewSounds(roles),
+		// Sound curators see Manage sounds (the pages check the role again themselves)
+		canManageSounds: rolesCanManageSounds(roles),
 		// Champions and Safeguarding Officers see the staff entry (the staff pages check again)
 		isStaff: rolesAreStaff(roles),
 		// The date the account will be deleted, if the member has asked for that (shown as a banner)

@@ -1,0 +1,131 @@
+{
+	"_about": "The instrument samples for the beat maker. Files live in the sounds bucket under instruments/. See how-it-works/sound-tools.md.",
+	"credit": "Versilian Community Sample Library (CC0)",
+	"pitched": [
+		{
+			"id": "glockenspiel",
+			"label": "Glockenspiel",
+			"octave": 5,
+			"notes": {
+				"C5": "c5",
+				"C6": "c6",
+				"C7": "c7",
+				"G4": "g4",
+				"G5": "g5",
+				"G6": "g6"
+			}
+		},
+		{
+			"id": "xylophone",
+			"label": "Xylophone",
+			"octave": 4,
+			"notes": {
+				"C4": "c4",
+				"C5": "c5",
+				"C6": "c6",
+				"C7": "c7",
+				"G3": "g3",
+				"G4": "g4",
+				"G5": "g5",
+				"G6": "g6"
+			}
+		},
+		{
+			"id": "marimba",
+			"label": "Marimba",
+			"octave": 4,
+			"notes": {
+				"B4": "b4",
+				"C4": "c4",
+				"C6": "c6",
+				"F3": "f3",
+				"F5": "f5",
+				"G4": "g4"
+			}
+		},
+		{
+			"id": "kalimba",
+			"label": "Kalimba",
+			"octave": 4,
+			"notes": {
+				"A#2": "as2",
+				"A#3": "as3",
+				"A#4": "as4",
+				"C#3": "cs3",
+				"C#4": "cs4",
+				"C#5": "cs5",
+				"F3": "f3",
+				"F4": "f4"
+			}
+		},
+		{
+			"id": "ocarina",
+			"label": "Ocarina",
+			"octave": 4,
+			"notes": {
+				"A3": "a3",
+				"A4": "a4",
+				"B3": "b3",
+				"C5": "c5",
+				"C#4": "cs4",
+				"E4": "e4",
+				"G#4": "gs4"
+			}
+		},
+		{
+			"id": "harp",
+			"label": "Harp",
+			"octave": 4,
+			"notes": {
+				"A4": "a4",
+				"B3": "b3",
+				"B5": "b5",
+				"C5": "c5",
+				"D4": "d4",
+				"E3": "e3",
+				"E5": "e5",
+				"F4": "f4",
+				"G3": "g3",
+				"G5": "g5"
+			}
+		}
+	],
+	"drums": [
+		{
+			"id": "kick",
+			"label": "Kick"
+		},
+		{
+			"id": "snare",
+			"label": "Snare"
+		},
+		{
+			"id": "hihat-closed",
+			"label": "Hi-hat (closed)"
+		},
+		{
+			"id": "hihat-open",
+			"label": "Hi-hat (open)"
+		},
+		{
+			"id": "clap",
+			"label": "Clap"
+		},
+		{
+			"id": "tambourine",
+			"label": "Tambourine"
+		},
+		{
+			"id": "cowbell",
+			"label": "Cowbell"
+		},
+		{
+			"id": "woodblock",
+			"label": "Wood block"
+		},
+		{
+			"id": "claves",
+			"label": "Claves"
+		}
+	]
+}

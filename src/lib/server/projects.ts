@@ -9,6 +9,7 @@
 //   owner's setting.
 // - Nothing is ever public: only people with an account can see a project.
 import { cleanAvatar, type AvatarConfig } from '#lib/avatar.ts';
+import { cleanProjectCredit, type ProjectCredit } from '#lib/credit.ts';
 import {
 	checkProjectTitle,
 	isLicense,
@@ -47,6 +48,8 @@ export type ProjectDetail = {
 	// The licence the owner chose (an ID from `LICENSES`). A copy keeps the original's licence.
 	license: string;
 	licenseLocked: boolean;
+	// How the owner wants to be credited for this project: their own default, or a choice for it
+	credit: ProjectCredit;
 	updatedAt: string;
 	// How the person asking is allowed to see it
 	access: 'owner' | 'shared' | 'staff';
@@ -131,6 +134,7 @@ type DetailRow = {
 	shared_all: boolean;
 	allow_clone: boolean;
 	license: string;
+	credit: string;
 	updated_at: Date;
 	nickname: string | null;
 	avatar: unknown;
@@ -146,7 +150,7 @@ export async function getProject(userId: string, id: string): Promise<ProjectDet
 	if (!isProjectId(id)) return undefined;
 	const pool = getPool();
 	const { rows } = await pool.query<DetailRow>(
-		`select p.id, p.user_id, p.title, p.kind, p.shared_all, p.allow_clone, p.license, p.updated_at, p.data,
+		`select p.id, p.user_id, p.title, p.kind, p.shared_all, p.allow_clone, p.license, p.credit, p.updated_at, p.data,
 		        o.nickname, o.avatar, p.cloned_from_nickname,
 		        orig.nickname as original_nickname,
 		        exists (select 1 from project_share s
@@ -187,6 +191,7 @@ export async function getProject(userId: string, id: string): Promise<ProjectDet
 		license: row.license,
 		// A copy keeps the licence of the original: it "follows the work"
 		licenseLocked: (row.original_nickname ?? row.cloned_from_nickname) !== null,
+		credit: cleanProjectCredit(row.credit),
 		updatedAt: row.updated_at.toISOString(),
 		access,
 		owner: { nickname: row.nickname ?? 'A member', avatar: cleanAvatar(row.avatar) },
@@ -244,18 +249,25 @@ export async function saveData(
 	}
 }
 
-// The owner's settings: title, shared with everyone, allow copies. Returns false if it isn't theirs.
+// The owner's settings: title, shared with everyone, allow copies, licence, credit. Returns false if it isn't theirs.
 export async function saveSettings(
 	userId: string,
 	id: string,
-	settings: { title: string; sharedAll: boolean; allowClone: boolean; license: LicenseId }
+	settings: {
+		title: string;
+		sharedAll: boolean;
+		allowClone: boolean;
+		license: LicenseId;
+		credit: ProjectCredit;
+	}
 ): Promise<boolean> {
 	if (!isProjectId(id) || checkProjectTitle(settings.title)) return false;
 	const { rowCount } = await getPool().query(
 		// A copy keeps the original's licence, so for a copy the licence is left as it is
 		`update project set title = $3, shared_all = $4, allow_clone = $5, updated_at = now(),
 		        license = case when cloned_from is null and cloned_from_nickname is null
-		                       then $6 else license end
+		                       then $6 else license end,
+		        credit = $7
 		  where id = $2 and user_id = $1`,
 		[
 			userId,
@@ -263,7 +275,8 @@ export async function saveSettings(
 			settings.title.trim().slice(0, TITLE_MAX),
 			settings.sharedAll,
 			settings.allowClone,
-			isLicense(settings.license) ? settings.license : 'unset'
+			isLicense(settings.license) ? settings.license : 'unset',
+			cleanProjectCredit(settings.credit)
 		]
 	);
 	return rowCount === 1;

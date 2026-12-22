@@ -10,11 +10,15 @@
 	import Avatar from '#lib/components/Avatar.svelte';
 	import PixelEditor from '#lib/components/PixelEditor.svelte';
 	import PythonPlayground from '#lib/components/PythonPlayground.svelte';
+	import BeatMaker from '#lib/components/BeatMaker.svelte';
+	import SoundMaker from '#lib/components/SoundMaker.svelte';
+	import SoundSubmit from '#lib/components/SoundSubmit.svelte';
 	import WebPagePlayground from '#lib/components/WebPagePlayground.svelte';
 	import ToolButton from '#lib/components/ToolButton.svelte';
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 	import { parseAvatarData } from '#lib/avatars.ts';
+	import { CREDIT_CHOICES } from '#lib/credit.ts';
 	import { motion } from '#lib/motion.svelte.ts';
 	import { kindLabel, LICENSES, licenseInfo, TITLE_MAX } from '#lib/projects.ts';
 	import type { PageProps } from './$types';
@@ -24,7 +28,14 @@
 	let project = $derived(data.project);
 	let license = $derived(licenseInfo(project.license));
 	// Tools that need the whole screen get a one line heading and the full width
-	let compact = $derived(Boolean(data.pixel || data.webPage || data.python));
+	let compact = $derived(
+		Boolean(data.pixel || data.webPage || data.python || data.sound || data.beat)
+	);
+	// What "use my default" means for this owner, in words (their default, or "A ninja" if unknown)
+	let defaultCreditLabel = $derived(
+		CREDIT_CHOICES.find((choice) => choice.id === data.creditDefault)?.label ??
+			CREDIT_CHOICES[0].label
+	);
 
 	// The box above the list of members filters it as you type. Members already shared with are left out.
 	let search = $state('');
@@ -110,6 +121,24 @@
 			{/each}
 		</ul>
 	{/if}
+{/snippet}
+
+{#snippet creditField()}
+	<div class="space-y-1">
+		<label for="credit" class="block font-semibold">Credit</label>
+		<select id="credit" name="credit" class={inputClass}>
+			<option value="default" selected={project.credit === 'default'}>
+				Use my choice on Account ({defaultCreditLabel})
+			</option>
+			{#each CREDIT_CHOICES as option (option.id)}
+				<option value={option.id} selected={option.id === project.credit}>{option.label}</option>
+			{/each}
+		</select>
+		<p class="text-sm text-muted-foreground">
+			How your name is shown if this is shared in the club's sound library. Your nickname only,
+			never your real name.
+		</p>
+	</div>
 {/snippet}
 
 <Page padded={!compact} class={compact ? 'space-y-4 p-3' : 'space-y-8'}>
@@ -294,9 +323,21 @@
 			readonly={project.access !== 'owner'}
 			libraryImages={data.libraryImages}
 			libraryCategories={data.libraryCategories}
+			librarySounds={data.librarySounds}
 		/>
 	{:else if data.python}
 		<PythonPlayground initial={data.python} readonly={project.access !== 'owner'} />
+	{:else if data.sound}
+		<SoundMaker initial={data.sound} readonly={project.access !== 'owner'} title={project.title} />
+		{#if project.access === 'owner' && data.soundCredit}
+			<SoundSubmit
+				submission={data.soundSubmission}
+				credit={data.soundCredit}
+				message={form?.soundError}
+			/>
+		{/if}
+	{:else if data.beat}
+		<BeatMaker initial={data.beat} readonly={project.access !== 'owner'} />
 	{:else if data.pixel}
 		<PixelEditor
 			initial={data.pixel}
@@ -355,6 +396,7 @@
 						</p>
 					{/if}
 				</div>
+				{@render creditField()}
 				<label class="flex items-center gap-2">
 					<input type="checkbox" name="sharedAll" checked={project.sharedAll} />
 					Share with all members
@@ -414,6 +456,7 @@
 				<form method="POST" action="?/settings" use:enhance class="space-y-3">
 					<input type="hidden" name="title" value={project.title} />
 					<input type="hidden" name="license" value={project.license} />
+					{@render creditField()}
 					<label class="flex items-center gap-2">
 						<input type="checkbox" name="sharedAll" checked={project.sharedAll} />
 						Share with all members

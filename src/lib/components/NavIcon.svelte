@@ -32,7 +32,9 @@
 		compass: 'compass',
 		clipboard: 'clipboard-check',
 		send: 'send',
-		clock: 'clock'
+		clock: 'clock',
+		volume: 'volume-2',
+		lightbulb: 'lightbulb'
 	};
 
 	let { name, class: className = 'size-4' }: { name: IconKey; class?: string } = $props();

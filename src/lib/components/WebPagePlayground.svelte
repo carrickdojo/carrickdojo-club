@@ -7,12 +7,17 @@
 	// the project gets the same screen read-only: they can still run it. Nothing runs until Run is
 	// pressed, so a half-written endless loop can't freeze the page.
 	import { beforeNavigate } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import CodeEditor from '#lib/components/CodeEditor.svelte';
 	import SaveButton from '#lib/components/SaveButton.svelte';
 	import SandboxFrame from '#lib/components/SandboxFrame.svelte';
 	import ImageGallery from '#lib/components/ImageGallery.svelte';
 	import SnippetGallery from '#lib/components/SnippetGallery.svelte';
+	import SoundPicker from '#lib/components/SoundPicker.svelte';
+	import { celebration } from '#lib/celebration.svelte.ts';
+	import { soundHtml } from '#lib/sound-insert.ts';
+	import type { LibrarySound } from '#lib/sound-library.ts';
 	import { imageTag, type LibraryImage, type PictureSize } from '#lib/images.ts';
 	import ToolButton from '#lib/components/ToolButton.svelte';
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
@@ -30,12 +35,14 @@
 		initial,
 		readonly,
 		libraryImages = [],
-		libraryCategories = []
+		libraryCategories = [],
+		librarySounds = []
 	}: {
 		initial: WebPageData;
 		readonly: boolean;
 		libraryImages?: LibraryImage[];
 		libraryCategories?: { id: string; label: string }[];
+		librarySounds?: LibrarySound[];
 	} = $props();
 
 	// What is in the three boxes now, and what was last saved (to know if there are unsaved changes).
@@ -156,7 +163,9 @@
 	let boxes = $state<Record<string, Boxes | undefined>>({});
 	let insertOpen = $state(false);
 	// Which part of the Insert panel is showing
-	let insertTab = $state<'snippets' | 'pictures'>('snippets');
+	let insertTab = $state<'snippets' | 'pictures' | 'sounds'>('snippets');
+	// What to tell the member after trying to insert a sound
+	let soundNotice = $state('');
 
 	// Adds a snippet to what is there: HTML at the cursor, CSS and JavaScript at the end
 	function insertSnippet(snippet: Snippet): void {
@@ -179,6 +188,19 @@
 	function insertImage(image: LibraryImage, size: PictureSize): void {
 		boxes.html?.insert(imageTag(image, size) + '\n');
 		tab = 'html';
+	}
+
+	// Adds a sound from the library to the HTML box, at the cursor. The page only holds the sound's
+	// address and a button, because the sound itself is a file in the library.
+	function insertSound(item: LibrarySound): void {
+		boxes.html?.insert(soundHtml(item, current.html) + '\n');
+		tab = 'html';
+		soundNotice = `Added "${item.title}". Press Run, then the button in your page.`;
+		// A member's first sound earns an achievement (the site takes their word for it)
+		if (celebration.enabled)
+			void fetch(resolve('/api/insert-sound'), { method: 'POST' })
+				.then(() => celebration.refresh())
+				.catch(() => {});
 	}
 
 	// Replaces all three boxes with an example. Nothing is saved until Save is pressed.
@@ -444,8 +466,8 @@
 			<Sheet.Header class="p-0 pb-4">
 				<Sheet.Title class="text-xl font-bold">Insert</Sheet.Title>
 				<Sheet.Description>
-					Add a ready-made piece or a picture to your page, or start from a whole example. Nothing
-					is saved until you press Save.
+					Add a ready-made piece, a picture or a sound to your page, or start from a whole example.
+					Nothing is saved until you press Save.
 				</Sheet.Description>
 			</Sheet.Header>
 			<div
@@ -453,7 +475,7 @@
 				aria-label="What to insert"
 				class="mb-3 flex gap-1 border-b border-muted-foreground/30"
 			>
-				{#each [{ id: 'snippets', label: 'Snippets' }, { id: 'pictures', label: 'Pictures' }] as const as item (item.id)}
+				{#each [{ id: 'snippets', label: 'Snippets' }, { id: 'pictures', label: 'Pictures' }, { id: 'sounds', label: 'Sounds' }] as const as item (item.id)}
 					<button
 						type="button"
 						role="tab"
@@ -467,7 +489,9 @@
 					</button>
 				{/each}
 			</div>
-			{#if insertTab === 'pictures'}
+			{#if insertTab === 'sounds'}
+				<SoundPicker sounds={librarySounds} oninsert={insertSound} notice={soundNotice} />
+			{:else if insertTab === 'pictures'}
 				<ImageGallery
 					oninsert={insertImage}
 					images={libraryImages}
