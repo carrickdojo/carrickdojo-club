@@ -107,12 +107,17 @@
 	},
 	"dependencies": {
 		"@codemirror/lang-python": "^6.2.1",
+		"@tonejs/midi": "^2.0.28",
 		"aws4fetch": "^1.0.20",
 		"better-auth": "^1.7.30",
 		"motion": "^15.0.3",
+		"paneforge": "^1.0.2",
 		"pg": "^8.23.1",
 		"phosphor-svelte": "^3.1.1",
 		"sharp": "^0.35.6",
-		"tone": "15.1.22"
+		"svelte-sonner": "^1.2.3",
+		"tinykeys": "^4.0.1",
+		"tone": "15.1.22",
+		"vexflow": "^5.12.0"
 	}
 }

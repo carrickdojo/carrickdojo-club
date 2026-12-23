@@ -123,7 +123,7 @@ export async function useAvatar(
 export async function avatarToProject(
 	userId: string,
 	id: string
-): Promise<{ id: string } | 'limit' | 'not-found'> {
+): Promise<{ id: string; slug: string } | 'limit' | 'not-found'> {
 	if (!isAvatarId(id)) return 'not-found';
 	const { rows } = await getPool().query<{ title: string; data: unknown }>(
 		'select title, data from avatar where id = $2 and user_id = $1',

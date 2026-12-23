@@ -48,7 +48,7 @@ export type NavItem = {
 	icon: IconKey;
 	route: NavRoute;
 	// Opens the Projects page with the new project panel for this kind already open
-	newKind?: 'pixel' | 'html' | 'python' | 'sound' | 'beat';
+	newKind?: 'pixel' | 'html' | 'python' | 'sound' | 'beat' | 'song';
 	// Also current on the pages inside it (such as the page for one project)
 	nested?: boolean;
 	need?: Need;
@@ -264,6 +264,13 @@ export const NAV: NavCategory[] = [
 						icon: 'volume',
 						route: '/(member)/projects',
 						newKind: 'beat'
+					},
+					{
+						id: 'song-forge',
+						title: 'Song Maker',
+						icon: 'volume',
+						route: '/(member)/projects',
+						newKind: 'song'
 					},
 					{
 						id: 'sound-library',

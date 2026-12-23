@@ -130,6 +130,13 @@ import X from 'phosphor-svelte/lib/X';
 import Lightning from 'phosphor-svelte/lib/Lightning';
 import MagnifyingGlassPlus from 'phosphor-svelte/lib/MagnifyingGlassPlus';
 import MagnifyingGlassMinus from 'phosphor-svelte/lib/MagnifyingGlassMinus';
+import Repeat from 'phosphor-svelte/lib/Repeat';
+import Gauge from 'phosphor-svelte/lib/Gauge';
+import Printer from 'phosphor-svelte/lib/Printer';
+import FloppyDisk from 'phosphor-svelte/lib/FloppyDisk';
+import Waveform from 'phosphor-svelte/lib/Waveform';
+import FolderOpen from 'phosphor-svelte/lib/FolderOpen';
+import MusicNotes from 'phosphor-svelte/lib/MusicNotes';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PHOSPHOR: Record<IconName, Component<any>> = {
@@ -263,5 +270,12 @@ export const PHOSPHOR: Record<IconName, Component<any>> = {
 	x: X,
 	zap: Lightning,
 	'zoom-in': MagnifyingGlassPlus,
-	'zoom-out': MagnifyingGlassMinus
+	'zoom-out': MagnifyingGlassMinus,
+	repeat: Repeat,
+	gauge: Gauge,
+	printer: Printer,
+	save: FloppyDisk,
+	'audio-lines': Waveform,
+	'folder-open': FolderOpen,
+	music: MusicNotes
 };

@@ -97,11 +97,26 @@
 				{/each}
 			{/each}
 		</div>
+	{:else if thumbnail?.type === 'song'}
+		<!-- The song as stripes: one row for each lane, a block for each bar that has a clip -->
+		<div class="mx-3 w-full space-y-0.5">
+			{#each thumbnail.lanes as lane, laneIndex (laneIndex)}
+				<div class="flex gap-px">
+					{#each lane.split('') as filled, bar (bar)}
+						<span
+							class="h-2 flex-1 rounded-[1px] {filled === '1'
+								? 'bg-primary'
+								: 'bg-muted-foreground/20'}"
+						></span>
+					{/each}
+				</div>
+			{/each}
+		</div>
 	{:else if wave}
 		<WaveView samples={wave} columns={120} label="" class="mx-3 h-3/5" />
 	{:else if kind === 'html'}
 		<SetIcon name="file-code" class="size-10 text-muted-foreground" />
-	{:else if kind === 'beat'}
+	{:else if kind === 'beat' || kind === 'song'}
 		<SetIcon name="volume-2" class="size-10 text-muted-foreground" />
 	{:else if kind === 'sound'}
 		<SetIcon name="volume-2" class="size-10 text-muted-foreground" />

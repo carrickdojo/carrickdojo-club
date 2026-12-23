@@ -9,17 +9,19 @@
 	<title>Sound challenges | CarrickDojo Club</title>
 	<meta
 		name="description"
-		content="Make sound effects and explore waves. Each challenge checks your sound and ticks off when it works."
+		content="Make sound effects, explore waves and build beats. Each challenge checks your sound and ticks off when it works."
 	/>
 </svelte:head>
 
 <Page>
 	<h1 class="mb-2 text-3xl font-bold">🔊 Sound challenges</h1>
 	<p class="mb-4">
-		Make a sound for each challenge, then press <strong>Check my sound</strong>. There are two sets:
-		the first uses the <strong>effect maker</strong> and the second uses the
-		<strong>sound lab</strong>. Press <strong>Play</strong> to hear your sound as often as you like. Nothing
-		here can change your computer, and nothing you make is recorded.
+		Make a sound for each challenge, then press <strong>Check my sound</strong>. There are four
+		sets: the first uses the <strong>effect maker</strong>, the second uses the
+		<strong>sound lab</strong>, the third uses the <strong>beat maker</strong> and the fourth uses
+		<strong>Song Maker</strong>. Press
+		<strong>Play</strong> to hear your sound as often as you like. Nothing here can change your computer,
+		and nothing you make is recorded.
 	</p>
 
 	<SoundChallenges />

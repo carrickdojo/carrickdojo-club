@@ -9,6 +9,8 @@
 // - The terminal challenges file (src/content/challenges.json) is valid: known checks, absolute
 //   paths, no repeated IDs, `requires` pointing at an earlier challenge
 // - The typing word lists (src/content/typing-words.json) are valid: four languages, plain words.
+// - The project name words (src/content/project-words.json) are valid: four lists of plain lowercase
+//   words, none used twice.
 // - The typing lessons file (src/content/typing.json) is valid: known tracks, plain keyboard
 //   characters, short lines, no repeated IDs
 import { existsSync, readFileSync } from 'node:fs';
@@ -345,6 +347,44 @@ try {
 	problem(WORDS_FILE, `could not be read as JSON: ${error.message}`);
 }
 
+// The words for friendly project names (src/content/project-words.json), such as calm-red-fox-river:
+// four lists (adjectives, colours, animals, places), each with enough lowercase plain words, and no
+// word used twice anywhere (so a name never says the same word twice). A word that could read
+// badly must never be added: the short list below is a last check, not a replacement for care.
+const PROJECT_WORDS_FILE = 'src/content/project-words.json';
+const NOT_ALLOWED = new Set([
+	'ass',
+	'bum',
+	'butt',
+	'dead',
+	'die',
+	'hate',
+	'kill',
+	'sex',
+	'gay',
+	'hell'
+]);
+try {
+	const lists = JSON.parse(readFileSync(PROJECT_WORDS_FILE, 'utf8'));
+	const seen = new Set();
+	for (const group of ['adjectives', 'colours', 'animals', 'places']) {
+		const words = lists[group];
+		if (!Array.isArray(words) || words.length < 30) {
+			problem(PROJECT_WORDS_FILE, `"${group}" needs a list of at least 30 words`);
+			continue;
+		}
+		for (const word of words) {
+			if (typeof word !== 'string' || !/^[a-z]{2,12}$/.test(word))
+				problem(PROJECT_WORDS_FILE, `"${group}": "${word}" must be 2 to 12 lowercase letters`);
+			else if (seen.has(word)) problem(PROJECT_WORDS_FILE, `"${word}" is used more than once`);
+			else if (NOT_ALLOWED.has(word)) problem(PROJECT_WORDS_FILE, `"${word}" is not allowed`);
+			seen.add(word);
+		}
+	}
+} catch (error) {
+	problem(PROJECT_WORDS_FILE, `could not be read as JSON: ${error.message}`);
+}
+
 // The typing lessons (src/content/typing.json). It is data, not a page, so it is checked here on its
 // own. Lessons use only plain keyboard characters (letters, numbers, symbols and spaces), so every
 // character can be typed on any keyboard, and lines are short enough to read at a glance.
@@ -491,7 +531,7 @@ try {
 }
 
 // The sound challenges (src/content/sound-challenges.json). A set is for one tool ("effect" or
-// "lab"). A challenge is a list of checks (see src/lib/sound-challenges.ts). Set ids must not repeat
+// "lab" or "beat"). A challenge is a list of checks (see src/lib/sound-challenges.ts). Set ids must not repeat
 // across the terminal, Python and sound files, because progress is saved by set id and challenge id.
 const SOUND_FILE = 'src/content/sound-challenges.json';
 const soundTriggers = new Set();
@@ -525,6 +565,20 @@ const LAB_NUMBERS = new Set([
 	'heardFrequency',
 	'heardSeconds'
 ]);
+const BEAT_NUMBERS = new Set(['tempo', 'swing', 'tracks', 'patterns', 'song', 'notes', 'hits']);
+const SONG_NUMBERS = new Set([
+	'tempo',
+	'swing',
+	'bars',
+	'instrumentLanes',
+	'activeLanes',
+	'filledBars',
+	'reuse',
+	'notes'
+]);
+const BEAT_DRUMS = new Set(
+	JSON.parse(readFileSync('src/content/instruments.json', 'utf8')).drums.map((drum) => drum.id)
+);
 try {
 	const { sets } = JSON.parse(readFileSync(SOUND_FILE, 'utf8'));
 	const otherSets = new Set([
@@ -540,15 +594,22 @@ try {
 			problem(SOUND_FILE, `${setName}: the id is already used by another set`);
 		seenSets.add(set.id);
 		soundTriggers.add(`sound-set-${set.id}`);
-		if (set.tool !== 'effect' && set.tool !== 'lab')
-			problem(SOUND_FILE, `${setName}: "tool" must be "effect" or "lab"`);
+		if (!['effect', 'lab', 'beat', 'song'].includes(set.tool))
+			problem(SOUND_FILE, `${setName}: "tool" must be "effect", "lab", "beat" or "song"`);
 		if (!set.title || set.title.length > 40)
 			problem(SOUND_FILE, `${setName}: the title needs 1 to 40 characters`);
 		if (!set.intro || set.intro.length > 200)
 			problem(SOUND_FILE, `${setName}: the intro needs 1 to 200 characters`);
 		if (!Array.isArray(set.challenges) || set.challenges.length === 0)
 			problem(SOUND_FILE, `${setName}: needs at least one challenge`);
-		const numbers = set.tool === 'lab' ? LAB_NUMBERS : EFFECT_NUMBERS;
+		const numbers =
+			set.tool === 'lab'
+				? LAB_NUMBERS
+				: set.tool === 'beat'
+					? BEAT_NUMBERS
+					: set.tool === 'song'
+						? SONG_NUMBERS
+						: EFFECT_NUMBERS;
 		const earlier = new Set();
 		for (const c of set.challenges ?? []) {
 			const name = `${setName}, challenge "${c.id}"`;
@@ -580,10 +641,34 @@ try {
 					if (typeof check.min !== 'number' && typeof check.max !== 'number')
 						problem(SOUND_FILE, `${name}: a "number" check needs a min or a max`);
 				} else if (check.what === 'one-of') {
-					if (check.of !== 'shape')
-						problem(SOUND_FILE, `${name}: a "one-of" check is only for "shape"`);
+					if (check.of !== 'shape' || set.tool === 'beat' || set.tool === 'song')
+						problem(SOUND_FILE, `${name}: a "one-of" check is only for "shape" (effect and lab)`);
 					if (!Array.isArray(check.is) || check.is.length === 0)
 						problem(SOUND_FILE, `${name}: a "one-of" check needs a list in "is"`);
+				} else if (check.what === 'lane-clip') {
+					if (set.tool !== 'song')
+						problem(SOUND_FILE, `${name}: "lane-clip" is only for the song tool`);
+					if (check.lane !== 'drums' && check.lane !== 'instrument')
+						problem(SOUND_FILE, `${name}: "lane" must be "drums" or "instrument"`);
+					for (const list of [check.bars, check.empty ?? []])
+						if (
+							!Array.isArray(list) ||
+							!list.every((bar) => Number.isInteger(bar) && bar >= 0 && bar < 64)
+						)
+							problem(SOUND_FILE, `${name}: bars need a list of whole numbers from 0 to 63`);
+					if (!Array.isArray(check.bars) || check.bars.length === 0)
+						problem(SOUND_FILE, `${name}: "bars" needs at least one bar`);
+				} else if (check.what === 'drum-on') {
+					if (set.tool !== 'beat')
+						problem(SOUND_FILE, `${name}: "drum-on" is only for the beat tool`);
+					if (!BEAT_DRUMS.has(check.drum))
+						problem(SOUND_FILE, `${name}: "${check.drum}" is not a drum the beat maker has`);
+					if (
+						!Array.isArray(check.steps) ||
+						check.steps.length === 0 ||
+						!check.steps.every((step) => Number.isInteger(step) && step >= 0 && step < 16)
+					)
+						problem(SOUND_FILE, `${name}: "steps" needs a list of whole numbers from 0 to 15`);
 				} else if (check.what === 'rises' || check.what === 'falls') {
 					if (set.tool !== 'effect')
 						problem(SOUND_FILE, `${name}: "${check.what}" is only for the effect tool`);

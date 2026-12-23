@@ -6,7 +6,10 @@
 	// this is where you can watch each one change the wave. Nothing is saved or sent anywhere.
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
+	import OwnMenu from '#lib/components/OwnMenu.svelte';
 	import SetIcon from '#lib/components/SetIcon.svelte';
+	import type { MenuEntry } from '#lib/menu.ts';
+	import { ownMenu } from '#lib/own-menu.svelte.ts';
 	import WaveView from '#lib/components/WaveView.svelte';
 	import { downloadWav, playbackGain, playSamples, SAMPLE_RATE, type Playing } from '#lib/audio.ts';
 	import { sound } from '#lib/sound.svelte.ts';
@@ -59,6 +62,18 @@
 	}
 	onMount(() => () => playing?.stop());
 
+	// The menu for everywhere that has no menu of its own: the browser's menu never shows in the tool
+	function toolMenu(): MenuEntry[] {
+		return [
+			{
+				label: playing ? 'Stop' : 'Play',
+				icon: playing ? 'square' : 'play',
+				action: () => (playing ? stop() : play())
+			},
+			{ label: 'Back to the starting tone', action: () => (settings = { ...DEFAULT_LAB }) }
+		];
+	}
+
 	// Public, for the page around (the challenges)
 	export function getSettings(): LabSettings {
 		return { ...settings };
@@ -74,7 +89,8 @@
 	const cardClass = 'space-y-2 rounded-xl border border-muted-foreground/30 p-4';
 </script>
 
-<div class="space-y-4">
+<div class="space-y-4" use:ownMenu={{ label: 'Sound lab menu', entries: toolMenu }}>
+	<OwnMenu />
 	<div class="flex flex-wrap items-center gap-2">
 		<button type="button" class={buttonClass} onclick={play}>
 			<SetIcon name="play" class="size-4" /> Play

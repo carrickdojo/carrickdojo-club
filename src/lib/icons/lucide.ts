@@ -131,6 +131,13 @@ import x from '@lucide/svelte/icons/x';
 import zap from '@lucide/svelte/icons/zap';
 import zoomIn from '@lucide/svelte/icons/zoom-in';
 import zoomOut from '@lucide/svelte/icons/zoom-out';
+import repeat from '@lucide/svelte/icons/repeat';
+import gauge from '@lucide/svelte/icons/gauge';
+import printer from '@lucide/svelte/icons/printer';
+import save from '@lucide/svelte/icons/save';
+import audioLines from '@lucide/svelte/icons/audio-lines';
+import folderOpen from '@lucide/svelte/icons/folder-open';
+import music from '@lucide/svelte/icons/music';
 
 export const LUCIDE = {
 	'alarm-clock': alarmClock,
@@ -263,7 +270,14 @@ export const LUCIDE = {
 	x: x,
 	zap: zap,
 	'zoom-in': zoomIn,
-	'zoom-out': zoomOut
+	'zoom-out': zoomOut,
+	repeat: repeat,
+	gauge: gauge,
+	printer: printer,
+	save: save,
+	'audio-lines': audioLines,
+	'folder-open': folderOpen,
+	music: music
 };
 
 export type IconName = keyof typeof LUCIDE;

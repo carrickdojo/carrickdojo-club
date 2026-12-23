@@ -3,6 +3,7 @@
 // list stays small. No secrets in here, and no browser code.
 import { cleanBeatProject } from '#lib/beat.ts';
 import { parsePixel } from '#lib/pixel.ts';
+import { barHasNotes, cleanSongProject } from '#lib/song.ts';
 import { cleanSoundProject, type EffectParams } from '#lib/sound-effect.ts';
 
 export type Thumbnail =
@@ -11,7 +12,9 @@ export type Thumbnail =
 	// A sound: its recipe, which the card turns into a small wave picture
 	| { type: 'sound'; effect: EffectParams }
 	// A beat: its rows of 16 hits (the drums first, then the notes), drawn as a small grid of dots
-	| { type: 'beat'; rows: string[] };
+	| { type: 'beat'; rows: string[] }
+	// A song: one row for each lane that has notes, with a "1" for each bar that has notes
+	| { type: 'song'; lanes: string[] };
 
 // A web page thumbnail only needs the top of the page
 const PAGE_PART = 12 * 1024;
@@ -35,7 +38,20 @@ export function thumbnailFor(kind: string, data: unknown): Thumbnail | undefined
 		const beat = cleanBeatProject(data);
 		return {
 			type: 'beat',
-			rows: [...Object.values(beat.drums), ...beat.tracks.flatMap((track) => track.notes)]
+			rows: [...Object.values(beat.patterns[0].drums), ...beat.patterns[0].notes.flat()]
+		};
+	}
+	if (kind === 'song') {
+		const song = cleanSongProject(data);
+		return {
+			type: 'song',
+			lanes: song.lanes
+				.map((lane) =>
+					Array.from({ length: song.bars }, (_, bar) => (barHasNotes(lane, bar) ? '1' : '0')).join(
+						''
+					)
+				)
+				.filter((row) => row.includes('1'))
 		};
 	}
 	if (kind === 'html' && typeof data === 'object' && data !== null) {

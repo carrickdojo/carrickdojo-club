@@ -13,6 +13,7 @@
 	import Equaliser from '#lib/components/Equaliser.svelte';
 	import SaveButton from '#lib/components/SaveButton.svelte';
 	import Knob from '#lib/components/Knob.svelte';
+	import KnobTipsToggle from '#lib/components/KnobTipsToggle.svelte';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Card } from '#lib/components/ui/card/index.ts';
@@ -27,6 +28,9 @@
 		type Playing
 	} from '#lib/audio.ts';
 	import { sound } from '#lib/sound.svelte.ts';
+	import OwnMenu from '#lib/components/OwnMenu.svelte';
+	import type { MenuEntry } from '#lib/menu.ts';
+	import { ownMenu } from '#lib/own-menu.svelte.ts';
 	import {
 		CONTROLS,
 		DEFAULT_EFFECT,
@@ -120,6 +124,22 @@
 		playing = undefined;
 	}
 
+	// The menu for everywhere that has no menu of its own: the browser's menu never shows in the tool
+	function toolMenu(): MenuEntry[] {
+		return [
+			{
+				label: playing ? 'Stop' : 'Play',
+				icon: playing ? 'square' : 'play',
+				action: () => (playing ? stop() : play())
+			},
+			{ label: 'Undo the last change', icon: 'undo-2', action: undo, off: !before },
+			{
+				label: 'Back to the starting sound',
+				action: () => replaceWith({ ...DEFAULT_EFFECT }),
+				off: readonly
+			}
+		];
+	}
 	// Plays after a slider is let go, if the box is ticked
 	function changed(): void {
 		if (playOnChange) play();
@@ -187,29 +207,22 @@
 />
 
 {#snippet slider(control: Control)}
-	<Tooltip.Root>
-		<Tooltip.Trigger>
-			{#snippet child({ props })}
-				<span {...props}>
-					<Knob
-						bind:value={recipe[control.id]}
-						min={control.min}
-						max={control.max}
-						step={control.step}
-						label={control.label}
-						shown={shown(control)}
-						reset={DEFAULT_EFFECT[control.id]}
-						onchange={changed}
-					/>
-				</span>
-			{/snippet}
-		</Tooltip.Trigger>
-		<Tooltip.Content>{control.help}</Tooltip.Content>
-	</Tooltip.Root>
+	<Knob
+		bind:value={recipe[control.id]}
+		min={control.min}
+		max={control.max}
+		step={control.step}
+		label={control.label}
+		shown={shown(control)}
+		help={control.help}
+		reset={DEFAULT_EFFECT[control.id]}
+		onchange={changed}
+	/>
 {/snippet}
 
 <Tooltip.Provider delayDuration={200}>
-	<div class="space-y-4">
+	<div class="space-y-4" use:ownMenu={{ label: 'Sound menu', entries: toolMenu }}>
+		<OwnMenu />
 		<!-- What this is, in a few plain steps (not shown in the small challenge view) -->
 		{#if !standalone}
 			<aside class="rounded-xl bg-muted p-3 text-sm">
@@ -279,6 +292,7 @@
 				</button>
 
 				<span class="ml-auto flex items-center gap-2">
+					<KnobTipsToggle />
 					{#if readonly}
 						<Badge>Read only</Badge>
 					{:else if !standalone}

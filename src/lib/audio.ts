@@ -227,16 +227,29 @@ export function wavFileName(title: string): string {
 	return `${clean || 'sound'}.wav`;
 }
 
-// Gives the browser a WAV file to save to the member's computer
-export function downloadWav(samples: Float32Array, title: string): void {
-	const url = URL.createObjectURL(new Blob([toWav(samples)], { type: 'audio/wav' }));
+// Gives the browser a file to save to the member's computer
+function saveFile(blob: Blob, fileName: string): void {
+	const url = URL.createObjectURL(blob);
 	const link = document.createElement('a');
 	link.href = url;
-	link.download = wavFileName(title);
+	link.download = fileName;
 	document.body.append(link);
 	link.click();
 	link.remove();
 	setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+// Gives the browser a WAV file to save to the member's computer
+export function downloadWav(samples: Float32Array, title: string, rate = SAMPLE_RATE): void {
+	saveFile(new Blob([toWav(samples, rate)], { type: 'audio/wav' }), wavFileName(title));
+}
+
+// Gives the browser a MIDI file to save to the member's computer
+export function downloadMidi(bytes: Uint8Array, title: string): void {
+	saveFile(
+		new Blob([new Uint8Array(bytes)], { type: 'audio/midi' }),
+		wavFileName(title).replace(/\.wav$/, '.mid')
+	);
 }
 
 // ---- playing ----

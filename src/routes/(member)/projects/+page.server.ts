@@ -60,7 +60,7 @@ export const actions = {
 				kind
 			});
 		}
-		redirect(303, resolve('/(member)/projects/[id]', { id: made.id }));
+		redirect(303, resolve('/(member)/projects/[slug]', { slug: made.slug }));
 	},
 
 	// Hands a project in for an achievement, a belt or a presentation

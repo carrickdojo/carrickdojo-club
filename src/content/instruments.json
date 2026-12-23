@@ -1,10 +1,11 @@
 {
 	"_about": "The instrument samples for the beat maker. Files live in the sounds bucket under instruments/. See how-it-works/sound-tools.md.",
-	"credit": "Versilian Community Sample Library (CC0)",
+	"credit": "Versilian Community Sample Library (CC0). The guitars and the electric bass come from tonejs-instruments by Nicholas Brosowsky, CC BY 3.0 (recordings by the University of Iowa Electronic Music Studios, Karoryfer Samples and Freesound user quartertone)",
 	"pitched": [
 		{
 			"id": "glockenspiel",
 			"label": "Glockenspiel",
+			"help": "Small metal bars you hit with a mallet. A bright, bell-like sound.",
 			"octave": 5,
 			"notes": {
 				"C5": "c5",
@@ -18,6 +19,7 @@
 		{
 			"id": "xylophone",
 			"label": "Xylophone",
+			"help": "Wooden bars hit with mallets. A short, bouncy sound.",
 			"octave": 4,
 			"notes": {
 				"C4": "c4",
@@ -33,6 +35,7 @@
 		{
 			"id": "marimba",
 			"label": "Marimba",
+			"help": "Like a xylophone but deeper and warmer, with tubes under the wooden bars.",
 			"octave": 4,
 			"notes": {
 				"B4": "b4",
@@ -46,6 +49,7 @@
 		{
 			"id": "kalimba",
 			"label": "Kalimba",
+			"help": "A thumb piano from Africa: you pluck metal tines with your thumbs. Soft and tinkly.",
 			"octave": 4,
 			"notes": {
 				"A#2": "as2",
@@ -61,6 +65,7 @@
 		{
 			"id": "ocarina",
 			"label": "Ocarina",
+			"help": "A little clay flute shaped like an egg. A round, airy sound.",
 			"octave": 4,
 			"notes": {
 				"A3": "a3",
@@ -75,6 +80,7 @@
 		{
 			"id": "harp",
 			"label": "Harp",
+			"help": "Strings you pluck with your fingers. The harp is the national symbol of Ireland.",
 			"octave": 4,
 			"notes": {
 				"A4": "a4",
@@ -88,44 +94,359 @@
 				"G3": "g3",
 				"G5": "g5"
 			}
+		},
+		{
+			"id": "piano",
+			"label": "Piano",
+			"help": "Each key makes a tiny hammer hit a string. It can play quietly or loudly.",
+			"octave": 4,
+			"notes": {
+				"C2": "c2",
+				"G#2": "gs2",
+				"E3": "e3",
+				"C4": "c4",
+				"G#4": "gs4",
+				"E5": "e5",
+				"C6": "c6"
+			}
+		},
+		{
+			"id": "upright-piano",
+			"label": "Upright piano",
+			"help": "A piano that stands against the wall. A little warmer and mellower than a grand piano.",
+			"octave": 4,
+			"notes": {
+				"C2": "c2",
+				"G2": "g2",
+				"G3": "g3",
+				"C4": "c4",
+				"G4": "g4",
+				"G5": "g5",
+				"C6": "c6"
+			}
+		},
+		{
+			"id": "harpsichord",
+			"label": "Harpsichord",
+			"help": "An old keyboard that plucks its strings, so every note sounds sharp and sparkly.",
+			"octave": 4,
+			"notes": {
+				"C2": "c2",
+				"F#2": "fs2",
+				"D3": "d3",
+				"G#3": "gs3",
+				"D4": "d4",
+				"A#4": "as4",
+				"E5": "e5"
+			}
+		},
+		{
+			"id": "pipe-organ",
+			"label": "Pipe organ",
+			"help": "A giant keyboard that blows air through pipes, as in churches. Very big and very low.",
+			"octave": 3,
+			"notes": {
+				"C2": "c2",
+				"A2": "a2",
+				"D#3": "ds3",
+				"C4": "c4",
+				"A4": "a4",
+				"D#5": "ds5",
+				"C6": "c6"
+			}
+		},
+		{
+			"id": "recorder",
+			"label": "Recorder",
+			"help": "A wooden flute you blow into. A cousin of the Irish tin whistle.",
+			"octave": 4,
+			"notes": {
+				"F3": "f3",
+				"A#3": "as3",
+				"D4": "d4",
+				"F#4": "fs4",
+				"G#4": "gs4",
+				"C5": "c5",
+				"E5": "e5"
+			}
+		},
+		{
+			"id": "tenor-sax",
+			"label": "Tenor sax",
+			"help": "A curved metal horn with a reed. A warm, smoky sound used in jazz.",
+			"octave": 3,
+			"notes": {
+				"C2": "c2",
+				"F#2": "fs2",
+				"D3": "d3",
+				"G#3": "gs3",
+				"D4": "d4",
+				"A#4": "as4",
+				"E5": "e5"
+			}
+		},
+		{
+			"id": "harmonica",
+			"label": "Harmonica",
+			"help": "A tiny mouth organ: you breathe in and out over the holes. Used in blues and folk.",
+			"octave": 4,
+			"notes": {
+				"C3": "c3",
+				"E3": "e3",
+				"E4": "e4",
+				"G4": "g4",
+				"C5": "c5",
+				"G5": "g5",
+				"C6": "c6"
+			}
+		},
+		{
+			"id": "vibraphone",
+			"label": "Vibraphone",
+			"help": "Metal bars with spinning fans in the tubes below, which give a wobbly, dreamy sound.",
+			"octave": 4,
+			"notes": {
+				"F2": "f2",
+				"C3": "c3",
+				"E3": "e3",
+				"B3": "b3",
+				"F4": "f4",
+				"A4": "a4",
+				"E5": "e5"
+			}
+		},
+		{
+			"id": "mbira",
+			"label": "Mbira",
+			"help": "A thumb piano from Zimbabwe. Pluck the metal keys with your thumbs for a bright, buzzy sound.",
+			"octave": 4,
+			"notes": {
+				"G#2": "gs2",
+				"D#3": "ds3",
+				"A3": "a3",
+				"C#4": "cs4"
+			}
+		},
+		{
+			"id": "strumstick",
+			"label": "Strumstick",
+			"help": "A simple three-string folk instrument you can strum and play straight away.",
+			"octave": 3,
+			"notes": {
+				"D2": "d2",
+				"A2": "a2",
+				"D3": "d3",
+				"F#3": "fs3",
+				"B3": "b3",
+				"E4": "e4",
+				"A4": "a4"
+			}
+		},
+		{
+			"id": "balafon",
+			"label": "Balafon",
+			"help": "A wooden xylophone from West Africa, with gourds under the bars that make it buzz.",
+			"octave": 4,
+			"notes": {
+				"C#3": "cs3",
+				"F3": "f3",
+				"C4": "c4",
+				"F4": "f4",
+				"C5": "c5",
+				"F5": "f5"
+			}
+		},
+		{
+			"id": "acoustic-guitar",
+			"label": "Acoustic guitar",
+			"help": "A steel-string guitar, strummed or picked. The sound of a campfire song.",
+			"octave": 3,
+			"strum": true,
+			"notes": {
+				"E2": "e2",
+				"G2": "g2",
+				"B2": "b2",
+				"D3": "d3",
+				"F3": "f3",
+				"A3": "a3",
+				"C4": "c4",
+				"E4": "e4",
+				"G4": "g4",
+				"B4": "b4",
+				"D5": "d5"
+			}
+		},
+		{
+			"id": "classical-guitar",
+			"label": "Classical guitar",
+			"help": "A guitar with soft nylon strings and a warm, mellow tone.",
+			"octave": 3,
+			"strum": true,
+			"notes": {
+				"E2": "e2",
+				"G#2": "gs2",
+				"B2": "b2",
+				"D3": "d3",
+				"F#3": "fs3",
+				"A3": "a3",
+				"C#4": "cs4",
+				"E4": "e4",
+				"G#4": "gs4",
+				"B4": "b4",
+				"D5": "d5"
+			}
+		},
+		{
+			"id": "electric-guitar",
+			"label": "Electric guitar",
+			"help": "A clean electric guitar, as heard through an amplifier.",
+			"octave": 3,
+			"strum": true,
+			"notes": {
+				"E2": "e2",
+				"A2": "a2",
+				"C3": "c3",
+				"D#3": "ds3",
+				"F#3": "fs3",
+				"A3": "a3",
+				"C4": "c4",
+				"D#4": "ds4",
+				"F#4": "fs4",
+				"A4": "a4",
+				"C5": "c5"
+			}
+		},
+		{
+			"id": "rock-guitar",
+			"label": "Rock guitar",
+			"folder": "electric-guitar",
+			"effect": "crunch",
+			"help": "The electric guitar with the amplifier turned up: a loud, gritty rock sound.",
+			"octave": 3,
+			"strum": true,
+			"notes": {
+				"E2": "e2",
+				"A2": "a2",
+				"C3": "c3",
+				"D#3": "ds3",
+				"F#3": "fs3",
+				"A3": "a3",
+				"C4": "c4",
+				"D#4": "ds4",
+				"F#4": "fs4",
+				"A4": "a4",
+				"C5": "c5"
+			}
+		},
+		{
+			"id": "electric-bass",
+			"label": "Electric bass",
+			"help": "The deep, round sound that holds a band together.",
+			"octave": 2,
+			"notes": {
+				"E1": "e1",
+				"G1": "g1",
+				"A#1": "as1",
+				"C#2": "cs2",
+				"E2": "e2",
+				"G2": "g2",
+				"A#2": "as2",
+				"C#3": "cs3",
+				"E3": "e3",
+				"G3": "g3"
+			}
 		}
 	],
 	"drums": [
 		{
 			"id": "kick",
-			"label": "Kick"
+			"label": "Kick",
+			"help": "The big bass drum. The low thump that keeps the beat."
 		},
 		{
 			"id": "snare",
-			"label": "Snare"
+			"label": "Snare",
+			"help": "A drum with wires underneath. The sharp crack on beats 2 and 4."
 		},
 		{
 			"id": "hihat-closed",
-			"label": "Hi-hat (closed)"
+			"label": "Hi-hat (closed)",
+			"help": "Two small cymbals pressed together. A short, tight tick."
 		},
 		{
 			"id": "hihat-open",
-			"label": "Hi-hat (open)"
+			"label": "Hi-hat (open)",
+			"help": "The same cymbals let loose. A longer, sizzling splash."
 		},
 		{
 			"id": "clap",
-			"label": "Clap"
+			"label": "Clap",
+			"help": "Hands clapping. Good for adding energy to the backbeat."
 		},
 		{
 			"id": "tambourine",
-			"label": "Tambourine"
+			"label": "Tambourine",
+			"help": "A frame with little jingles that you shake or hit."
 		},
 		{
 			"id": "cowbell",
-			"label": "Cowbell"
+			"label": "Cowbell",
+			"help": "A metal bell you hit with a stick. Loud and clanky."
 		},
 		{
 			"id": "woodblock",
-			"label": "Wood block"
+			"label": "Wood block",
+			"help": "A hollow block of wood. A dry, clicky knock."
 		},
 		{
 			"id": "claves",
-			"label": "Claves"
+			"label": "Claves",
+			"help": "Two wooden sticks hit together. A sharp, bright click from Cuba."
+		},
+		{
+			"id": "frame-drum",
+			"label": "Frame drum",
+			"help": "A wide, shallow drum played with the hand or a stick. The Irish bodhrán is one, and so is the Malaysian kompang."
+		},
+		{
+			"id": "cajon",
+			"label": "Cajón",
+			"help": "A wooden box you sit on and slap. From Peru, and loved in Spanish flamenco."
+		},
+		{
+			"id": "conga",
+			"label": "Conga",
+			"help": "A tall drum played with the hands. Warm, round beats from Cuba."
+		},
+		{
+			"id": "bongo",
+			"label": "Bongo",
+			"help": "Two small joined drums played with the fingers. High and snappy."
+		},
+		{
+			"id": "darbuka",
+			"label": "Darbuka",
+			"help": "A goblet-shaped hand drum from the Middle East. Crisp, tight beats."
+		},
+		{
+			"id": "gong",
+			"label": "Gong",
+			"help": "A big hanging metal disc. One hit rings out for a long time."
+		},
+		{
+			"id": "guiro",
+			"label": "Güiro",
+			"help": "A ridged gourd you scrape with a stick. Makes a ratchet sound."
+		},
+		{
+			"id": "shaker",
+			"label": "Shaker",
+			"help": "Beads in a shell. Shake it for a steady hiss."
+		},
+		{
+			"id": "triangle",
+			"label": "Triangle",
+			"help": "A bent steel bar that rings like a tiny bell when you tap it."
 		}
 	]
 }

@@ -350,6 +350,28 @@
 			"art": { "library": "planet" },
 			"auto": "sound-set-sound-lab-waves",
 			"outcomes": ["lc-cs-2027:2.5", "lc-cs-2027:2.15"]
+		},
+		{
+			"id": "beat-maker-first-steps",
+			"title": "Beat builder",
+			"description": "Finished every beat maker challenge: a kick, a backbeat, a fast tempo, a tune and a song.",
+			"category": "creativity",
+			"icon": "music",
+			"rarity": "uncommon",
+			"art": { "library": "speech-bubble" },
+			"auto": "sound-set-beat-maker-first-steps",
+			"outcomes": ["lc-cs-2027:2.5"]
+		},
+		{
+			"id": "song-forge-first-steps",
+			"title": "Song builder",
+			"description": "Finished every Song Maker challenge: drums, a copied bar, two lanes, a late entrance and an eight bar song.",
+			"category": "creativity",
+			"icon": "music",
+			"rarity": "uncommon",
+			"art": { "library": "smiling-star" },
+			"auto": "sound-set-song-forge-first-steps",
+			"outcomes": ["lc-cs-2027:2.5"]
 		}
 	]
 }

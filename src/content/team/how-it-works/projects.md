@@ -11,8 +11,8 @@ related: [team/how-it-works/architecture, team/how-it-works/sign-in-and-privacy]
 tags: [privacy, sign-in]
 icon: '📁'
 created: '2026-12-18'
-updated: '2026-12-22'
-revisions: 10
+updated: '2026-12-23'
+revisions: 11
 ---
 
 A **project** is anything a member makes on the site and saves: a web page, pixel art, a sprite animation, a Python program, a block program. This page is the foundation the tools build on. It is about who owns a project and who may see it. The tools themselves come later.
@@ -51,6 +51,8 @@ All except `library_image` are deleted with the owner's account (a picture belon
 ## For developers
 
 The rules live in one file, `src/lib/server/projects.ts`, so every page follows them. The kinds of project and the limits are in `src/lib/projects.ts`: to add a kind for a new tool, add one line to `PROJECT_KINDS`. A tool reads and saves its content through that server code and never talks to the tables itself. Someone who may not see a project gets "not found", the same as for one that doesn't exist.
+
+**Friendly addresses.** Every project's address is a friendly name of four words, such as `/projects/calm-red-fox-river`: an adjective, a colour, an animal and a place. The name is made at random when the project is made (members never choose it, so it can never hold a real name or anything rude), is unique across the whole site, and never changes, so shared links keep working when a project is renamed. It is stored in the `slug` column of `project`, with a unique index; if two projects get the same name by chance, the insert simply tries again with a new one. The words are in `src/content/project-words.json` (checked by `pnpm run check:content`) and the code is `src/lib/project-names.ts`. **The name is not a secret.** Who may open a project is always decided by `getProject`, never by a name being hard to guess. The old address with the project's UUID still works: it moves to the friendly one. Every kind of project gets a name, because every tool saves into the same table. `pnpm run db:migrate` adds the column, gives every existing project a name, and then makes the column required, so run it just before the new version goes live.
 
 ## Web page projects
 
@@ -147,6 +149,8 @@ How a member is named on what they make. Each member has a **default** (Account 
 
 ## Sound effect projects
 
-Kind `beat`: `{ tempo, swing, drums, tracks, effects }`, cleaned by `cleanBeatProject` (rows are 16 characters of `0` and `1`; `tracks` is one to four `{ instrument, notes }`; a beat saved before tracks existed, with `instrument` and `notes`, is read as one track). See [Sound tools](/team/how-it-works/sound-tools).
+Kind `beat`: `{ tempo, swing, scale, tracks, patterns, song, levels, effects }`, cleaned by `cleanBeatProject` (rows are 16 characters of `0` and `1`; `tracks` is one to four `{ instrument }`; `patterns` is one to four `{ drums, notes }` where `notes` has 8 rows for each track; `song` is a list of pattern numbers; `levels` holds row volumes below 100). Beats saved in the older shapes (drums and notes inside the tracks, or a single `instrument` and `notes`) are read as pattern A, so no database change is needed. See [Sound tools](/team/how-it-works/sound-tools).
+
+Kind `song`: `{ tempo, swing, bars, key, sections, chords, effects, lanes }`, cleaned by `cleanSongProject` (`src/lib/song.ts`): `bars` is 1 to 64; `lanes` is one to four drums lanes (two when none are sent) then one to eight instrument lanes, each `{ kind, instrument?, kit?, drumLevels?, name?, level, clips }` (`kit` is one of the ids in `drum-kits.ts`, left out for "All sounds"; `drumLevels` is a volume from 0 to 99 for each drum that is not at the usual 100) where `clips` is a list of `{ start, length, bars, loop, notes }` (`start` and `length` in steps, 16 to a bar; `bars` 1 to 16; clips never overlap) with at most 512 MIDI-shaped notes `{ step, pitch, length, velocity }` each (4,000 in the whole song); `key` is one of C, G, D, A, E, B, F, Bb, Eb, Ab (default C); `sections` is up to 16 `{ name, colour, from, to }` that do not overlap; `chords` is one chord name or an empty text for each bar; songs saved without these are read with C, no sections and no chords, and songs saved with the older `timeline` shape are no longer read. The thumbnail is one stripe for each lane with a block for each bar that has notes. See Sound tools.
 
 Kind `sound`: the content is `{ "effect": { … } }`, a recipe of numbers cleaned by `cleanSoundProject`. See [Sound tools](/team/how-it-works/sound-tools), which also covers sharing a sound with the club's sound library (the `sound_submission` table).

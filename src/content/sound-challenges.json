@@ -229,6 +229,204 @@
 					]
 				}
 			]
+		},
+		{
+			"id": "beat-maker-first-steps",
+			"tool": "beat",
+			"title": "Beat maker first steps",
+			"icon": "🥁",
+			"intro": "Build a beat from an empty grid. Each challenge asks for one thing: a steady kick, a snare, a fast tempo, a tune, and a song.",
+			"challenges": [
+				{
+					"id": "kick-every-beat",
+					"title": "A kick on every beat",
+					"task": "Make the kick drum play on every beat, like a steady heartbeat.\n\nThe grid has 16 squares in four groups of four. A beat is the first square of each group.",
+					"hint": "Click the Kick row on the first square of each group of four: squares 1, 5, 9 and 13.",
+					"where": "The drum rows in the grid. Find the Kick row.",
+					"learned": "A beat is split into steps. A kick on every fourth step gives the steady pulse that most songs are built on.",
+					"checks": [
+						{
+							"what": "drum-on",
+							"drum": "kick",
+							"steps": [0, 4, 8, 12],
+							"message": "The kick needs to be on squares 1, 5, 9 and 13 of the Kick row."
+						}
+					]
+				},
+				{
+					"id": "snare-backbeat",
+					"title": "A snare on beats 2 and 4",
+					"task": "Add a snare that plays only on the second and fourth beat. This is called a backbeat, and it is in almost every pop song.",
+					"hint": "Click the Snare row on squares 5 and 13. Switch off any other snare squares.",
+					"where": "The Snare row in the grid.",
+					"learned": "A backbeat puts the snare on the off beats. It makes people nod their heads and tap their feet.",
+					"checks": [
+						{
+							"what": "drum-on",
+							"drum": "snare",
+							"steps": [4, 12],
+							"only": true,
+							"message": "The snare needs to be on squares 5 and 13 only, and nowhere else."
+						}
+					]
+				},
+				{
+					"id": "fast-beat",
+					"title": "Make it fast",
+					"task": "Make a beat that has some drum or note hits and plays faster than 140 beats a minute.",
+					"hint": "Turn the Speed knob up past 140. Make sure some squares are switched on too.",
+					"where": "The Speed knob at the top. You can click the number under it and type one.",
+					"learned": "Tempo is how many beats play each minute. Fast music has a high tempo, slow music a low one.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "hits",
+							"min": 4,
+							"message": "Switch on at least four squares first."
+						},
+						{
+							"what": "number",
+							"of": "tempo",
+							"min": 141,
+							"message": "It is too slow. Turn the Speed knob up past 140."
+						}
+					]
+				},
+				{
+					"id": "little-tune",
+					"title": "Play a little tune",
+					"task": "Use the note rows to make a tune with at least four notes. They can be any notes you like.",
+					"hint": "Click squares in the note rows below the drums. Rows higher up play higher notes.",
+					"where": "The note rows of the instrument, under the drum rows.",
+					"learned": "Notes are sounds with a pitch. Putting them one after another in time makes a tune.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "notes",
+							"min": 4,
+							"message": "Switch on at least four squares in the note rows."
+						}
+					]
+				},
+				{
+					"id": "make-a-song",
+					"title": "Turn patterns into a song",
+					"task": "Make a second pattern, then build a song that plays at least two patterns one after another.",
+					"hint": "Use the plus button next to the pattern letters to make pattern B. Then use the plus button next to the song chips to add patterns to the song.",
+					"where": "The pattern tabs and the song chips above the grid.",
+					"learned": "A song is patterns played in an order. Repeating and changing patterns is how most music is built.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "patterns",
+							"min": 2,
+							"message": "Make a second pattern first."
+						},
+						{
+							"what": "number",
+							"of": "song",
+							"min": 2,
+							"message": "Add at least two patterns to the song order."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "song-forge-first-steps",
+			"tool": "song",
+			"title": "Song Maker first steps",
+			"icon": "🔨",
+			"intro": "Build a song from an empty timeline in Song Maker: drums, a copied bar, a second track, a late entrance, and a whole song.",
+			"challenges": [
+				{
+					"id": "drums-four-bars",
+					"title": "Drums for four bars",
+					"task": "Put a drum beat in the first four bars of a drums track.\n\nMake the beat in bar 1 (a kick and a snare is plenty). Then copy it into bars 2, 3 and 4.",
+					"hint": "Click bar 1 of Drums 1, switch on some squares in the grid, then press Copy into next bar three times.",
+					"where": "The Drums 1 row on the timeline, and the grid below it.",
+					"learned": "Every bar has its own notes. Copying a bar is how you repeat a part.",
+					"checks": [
+						{
+							"what": "lane-clip",
+							"lane": "drums",
+							"bars": [0, 1, 2, 3],
+							"message": "A drums track needs notes in bars 1, 2, 3 and 4."
+						}
+					]
+				},
+				{
+					"id": "copy-a-bar",
+					"title": "Copy a bar",
+					"task": "Make the same notes play in three bars of one track. You only need to make them once.",
+					"hint": "Make a bar, then use Copy into next bar, or Ctrl-drag it to another bar, or Copy bar and Paste.",
+					"where": "The timeline, and the bar tools above it.",
+					"learned": "A copy is its own bar: you can change it without changing the one it came from.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "reuse",
+							"min": 3,
+							"message": "Three bars of one track need exactly the same notes."
+						}
+					]
+				},
+				{
+					"id": "two-lanes",
+					"title": "Two tracks at once",
+					"task": "Make two different tracks play notes, for example drums and an instrument.",
+					"hint": "Put notes in a bar of the Drums 1 row and in a bar of an instrument row.",
+					"where": "Two rows of the timeline.",
+					"learned": "Lanes play at the same time, so a drum beat and a tune can be made separately and played together.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "activeLanes",
+							"min": 2,
+							"message": "Two tracks need notes in at least one bar."
+						}
+					]
+				},
+				{
+					"id": "late-entrance",
+					"title": "Bring an instrument in late",
+					"task": "Leave an instrument track empty for the first two bars, then make it start in bar 3.",
+					"hint": "Leave bars 1 and 2 of the instrument row empty, and put notes in bar 3.",
+					"where": "The instrument row on the timeline.",
+					"learned": "Songs build up: instruments come in at different times, and silence is part of the music.",
+					"checks": [
+						{
+							"what": "lane-clip",
+							"lane": "instrument",
+							"bars": [2],
+							"empty": [0, 1],
+							"message": "An instrument track needs to be empty in bars 1 and 2, with notes in bar 3."
+						}
+					]
+				},
+				{
+					"id": "eight-bar-song",
+					"title": "An eight bar song",
+					"task": "Make a song where something plays in every one of eight bars.",
+					"hint": "The song starts eight bars long. Fill or copy bars until no bar from 1 to 8 is empty in every track.",
+					"where": "The timeline. The number of bars is next to Bars above it.",
+					"learned": "A song is a plan in time. Eight bars is the length of a short verse.",
+					"checks": [
+						{
+							"what": "number",
+							"of": "bars",
+							"min": 8,
+							"message": "The song needs to be at least eight bars long."
+						},
+						{
+							"what": "number",
+							"of": "filledBars",
+							"min": 8,
+							"message": "Every bar of the song needs a note in at least one track."
+						}
+					]
+				}
+			]
 		}
 	]
 }

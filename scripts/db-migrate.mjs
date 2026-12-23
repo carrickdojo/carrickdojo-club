@@ -4,6 +4,7 @@
 // at Better Auth's "user" table)
 //
 // It needs DATABASE_URL (the direct address) in .env.local.
+import { randomInt } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import pg from 'pg';
 
@@ -159,6 +160,12 @@ const statements = [
 	`create index if not exists project_owner on project (user_id, updated_at)`,
 	// The licence the owner chose (an ID from src/lib/projects.ts). 'unset' means not chosen yet.
 	`alter table project add column if not exists license text not null default 'unset'`,
+
+	// The project's friendly address, such as calm-red-fox-river (see src/lib/project-names.ts). It is
+	// made once and never changes. The column is filled for old projects by nameProjects() below,
+	// and only then made "not null", so this statement is safe to run on a table that already has rows.
+	`alter table project add column if not exists slug text`,
+	`create unique index if not exists project_slug on project (slug)`,
 
 	// The member's motion settings (see src/lib/motion.ts): one choice for each part of the site that
 	// moves. Empty means "follow my browser" for all of them.
@@ -500,9 +507,39 @@ async function seedSounds(pool) {
 	}
 }
 
+// A friendly name for every project that has none (the projects made before names existed).
+// This is a small copy of makeProjectName() in src/lib/project-names.ts: keep the two in step.
+const words = JSON.parse(readFileSync('src/content/project-words.json', 'utf8'));
+const makeName = () =>
+	[words.adjectives, words.colours, words.animals, words.places]
+		.map((list) => list[randomInt(list.length)])
+		.join('-');
+
+async function nameProjects(pool) {
+	const { rows } = await pool.query('select id from project where slug is null');
+	for (const row of rows) {
+		// Two projects can get the same name by chance: the unique index says no (23505), so try again
+		for (let attempt = 0; attempt < 10; attempt++) {
+			try {
+				await pool.query('update project set slug = $1 where id = $2 and slug is null', [
+					makeName(),
+					row.id
+				]);
+				break;
+			} catch (err) {
+				if (!(err && err.code === '23505') || attempt === 9) throw err;
+			}
+		}
+	}
+	if (rows.length > 0) console.log(`DB migrate: gave ${rows.length} projects a friendly name.`);
+}
+
 const pool = new pg.Pool({ connectionString, max: 1 });
 try {
 	for (const statement of statements) await pool.query(statement);
+	await nameProjects(pool);
+	// Every project has a name now, so from here on one is required
+	await pool.query('alter table project alter column slug set not null');
 	await seedLibrary(pool);
 	await seedSounds(pool);
 	console.log('DB migrate: done. The tables are up to date.');

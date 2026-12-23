@@ -86,7 +86,7 @@ export const actions = {
 			});
 		}
 		if (made === 'not-found') return fail(404, { avatarError: 'That avatar was not found.' });
-		redirect(303, resolve('/(member)/projects/[id]', { id: made.id }));
+		redirect(303, resolve('/(member)/projects/[slug]', { slug: made.slug }));
 	},
 
 	// Starts a new, empty pixel art picture of the size chosen, ready to draw an avatar
@@ -100,6 +100,6 @@ export const actions = {
 				avatarError: 'You have the most projects you can have. Delete one first.'
 			});
 		}
-		redirect(303, resolve('/(member)/projects/[id]', { id: made.id }));
+		redirect(303, resolve('/(member)/projects/[slug]', { slug: made.slug }));
 	}
 } satisfies Actions;

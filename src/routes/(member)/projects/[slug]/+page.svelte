@@ -11,6 +11,7 @@
 	import PixelEditor from '#lib/components/PixelEditor.svelte';
 	import PythonPlayground from '#lib/components/PythonPlayground.svelte';
 	import BeatMaker from '#lib/components/BeatMaker.svelte';
+	import SongForge from '#lib/components/SongForge.svelte';
 	import SoundMaker from '#lib/components/SoundMaker.svelte';
 	import SoundSubmit from '#lib/components/SoundSubmit.svelte';
 	import WebPagePlayground from '#lib/components/WebPagePlayground.svelte';
@@ -29,7 +30,7 @@
 	let license = $derived(licenseInfo(project.license));
 	// Tools that need the whole screen get a one line heading and the full width
 	let compact = $derived(
-		Boolean(data.pixel || data.webPage || data.python || data.sound || data.beat)
+		Boolean(data.pixel || data.webPage || data.python || data.sound || data.beat || data.song)
 	);
 	// What "use my default" means for this owner, in words (their default, or "A ninja" if unknown)
 	let defaultCreditLabel = $derived(
@@ -337,7 +338,9 @@
 			/>
 		{/if}
 	{:else if data.beat}
-		<BeatMaker initial={data.beat} readonly={project.access !== 'owner'} />
+		<BeatMaker initial={data.beat} readonly={project.access !== 'owner'} title={project.title} />
+	{:else if data.song}
+		<SongForge initial={data.song} readonly={project.access !== 'owner'} title={project.title} />
 	{:else if data.pixel}
 		<PixelEditor
 			initial={data.pixel}

@@ -50,7 +50,7 @@
 		KIND_CARDS.find((card) => card.id === form?.kind)?.id
 	);
 	// The sidebar's Pixel art and Web page entries open this page with the panel already open
-	// (`?new=pixel`, `?new=html`, `?new=python`, `?new=sound` or `?new=beat`)
+	// (`?new=pixel`, `?new=html`, `?new=python`, `?new=sound`, `?new=beat` or `?new=song`)
 	$effect(() => {
 		const asked = page.url.searchParams.get('new');
 		if (
@@ -58,7 +58,8 @@
 			asked === 'html' ||
 			asked === 'python' ||
 			asked === 'sound' ||
-			asked === 'beat'
+			asked === 'beat' ||
+			asked === 'song'
 		)
 			newKind = asked;
 	});
@@ -193,7 +194,7 @@
 					{@const state = status(project.id)}
 					<li class="flex flex-col overflow-hidden rounded border border-muted-foreground/30">
 						<a
-							href={resolve('/(member)/projects/[id]', { id: project.id })}
+							href={resolve('/(member)/projects/[slug]', { slug: project.slug })}
 							aria-label="Open {project.title}"
 							class="block hover:opacity-90"
 						>
@@ -201,7 +202,7 @@
 						</a>
 						<div class="flex flex-1 flex-col gap-1 p-3">
 							<a
-								href={resolve('/(member)/projects/[id]', { id: project.id })}
+								href={resolve('/(member)/projects/[slug]', { slug: project.slug })}
 								class="truncate font-bold hover:text-primary"
 							>
 								{project.title}
@@ -220,7 +221,7 @@
 							</div>
 							<div class="mt-auto flex items-center gap-2 pt-3">
 								<a
-									href="{resolve('/(member)/projects/[id]', { id: project.id })}?share#share"
+									href="{resolve('/(member)/projects/[slug]', { slug: project.slug })}?share#share"
 									class={iconButtonClass}
 									aria-label="Share {project.title}"
 									title="Share"
@@ -323,7 +324,7 @@
 					<li
 						class="overflow-hidden rounded border border-muted-foreground/30 hover:border-primary"
 					>
-						<a href={resolve('/(member)/projects/[id]', { id: project.id })} class="block">
+						<a href={resolve('/(member)/projects/[slug]', { slug: project.slug })} class="block">
 							<ProjectThumb thumbnail={project.thumbnail} kind={project.kind} />
 							<span class="flex items-center gap-3 p-3">
 								{#if project.owner}

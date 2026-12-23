@@ -10,6 +10,7 @@ export const PROJECT_KINDS = [
 	{ id: 'python', label: 'Python' },
 	{ id: 'sound', label: 'Sound effect' },
 	{ id: 'beat', label: 'Beat' },
+	{ id: 'song', label: 'Song' },
 	{ id: 'blocks', label: 'Blocks' }
 ] as const;
 
@@ -61,6 +62,13 @@ export const KIND_CARDS: {
 		id: 'beat',
 		label: 'Beat maker',
 		blurb: 'Click a grid to make drum beats and tunes.',
+		icon: 'volume',
+		ready: true
+	},
+	{
+		id: 'song',
+		label: 'Song Maker',
+		blurb: 'Build a whole song from drums and instruments on a timeline.',
 		icon: 'volume',
 		ready: true
 	},

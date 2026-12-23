@@ -1,15 +1,19 @@
 <script lang="ts">
-	// The sound challenges: a sound tool on the left (the effect maker or the sound lab, depending
-	// on the set) and the list of challenges on the right. A member picks a challenge, makes the
+	// The sound challenges: a sound tool on the left (the effect maker, the sound lab or the beat
+	// maker, depending on the set) and the list of challenges on the right. A member picks a challenge, makes the
 	// sound and presses "Check my sound". The checks look at the numbers they set (see
 	// sound-challenges.ts). A challenge that passes is ticked, and a signed-in member's tick is saved
 	// (POST /api/challenges), which can give the set's achievement. A visitor can try everything but
 	// nothing is kept. What the member made for each challenge is remembered while the page stays
 	// open, so moving to another challenge and back does not lose work.
 	import { resolve } from '$app/paths';
+	import BeatMaker from '#lib/components/BeatMaker.svelte';
+	import SongForge from '#lib/components/SongForge.svelte';
 	import SoundLab from '#lib/components/SoundLab.svelte';
 	import SoundMaker from '#lib/components/SoundMaker.svelte';
+	import { blankPattern, blankTrack, STARTER, type BeatProject } from '#lib/beat.ts';
 	import { celebration } from '#lib/celebration.svelte.ts';
+	import { blankSong, type SongProject } from '#lib/song.ts';
 	import {
 		findSoundSet,
 		SOUND_SETS,
@@ -17,11 +21,23 @@
 		type SoundChallenge
 	} from '#lib/sound-challenges.ts';
 	import { DEFAULT_LAB, type LabSettings } from '#lib/sound-lab.ts';
-	import { STARTER, type EffectParams } from '#lib/sound-effect.ts';
+	import { STARTER as EFFECT_STARTER, type EffectParams } from '#lib/sound-effect.ts';
 
 	// Every effect challenge starts from a plain beep that lasts a little over a second, so no
 	// challenge is finished before the member has changed something
-	const CHALLENGE_START: EffectParams = { ...STARTER.effect, sustain: 0.6, release: 0.6 };
+	const CHALLENGE_START: EffectParams = { ...EFFECT_STARTER.effect, sustain: 0.6, release: 0.6 };
+
+	// Every beat challenge starts from an empty grid, so nothing is finished before the member has
+	// switched something on
+	const BEAT_START: BeatProject = {
+		...STARTER,
+		tracks: [blankTrack('xylophone')],
+		patterns: [blankPattern(1)]
+	};
+
+	// Every song challenge starts from an empty song, so nothing is finished before the member has
+	// put something on the timeline
+	const SONG_START: SongProject = blankSong();
 
 	let { startSet = SOUND_SETS[0].id }: { startSet?: string } = $props();
 
@@ -39,8 +55,10 @@
 	let checking = $state(false);
 	let maker = $state<{ getEffect: () => EffectParams }>();
 	let lab = $state<{ getSettings: () => LabSettings }>();
+	let beatMaker = $state<{ getBeat: () => BeatProject }>();
+	let songForge = $state<{ getSong: () => SongProject }>();
 	// What was last made for each challenge ("set/challenge" is the key)
-	const made: Record<string, EffectParams | LabSettings> = {};
+	const made: Record<string, EffectParams | LabSettings | BeatProject | SongProject> = {};
 
 	const set = $derived(findSoundSet(setId) ?? SOUND_SETS[0]);
 	const challenge = $derived(set.challenges.find((item) => item.id === currentId));
@@ -62,8 +80,11 @@
 	});
 
 	// What the tool holds now
-	function current(): EffectParams | LabSettings | undefined {
-		return set.tool === 'effect' ? maker?.getEffect() : lab?.getSettings();
+	function current(): EffectParams | LabSettings | BeatProject | SongProject | undefined {
+		if (set.tool === 'effect') return maker?.getEffect();
+		if (set.tool === 'song') return songForge?.getSong();
+		if (set.tool === 'beat') return beatMaker?.getBeat();
+		return lab?.getSettings();
 	}
 
 	// Moves to a challenge: remembers what was made so far. The tool is made again for the new one.
@@ -99,7 +120,11 @@
 			const problem = soundProblem(
 				set.tool === 'effect'
 					? { tool: 'effect', effect: mine as EffectParams }
-					: { tool: 'lab', lab: mine as LabSettings },
+					: set.tool === 'beat'
+						? { tool: 'beat', beat: mine as BeatProject }
+						: set.tool === 'song'
+							? { tool: 'song', song: mine as SongProject }
+							: { tool: 'lab', lab: mine as LabSettings },
 				challenge
 			);
 			if (problem) {
@@ -136,6 +161,14 @@
 		(made[key(setId, currentId)] as LabSettings | undefined) ?? DEFAULT_LAB
 	);
 
+	const startSong = $derived(
+		(made[key(setId, currentId)] as SongProject | undefined) ?? SONG_START
+	);
+
+	const startBeat = $derived(
+		(made[key(setId, currentId)] as BeatProject | undefined) ?? BEAT_START
+	);
+
 	const tabClass = (active: boolean) =>
 		`rounded border px-3 py-1.5 text-sm font-semibold ${active ? 'border-primary bg-primary/10' : 'border-muted-foreground/50 hover:border-primary'}`;
 	const titleOf = (item: SoundChallenge) => item.title;
@@ -149,6 +182,22 @@
 				<SoundMaker
 					bind:this={maker}
 					initial={{ effect: startEffect }}
+					readonly={false}
+					standalone
+					title={titleOf(challenge ?? set.challenges[0])}
+				/>
+			{:else if set.tool === 'song'}
+				<SongForge
+					bind:this={songForge}
+					initial={startSong}
+					readonly={false}
+					standalone
+					title={titleOf(challenge ?? set.challenges[0])}
+				/>
+			{:else if set.tool === 'beat'}
+				<BeatMaker
+					bind:this={beatMaker}
+					initial={startBeat}
 					readonly={false}
 					standalone
 					title={titleOf(challenge ?? set.challenges[0])}
@@ -183,7 +232,7 @@
 		<p class="mb-2 text-sm">{set.intro}</p>
 		<p class="mb-3 text-sm text-muted-foreground">
 			Tool for this set: the <strong>
-				{set.tool === 'effect' ? 'effect maker' : 'sound lab'}
+				{set.tool === 'effect' ? 'effect maker' : set.tool === 'beat' ? 'beat maker' : 'sound lab'}
 			</strong>, on the left.
 		</p>
 		<p class="mb-3 text-sm font-semibold" role="status">

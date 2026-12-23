@@ -9,6 +9,7 @@ import { blankPixel, parsePixel } from '#lib/pixel.ts';
 import { checkProjectTitle, dataTooBig, isLicense, type LicenseId } from '#lib/projects.ts';
 import { cleanPython } from '#lib/python.ts';
 import { cleanBeatProject } from '#lib/beat.ts';
+import { cleanSongProject } from '#lib/song.ts';
 import { cleanSoundProject } from '#lib/sound-effect.ts';
 import { cleanWebPage } from '#lib/webpage.ts';
 import { awardAuto } from '#lib/server/achievements.ts';
@@ -23,6 +24,7 @@ import {
 	cloneProject,
 	deleteProject,
 	getProject,
+	projectIdOf,
 	saveData,
 	saveSettings,
 	shareWith,
@@ -33,10 +35,14 @@ import type { Actions, PageServerLoad } from './$types';
 // The licence from a form box, or 'unset' if it is not on our list
 const licenseFrom = (value: string): LicenseId => (isLicense(value) ? value : 'unset');
 
-export const load: PageServerLoad = async ({ locals, params }) => {
+export const load: PageServerLoad = async ({ locals, params, url }) => {
 	if (!locals.user) redirect(303, '/signin');
-	const project = await getProject(locals.user.id, params.id);
+	const project = await getProject(locals.user.id, params.slug);
 	if (!project) error(404, 'Not found');
+	// An old address (made with the project's UUID) moves to the friendly one, keeping anything after
+	// the "?". Only a member who may open the project gets here, so the redirect shows nothing new.
+	if (params.slug !== project.slug)
+		redirect(301, resolve('/(member)/projects/[slug]', { slug: project.slug }) + url.search);
 	// The content goes to the page in the form its tool needs, and only for kinds that have a tool
 	const { data, ...rest } = project;
 	const isOwner = project.access === 'owner';
@@ -57,7 +63,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			// The owner's own credit choice, so the project can say what "use my default" means
 			isOwner ? getProfile(locals.user).then((profile) => profile.credit) : undefined,
 			// Where this sound stands in the club's sound library, if it was submitted
-			isOwner && project.kind === 'sound' ? latestForProject(locals.user.id, params.id) : null,
+			isOwner && project.kind === 'sound' ? latestForProject(locals.user.id, project.id) : null,
 			// The sounds for the picker in the web page tool (if they cannot be read, none show)
 			needsPictures ? listLibrarySounds() : []
 		]);
@@ -69,6 +75,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		python: project.kind === 'python' ? cleanPython(data) : null,
 		sound: project.kind === 'sound' ? cleanSoundProject(data) : null,
 		beat: project.kind === 'beat' ? cleanBeatProject(data) : null,
+		song: project.kind === 'song' ? cleanSongProject(data) : null,
 		creditDefault,
 		soundSubmission,
 		soundCredit:
@@ -85,7 +92,8 @@ export const actions = {
 	// anything else is refused, so a bad save can never replace good work.
 	save: async ({ request, locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
-		const project = await getProject(locals.user.id, params.id);
+		const id = (await projectIdOf(params.slug)) ?? '';
+		const project = await getProject(locals.user.id, id);
 		if (project?.access !== 'owner') error(404, 'Not found');
 
 		let sent: unknown;
@@ -101,11 +109,12 @@ export const actions = {
 		else if (project.kind === 'python') content = cleanPython(sent);
 		else if (project.kind === 'sound') content = cleanSoundProject(sent);
 		else if (project.kind === 'beat') content = cleanBeatProject(sent);
+		else if (project.kind === 'song') content = cleanSongProject(sent);
 		if (!content) return fail(400, { saveError: 'Could not save. Please try again.' });
 
 		const tooLarge = { saveError: 'This is too big to save (the most is 256 KB).' };
 		if (dataTooBig(content)) return fail(400, tooLarge);
-		const result = await saveData(locals.user.id, params.id, content);
+		const result = await saveData(locals.user.id, id, content);
 		if (result === 'too-big') return fail(400, tooLarge);
 		if (result === 'not-found') error(404, 'Not found');
 		if (project.kind === 'html') await awardAuto(locals.user.id, 'web-page-saved');
@@ -116,11 +125,12 @@ export const actions = {
 	// The owner's settings: title, shared with everyone, allow copies, licence, credit
 	settings: async ({ request, locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
+		const id = (await projectIdOf(params.slug)) ?? '';
 		const data = await request.formData();
 		const title = formText(data, 'title');
 		const problem = checkProjectTitle(title);
 		if (problem) return fail(400, { settingsError: problem });
-		const saved = await saveSettings(locals.user.id, params.id, {
+		const saved = await saveSettings(locals.user.id, id, {
 			title,
 			sharedAll: data.get('sharedAll') === 'on',
 			allowClone: data.get('allowClone') === 'on',
@@ -135,7 +145,8 @@ export const actions = {
 	// Sends this sound effect to the club's sound library for a reviewer to look at (the owner only)
 	submitSound: async ({ request, locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
-		const project = await getProject(locals.user.id, params.id);
+		const id = (await projectIdOf(params.slug)) ?? '';
+		const project = await getProject(locals.user.id, id);
 		if (project?.access !== 'owner' || project.kind !== 'sound') error(404, 'Not found');
 		const data = await request.formData();
 		const licence = formText(data, 'licence');
@@ -144,7 +155,7 @@ export const actions = {
 		// until the licences are settled)
 		if (licence === 'cc-by' && credit === 'none')
 			return fail(400, { soundError: 'CC BY needs a credit. Choose a nickname or "a ninja".' });
-		const problem = await submitSound(locals.user.id, params.id, licence, credit);
+		const problem = await submitSound(locals.user.id, id, licence, credit);
 		if (problem) return fail(400, { soundError: problem });
 		return { soundSent: true };
 	},
@@ -161,12 +172,13 @@ export const actions = {
 	// Changes only the title (from the title bar), keeping every other setting
 	rename: async ({ request, locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
-		const project = await getProject(locals.user.id, params.id);
+		const id = (await projectIdOf(params.slug)) ?? '';
+		const project = await getProject(locals.user.id, id);
 		if (project?.access !== 'owner') error(404, 'Not found');
 		const title = formText(await request.formData(), 'title');
 		const problem = checkProjectTitle(title);
 		if (problem) return fail(400, { renameError: problem });
-		await saveSettings(locals.user.id, params.id, {
+		await saveSettings(locals.user.id, id, {
 			title,
 			sharedAll: project.sharedAll,
 			allowClone: project.allowClone,
@@ -179,11 +191,12 @@ export const actions = {
 	// Changes only the licence (from the title bar), keeping every other setting
 	relicense: async ({ request, locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
-		const project = await getProject(locals.user.id, params.id);
+		const id = (await projectIdOf(params.slug)) ?? '';
+		const project = await getProject(locals.user.id, id);
 		if (project?.access !== 'owner') error(404, 'Not found');
 		if (project.licenseLocked)
 			return fail(400, { licenseError: 'This licence cannot be changed.' });
-		await saveSettings(locals.user.id, params.id, {
+		await saveSettings(locals.user.id, id, {
 			title: project.title,
 			sharedAll: project.sharedAll,
 			allowClone: project.allowClone,
@@ -196,8 +209,9 @@ export const actions = {
 	// Share with one more member
 	share: async ({ request, locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
+		const id = (await projectIdOf(params.slug)) ?? '';
 		const member = formText(await request.formData(), 'member');
-		if (!(await shareWith(locals.user.id, params.id, member))) {
+		if (!(await shareWith(locals.user.id, id, member))) {
 			return fail(400, { shareError: 'Could not share with that member.' });
 		}
 		return { shared: true };
@@ -206,15 +220,17 @@ export const actions = {
 	// Stop sharing with one member
 	unshare: async ({ request, locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
+		const id = (await projectIdOf(params.slug)) ?? '';
 		const member = formText(await request.formData(), 'member');
-		await unshareWith(locals.user.id, params.id, member);
+		await unshareWith(locals.user.id, id, member);
 		return { unshared: true };
 	},
 
 	// Deletes the project for good
 	delete: async ({ locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
-		await deleteProject(locals.user.id, params.id);
+		const id = (await projectIdOf(params.slug)) ?? '';
+		await deleteProject(locals.user.id, id);
 		redirect(303, resolve('/(member)/projects'));
 	},
 
@@ -223,7 +239,8 @@ export const actions = {
 	// project is not changed, and changing the project later does not change the avatar.
 	avatar: async ({ locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
-		const project = await getProject(locals.user.id, params.id);
+		const id = (await projectIdOf(params.slug)) ?? '';
+		const project = await getProject(locals.user.id, id);
 		if (project?.access !== 'owner' || project.kind !== 'pixel') error(404, 'Not found');
 		const picture = parseAvatarData(project.data);
 		if (!picture) {
@@ -245,13 +262,14 @@ export const actions = {
 
 	clone: async ({ locals, params }) => {
 		if (!locals.user) redirect(303, '/signin');
-		const copy = await cloneProject(locals.user.id, params.id);
+		const id = (await projectIdOf(params.slug)) ?? '';
+		const copy = await cloneProject(locals.user.id, id);
 		if (copy === 'limit') {
 			return fail(400, {
 				cloneError: 'You have the most projects you can have. Delete one first.'
 			});
 		}
 		if (!copy) return fail(400, { cloneError: 'This project cannot be copied.' });
-		redirect(303, resolve('/(member)/projects/[id]', { id: copy.id }));
+		redirect(303, resolve('/(member)/projects/[slug]', { slug: copy.slug }));
 	}
 } satisfies Actions;

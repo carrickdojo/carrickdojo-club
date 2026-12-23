@@ -4,6 +4,7 @@ import { blankPixel } from '#lib/pixel.ts';
 import type { ProjectKind } from '#lib/projects.ts';
 import { STARTER as PYTHON_STARTER } from '#lib/python.ts';
 import { STARTER as BEAT_STARTER } from '#lib/beat.ts';
+import { STARTER as SONG_STARTER } from '#lib/song.ts';
 import { STARTER as SOUND_STARTER } from '#lib/sound-effect.ts';
 import { STARTER } from '#lib/webpage.ts';
 
@@ -14,5 +15,6 @@ export function starterData(kind: ProjectKind, size?: number): object {
 	if (kind === 'python') return PYTHON_STARTER;
 	if (kind === 'sound') return SOUND_STARTER;
 	if (kind === 'beat') return BEAT_STARTER;
+	if (kind === 'song') return SONG_STARTER;
 	return {};
 }

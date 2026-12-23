@@ -42,6 +42,30 @@
 	{:else if id === 'claves'}
 		<path d="M4 20 17 7m-3 13L21 13" />
 		<circle cx="18" cy="6" r="1" />
+	{:else if id === 'frame-drum'}
+		<circle cx="12" cy="12" r="9" />
+		<path d="M7 12h10" />
+	{:else if id === 'cajon'}
+		<rect x="5" y="3" width="14" height="18" rx="2" />
+		<circle cx="12" cy="12" r="3" />
+	{:else if id === 'conga'}
+		<path d="M6 4h12M7 4c0 6 1 10 2 16h6c1-6 2-10 2-16M8 9h8" />
+	{:else if id === 'bongo'}
+		<circle cx="7" cy="12" r="4.5" />
+		<circle cx="17" cy="12" r="4.5" />
+	{:else if id === 'darbuka'}
+		<path d="M5 4h14M6 4c0 4 4 5 4 8v8m8-16c0 4-4 5-4 8v8M8 20h8" />
+	{:else if id === 'gong'}
+		<circle cx="12" cy="13" r="7" />
+		<circle cx="12" cy="13" r="2" />
+		<path d="M12 2v4M4 4h16" />
+	{:else if id === 'guiro'}
+		<path d="M4 14 20 8m-17 9 17-6M7 13l1 4m3-6 1 4m3-6 1 4" />
+	{:else if id === 'shaker'}
+		<ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(35 12 12)" />
+		<path d="M9 11l2 2m1-4 2 2" />
+	{:else if id === 'triangle'}
+		<path d="M5 19 12 5l7 14zM15 5h4" />
 	{:else}
 		<path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm10-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z" />
 	{/if}
